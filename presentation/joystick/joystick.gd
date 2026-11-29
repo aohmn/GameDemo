@@ -6,10 +6,13 @@ const DEADZONE: float = 0.12
 const PAD_RADIUS: float = 76.0
 const KNOB_RADIUS: float = 27.0
 const PAD_MARGIN: float = 112.0
+const PREFS: Script = preload("res://presentation/touch/touch_prefs.gd")
 
 var _direction: Vector2 = Vector2.ZERO
 var _active_touch_index: int = -1
 var _mouse_active: bool = false
+var _left_handed: bool = false
+var _radius: float = PAD_RADIUS
 
 
 func _ready() -> void:
@@ -19,6 +22,24 @@ func _ready() -> void:
 		var ev: Script = load("res://core/contracts/fishing_events.gd") as Script
 		if ev != null:
 			bus.call("subscribe", ev.STATE_CHANGED, Callable(self, "_on_fishing_state_changed"))
+		if bus.has_method("subscribe"):
+			bus.call("subscribe", PREFS.EVENT_CHANGED, Callable(self, "_on_touch_prefs_changed"))
+	_refresh_layout()
+	queue_redraw()
+
+
+func _refresh_layout() -> void:
+	var prefs: RefCounted = PREFS.new() as RefCounted
+	prefs.call("load_from_disk")
+	_left_handed = bool(prefs.get("left_handed"))
+	_radius = maxf(PAD_RADIUS, PAD_RADIUS * float(prefs.call("scale_factor")))
+
+
+func _on_touch_prefs_changed(_payload: Dictionary) -> void:
+	_refresh_layout()
+	_active_touch_index = -1
+	_mouse_active = false
+	_reset_direction()
 	queue_redraw()
 
 
@@ -83,7 +104,8 @@ func _input(event: InputEvent) -> void:
 
 func _pad_center() -> Vector2:
 	var viewport_size: Vector2 = get_viewport_rect().size
-	return Vector2(PAD_MARGIN, viewport_size.y - PAD_MARGIN)
+	var x: float = viewport_size.x - PAD_MARGIN if _left_handed else PAD_MARGIN
+	return Vector2(x, viewport_size.y - PAD_MARGIN)
 
 
 func _to_local_position(viewport_position: Vector2) -> Vector2:
@@ -93,17 +115,17 @@ func _to_local_position(viewport_position: Vector2) -> Vector2:
 
 func _is_near_pad(viewport_position: Vector2) -> bool:
 	var local_position: Vector2 = _to_local_position(viewport_position)
-	return local_position.distance_to(_pad_center()) <= PAD_RADIUS * 1.5
+	return local_position.distance_to(_pad_center()) <= _radius * 1.5
 
 
 func _update_direction(viewport_position: Vector2) -> void:
 	var local_position: Vector2 = _to_local_position(viewport_position)
 	var delta: Vector2 = local_position - _pad_center()
 
-	if delta.length() > PAD_RADIUS:
-		delta = delta.normalized() * PAD_RADIUS
+	if delta.length() > _radius:
+		delta = delta.normalized() * _radius
 
-	var next_direction := Vector2(delta.x, -delta.y) / PAD_RADIUS
+	var next_direction := Vector2(delta.x, -delta.y) / _radius
 
 	if next_direction.length() < DEADZONE:
 		next_direction = Vector2.ZERO
@@ -125,12 +147,12 @@ func _reset_direction() -> void:
 
 func _draw() -> void:
 	var center: Vector2 = _pad_center()
-	var knob_offset := Vector2(_direction.x, -_direction.y) * PAD_RADIUS
+	var knob_offset := Vector2(_direction.x, -_direction.y) * _radius
 
-	draw_circle(center, PAD_RADIUS, Color(0.08, 0.08, 0.08, 0.32))
+	draw_circle(center, _radius, Color(0.08, 0.08, 0.08, 0.32))
 	draw_arc(
 		center,
-		PAD_RADIUS,
+		_radius,
 		0.0,
 		PI * 2.0,
 		48,

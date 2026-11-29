@@ -4,6 +4,10 @@ extends RefCounted
 ## Utility tạo stylebox và theme cho Fishing UI theo phong cách Genshin x Sea of Thieves.
 ## Tuân thủ quy chuẩn không texture, dùng hoàn toàn toán học màu và StyleBoxFlat.
 
+const PREFS_SCRIPT: Script = preload("res://presentation/touch/touch_prefs.gd")
+const STATUS_WIDTH: float = 360.0
+const STATUS_MARGIN: float = 16.0
+
 static func make_box(bg: Color, bdr: Color, bw: int, r: int, px: float = 12.0, py: float = 8.0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
@@ -29,14 +33,30 @@ static func make_btn(txt: String, sz: Vector2, pos: Vector2, col: Color) -> Butt
 	return btn
 
 
+## Đặt bảng trạng thái câu cá ở góc trên đối diện thanh menu (theo tay thuận).
+static func place_top_panel(panel: Control) -> void:
+	if panel == null:
+		return
+	var prefs: RefCounted = PREFS_SCRIPT.new() as RefCounted
+	prefs.call("load_from_disk")
+	var left_handed: bool = bool(prefs.get("left_handed"))
+	panel.offset_top = 10.0
+	panel.offset_bottom = 145.0
+	if left_handed:
+		panel.anchor_left = 0.0
+		panel.anchor_right = 0.0
+		panel.offset_left = STATUS_MARGIN
+		panel.offset_right = STATUS_MARGIN + STATUS_WIDTH
+	else:
+		panel.anchor_left = 1.0
+		panel.anchor_right = 1.0
+		panel.offset_left = -STATUS_MARGIN - STATUS_WIDTH
+		panel.offset_right = -STATUS_MARGIN
+
+
 static func build_top_panel() -> Dictionary:
 	var top_panel := PanelContainer.new()
-	top_panel.anchor_left = 0.5
-	top_panel.anchor_right = 0.5
-	top_panel.offset_left = -220.0
-	top_panel.offset_top = 10.0
-	top_panel.offset_right = 220.0
-	top_panel.offset_bottom = 145.0
+	place_top_panel(top_panel)
 	top_panel.add_theme_stylebox_override("panel", make_box(Color(0.04, 0.12, 0.16, 0.88), Color(0.85, 0.70, 0.28, 0.85), 2, 8))
 
 	var vbox := VBoxContainer.new()

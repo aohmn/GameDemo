@@ -6,6 +6,10 @@ extends Control
 
 const FishingEventsContract: Script = preload("res://core/contracts/fishing_events.gd")
 const ThemeUtil: Script = preload("res://presentation/fishing_ui/fishing_ui_theme.gd")
+const ActionBarScript: Script = preload("res://presentation/fishing_ui/fishing_action_bar.gd")
+const ResultPopupScript: Script = preload("res://presentation/fishing_ui/fishing_result_popup.gd")
+const Haptics: Script = preload("res://presentation/touch/haptics.gd")
+const TouchPrefs: Script = preload("res://presentation/touch/touch_prefs.gd")
 
 var _fishing_api: RefCounted
 var _is_near_spot: bool = false
@@ -19,22 +23,30 @@ var _tension_bar: ProgressBar
 var _tension_txt: Label
 var _progress_bar: ProgressBar
 var _durability_label: Label
+var _top_panel: PanelContainer
 
+var _action_bar: Control
 var _btn_cast: Button
 var _btn_strike: Button
-var _btn_reel: Button
-var _btn_release: Button
 
 var _res_popup: PanelContainer
-var _res_title: Label
-var _res_desc: Label
-var _res_timer: float = 0.0
 
 
 func _ready() -> void:
 	_build_ui()
 	_connect_events()
+	_subscribe_touch_prefs()
 	_update_view()
+
+
+func _subscribe_touch_prefs() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null and eb.has_method("subscribe"):
+		eb.call("subscribe", TouchPrefs.EVENT_CHANGED, Callable(self, "_on_touch_prefs_changed"))
+
+
+func _on_touch_prefs_changed(_payload: Dictionary) -> void:
+	ThemeUtil.place_top_panel(_top_panel)
 
 
 func set_fishing_api(api: RefCounted) -> void:
@@ -51,19 +63,13 @@ func set_near_fishing_spot(near: bool, spot_id: String = "spot_cau_tau_ben_cang"
 	_update_view()
 
 
-func _process(delta: float) -> void:
-	if _res_popup.visible:
-		_res_timer -= delta
-		if _res_timer <= 0.0:
-			_res_popup.visible = false
-
-
 func _build_ui() -> void:
 	anchors_preset = Control.PRESET_FULL_RECT
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var top_widgets: Dictionary = ThemeUtil.build_top_panel()
-	add_child(top_widgets["panel"])
+	_top_panel = top_widgets["panel"] as PanelContainer
+	add_child(_top_panel)
 	_badge_label = top_widgets["badge"]
 	_sub_label = top_widgets["sub"]
 	_alert_label = top_widgets["alert"]
@@ -77,82 +83,30 @@ func _build_ui() -> void:
 
 
 func _build_buttons() -> void:
-	var btn_box := Control.new()
-	btn_box.anchor_left = 1.0
-	btn_box.anchor_top = 1.0
-	btn_box.anchor_right = 1.0
-	btn_box.anchor_bottom = 1.0
-	btn_box.offset_left = -260.0
-	btn_box.offset_top = -140.0
-	btn_box.offset_right = -20.0
-	btn_box.offset_bottom = -20.0
-	add_child(btn_box)
-
-	_btn_cast = ThemeUtil.make_btn("Thả Cần", Vector2(130.0, 52.0), Vector2(110.0, 55.0), Color(0.12, 0.45, 0.40))
-	_btn_cast.pressed.connect(func():
+	_action_bar = ActionBarScript.new() as Control
+	add_child(_action_bar)
+	_action_bar.connect("cast_pressed", func() -> void:
 		if _is_near_spot and _fishing_api != null and _fishing_api.has_method("cast"):
 			_fishing_api.call("cast", _current_spot_id)
 	)
-	btn_box.add_child(_btn_cast)
-
-	_btn_strike = ThemeUtil.make_btn("GIẬT CẦN!", Vector2(130.0, 52.0), Vector2(110.0, 55.0), Color(0.85, 0.28, 0.18))
-	_btn_strike.pressed.connect(func():
+	_action_bar.connect("strike_pressed", func() -> void:
 		if _fishing_api != null and _fishing_api.has_method("strike"):
 			_fishing_api.call("strike")
 	)
-	btn_box.add_child(_btn_strike)
+	_btn_cast = _action_bar.call("cast_button") as Button
+	_btn_strike = _action_bar.call("strike_button") as Button
 
-	_btn_reel = ThemeUtil.make_btn("Kéo Dây", Vector2(110.0, 52.0), Vector2(130.0, 55.0), Color(0.18, 0.45, 0.65))
-	_btn_reel.button_down.connect(func(): if _fishing_api != null: _fishing_api.call("reel", true))
-	_btn_reel.button_up.connect(func(): if _fishing_api != null: _fishing_api.call("reel", false))
-	btn_box.add_child(_btn_reel)
 
-	_btn_release = ThemeUtil.make_btn("Xả Dây", Vector2(110.0, 52.0), Vector2(10.0, 55.0), Color(0.35, 0.35, 0.45))
-	_btn_release.button_down.connect(func(): if _fishing_api != null: _fishing_api.call("release", true))
-	_btn_release.button_up.connect(func(): if _fishing_api != null: _fishing_api.call("release", false))
-	btn_box.add_child(_btn_release)
-
-	var touch_helper := preload("res://presentation/fishing_ui/touch_button_helper.gd").new()
-	add_child(touch_helper)
-	touch_helper.bind_tap(_btn_cast, func(): if _is_near_spot and _fishing_api != null: _fishing_api.call("cast", _current_spot_id))
-	touch_helper.bind_tap(_btn_strike, func(): if _fishing_api != null: _fishing_api.call("strike"))
-	touch_helper.bind_hold(_btn_reel, func(): if _fishing_api != null: _fishing_api.call("reel", true), func(): if _fishing_api != null: _fishing_api.call("reel", false))
-	touch_helper.bind_hold(_btn_release, func(): if _fishing_api != null: _fishing_api.call("release", true), func(): if _fishing_api != null: _fishing_api.call("release", false))
 func _build_result_popup() -> void:
-	_res_popup = PanelContainer.new()
-	_res_popup.anchor_left = 0.5
-	_res_popup.anchor_top = 0.5
-	_res_popup.anchor_right = 0.5
-	_res_popup.anchor_bottom = 0.5
-	_res_popup.offset_left = -160.0
-	_res_popup.offset_top = -50.0
-	_res_popup.offset_right = 160.0
-	_res_popup.offset_bottom = 50.0
-	_res_popup.visible = false
+	_res_popup = ResultPopupScript.new() as PanelContainer
 	add_child(_res_popup)
-
-	var res_vbox := VBoxContainer.new()
-	res_vbox.add_theme_constant_override("separation", 6)
-	_res_popup.add_child(res_vbox)
-
-	_res_title = Label.new()
-	_res_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_res_title.add_theme_font_size_override("font_size", 16)
-	res_vbox.add_child(_res_title)
-
-	_res_desc = Label.new()
-	_res_desc.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_res_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_res_desc.custom_minimum_size = Vector2(300.0, 0.0)
-	_res_desc.add_theme_font_size_override("font_size", 12)
-	res_vbox.add_child(_res_desc)
 
 
 func _connect_events() -> void:
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.has_method("subscribe"):
 		eb.call("subscribe", FishingEventsContract.STATE_CHANGED, func(p: Dictionary): _state = str(p.get("to_state", "IDLE")); _update_view())
-		eb.call("subscribe", FishingEventsContract.FISH_BITING, func(p: Dictionary): _state = "BITE"; _alert_label.text = "Cá cắn câu! Giật trong %0.1fs!" % float(p.get("window_seconds", 0.8)); _update_view())
+		eb.call("subscribe", FishingEventsContract.FISH_BITING, func(p: Dictionary): _state = "BITE"; _alert_label.text = "Cá cắn câu! Giật trong %0.1fs!" % float(p.get("window_seconds", 0.8)); Haptics.bite(); _update_view())
 		eb.call("subscribe", FishingEventsContract.FIGHT_UPDATE, _on_fight_update_evt)
 		eb.call("subscribe", FishingEventsContract.CAST_DENIED, _on_cast_denied_evt)
 		eb.call("subscribe", FishingEventsContract.FISH_CAUGHT, _on_fish_caught_evt)
@@ -163,8 +117,8 @@ func _update_view() -> void:
 	match _state:
 		"IDLE", "CAUGHT", "ESCAPED", "FAILED":
 			_set_visible_widgets(false, true)
-			_btn_cast.disabled = not _is_near_spot
-			_btn_cast.text = "Thả Cần" if _is_near_spot else "Đến Gần Nước"
+			var cast_label: String = "Thả Cần" if _is_near_spot else "Đến Gần Nước"
+			_action_bar.call("set_cast_enabled", _is_near_spot, cast_label)
 			_badge_label.text = "SẴN SÀNG"
 			if _is_near_spot:
 				_sub_label.text = "Điểm câu: Hồ Linh Ngư" if _current_spot_id == "spot_ho_linh_ngu" else "Điểm câu: Cầu Tàu Bến Cảng"
@@ -191,10 +145,13 @@ func _update_view() -> void:
 
 
 func _set_visible_widgets(in_fight: bool, show_cast: bool = false, show_strike: bool = false) -> void:
-	_btn_cast.visible = show_cast
-	_btn_strike.visible = show_strike
-	_btn_reel.visible = in_fight
-	_btn_release.visible = in_fight
+	var mode: String = "none"
+	if show_cast:
+		mode = "cast"
+	elif show_strike:
+		mode = "strike"
+	if _action_bar != null:
+		_action_bar.call("set_mode", mode)
 	_progress_bar.visible = in_fight
 	_tension_bar.visible = in_fight
 	_tension_txt.visible = in_fight
@@ -243,6 +200,7 @@ func _tier_name(tier: int) -> String:
 
 
 func _on_fish_caught_evt(payload: Dictionary) -> void:
+	Haptics.success()
 	var tier_str: String = _tier_name(int(payload.get("tier", 0)))
 	_show_result(
 		"THU PHỤC THÀNH CÔNG!",
@@ -273,14 +231,8 @@ func _on_fish_escaped_evt(payload: Dictionary) -> void:
 
 
 func _show_result(title: String, desc: String, bg_col: Color) -> void:
-	_res_popup.add_theme_stylebox_override("panel", ThemeUtil.make_box(
-		Color(bg_col.r * 0.4, bg_col.g * 0.4, bg_col.b * 0.4, 0.95),
-		Color(0.85, 0.70, 0.28), 2, 8
-	))
-	_res_title.text = title
-	_res_desc.text = desc
-	_res_popup.visible = true
-	_res_timer = 3.0
+	if _res_popup != null and _res_popup.has_method("show_result"):
+		_res_popup.call("show_result", title, desc, bg_col)
 
 
 func _on_cast_denied_evt(p: Dictionary) -> void:

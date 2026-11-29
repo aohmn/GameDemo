@@ -3,6 +3,8 @@ extends Control
 ## Bố cục: thanh cá (trái), cơ chế (dưới giữa), kỹ năng (dưới trái).
 
 const FishingEventsContract: Script = preload("res://core/contracts/fishing_events.gd")
+const LAYOUT: Script = preload("res://presentation/touch/touch_layout.gd")
+const PREFS: Script = preload("res://presentation/touch/touch_prefs.gd")
 
 var _fishing_api: RefCounted
 var _hp_bar: ProgressBar
@@ -15,6 +17,7 @@ var _drag_label: Label
 var _dir_label: Label
 var _skill_container: HBoxContainer
 var _fish_skill_label: Label
+var _fish_col: VBoxContainer
 
 
 func _ready() -> void:
@@ -23,6 +26,22 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
 	_subscribe_events()
+	_subscribe_prefs()
+
+
+func _subscribe_prefs() -> void:
+	var eb: Node = get_node_or_null("/root/EventBus")
+	if eb != null and eb.has_method("subscribe"):
+		eb.call("subscribe", PREFS.EVENT_CHANGED, Callable(self, "_on_prefs_changed"))
+
+
+func _on_prefs_changed(_payload: Dictionary) -> void:
+	_apply_side()
+	if _skill_container == null:
+		return
+	for child in _skill_container.get_children():
+		if child is Button:
+			(child as Button).custom_minimum_size = LAYOUT.touch_size(Vector2(100.0, 44.0))
 
 
 func set_fishing_api(api: RefCounted) -> void:
@@ -35,17 +54,15 @@ func _build_ui() -> void:
 	_build_skill_buttons()
 
 
-## Thanh HP/Sức/Nội Năng: cột dọc bên trái, dưới các nút menu (y=160).
+## Thanh HP/Sức/Nội Năng: cột dọc bên tay thuận, dưới các nút menu (y=160).
 func _build_fish_hud() -> void:
 	var col := VBoxContainer.new()
-	col.anchor_left = 0.0
 	col.anchor_top = 0.0
-	col.offset_left = 12.0
 	col.offset_top = 160.0
-	col.offset_right = 180.0
 	col.offset_bottom = 400.0
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_theme_constant_override("separation", 4)
+	_fish_col = col
 	add_child(col)
 
 	_hp_bar = _bar(col, "HP", Color(0.90, 0.22, 0.22))
@@ -113,27 +130,38 @@ func _build_mech_hud() -> void:
 	drag_box.add_child(_drag_slider)
 
 
-## Nút kỹ năng: dưới trái, cao ≥44px, cách đáy ≥12px.
+## Nút kỹ năng: dưới tay thuận, cao ≥44px, cách đáy ≥12px.
 func _build_skill_buttons() -> void:
 	_skill_container = HBoxContainer.new()
-	_skill_container.anchor_left = 0.0
-	_skill_container.anchor_right = 0.0
 	_skill_container.anchor_top = 1.0
 	_skill_container.anchor_bottom = 1.0
-	_skill_container.offset_left = 12.0
-	_skill_container.offset_right = 260.0
 	_skill_container.offset_top = -60.0
 	_skill_container.offset_bottom = -14.0
 	_skill_container.add_theme_constant_override("separation", 8)
 	add_child(_skill_container)
 	_add_skill_button("res://modules/fishing/data/skills/skill_toa_ngu.tres", "Tỏa Ngư")
 	_add_skill_button("res://modules/fishing/data/skills/skill_giam_chan.tres", "Giảm Chấn")
+	_apply_side()
+
+
+func _apply_side() -> void:
+	var left_handed: bool = LAYOUT.is_left_handed()
+	if _fish_col != null:
+		_fish_col.anchor_left = 1.0 if left_handed else 0.0
+		_fish_col.anchor_right = 1.0 if left_handed else 0.0
+		_fish_col.offset_left = -180.0 if left_handed else 12.0
+		_fish_col.offset_right = -12.0 if left_handed else 180.0
+	if _skill_container != null:
+		_skill_container.anchor_left = 1.0 if left_handed else 0.0
+		_skill_container.anchor_right = 1.0 if left_handed else 0.0
+		_skill_container.offset_left = -272.0 if left_handed else 12.0
+		_skill_container.offset_right = -12.0 if left_handed else 272.0
 
 
 func _add_skill_button(spec_path: String, fallback_name: String) -> void:
 	var btn := Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.custom_minimum_size = Vector2(100.0, 44.0)
+	btn.custom_minimum_size = LAYOUT.touch_size(Vector2(100.0, 44.0))
 	var spec: Resource = load(spec_path) if ResourceLoader.exists(spec_path) else null
 	btn.text = str(spec.get("display_name")) if spec != null and "display_name" in spec else fallback_name
 	btn.pressed.connect(func() -> void:
