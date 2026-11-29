@@ -5,12 +5,16 @@ signal replay_tutorial_requested
 
 const SAVE_PATH: String = "user://settings.cfg"
 const SAVE_VERSION: int = 1
+const FPS_LOG_PATH: String = "user://fps_debug.log"
+const FPS_LOG_INTERVAL: float = 10.0
 
 enum Quality { LOW = 0, MEDIUM = 1, HIGH = 2 }
 
 var _quality: int = Quality.HIGH
 var _show_fps: bool = false
 var _fps_accum: float = 0.0
+var _fps_log_accum: float = 0.0
+var _fps_samples: Array[float] = []
 var _target_root: Node = null
 
 var _btn_toggle: Button
@@ -37,10 +41,49 @@ func set_target_root(root_node: Node) -> void:
 func _process(delta: float) -> void:
 	if not _show_fps or _fps_label == null:
 		return
+	var fps_val: float = float(Engine.get_frames_per_second())
 	_fps_accum += delta
+	_fps_log_accum += delta
 	if _fps_accum >= 0.25:
 		_fps_accum = 0.0
-		_fps_label.text = "FPS: %d" % int(Engine.get_frames_per_second())
+		_fps_label.text = "FPS: %d" % int(fps_val)
+		record_fps_sample(fps_val)
+	if _fps_log_accum >= FPS_LOG_INTERVAL:
+		_fps_log_accum = 0.0
+		flush_fps_log()
+
+
+func record_fps_sample(fps_val: float) -> void:
+	_fps_samples.append(fps_val)
+
+
+func flush_fps_log(log_path: String = FPS_LOG_PATH) -> Dictionary:
+	if _fps_samples.is_empty():
+		return {}
+	var sorted: Array[float] = _fps_samples.duplicate()
+	sorted.sort()
+	var sum_val: float = 0.0
+	for v in sorted:
+		sum_val += v
+	var avg_fps: float = sum_val / float(sorted.size())
+	var low_count: int = maxi(1, int(ceilf(float(sorted.size()) * 0.01)))
+	var low_sum: float = 0.0
+	for i in range(low_count):
+		low_sum += sorted[i]
+	var min_1pct: float = low_sum / float(low_count)
+	var line: String = "[quality=%d] avg_fps=%.1f min_1pct=%.1f samples=%d" % [_quality, avg_fps, min_1pct, sorted.size()]
+	var existing: String = ""
+	if FileAccess.file_exists(log_path):
+		var rf := FileAccess.open(log_path, FileAccess.READ)
+		if rf != null:
+			existing = rf.get_as_text()
+			rf.close()
+	var wf := FileAccess.open(log_path, FileAccess.WRITE)
+	if wf != null:
+		wf.store_string(existing + line + "\n")
+		wf.close()
+	_fps_samples.clear()
+	return {"avg_fps": avg_fps, "min_1pct": min_1pct, "line": line}
 
 
 func _build_ui() -> void:
@@ -174,6 +217,8 @@ func apply_quality() -> void:
 					mm_node.multimesh.visible_instance_count = maxi(1, int(total * 0.65))
 				else:
 					mm_node.multimesh.visible_instance_count = -1
+		elif node.has_method("set_low_quality_mode"):
+			node.call("set_low_quality_mode", _quality == Quality.LOW)
 
 
 func _save_settings() -> void:

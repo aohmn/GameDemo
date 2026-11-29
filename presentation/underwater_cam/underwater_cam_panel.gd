@@ -5,6 +5,8 @@ const FISHING_EVENTS: Script = preload("res://core/contracts/fishing_events.gd")
 
 var _panel: PanelContainer
 var _viewport: SubViewport
+var _viewport_container: SubViewportContainer
+var _fallback_label: Label
 var _camera: Camera3D
 var _standalone_mode: bool = false
 
@@ -21,6 +23,15 @@ func _ready() -> void:
 func set_standalone_mode(enabled: bool) -> void:
 	_standalone_mode = enabled
 	visible = enabled
+
+
+func set_low_quality_mode(low: bool) -> void:
+	if _viewport_container != null:
+		_viewport_container.visible = not low
+	if _fallback_label != null:
+		_fallback_label.visible = low
+	if _viewport != null:
+		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if low else SubViewport.UPDATE_WHEN_VISIBLE
 
 
 func apply_fight_update(_payload: Dictionary) -> void:
@@ -61,18 +72,30 @@ func _build_ui() -> void:
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(title)
 
-	var container := SubViewportContainer.new()
-	container.stretch = true
-	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_child(container)
+	_fallback_label = Label.new()
+	_fallback_label.name = "LowQualityFallbackLabel"
+	_fallback_label.text = "Camera dưới nước đã tắt\n(Đồ họa Thấp)"
+	_fallback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fallback_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_fallback_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_fallback_label.add_theme_font_size_override("font_size", 12)
+	_fallback_label.add_theme_color_override("font_color", Color(0.75, 0.85, 0.92))
+	_fallback_label.visible = false
+	_fallback_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(_fallback_label)
+
+	_viewport_container = SubViewportContainer.new()
+	_viewport_container.stretch = true
+	_viewport_container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_viewport_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_viewport_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(_viewport_container)
 
 	_viewport = SubViewport.new()
 	_viewport.own_world_3d = false
 	_viewport.transparent_bg = false
 	_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
-	container.add_child(_viewport)
+	_viewport_container.add_child(_viewport)
 
 
 func _build_underwater_world() -> void:
@@ -94,6 +117,8 @@ func _process(delta: float) -> void:
 
 
 func _subscribe_events() -> void:
+	if not is_inside_tree():
+		return
 	var bus: Node = get_node_or_null("/root/EventBus")
 	if bus == null:
 		return
