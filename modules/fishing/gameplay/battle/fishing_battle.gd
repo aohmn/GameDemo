@@ -18,6 +18,7 @@ var fish_skill_specs: Array[Resource] = []
 var fish_ai: FishAI
 var fight_time: float = 0.0
 var rod_steer: float = 0.0
+var rod_steer_y: float = 0.0
 var rod_bend: float = 0.0
 var _twitch_cooldown: float = 0.0
 var player_qi: float = 100.0
@@ -55,6 +56,7 @@ func start_battle(
 	fish_skill_specs.clear()
 	player_qi = 100.0
 	rod_steer = 0.0
+	rod_steer_y = 0.0
 	rod_bend = 0.0
 	fight_time = 0.0
 	fish_hp = fish_data.max_hp
@@ -128,7 +130,15 @@ func update(
 	# Điều hướng cần câu: ghì ngược hướng cá bơi tạo lực cản, thuận hướng giảm căng
 	var steer_oppose: float = -rod_steer * float(fish_ai.swim_dir)
 	var steer_tension_delta: float = steer_oppose * 8.0 * delta
-	tension_system.current_tension = clampf(tension_system.current_tension + steer_tension_delta, 0.0, tension_system.max_tension * 1.1)
+	# Trục dọc điều khiển độ ghì khi cá lặn/ngoi; có tác dụng nhẹ cả khi cá bơi ngang.
+	var fish_vertical_dir: float = 0.0
+	if fish_ai.current_action == FishAIScript.SwimAction.DIVE_DEEP:
+		fish_vertical_dir = 1.0
+	elif fish_ai.current_action in [FishAIScript.SwimAction.SURFACE, FishAIScript.SwimAction.JUMP]:
+		fish_vertical_dir = -1.0
+	var vertical_oppose: float = -rod_steer_y * fish_vertical_dir
+	var vertical_tension_delta: float = vertical_oppose * 8.0 * delta + rod_steer_y * 2.0 * delta
+	tension_system.current_tension = clampf(tension_system.current_tension + steer_tension_delta + vertical_tension_delta, 0.0, tension_system.max_tension * 1.1)
 
 	# Cập nhật lực căng (không dùng reel/release trong cơ chế đấu cần mới)
 	tension_system.update(
@@ -158,7 +168,7 @@ func update(
 		return "SLACK_ESCAPE"
 
 	# Tiêu hao thể lực cá (ghì ngược hướng cá bơi tăng tốc độ rút sức)
-	var steer_fatigue_mult: float = 1.0 + maxf(0.0, -rod_steer * float(fish_ai.swim_dir)) * 0.45
+	var steer_fatigue_mult: float = 1.0 + maxf(0.0, -rod_steer * float(fish_ai.swim_dir)) * 0.45 + maxf(0.0, vertical_oppose) * 0.25
 	var drain: float = FishingCalculatorScript.calculate_fish_stamina_drain(
 		tension_system.current_tension,
 		tension_system.safe_min,
