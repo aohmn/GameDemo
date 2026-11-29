@@ -153,6 +153,7 @@ func _absorb_fail_text(reason: String) -> String:
 
 
 var _settings_ui: Control
+var _audio_api: Node
 
 
 func build_settings_ui(hud: Node, target_root: Node) -> Control:

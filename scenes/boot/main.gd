@@ -36,7 +36,7 @@ var _fishing_api: RefCounted
 var _cultivation_api: RefCounted
 var _equipment_api: RefCounted
 var _crafting_api: RefCounted
-var _audio_api: RefCounted
+var _audio_api: Node
 var _cultivation_ui: Control
 var _equipment_ui: Control
 var _shop_ui: Control
@@ -208,7 +208,7 @@ func _init_services() -> void:
 	_cultivation_api = _load_api(CULTIVATION_API_PATH, "load_save")
 	_equipment_api = _load_api(EQUIPMENT_API_PATH, "load_save")
 	_crafting_api = _load_api(CRAFTING_API_PATH, "load_save")
-	_audio_api = _load_api(AUDIO_API_PATH, "")
+	_audio_api = _create_audio_api()
 	_ui_router.call("set_audio_api", _audio_api)
 	_coordinator = SERVICE_COORDINATOR_SCRIPT.new()
 	_coordinator.call("setup", _inventory_api, _economy_api, _shop_api, _fishing_api, _cultivation_api, _equipment_api, _crafting_api)
@@ -223,6 +223,20 @@ func _init_services() -> void:
 	if _fishing_api != null and _shop_api != null and _shop_api.has_method("get_equipped_rod_id"):
 		var eq_rod: String = str(_shop_api.call("get_equipped_rod_id"))
 		_fishing_api.call("set_default_rod", eq_rod)
+
+
+func _create_audio_api() -> Node:
+				if not ResourceLoader.exists(AUDIO_API_PATH):
+								push_warning("Khong tim thay Audio API")
+								return null
+				var script: Script = load(AUDIO_API_PATH) as Script
+				if script == null:
+								return null
+				var api: Node = script.new() as Node
+				if api != null:
+								api.name = "AudioAPI"
+								add_child(api)
+				return api
 
 
 func _load_api(path: String, init_method: String) -> RefCounted:

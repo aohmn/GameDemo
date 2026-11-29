@@ -1,3 +1,8 @@
+## [Chua phat hanh] - Audio
+- Chuyen Audio API sang Node, ket noi EventBus theo subscribe/unsubscribe.
+- Tao nhac nen va hieu ung am thanh PCM, sua luu va dieu chinh am luong.
+- Truyen Audio API vao Settings UI, bo tham chieu singleton AudioAPI khong ton tai.
+
 # CHANGELOG
 
 ## Chưa phát hành
