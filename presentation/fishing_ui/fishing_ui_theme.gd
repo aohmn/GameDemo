@@ -40,8 +40,10 @@ static func place_top_panel(panel: Control) -> void:
 	var prefs: RefCounted = PREFS_SCRIPT.new() as RefCounted
 	prefs.call("load_from_disk")
 	var left_handed: bool = bool(prefs.get("left_handed"))
-	panel.offset_top = 10.0
-	panel.offset_bottom = 145.0
+	# Tay phải: chừa hàng nút Túi Cá và Trang Bị ở góc trên bên phải.
+	# Tay trái: thanh nút chuyển sang phải, bảng trạng thái vẫn ở trái như cũ.
+	panel.offset_top = 104.0 if not left_handed else 10.0
+	panel.offset_bottom = panel.offset_top + 135.0
 	if left_handed:
 		panel.anchor_left = 0.0
 		panel.anchor_right = 0.0
