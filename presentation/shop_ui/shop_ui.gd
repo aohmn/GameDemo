@@ -176,11 +176,12 @@ func _update_view() -> void:
 func _add_item_row(item: Resource, balance: int, realm: int, equipped_rod: String) -> void:
 	var item_id: String = str(item.get("id"))
 	var rod_id: String = str(item.get("rod_id"))
+	var cat: String = str(item.get("category")) if "category" in item else "rod"
 	var disp_name: String = str(item.get("display_name"))
 	var desc: String = str(item.get("description"))
 	var price: int = int(item.call("get_price")) if item.has_method("get_price") else int(item.get("price_spirit_stone"))
 	var req_realm: int = int(item.get("required_realm_level")) if "required_realm_level" in item else 0
-	var owned: bool = bool(_shop_api.call("is_owned", item_id))
+	var owned: bool = (cat == "rod") and bool(_shop_api.call("is_owned", item_id))
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)

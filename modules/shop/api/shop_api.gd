@@ -128,7 +128,9 @@ func _emit_event(event_name: String, payload: Dictionary) -> void:
 func _load_default_items() -> void:
 	var item_files: Array[String] = [
 		"res://modules/shop/data/resources/item_rod_truc_nhiem.tres",
-		"res://modules/shop/data/resources/item_rod_carbon_bien_sau.tres"
+		"res://modules/shop/data/resources/item_rod_carbon_bien_sau.tres",
+		"res://modules/shop/data/resources/item_bait_van_linh.tres",
+		"res://modules/shop/data/resources/item_line_to_linh.tres"
 	]
 	for p in item_files:
 		if ResourceLoader.exists(p):

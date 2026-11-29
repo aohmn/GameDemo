@@ -38,7 +38,9 @@ func _init() -> void:
 func _load_default_specs() -> void:
 	var paths: Array[String] = [
 		"res://modules/equipment/data/resources/line_cuoc_bach_lien.tres",
+		"res://modules/equipment/data/resources/line_to_linh.tres",
 		"res://modules/equipment/data/resources/bait_linh_trung.tres",
+		"res://modules/equipment/data/resources/bait_van_linh.tres",
 		"res://modules/equipment/data/resources/relic_dinh_hai_chau.tres"
 	]
 	for p in paths:

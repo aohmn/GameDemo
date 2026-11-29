@@ -16,6 +16,7 @@ func get_price() -> int:
 
 # Chỉ số độc lập
 @export var rod_id: String = ""
+@export var equipment_id: String = ""
 @export var safe_tension_min: float = 30.0
 @export var safe_tension_max: float = 70.0
 @export var max_tension: float = 100.0

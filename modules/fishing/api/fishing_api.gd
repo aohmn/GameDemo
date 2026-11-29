@@ -17,8 +17,9 @@ var _realm_provider: Callable = Callable() # trả về chỉ số cảnh giới
 var _equipment_stats_provider: Callable = Callable() # trả về Dictionary stats từ EquipmentAPI
 var _equipped_line_provider: Callable = Callable() # trả về Resource dây câu đang trang bị
 var _line_durability_consumer: Callable = Callable() # nhận float độ bền đã tiêu hao
+var _equipped_bait_provider: Callable = Callable()
+var _bait_consumer: Callable = Callable()
 var _last_cast_line_durability: float = -1.0
-
 
 func _init(seed_val: int = -1) -> void:
 	_controller = FishingControllerScript.new(seed_val)
@@ -63,7 +64,10 @@ func set_equipped_line_provider(provider: Callable) -> void:
 	_equipped_line_provider = provider
 func set_line_durability_consumer(consumer: Callable) -> void:
 	_line_durability_consumer = consumer
-
+func set_equipped_bait_provider(provider: Callable) -> void:
+	_equipped_bait_provider = provider
+func set_bait_consumer(consumer: Callable) -> void:
+	_bait_consumer = consumer
 
 func _get_equipped_line() -> Resource:
 	if _equipped_line_provider.is_valid():
@@ -172,6 +176,13 @@ func cast(spot_id: String = "spot_cau_tau_ben_cang") -> bool:
 
 	var eq_stats: Dictionary = _get_equipment_stats()
 	var line_res: Resource = _get_equipped_line()
+	if _equipped_bait_provider.is_valid():
+		var b: Dictionary = _equipped_bait_provider.call() as Dictionary
+		var uses: int = int(b.get("uses", 0))
+		if uses > 0:
+			_controller.bait_system.set_bait(str(b.get("id", "")), int(b.get("tier", 0)), float(b.get("attraction", 1.0)), uses)
+		else:
+			_controller.bait_system.set_bait("", 0, 0.0, 0)
 	_last_cast_line_durability = float(line_res.get("current_durability")) if line_res != null and "current_durability" in line_res else (float(line_res.get("durability")) if line_res != null and "durability" in line_res else -1.0)
 	_controller.skills.sync_with_realm(realm)
 	var success: bool = _controller.cast(spot, rod, line_res, eq_stats, cur_time, cur_weather)
@@ -187,7 +198,10 @@ func cast(spot_id: String = "spot_cau_tau_ben_cang") -> bool:
 
 ## Giật cần khi cá cắn câu
 func strike() -> bool:
-	return _controller.strike()
+	var ok: bool = _controller.strike()
+	if ok and _bait_consumer.is_valid():
+		_bait_consumer.call(1.0)
+	return ok
 
 
 ## Kéo dây cước (giữ reel)
@@ -200,64 +214,29 @@ func set_rod_steer(dir: float) -> void:
 	_controller.set_rod_steer(dir)
 
 
-## Giật nhẹ cần câu (twitch) khi đang giằng co
 func trigger_twitch() -> Dictionary:
 	return _controller.trigger_twitch()
-
-
-## Điều chỉnh lực cản máy câu (0.0 -> 1.0)
 func set_drag(level: float) -> void:
 	_controller.set_drag(level)
-
-
-## Sử dụng kỹ năng tu tiên trong trận (Resource BattleSkillSpec)
 func use_battle_skill(spec: Resource) -> Dictionary:
 	return _controller.use_battle_skill(spec)
-
-
-## Gán danh sách kỹ năng cá cho trận đấu
 func set_fish_skills(specs: Array[Resource]) -> void:
 	_controller.set_fish_skills(specs)
-
-
-## Xả dây cước (giữ release)
 func release(held: bool) -> void:
 	_controller.release(held)
-
-
-## Điều chỉnh lực kéo thời gian thực (0.5 đến 1.5)
 func set_pull_strength_factor(factor: float) -> void:
 	_controller.set_pull_strength_factor(factor)
-
-
-## Hủy bỏ lần câu hiện tại
 func cancel() -> void:
 	_controller.cancel()
-
-
-## Cập nhật theo thời gian (frame time)
 func tick(delta: float) -> void:
 	_controller.tick(delta)
-
-
-## Cung cấp quyền truy cập kỹ năng câu cá cho tu luyện
 func get_skills() -> RefCounted:
 	return _controller.skills
-
-
-## Trả về danh sách 5 kỹ năng đã đồng bộ mở khóa theo cảnh giới hiện tại.
 func get_skills_info() -> Dictionary:
 	var realm: int = _current_realm()
-	return {
-		"realm": realm,
-		"skills": _controller.skills.get_skills_summary(realm)
-	}
-
-
-## Cung cấp quyền thiết lập mồi câu cho túi đồ / trang bị
+	return {"realm": realm, "skills": _controller.skills.get_skills_summary(realm)}
 func get_bait_system() -> RefCounted:
 	return _controller.bait_system
-
 
 func _setup_callbacks() -> void:
 	_controller.on_state_changed = Callable(self, "_on_state_changed")
@@ -266,15 +245,10 @@ func _setup_callbacks() -> void:
 	_controller.on_fish_caught = Callable(self, "_on_fish_caught")
 	_controller.on_fish_lost = Callable(self, "_on_fish_lost")
 
-
 func _on_state_changed(payload: Dictionary) -> void:
 	_emit_event(FishingEventsContract.STATE_CHANGED, payload)
-
-
 func _on_fish_bite(payload: Dictionary) -> void:
 	_emit_event(FishingEventsContract.FISH_BITING, payload)
-
-
 func _on_fight_update(payload: Dictionary) -> void:
 	_emit_event(FishingEventsContract.FIGHT_UPDATE, payload)
 

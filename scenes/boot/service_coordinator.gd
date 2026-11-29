@@ -170,8 +170,9 @@ func buy_shop_item(item_id: String) -> bool:
 
 	var price: int = int(item.call("get_price")) if item.has_method("get_price") else int(item.get("price_spirit_stone"))
 	var current_bal: int = int(_economy_api.call("get_balance"))
+	var cat: String = str(item.get("category")) if "category" in item else "rod"
 
-	if current_bal < price or bool(_shop_api.call("is_owned", item_id)):
+	if current_bal < price or (cat == "rod" and bool(_shop_api.call("is_owned", item_id))):
 		return false
 
 	var deduct_ok: bool = bool(_economy_api.call("deduct_funds", price, "buy_" + item_id))
@@ -182,6 +183,16 @@ func buy_shop_item(item_id: String) -> bool:
 	if not bool(buy_res.get("success", false)):
 		_economy_api.call("add_funds", price, "refund_" + item_id)
 		return false
+
+	var eq_id: String = str(item.get("equipment_id")) if "equipment_id" in item else ""
+	if not eq_id.is_empty():
+		if _inventory_api == null or not bool(_inventory_api.call("add_item", eq_id, 1, 0, 1, 1, true, 99)):
+			_economy_api.call("add_funds", price, "refund_" + item_id)
+			return false
+		if _equipment_api != null and _equipment_api.has_method("repair_item"):
+			_equipment_api.call("repair_item", eq_id)
+			_equipment_api.call("save")
+		_inventory_api.call("save")
 
 	_economy_api.call("save")
 	_shop_api.call("save")

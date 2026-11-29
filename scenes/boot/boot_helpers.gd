@@ -1,6 +1,8 @@
 extends RefCounted
 ## Helper khởi tạo UI đấu cá và cầu nối dây câu giữa EquipmentAPI và FishingAPI.
 
+const BOOT_HELPERS_SELF: Script = preload("res://scenes/boot/boot_helpers.gd")
+
 
 static func mount_battle_ui(hud: CanvasLayer, fishing_api: RefCounted) -> void:
 	var battle_ui_script: Script = load("res://presentation/fishing_battle_ui/fishing_battle_ui.gd") as Script
@@ -96,6 +98,51 @@ static func get_equipped_line(equipment_api: RefCounted) -> Resource:
 static func consume_line_durability(equipment_api: RefCounted, used: float) -> void:
 	if equipment_api != null and used > 0.0:
 		equipment_api.call("consume_durability", "line", used)
+
+
+static func get_equipped_bait(equipment_api: RefCounted) -> Dictionary:
+	if equipment_api == null:
+		return {}
+	var bait_id: String = str(equipment_api.call("get_equipped_item_id", "bait"))
+	if bait_id.is_empty():
+		return {}
+	var spec: Resource = equipment_api.call("get_item_spec", bait_id) as Resource
+	if spec == null:
+		return {}
+	var uses: int = int(equipment_api.call("get_item_durability", bait_id))
+	var tier_val: int = int(spec.get("tier")) if "tier" in spec else 0
+	var rare_bonus: float = float(spec.get("rare_fish_rate_bonus")) if "rare_fish_rate_bonus" in spec else 0.0
+	return {"id": bait_id, "tier": tier_val, "uses": uses, "attraction": 1.0 + rare_bonus * 0.05}
+
+
+static func consume_bait_use(amount: float, equipment_api: RefCounted) -> void:
+	if equipment_api != null and amount > 0.0:
+		equipment_api.call("consume_durability", "bait", amount)
+
+
+static func wire_fishing_equipment(fishing_api: RefCounted, equipment_api: RefCounted, host: Node) -> void:
+	if fishing_api == null or equipment_api == null:
+		return
+	if fishing_api.has_method("get_all_rods"):
+		for rod in (fishing_api.call("get_all_rods") as Array):
+			equipment_api.call("register_item_spec", rod)
+	fishing_api.call("set_equipment_stats_provider", Callable(equipment_api, "calculate_total_stats"))
+	fishing_api.call("set_equipped_line_provider", Callable(host, "_get_equipped_line_resource"))
+	fishing_api.call("set_line_durability_consumer", Callable(host, "_consume_equipped_line_durability"))
+	fishing_api.call("set_equipped_bait_provider", Callable(BOOT_HELPERS_SELF, "get_equipped_bait").bind(equipment_api))
+	fishing_api.call("set_bait_consumer", Callable(BOOT_HELPERS_SELF, "consume_bait_use").bind(equipment_api))
+
+
+static func mount_gear_status_hud(hud: CanvasLayer, equipment_api: RefCounted) -> Control:
+	var hud_script: Script = load("res://presentation/fishing_ui/gear_status_hud.gd") as Script
+	if hud_script == null or hud == null:
+		return null
+	var node := hud_script.new() as Control
+	if node != null:
+		hud.add_child(node)
+		if equipment_api != null and node.has_method("setup"):
+			node.call("setup", equipment_api)
+	return node
 
 
 static func setup_sky_and_sun(parent: Node, sky_script: Script, map_manager: Node3D) -> Node:

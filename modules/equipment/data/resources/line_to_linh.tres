@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItemSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/equipment/data/equipment_item_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+slot_type = "line"
+id = "line_to_linh"
+display_name = "Dây Tơ Linh"
+description = "Dây bện từ tơ linh tằm, tăng +25 lực chịu căng tối đa và +0.2 lực kiểm soát."
+tier = 1
+required_realm_level = 0
+pull_force_bonus = 0.0
+max_tension_bonus = 25.0
+durability = 100
+control_power_bonus = 0.2
+spirit_sensing = 0.0
+rare_fish_rate_bonus = 0.0
+qi_absorption_bonus = 0.0
+fatigue_rate_bonus = 0.0

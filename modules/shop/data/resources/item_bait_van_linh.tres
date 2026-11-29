@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItemSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/shop/data/shop_item_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "shop_bait_van_linh"
+display_name = "Mồi Vạn Linh (10 lượt)"
+description = "Mồi câu linh ngư, tăng tỷ lệ gặp cá phẩm cao, dùng được 10 lượt."
+price_spirit_stone = 60
+category = "bait"
+required_realm_level = 0
+equipment_id = "bait_van_linh"

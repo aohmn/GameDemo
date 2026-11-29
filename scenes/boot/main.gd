@@ -207,15 +207,7 @@ func _init_services() -> void:
 		if _fishing_api != null and _fishing_api.has_method("set_realm_provider"):
 			_fishing_api.call("set_realm_provider", Callable(_cultivation_api, "get_current_realm_index"))
 	if _equipment_api != null:
-		if _fishing_api != null and _fishing_api.has_method("get_all_rods"):
-			for rod in (_fishing_api.call("get_all_rods") as Array):
-				_equipment_api.call("register_item_spec", rod)
-		if _fishing_api != null and _fishing_api.has_method("set_equipment_stats_provider"):
-			_fishing_api.call("set_equipment_stats_provider", Callable(_equipment_api, "calculate_total_stats"))
-		if _fishing_api != null and _fishing_api.has_method("set_equipped_line_provider"):
-			_fishing_api.call("set_equipped_line_provider", Callable(self, "_get_equipped_line_resource"))
-		if _fishing_api != null and _fishing_api.has_method("set_line_durability_consumer"):
-			_fishing_api.call("set_line_durability_consumer", Callable(self, "_consume_equipped_line_durability"))
+		BOOT_HELPERS_SCRIPT.wire_fishing_equipment(_fishing_api, _equipment_api, self)
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.has_method("subscribe"):
 		eb.call("subscribe", "shop_rod_equipped", Callable(_coordinator, "on_shop_rod_equipped"))
@@ -266,6 +258,7 @@ func _create_fishing_ui() -> void:
 	BOOT_HELPERS_SCRIPT.mount_underwater_cam(_hud)
 	BOOT_HELPERS_SCRIPT.mount_shared_fish(self)
 	BOOT_HELPERS_SCRIPT.mount_fishing_joystick(_hud, _fishing_api)
+	BOOT_HELPERS_SCRIPT.mount_gear_status_hud(_hud, _equipment_api)
 
 func sell_fish(fish_id: String, count: int) -> bool:
 	return bool(_coordinator.call("sell_fish", fish_id, count)) if _coordinator != null else false

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItemSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/shop/data/shop_item_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "shop_line_to_linh"
+display_name = "Dây Tơ Linh"
+description = "Dây câu dẻo dai, tăng +25 ngưỡng chịu căng tối đa khi đấu cá."
+price_spirit_stone = 180
+category = "line"
+required_realm_level = 0
+equipment_id = "line_to_linh"

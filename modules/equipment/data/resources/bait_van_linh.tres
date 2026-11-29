@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItemSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/equipment/data/equipment_item_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+slot_type = "bait"
+id = "bait_van_linh"
+display_name = "Mồi Vạn Linh"
+description = "Mồi thượng hạng dẫn dụ linh ngư cấp 1–2 (10 lượt câu), tăng 12% tỷ lệ cá hiếm."
+tier = 1
+required_realm_level = 0
+pull_force_bonus = 0.0
+max_tension_bonus = 0.0
+durability = 10
+control_power_bonus = 0.0
+spirit_sensing = 15.0
+rare_fish_rate_bonus = 12.0
+qi_absorption_bonus = 8.0
+fatigue_rate_bonus = 0.0

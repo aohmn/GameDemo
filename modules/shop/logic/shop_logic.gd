@@ -56,11 +56,11 @@ func buy_item(item_id: String, current_balance: int, current_realm_level: int = 
 		_fail_purchase(item_id, "Vật phẩm không tồn tại trong cửa hàng")
 		return {"success": false, "price": 0, "item_id": item_id, "reason": "item_not_found"}
 
-	if is_owned(item_id):
+	var item: Resource = _items[item_id] as Resource
+	var cat: String = str(item.get("category")) if "category" in item else "rod"
+	if cat == "rod" and is_owned(item_id):
 		_fail_purchase(item_id, "Vật phẩm này đã được sở hữu")
 		return {"success": false, "price": 0, "item_id": item_id, "reason": "already_owned"}
-
-	var item: Resource = _items[item_id] as Resource
 	var req_realm: int = int(item.get("required_realm_level")) if "required_realm_level" in item else 0
 	if current_realm_level < req_realm:
 		_fail_purchase(item_id, "Chưa đủ cảnh giới (yêu cầu cảnh giới %d)" % (req_realm + 1))
@@ -72,8 +72,9 @@ func buy_item(item_id: String, current_balance: int, current_realm_level: int = 
 		_fail_purchase(item_id, "Không đủ linh thạch để mua vật phẩm này")
 		return {"success": false, "price": price, "item_id": item_id, "reason": "insufficient_funds"}
 
-	# Thêm vào danh sách sở hữu
-	_owned_items.append(item_id)
+	# Thêm vào danh sách sở hữu (không thêm trùng nếu là vật phẩm tiêu hao mua lại)
+	if not _owned_items.has(item_id):
+		_owned_items.append(item_id)
 
 	# Nếu là cần câu, lấy rod_id
 	var rod_id: String = str(item.get("rod_id"))
