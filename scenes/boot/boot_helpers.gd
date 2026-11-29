@@ -189,6 +189,30 @@ static func mount_quests_ui(hud: CanvasLayer, coordinator: RefCounted) -> RefCou
 	return q_api
 
 
+static func mount_crafting_ui(hud: CanvasLayer, crafting_api: RefCounted, coordinator: RefCounted) -> Control:
+	var c_script: Script = load("res://presentation/crafting_ui/crafting_ui.gd") as Script
+	if c_script == null or hud == null or crafting_api == null:
+		return null
+	var c_ui := c_script.new() as Control
+	hud.add_child(c_ui)
+	c_ui.call("setup", crafting_api)
+	if coordinator != null:
+		var eb: Node = hud.get_node_or_null("/root/EventBus")
+		if eb != null and eb.has_method("subscribe"):
+			eb.call("subscribe", "crafting_craft_completed", Callable(coordinator, "on_craft_completed"))
+		if c_ui.has_signal("craft_requested"):
+			c_ui.connect("craft_requested", func(rid: String) -> void:
+				coordinator.call("craft_item", rid)
+				c_ui.call("_refresh_view")
+			)
+		if c_ui.has_signal("repair_requested"):
+			c_ui.connect("repair_requested", func(slot: String) -> void:
+				coordinator.call("repair_gear", slot)
+				c_ui.call("_refresh_view")
+			)
+	return c_ui
+
+
 static func setup_sky_and_sun(parent: Node, sky_script: Script, map_manager: Node3D) -> Node:
 	var sky: Node = sky_script.new()
 	parent.add_child(sky)

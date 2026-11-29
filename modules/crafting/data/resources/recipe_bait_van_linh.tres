@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="RecipeSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/crafting/data/recipe_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "recipe_bait_van_linh"
+display_name = "Chế Mồi Vạn Linh"
+description = "Luyện 2 Cá Cơm và 1 Cá Đối thành 1 gói Mồi Vạn Linh (10 lượt câu)."
+category = "bait"
+output_item_id = "bait_van_linh"
+output_count = 1
+required_realm_level = 0
+is_unlocked_by_default = true
+craft_duration = 5.0
+ingredients = [
+	{"item_id": "fish_ca_com", "count": 2},
+	{"item_id": "fish_ca_doi", "count": 1}
+]

@@ -28,7 +28,8 @@ func _init() -> void:
 func _load_default_recipes() -> void:
 	var paths: Array[String] = [
 		"res://modules/crafting/data/resources/recipe_rod_truc_nhiem.tres",
-		"res://modules/crafting/data/resources/recipe_rod_carbon_bien_sau.tres"
+		"res://modules/crafting/data/resources/recipe_rod_carbon_bien_sau.tres",
+		"res://modules/crafting/data/resources/recipe_bait_van_linh.tres"
 	]
 	for p in paths:
 		if ResourceLoader.exists(p):

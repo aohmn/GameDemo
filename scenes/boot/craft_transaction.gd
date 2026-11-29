@@ -47,3 +47,26 @@ static func execute_craft(crafting_api: RefCounted, inventory_api: RefCounted, c
 	inventory_api.call("save")
 	crafting_api.call("save")
 	return {"success": true, "recipe_id": recipe_id, "reason": "ok"}
+
+
+static func repair_gear(inventory_api: RefCounted, economy_api: RefCounted, equipment_api: RefCounted, slot: String = "rod") -> Dictionary:
+	if inventory_api == null or economy_api == null or equipment_api == null:
+		return {"success": false, "reason": "uninitialized"}
+	var item_id: String = str(equipment_api.call("get_equipped_item_id", slot))
+	if item_id.is_empty():
+		return {"success": false, "reason": "no_equipped_item"}
+	if int(economy_api.call("get_balance")) < 15:
+		return {"success": false, "reason": "insufficient_funds"}
+	if not bool(inventory_api.call("has_item", "fish_ca_com", 1)):
+		return {"success": false, "reason": "insufficient_ingredient_fish_ca_com"}
+	if not bool(economy_api.call("deduct_funds", 15, "repair_" + slot)):
+		return {"success": false, "reason": "deduct_failed"}
+	var rem_res: Dictionary = inventory_api.call("remove_item", "fish_ca_com", 1) as Dictionary
+	if not bool(rem_res.get("success", false)):
+		economy_api.call("add_funds", 15, "refund_repair_" + slot)
+		return {"success": false, "reason": "remove_failed"}
+	equipment_api.call("repair_item", item_id)
+	inventory_api.call("save")
+	economy_api.call("save")
+	equipment_api.call("save")
+	return {"success": true, "item_id": item_id, "reason": "ok"}

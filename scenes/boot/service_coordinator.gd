@@ -287,4 +287,14 @@ const CRAFT_TX_SCRIPT: Script = preload("res://scenes/boot/craft_transaction.gd"
 ## Trả về Dictionary: { "success": bool, "recipe_id": String, "reason": String }
 func execute_craft(recipe_id: String) -> Dictionary:
 	return CRAFT_TX_SCRIPT.execute_craft(_crafting_api, _inventory_api, _cultivation_api, recipe_id)
+func repair_gear(slot: String = "rod") -> Dictionary:
+	return CRAFT_TX_SCRIPT.repair_gear(_inventory_api, _economy_api, _equipment_api, slot)
+func on_craft_completed(payload: Dictionary) -> void:
+	if _inventory_api == null: return
+	var out_id: String = str(payload.get("output_item_id", ""))
+	var out_cnt: int = int(payload.get("output_count", 1))
+	if not out_id.is_empty() and out_cnt > 0:
+		_inventory_api.call("add_item", out_id, out_cnt, 0, 1, 1, true, 99)
+		_inventory_api.call("save")
+	if _crafting_api != null: _crafting_api.call("save")
 
