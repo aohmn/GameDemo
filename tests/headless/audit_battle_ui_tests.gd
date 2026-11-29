@@ -4,6 +4,7 @@ extends RefCounted
 
 static func run(assert_cb: Callable, root: Window) -> void:
 	_test_battle_hp_stamina_qi(assert_cb)
+	_test_battle_vertical_steering(assert_cb)
 	_test_battle_skill_integration(assert_cb)
 	_test_battle_ui_touch_isolation(assert_cb, root)
 	_test_battle_menu_buttons_hidden_and_touch(assert_cb, root)
@@ -227,3 +228,38 @@ static func _test_day_night_cycle(assert_cb: Callable, root: Window) -> void:
 		assert_cb.call("Tick tự nhiên của GameClock làm đổi light_energy", e1 > e2 + 0.5)
 	sky.free()
 	sun.free()
+
+
+
+static func _test_battle_vertical_steering(assert_cb: Callable) -> void:
+	var FishDataScript: Script = preload("res://modules/fishing/gameplay/fish/fish_data.gd")
+	var BattleScript: Script = preload("res://modules/fishing/gameplay/battle/fishing_battle.gd")
+	var LineScript: Script = preload("res://modules/fishing/gameplay/equipment/fishing_line.gd")
+	var fd: RefCounted = FishDataScript.new()
+	fd.strength = 30.0
+	fd.stamina = 1000.0
+	fd.max_hp = 800.0
+	fd.max_qi = 60.0
+	var rod := Resource.new()
+	rod.set_script(preload("res://modules/fishing/data/rod_spec.gd"))
+	rod.set("id", "rod_vertical_test")
+	rod.set("max_tension", 120.0)
+	rod.set("current_durability", 100)
+	var line_a: RefCounted = LineScript.new()
+	var line_b: RefCounted = LineScript.new()
+	var a: RefCounted = BattleScript.new()
+	var b: RefCounted = BattleScript.new()
+	var rng_a := RandomNumberGenerator.new()
+	var rng_b := RandomNumberGenerator.new()
+	rng_a.seed = 913
+	rng_b.seed = 913
+	a.start_battle(rod, line_a, fd, 0.0, 1.0, rng_a, {})
+	b.start_battle(rod, line_b, fd, 0.0, 1.0, rng_b, {})
+	var center_a: float = (a.tension_system.safe_min + a.tension_system.safe_max) * 0.5
+	var center_b: float = (b.tension_system.safe_min + b.tension_system.safe_max) * 0.5
+	a.tension_system.current_tension = center_a
+	b.tension_system.current_tension = center_b
+	b.rod_steer_y = 1.0
+	a.update(fd, false, false, 1.0, 0.1)
+	b.update(fd, false, false, 1.0, 0.1)
+	assert_cb.call("Joystick trục dọc tác động riêng lên lực căng", not is_equal_approx(a.tension_system.current_tension, b.tension_system.current_tension))
