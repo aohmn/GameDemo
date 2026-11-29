@@ -6,5 +6,5 @@
 script = ExtResource("1_spec")
 fish_id = "fish_ca_chep_linh"
 display_name = "Cá Chép Linh"
-price_per_kg = 200
-base_price = 30
+price_per_kg = 22
+base_price = 16
