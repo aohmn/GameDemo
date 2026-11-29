@@ -157,10 +157,13 @@ func _test_line_break_condition() -> void:
 	_wait_for_bite(ctrl)
 	ctrl.strike()
 
-	# Kéo dây liên tục với lực cực mạnh
-	ctrl.reel(true)
+	# Khóa Drag tối đa, ghì cần ngược hướng cá bơi và giật liên tục -> đứt dây
+	ctrl.set_drag(1.0)
 	ctrl.set_pull_strength_factor(1.5)
-	for i in range(25):
+	for i in range(60):
+		var sd: int = ctrl.battle.fish_ai.swim_dir if ctrl.battle.fish_ai != null else 1
+		ctrl.set_rod_steer(-float(sd if sd != 0 else 1))
+		ctrl.trigger_twitch()
 		ctrl.tick(0.1)
 		if ctrl.get_state_name() == "IDLE":
 			break
@@ -179,9 +182,11 @@ func _test_slack_escape_condition() -> void:
 	_wait_for_bite(ctrl)
 	ctrl.strike()
 
-	# Xả dây liên tục khiến dây chùng quá 3.5s
-	ctrl.release(true)
-	for i in range(100):
+	# Mở Drag tối thiểu và thuận cần theo hướng cá bơi để dây chùng quá 3.5s
+	ctrl.set_drag(0.0)
+	for i in range(150):
+		var sd: int = ctrl.battle.fish_ai.swim_dir if ctrl.battle.fish_ai != null else 1
+		ctrl.set_rod_steer(float(sd if sd != 0 else 1))
 		ctrl.tick(0.1)
 		if ctrl.get_state_name() == "IDLE":
 			break
