@@ -171,6 +171,24 @@ static func mount_npcs_and_dialog(world_parent: Node3D, hud: CanvasLayer, shop_u
 				)
 
 
+static func mount_quests_ui(hud: CanvasLayer, coordinator: RefCounted) -> RefCounted:
+	var q_api_script: Script = load("res://modules/quests/api/quest_api.gd") as Script
+	var q_ui_script: Script = load("res://presentation/quests_ui/quests_ui.gd") as Script
+	if q_api_script == null or q_ui_script == null or hud == null:
+		return null
+	var q_api := q_api_script.new() as RefCounted
+	q_api.call("load_save")
+	var q_ui := q_ui_script.new() as Control
+	hud.add_child(q_ui)
+	q_ui.call("setup", q_api)
+	if coordinator != null and q_ui.has_signal("claim_requested"):
+		q_ui.connect("claim_requested", func(qid: String) -> void:
+			coordinator.call("claim_quest_reward", q_api, qid)
+			q_ui.call("_refresh_view")
+		)
+	return q_api
+
+
 static func setup_sky_and_sun(parent: Node, sky_script: Script, map_manager: Node3D) -> Node:
 	var sky: Node = sky_script.new()
 	parent.add_child(sky)

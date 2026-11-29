@@ -212,6 +212,27 @@ func equip_shop_rod(shop_item_id: String) -> bool:
 
 
 ## Xử lý khi cần câu được trang bị từ Shop hoặc Equipment module.
+## Nhận thưởng nhiệm vụ qua ServiceCoordinator (atomic: thưởng 1 lần, lỗi hoàn tác).
+func claim_quest_reward(quest_api: RefCounted, quest_id: String) -> bool:
+	if quest_api == null or _economy_api == null:
+		return false
+	var reward: Dictionary = quest_api.call("can_claim", quest_id) as Dictionary
+	if reward.is_empty():
+		return false
+	var stones: int = int(reward.get("reward_spirit_stone", 0))
+	var item_id: String = str(reward.get("reward_item_id", ""))
+	var item_cnt: int = int(reward.get("reward_item_count", 0))
+	if not item_id.is_empty() and item_cnt > 0:
+		if _inventory_api == null or not bool(_inventory_api.call("add_item", item_id, item_cnt, 0, 1, 1, true, 99)):
+			return false
+		_inventory_api.call("save")
+	if stones > 0:
+		_economy_api.call("add_funds", stones, "quest_" + quest_id)
+		_economy_api.call("save")
+	quest_api.call("mark_claimed", quest_id)
+	return true
+
+
 func on_shop_rod_equipped(payload: Dictionary) -> void:
 	var rod_id: String = str(payload.get("rod_id", ""))
 	if rod_id.is_empty():

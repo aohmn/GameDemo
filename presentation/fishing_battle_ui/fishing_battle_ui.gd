@@ -200,7 +200,7 @@ func _set_menu_buttons_visible(show: bool) -> void:
 	if hud == null:
 		return
 	const MENU_BTN_NAMES: Array[String] = [
-		"BtnToggleInventory", "BtnToggleEquipment", "BtnToggleSkills", "BtnToggleSettings", "BtnToggleCodex"
+		"BtnToggleInventory", "BtnToggleEquipment", "BtnToggleSkills", "BtnToggleSettings", "BtnToggleCodex", "BtnToggleQuests"
 	]
 	for btn_name in MENU_BTN_NAMES:
 		var node: Node = hud.find_child(btn_name, true, false)

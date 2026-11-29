@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/quests/data/quest_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "quest_linh_ngu_002"
+title = "Săn Linh Ngư"
+description = "Câu 2 con cá phẩm Linh Ngư trở lên."
+event_type = "catch_fish"
+min_tier = 1
+target_count = 2
+reward_spirit_stone = 40
+reward_item_id = "bait_van_linh"
+reward_item_count = 1
