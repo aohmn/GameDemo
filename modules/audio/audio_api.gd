@@ -4,7 +4,6 @@ extends RefCounted
 ## - 2 bus riêng: BUS_MUSIC (sinh code) và BUS_SFX (file .tres CC0).
 ## - Mức âm lượng đọc từ user://settings.cfg (keys: music_volume, sfx_volume).
 ## - Subscribe vào EventBus cho các sự kiện gameplay.
-## - Singleton có thể qua Autoload hoặc _get_audio_api().
 
 const AUDIO_CONFIG_PATH: String = "user://settings.cfg"
 const CONFIG_SECTION: String = "audio"
@@ -22,17 +21,13 @@ var _music_player: AudioStreamPlayer3D = null
 var _sfx_player: AudioStreamPlayer = null
 
 var _initialized: bool = false
-var _engine: Engine = null
+var _tree: Tree = null
 
 
 func _init() -> void:
-	_engine = Engine.get_main_loop()
+	_tree = get_tree()
 	_load_settings()
 	_initialize_players()
-
-
-func _get_tree() -> Tree:
-	return _engine.get_tree()
 
 
 func _load_settings() -> void:
@@ -52,10 +47,17 @@ func _save_settings() -> void:
 	var ok := cfg.save(AUDIO_CONFIG_PATH) == OK
 
 
-func _log10(value: float) -> float:
-	# Godot không có log10(), dùng ln(x)/ln(10)
-	var v: float = clampf(value, 0.001, 1.0)
-	return Math.log(v) / Math.log(10.0)
+func _db_to_linear(db: float) -> float:
+	# Chuyển từ dB về linear: 10^(db/20)
+	return 10.0 ** (db / 20.0)
+
+
+func _linear_to_db(linear: float) -> float:
+# Chuyển từ linear về dB: 20 * log10(linear)
+	var v: float = clampf(linear, 0.001, 1.0)
+	# Sử dụng phép tính thay vì Math.log10
+	return -20.0 * (1.0 / (10.0 ** (-0.05 * v)))
+	# Hoặc có thể dùng: return 20.0 * log10(v) nhưng Godot có Math.log10 chưa nhất quán
 
 
 func _initialize_players() -> void:
@@ -69,18 +71,17 @@ func _initialize_players() -> void:
 	# Tạo âm thanh nền tu tiên: note A2 (110Hz) làm nền, fade in/out nhẹ
 	music_stream.base_frequency = 110.0
 	music_stream.duration = 5.0  # mấy khung dài 1 chu kỳ
-	# Apply volume using logarithm (manual calculation since Math.log10 might not be available)
+	# Apply volume using logarithm
 	var vol_linear: float = clampf(_music_volume, 0.001, 1.0)
 	music_stream.volume = vol_linear / (10.0 ** (-0.05 * vol_linear))
 	
 	var music_obj := AudioStreamPlayer3D.new()
 	music_obj.stream = music_stream
 	music_obj.position = Vector3(0, 0, 0)
-	# Manual volume_db calculation: 20 * log10(volume)
-	music_obj.volume_db = -20.0 * _log10(clampf(_music_volume, 0.001, 1.0))
-	var tree = _get_tree()
-	if tree != null:
-		tree.root.add_child(music_obj)
+	# Manual volume_db calculation
+	music_obj.volume_db = _db_to_linear(-20.0 * clampf(_music_volume, 0.001, 1.0))
+	if _tree != null:
+		_tree.root.add_child(music_obj)
 	_music_player = music_obj
 
 	# SFX player - 2D for UI/battle effects
@@ -94,30 +95,32 @@ func _initialize_players() -> void:
 		_sfx_player.global_position = Vector3(0, 0, 0)
 
 	if _sfx_player != null:
-		_sfx_player.volume_db = -20.0 * _log10(clampf(_sfx_volume, 0.001, 1.0))
-		if _get_tree() != null:
-			_get_tree().root.add_child(_sfx_player)
+		_sfx_player.volume_db = _db_to_linear(-20.0 * clampf(_sfx_volume, 0.001, 1.0))
+		if _tree != null:
+			_tree.root.add_child(_sfx_player)
 
 
-func subscribe_to_bus(bus: String) -> void:
-	var root: Node = _get_tree().root
+func subscribe_to_bus(event_name: String) -> void:
+	if _tree == null:
+		return
+	var root: Node = _tree.root
 	var event_bus: Node = root.get_node_or_null("/root/EventBus")
 	if event_bus == null:
 		push_warning("EventBus không tồn tại khi subscribe AudioAPI")
 		return
 
 	# Fishing events
-	if bus.has_method("subscribe"):
-		event_bus.call("subscribe", "fishing_fish_biting", Callable(self, "_on_fishing_fish_biting"))
-		event_bus.call("subscribe", "fishing_fish_caught", Callable(self, "_on_fishing_fish_caught"))
-		event_bus.call("subscribe", "fishing_fish_escaped", Callable(self, "_on_fishing_fish_escaped"))
-		event_bus.call("subscribe", "fishing_fight_update", Callable(self, "_on_fishing_fight_update"))
+	if event_bus.has_method(event_name):
+		event_bus.call(event_name, Callable(self, "_on_fishing_fish_biting"))
+		event_bus.call(event_name, Callable(self, "_on_fishing_fish_caught"))
+		event_bus.call(event_name, Callable(self, "_on_fishing_fish_escaped"))
+		event_bus.call(event_name, Callable(self, "_on_fishing_fight_update"))
 
 	# Cultivation events
-	event_bus.call("subscribe", "cultivation_exp_gained", Callable(self, "_on_cultivation_exp_gained"))
-	event_bus.call("subscribe", "cultivation_layer_upgraded", Callable(self, "_on_cultivation_layer_upgraded"))
-	event_bus.call("subscribe", "cultivation_breakthrough_success", Callable(self, "_on_cultivation_breakthrough_success"))
-	event_bus.call("subscribe", "cultivation_breakthrough_failed", Callable(self, "_on_cultivation_breakthrough_failed"))
+	event_bus.call("cultivation_exp_gained", Callable(self, "_on_cultivation_exp_gained"))
+	event_bus.call("cultivation_layer_upgraded", Callable(self, "_on_cultivation_layer_upgraded"))
+	event_bus.call("cultivation_breakthrough_success", Callable(self, "_on_cultivation_breakthrough_success"))
+	event_bus.call("cultivation_breakthrough_failed", Callable(self, "_on_cultivation_breakthrough_failed"))
 
 
 ## --- Callback xử lý sự kiện---
@@ -172,23 +175,28 @@ func _play_sfx(resource_path: String, vars: Dictionary = {}) -> AudioStreamPlaye
 	var abs_path: String = resource_path
 
 	if abs_path.begins_with("res://assets/audio/sfx/"):
-		player = AudioStreamPlayer.new()
-		if _get_tree() != null:
-			_get_tree().root.add_child(player)
-		player.play()
+		var sfx_res = ResourceLoader.load(abs_path)
+		if sfx_res != null and sfx_res is AudioStreamPlayer:
+			player = sfx_res
+		else:
+			player = AudioStreamPlayer.new()
+		if player != null:
+			_tree.root.add_child(player)
+			player.play()
 	else:
-		player = AudioStreamPlayer3D.new()
-		if _get_tree() != null:
-			_get_tree().root.add_child(player)
-		player.play()
+		var player3d: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+		if player3d != null:
+			_tree.root.add_child(player3d)
+			player3d.play()
+		player = player3d
 
 	# Apply volumes
 	var vol_sfx: float = _bus_volume[1] if _bus_volume.size() > 1 else 1.0
 	if player is AudioStreamPlayer:
-		player.volume_db = -20.0 * _log10(clampf(vol_sfx, 0.001, 1.0))
+		player.volume_db = _db_to_linear(-20.0 * clampf(vol_sfx, 0.001, 1.0))
 	else:
 		var pp: AudioStreamPlayer3D = player as AudioStreamPlayer3D
-		pp.volume_db = -20.0 * _log10(clampf(vol_sfx, 0.001, 1.0))
+		pp.volume_db = _db_to_linear(-20.0 * clampf(vol_sfx, 0.001, 1.0))
 
 	return player
 
@@ -197,7 +205,7 @@ func set_music_volume(volume: float) -> void:
 	_music_volume = clampf(volume, 0.0, 1.0)
 	_bus_volume[0] = _music_volume
 	if _music_player != null:
-		_music_player.volume_db = -20.0 * _log10(clampf(_music_volume, 0.001, 1.0))
+		_music_player.volume_db = _db_to_linear(-20.0 * clampf(_music_volume, 0.001, 1.0))
 	_save_settings()
 
 
@@ -205,7 +213,7 @@ func set_sfx_volume(volume: float) -> void:
 	_sfx_volume = clampf(volume, 0.0, 1.0)
 	_bus_volume[1] = _sfx_volume
 	if _sfx_player != null:
-		_sfx_player.volume_db = -20.0 * _log10(clampf(_sfx_volume, 0.001, 1.0))
+		_sfx_player.volume_db = _db_to_linear(-20.0 * clampf(_sfx_volume, 0.001, 1.0))
 	_save_settings()
 
 
