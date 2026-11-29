@@ -152,16 +152,24 @@ func _absorb_fail_text(reason: String) -> String:
 	return "Không thể hấp thu"
 
 
+var _settings_ui: Control
+
+
 func build_settings_ui(hud: Node, target_root: Node) -> Control:
 	if hud == null or not ResourceLoader.exists(SETTINGS_UI_PATH):
 		return null
 	var scene := load(SETTINGS_UI_PATH) as PackedScene
 	if scene == null:
 		return null
-	var ui := scene.instantiate() as Control
-	if ui == null:
+	_settings_ui = scene.instantiate() as Control
+	if _settings_ui == null:
 		return null
-	hud.add_child(ui)
-	if ui.has_method("set_target_root"):
-		ui.call("set_target_root", target_root)
-	return ui
+	hud.add_child(_settings_ui)
+	if _settings_ui.has_method("set_target_root"):
+		_settings_ui.call("set_target_root", target_root)
+	return _settings_ui
+
+
+func set_audio_api(audio_api: RefCounted) -> void:
+	if _settings_ui != null and _settings_ui.has_method("set_audio_api"):
+		_settings_ui.call("set_audio_api", audio_api)

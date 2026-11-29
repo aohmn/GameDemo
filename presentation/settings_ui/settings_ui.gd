@@ -113,14 +113,11 @@ func _build_ui() -> void:
 	_panel.add_child(vbox)
 
 	var title := Label.new()
-	title.text = "Cài Đặt Đồ Họa"
+	title.text = "Cài Đặt"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(title)
 
-	_btn_fps = Button.new()
-	_btn_fps.pressed.connect(_on_toggle_fps)
-	vbox.add_child(_btn_fps)
-
+	# Graphics quality section
 	var q_label := Label.new()
 	q_label.text = "Mức đồ họa:"
 	vbox.add_child(q_label)
@@ -138,6 +135,60 @@ func _build_ui() -> void:
 		b.pressed.connect(func(): _set_quality(q_idx))
 		hbox.add_child(b)
 		_quality_btns.append(b)
+
+	# Audio volume section
+	var audio_label := Label.new()
+	audio_label.text = "Âm thanh:"
+	vbox.add_child(audio_label)
+
+	var music_hbox := HBoxContainer.new()
+	music_hbox.add_theme_constant_override("separation", 6)
+	vbox.add_child(music_hbox)
+
+	var music_label := Label.new()
+	music_label.text = "Nhạc: "
+	music_label.custom_minimum_size = Vector2(40.0, 0.0)
+	music_hbox.add_child(music_label)
+
+	var music_slide := HSlider.new()
+	music_slide.min_value = 0.0
+	music_slide.max_value = 1.0
+	music_slide.value = 1.0
+	music_slide.custom_minimum_size = Vector2(150.0, 30.0)
+	music_slide.value_changed.connect(func() -> void: _on_music_volume_changed(music_slide.value))
+	music_hbox.add_child(music_slide)
+
+	var music_val_label := Label.new()
+	music_val_label.text = "100%"
+	music_val_label.custom_minimum_size = Vector2(40.0, 0.0)
+	music_hbox.add_child(music_val_label)
+
+	var sfx_hbox := HBoxContainer.new()
+	sfx_hbox.add_theme_constant_override("separation", 6)
+	vbox.add_child(sfx_hbox)
+
+	var sfx_label := Label.new()
+	sfx_label.text = "Hiệu ứng: "
+	sfx_label.custom_minimum_size = Vector2(40.0, 0.0)
+	sfx_hbox.add_child(sfx_label)
+
+	var sfx_slide := HSlider.new()
+	sfx_slide.min_value = 0.0
+	sfx_slide.max_value = 1.0
+	sfx_slide.value = 1.0
+	sfx_slide.custom_minimum_size = Vector2(150.0, 30.0)
+	sfx_slide.value_changed.connect(func() -> void: _on_sfx_volume_changed(sfx_slide.value))
+	sfx_hbox.add_child(sfx_slide)
+
+	var sfx_val_label := Label.new()
+	sfx_val_label.text = "100%"
+	sfx_val_label.custom_minimum_size = Vector2(40.0, 0.0)
+	sfx_hbox.add_child(sfx_val_label)
+
+
+	_btn_fps = Button.new()
+	_btn_fps.pressed.connect(_on_toggle_fps)
+	vbox.add_child(_btn_fps)
 
 	var btn_replay := Button.new()
 	btn_replay.name = "BtnReplayTutorial"
@@ -221,11 +272,26 @@ func apply_quality() -> void:
 			node.call("set_low_quality_mode", _quality == Quality.LOW)
 
 
+func _on_music_volume_changed(value: float) -> void:
+	var perc: int = int(value * 100.0)
+	music_val_label.text = "%%" % perc
+	AudioAPI.set_music_volume(value)
+
+
+func _on_sfx_volume_changed(value: float) -> void:
+	var perc: int = int(value * 100.0)
+	sfx_val_label.text = "%%" % perc
+	AudioAPI.set_sfx_volume(value)
+
+
 func _save_settings() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("meta", "version", SAVE_VERSION)
 	cfg.set_value("graphics", "quality", _quality)
 	cfg.set_value("graphics", "show_fps", _show_fps)
+	# Audio settings
+	cfg.set_value("audio", "music_volume", AudioAPI.get_music_volume())
+	cfg.set_value("audio", "sfx_volume", AudioAPI.get_sfx_volume())
 	cfg.save(SAVE_PATH)
 
 
@@ -237,3 +303,16 @@ func _load_settings() -> void:
 		return
 	_quality = clampi(int(cfg.get_value("graphics", "quality", Quality.HIGH)), Quality.LOW, Quality.HIGH)
 	_show_fps = bool(cfg.get_value("graphics", "show_fps", false))
+	# Audio settings
+	var mv: float = float(cfg.get_value("audio", "music_volume", 1.0))
+	var sv: float = float(cfg.get_value("audio", "sfx_volume", 1.0))
+	AudioAPI.set_music_volume(mv)
+	AudioAPI.set_sfx_volume(sv)
+	# Update UI slides
+	for child in vbox.get_children():
+		if child is HSlider and child.name == "music_slide":
+			child.value = mv
+			music_val_label.text = "%d%%" % int(mv * 100)
+		if child is HSlider and child.name == "sfx_slide":
+			child.value = sv
+			sfx_val_label.text = "%d%%" % int(sv * 100)

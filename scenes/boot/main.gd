@@ -21,6 +21,7 @@ const CULTIVATION_API_PATH: String = "res://modules/cultivation/api/cultivation_
 const EQUIPMENT_API_PATH: String = "res://modules/equipment/api/equipment_api.gd"
 const EQUIPMENT_UI_PATH: String = "res://presentation/equipment_ui/equipment_ui.tscn"
 const CRAFTING_API_PATH: String = "res://modules/crafting/api/crafting_api.gd"
+const AUDIO_API_PATH: String = "res://modules/audio/audio_api.gd"
 
 var _map_manager: Node3D
 var _coordinator: RefCounted
@@ -35,6 +36,7 @@ var _fishing_api: RefCounted
 var _cultivation_api: RefCounted
 var _equipment_api: RefCounted
 var _crafting_api: RefCounted
+var _audio_api: RefCounted
 var _cultivation_ui: Control
 var _equipment_ui: Control
 var _shop_ui: Control
@@ -67,6 +69,7 @@ func _ready() -> void:
 	_shop_ui = _ui_router.call("build_shop_ui", _hud, _shop_api, _economy_api, _cultivation_api) as Control
 	_ui_router.call("build_skill_ui", _hud, _fishing_api)
 	_settings_ui = _ui_router.call("build_settings_ui", _hud, self) as Control
+	_ui_router.call("set_audio_api", _audio_api) as Control
 	_create_fishing_ui()
 	_create_fishing_rig()
 	_setup_save_manager()
@@ -205,6 +208,8 @@ func _init_services() -> void:
 	_cultivation_api = _load_api(CULTIVATION_API_PATH, "load_save")
 	_equipment_api = _load_api(EQUIPMENT_API_PATH, "load_save")
 	_crafting_api = _load_api(CRAFTING_API_PATH, "load_save")
+	_audio_api = _load_api(AUDIO_API_PATH, "")
+	_ui_router.call("set_audio_api", _audio_api)
 	_coordinator = SERVICE_COORDINATOR_SCRIPT.new()
 	_coordinator.call("setup", _inventory_api, _economy_api, _shop_api, _fishing_api, _cultivation_api, _equipment_api, _crafting_api)
 	if _cultivation_api != null:

@@ -43,10 +43,9 @@ func _save_settings() -> void:
 	cfg.load(AUDIO_CONFIG_PATH)
 	cfg.set_value(CONFIG_SECTION, "music_volume", _music_volume)
 	cfg.set_value(CONFIG_SECTION, "sfx_volume", _sfx_volume)
-	var _: bool = cfg.save(AUDIO_CONFIG_PATH)
+	var ok := cfg.save(AUDIO_CONFIG_PATH) == OK
 
 
-## Khởi tạo AudioStream players (chỉ tạo 1 lần).
 func _initialize_players() -> void:
 	if _initialized:
 		return
@@ -67,7 +66,6 @@ func _initialize_players() -> void:
 	get_tree().root.add_child(_sfx_player)
 
 
-## Đăng ký lắng nghe EventBus.
 func subscribe_to_bus(bus: String) -> void:
 	var root: Node = get_tree().root
 	var event_bus: Node = root.get_node_or_null("/root/EventBus")
@@ -88,10 +86,8 @@ func subscribe_to_bus(bus: String) -> void:
 	event_bus.call("subscribe", "cultivation_breakthrough_success", Callable(self, "_on_cultivation_breakthrough_success"))
 	event_bus.call("subscribe", "cultivation_breakthrough_failed", Callable(self, "_on_cultivation_breakthrough_failed"))
 
-	# Other events có thể thêm ở đây
 
-
-## --- Callback xử lý sự kiện ---
+## --- Callback xử lý sự kiện---
 
 
 func _on_fishing_fish_biting(payload: Dictionary) -> void:
@@ -135,10 +131,10 @@ func _on_cultivation_breakthrough_failed(payload: Dictionary) -> void:
 	_play_sfx("fail")
 
 
-## --- Phát âm thanh ---
+## --- Phát âm thanh---
 
 
-static func play(resource_path: String, vars: Dictionary = {}) -> AudioStreamPlayer:
+func _play_sfx(resource_path: String, vars: Dictionary = {}) -> AudioStreamPlayer:
 	var player: AudioStreamPlayer
 	var resource: AudioStream = preload(resource_path) as AudioStream
 
@@ -152,18 +148,13 @@ static func play(resource_path: String, vars: Dictionary = {}) -> AudioStreamPla
 		player.play()
 
 	# Apply volumes
-	var vol_music: float = AudioAPI._bus_volume[0] if AudioAPI != null else 1.0
-	var vol_sfx: float = AudioAPI._bus_volume[1] if AudioAPI != null else 1.0
-
-	if resource_path.begins_with("res://assets/audio/sfx/"):
-		player.volume_db = -20.0 * log10(clampf(vol_sfx, 0.001, 1.0))
-	else:
-		player.volume_db = -20.0 * log10(clampf(vol_music, 0.001, 1.0))
+	var vol_sfx: float = _bus_volume[1] if _bus_volume.size() > 1 else 1.0
+	player.volume_db = -20.0 * log10(clampf(vol_sfx, 0.001, 1.0))
 
 	return player
 
 
-static func set_music_volume(volume: float) -> void:
+func set_music_volume(volume: float) -> void:
 	_music_volume = clampf(volume, 0.0, 1.0)
 	_bus_volume[0] = _music_volume
 	if _music_player != null:
@@ -171,7 +162,7 @@ static func set_music_volume(volume: float) -> void:
 	_save_settings()
 
 
-static func set_sfx_volume(volume: float) -> void:
+func set_sfx_volume(volume: float) -> void:
 	_sfx_volume = clampf(volume, 0.0, 1.0)
 	_bus_volume[1] = _sfx_volume
 	if _sfx_player != null:
@@ -179,9 +170,9 @@ static func set_sfx_volume(volume: float) -> void:
 	_save_settings()
 
 
-static func get_music_volume() -> float:
+func get_music_volume() -> float:
 	return _music_volume
 
 
-static func get_sfx_volume() -> float:
+func get_sfx_volume() -> float:
 	return _sfx_volume
