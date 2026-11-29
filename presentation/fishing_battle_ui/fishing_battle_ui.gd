@@ -18,6 +18,7 @@ var _dir_label: Label
 var _skill_container: HBoxContainer
 var _fish_skill_label: Label
 var _fish_col: VBoxContainer
+var _fish_panel: PanelContainer
 
 
 func _ready() -> void:
@@ -41,7 +42,7 @@ func _on_prefs_changed(_payload: Dictionary) -> void:
 		return
 	for child in _skill_container.get_children():
 		if child is Button:
-			(child as Button).custom_minimum_size = LAYOUT.touch_size(Vector2(100.0, 44.0))
+			(child as Button).custom_minimum_size = LAYOUT.touch_size(Vector2(112.0, 52.0))
 
 
 func set_fishing_api(api: RefCounted) -> void:
@@ -56,14 +57,32 @@ func _build_ui() -> void:
 
 ## Thanh HP/Sức/Nội Năng: cột dọc bên tay thuận, dưới các nút menu (y=160).
 func _build_fish_hud() -> void:
+	_fish_panel = PanelContainer.new()
+	_fish_panel.anchor_left = 0.0
+	_fish_panel.anchor_top = 0.0
+	_fish_panel.offset_left = 12.0
+	_fish_panel.offset_top = 96.0
+	_fish_panel.offset_right = 194.0
+	_fish_panel.offset_bottom = 286.0
+	_fish_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.025, 0.075, 0.12, 0.78)
+	panel_style.border_color = Color(0.30, 0.66, 0.82, 0.55)
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(10)
+	panel_style.content_margin_left = 9.0
+	panel_style.content_margin_right = 9.0
+	panel_style.content_margin_top = 7.0
+	panel_style.content_margin_bottom = 7.0
+	_fish_panel.add_theme_stylebox_override("panel", panel_style)
+	add_child(_fish_panel)
+
 	var col := VBoxContainer.new()
-	col.anchor_top = 0.0
-	col.offset_top = 160.0
-	col.offset_bottom = 400.0
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_theme_constant_override("separation", 4)
 	_fish_col = col
-	add_child(col)
+	_fish_panel.add_child(col)
 
 	_hp_bar = _bar(col, "HP", Color(0.90, 0.22, 0.22))
 	_stamina_bar = _bar(col, "Sức", Color(0.95, 0.72, 0.18))
@@ -94,18 +113,19 @@ func _build_fish_hud() -> void:
 ## Lực căng, độ bền, drag: thanh ngang dưới giữa, không chồng camera dưới nước.
 func _build_mech_hud() -> void:
 	var row := HBoxContainer.new()
-	row.anchor_left = 0.18
-	row.anchor_right = 0.58
+	row.anchor_left = 0.20
+	row.anchor_right = 0.78
 	row.anchor_top = 1.0
 	row.anchor_bottom = 1.0
-	row.offset_top = -110.0
-	row.offset_bottom = -14.0
+	row.offset_top = -112.0
+	row.offset_bottom = -12.0
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
 	add_child(row)
 
 	var bars_col := VBoxContainer.new()
 	bars_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bars_col.size_flags_stretch_ratio = 1.7
 	bars_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bars_col.add_theme_constant_override("separation", 2)
 	row.add_child(bars_col)
@@ -115,6 +135,7 @@ func _build_mech_hud() -> void:
 
 	var drag_box := VBoxContainer.new()
 	drag_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	drag_box.size_flags_stretch_ratio = 0.8
 	drag_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(drag_box)
 	_drag_label = Label.new()
@@ -135,8 +156,8 @@ func _build_skill_buttons() -> void:
 	_skill_container = HBoxContainer.new()
 	_skill_container.anchor_top = 1.0
 	_skill_container.anchor_bottom = 1.0
-	_skill_container.offset_top = -60.0
-	_skill_container.offset_bottom = -14.0
+	_skill_container.offset_top = -72.0
+	_skill_container.offset_bottom = -12.0
 	_skill_container.add_theme_constant_override("separation", 8)
 	add_child(_skill_container)
 	_add_skill_button("res://modules/fishing/data/skills/skill_toa_ngu.tres", "Tỏa Ngư")
@@ -146,11 +167,10 @@ func _build_skill_buttons() -> void:
 
 func _apply_side() -> void:
 	var left_handed: bool = LAYOUT.is_left_handed()
-	if _fish_col != null:
-		_fish_col.anchor_left = 1.0 if left_handed else 0.0
-		_fish_col.anchor_right = 1.0 if left_handed else 0.0
-		_fish_col.offset_left = -180.0 if left_handed else 12.0
-		_fish_col.offset_right = -12.0 if left_handed else 180.0
+	# Bảng cá cố định góc trên trái để tránh đè camera phụ ở góc trên phải.
+	if _fish_panel != null:
+		_fish_panel.offset_left = 12.0
+		_fish_panel.offset_right = 194.0
 	if _skill_container != null:
 		_skill_container.anchor_left = 1.0 if left_handed else 0.0
 		_skill_container.anchor_right = 1.0 if left_handed else 0.0
@@ -161,7 +181,7 @@ func _apply_side() -> void:
 func _add_skill_button(spec_path: String, fallback_name: String) -> void:
 	var btn := Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.custom_minimum_size = LAYOUT.touch_size(Vector2(100.0, 44.0))
+	btn.custom_minimum_size = LAYOUT.touch_size(Vector2(112.0, 52.0))
 	var spec: Resource = load(spec_path) if ResourceLoader.exists(spec_path) else null
 	btn.text = str(spec.get("display_name")) if spec != null and "display_name" in spec else fallback_name
 	btn.pressed.connect(func() -> void:
@@ -251,6 +271,11 @@ func _on_fight_update(p: Dictionary) -> void:
 	var ct: float = float(p.get("line_tension", 0.0))
 	_tension_bar.max_value = mt
 	_tension_bar.value = ct
+	var safe_min: float = float(p.get("safe_min", mt * 0.3))
+	var safe_max: float = float(p.get("safe_max", mt * 0.7))
+	var tension_color: Color = Color(0.22, 0.78, 0.46) if ct >= safe_min and ct <= safe_max else (Color(0.94, 0.24, 0.20) if ct > safe_max else Color(0.92, 0.68, 0.18))
+	_tension_bar.modulate = tension_color
+	_durability_bar.max_value = 100.0
 	_durability_bar.value = float(p.get("line_durability", 100.0))
 
 	var sd: int = int(p.get("fish_swim_dir", 0))
