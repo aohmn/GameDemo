@@ -49,6 +49,8 @@ var _hud: CanvasLayer
 
 
 func _ready() -> void:
+	_save_manager = SAVE_MANAGER_SCRIPT.new()
+	var restored_saves: Array[String] = _save_manager.call("verify_and_restore_corrupt_saves")
 	_create_camera()
 	_create_sky_dome()
 	_create_map_manager()
@@ -59,6 +61,8 @@ func _ready() -> void:
 	_init_services()
 	_create_inventory_ui()
 	_create_cultivation_ui()
+	if not restored_saves.is_empty() and _cultivation_ui != null:
+		_cultivation_ui.call("show_toast", "Dữ liệu lưu bị hỏng, đã khôi phục bản sao lưu gần nhất.")
 	_create_equipment_ui()
 	_shop_ui = _ui_router.call("build_shop_ui", _hud, _shop_api, _economy_api, _cultivation_api) as Control
 	_ui_router.call("build_skill_ui", _hud, _fishing_api)
@@ -80,8 +84,8 @@ func _notification(what: int) -> void:
 
 
 func _setup_save_manager() -> void:
-	_save_manager = SAVE_MANAGER_SCRIPT.new()
 	_save_manager.call("setup", _map_manager, _player, _inventory_api, _economy_api, _shop_api, _cultivation_api, _equipment_api, _crafting_api)
+	_save_manager.call("subscribe_events")
 	if bool(_save_manager.call("restore_player_state")):
 		_sync_sun_direction()
 		if _cast_coordinator != null:
@@ -129,6 +133,8 @@ func _process(delta: float) -> void:
 		_fishing_api.call("tick", delta)
 	if _crafting_api != null and _crafting_api.has_method("process_craft"):
 		_crafting_api.call("process_craft", delta)
+	if _save_manager != null:
+		_save_manager.call("tick", delta)
 	if _camera == null or _player == null:
 		return
 	var target := _player.global_position
@@ -261,13 +267,11 @@ func _create_fishing_ui() -> void:
 	BOOT_HELPERS_SCRIPT.mount_shared_fish(self)
 	BOOT_HELPERS_SCRIPT.mount_fishing_joystick(_hud, _fishing_api)
 
-
 func sell_fish(fish_id: String, count: int) -> bool:
 	return bool(_coordinator.call("sell_fish", fish_id, count)) if _coordinator != null else false
 
 func buy_shop_item(item_id: String) -> bool:
 	return bool(_coordinator.call("buy_shop_item", item_id)) if _coordinator != null else false
-
 
 func _instantiate_ui(path: String) -> Control:
 	return BOOT_HELPERS_SCRIPT.instantiate_ui(_hud, path)
@@ -284,14 +288,11 @@ func _create_fishing_rig() -> void:
 	var map_node: Node = _map_manager.call("get_current_map") as Node
 	_cast_coordinator.call("setup", _player, map_node, _fishing_ui, _fishing_rig, _fishing_api)
 
-
 func _instantiate_scene(path: String) -> Node:
 	return BOOT_HELPERS_SCRIPT.instantiate_scene(self, path)
 
-
 func _get_equipped_line_resource() -> Resource:
 	return BOOT_HELPERS_SCRIPT.get_equipped_line(_equipment_api)
-
 
 func _consume_equipped_line_durability(used: float) -> void:
 	BOOT_HELPERS_SCRIPT.consume_line_durability(_equipment_api, used)
