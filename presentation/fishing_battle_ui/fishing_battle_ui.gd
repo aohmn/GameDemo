@@ -117,6 +117,8 @@ func _build_mech_hud() -> void:
 func _build_skill_buttons() -> void:
 	_skill_container = HBoxContainer.new()
 	_skill_container.anchor_left = 0.0
+	_skill_container.anchor_right = 0.0
+	_skill_container.anchor_top = 1.0
 	_skill_container.anchor_bottom = 1.0
 	_skill_container.offset_left = 12.0
 	_skill_container.offset_right = 260.0

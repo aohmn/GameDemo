@@ -386,6 +386,7 @@ func _test_battle_menu_buttons_hidden_and_touch() -> void:
 
 	var battle_ui := preload("res://presentation/fishing_battle_ui/fishing_battle_ui.gd").new()
 	hud.add_child(battle_ui)
+	battle_ui.call("_ready")
 	battle_ui.call("_on_state_changed", {"to_state": "FIGHT"})
 
 	var all_hidden := true
@@ -407,4 +408,18 @@ func _test_battle_menu_buttons_hidden_and_touch() -> void:
 		if not b.visible:
 			all_shown = false
 	_assert_true("Thoát FIGHT các nút menu hiện lại", all_shown)
+
+	var skill_box := battle_ui.get("_skill_container") as HBoxContainer
+	var skill_ok := skill_box != null and skill_box.get_child_count() >= 2
+	if skill_ok:
+		var first_btn := skill_box.get_child(0) as Button
+		var box_h: float = skill_box.offset_bottom - skill_box.offset_top
+		skill_ok = (
+			is_equal_approx(skill_box.anchor_top, 1.0)
+			and is_equal_approx(skill_box.anchor_bottom, 1.0)
+			and skill_box.offset_bottom <= -12.0
+			and box_h >= 44.0
+			and first_btn.custom_minimum_size.y >= 44.0
+		)
+	_assert_true("Nút kỹ năng cao ≥44px và cách mép dưới ≥12px", skill_ok)
 	hud.free()
