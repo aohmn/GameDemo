@@ -2,10 +2,12 @@ extends Control
 ## Joystick cảm ứng riêng bên phải màn hình cho pha giằng co (FIGHT).
 ## Hỗ trợ kéo trái/phải điều hướng cần câu và nhấp-nhả để giật nhẹ (twitch).
 
-signal steer_changed(steer_x: float)
+signal steer_changed(steer_x: float) # Tương thích với scene kiểm thử cũ.
+signal steer_vector_changed(direction: Vector2)
 signal twitch_triggered()
 
 const FISHING_EVENTS: Script = preload("res://core/contracts/fishing_events.gd")
+const LAYOUT: Script = preload("res://presentation/touch/touch_layout.gd")
 
 const DEADZONE: float = 0.14
 const PAD_RADIUS: float = 72.0
@@ -20,7 +22,7 @@ var _active_touch_index: int = -1
 var _mouse_active: bool = false
 
 var _knob_offset: Vector2 = Vector2.ZERO
-var _steer_x: float = 0.0
+var _steer: Vector2 = Vector2.ZERO
 var _press_start_ms: int = 0
 var _press_start_pos: Vector2 = Vector2.ZERO
 var _max_drag_dist: float = 0.0
@@ -51,7 +53,11 @@ func set_standalone_mode(enabled: bool) -> void:
 
 
 func get_steer_x() -> float:
-	return _steer_x
+	return _steer.x
+
+
+func get_steer_vector() -> Vector2:
+	return _steer
 
 
 func _process(delta: float) -> void:
@@ -60,7 +66,7 @@ func _process(delta: float) -> void:
 		if _twitch_timer <= 0.0:
 			_twitch_timer = 0.0
 			if _active_touch_index == -1 and not _mouse_active:
-				_apply_steer(0.0)
+				_apply_steer(Vector2.ZERO)
 			queue_redraw()
 
 
@@ -118,12 +124,13 @@ func _update_drag(pos: Vector2) -> void:
 		delta_vec = delta_vec.normalized() * PAD_RADIUS
 	_knob_offset = delta_vec
 
-	var raw_x: float = clampf(delta_vec.x / PAD_RADIUS, -1.0, 1.0)
-	var steer: float = 0.0
-	if absf(raw_x) > DEADZONE:
-		var sign_val: float = 1.0 if raw_x > 0.0 else -1.0
-		steer = sign_val * ((absf(raw_x) - DEADZONE) / (1.0 - DEADZONE))
-	_apply_steer(clampf(steer, -1.0, 1.0))
+	var raw: Vector2 = (delta_vec / PAD_RADIUS).limit_length(1.0)
+	var magnitude: float = raw.length()
+	var steer: Vector2 = Vector2.ZERO
+	if magnitude > DEADZONE:
+		var remapped: float = (magnitude - DEADZONE) / (1.0 - DEADZONE)
+		steer = raw.normalized() * clampf(remapped, 0.0, 1.0)
+	_apply_steer(steer)
 	queue_redraw()
 
 
@@ -134,7 +141,7 @@ func _end_press() -> void:
 
 	if is_tap:
 		_twitch_timer = TWITCH_DURATION_SEC
-		_apply_steer(1.0)
+		_apply_steer(Vector2(1.0, 0.0))
 		if _fishing_api != null and _fishing_api.has_method("trigger_twitch"):
 			_fishing_api.call("trigger_twitch")
 		twitch_triggered.emit()
@@ -143,23 +150,30 @@ func _end_press() -> void:
 	queue_redraw()
 
 
-func _apply_steer(val: float) -> void:
-	if not is_equal_approx(_steer_x, val):
-		_steer_x = val
-		steer_changed.emit(_steer_x)
-	if _fishing_api != null and _fishing_api.has_method("set_rod_steer"):
-		_fishing_api.call("set_rod_steer", _steer_x)
+func _apply_steer(val: Vector2) -> void:
+	var next: Vector2 = val.limit_length(1.0)
+	if not _steer.is_equal_approx(next):
+		_steer = next
+		steer_changed.emit(_steer.x)
+		steer_vector_changed.emit(_steer)
+	if _fishing_api != null:
+		if _fishing_api.has_method("set_rod_steer_vector"):
+			_fishing_api.call("set_rod_steer_vector", _steer)
+		elif _fishing_api.has_method("set_rod_steer"):
+			_fishing_api.call("set_rod_steer", _steer.x)
 
 
 func _get_pad_center() -> Vector2:
 	var vp_size: Vector2 = get_viewport_rect().size
 	var safe: Rect2i = DisplayServer.get_display_safe_area()
 	var right_margin: float = 112.0
+	var left_margin: float = 112.0
 	var bottom_margin: float = 128.0
 	if safe.size.x > 0 and vp_size.x > 0.0:
 		var inset_right: float = maxf(0.0, vp_size.x - float(safe.position.x + safe.size.x))
 		right_margin = maxf(right_margin, inset_right + PAD_RADIUS + 24.0)
-	return Vector2(vp_size.x - right_margin, vp_size.y - bottom_margin)
+	var left_handed: bool = LAYOUT.is_left_handed()
+	return Vector2(left_margin if left_handed else vp_size.x - right_margin, vp_size.y - bottom_margin)
 
 
 func _is_near_pad(pos: Vector2) -> bool:
@@ -174,6 +188,7 @@ func _draw() -> void:
 	draw_arc(center, PAD_RADIUS, 0.0, TAU, 40, Color(0.42, 0.78, 0.94, 0.8), 2.0)
 	draw_arc(center, PAD_RADIUS * DEADZONE, 0.0, TAU, 24, Color(0.42, 0.78, 0.94, 0.35), 1.5)
 	draw_line(center + Vector2(-PAD_RADIUS * 0.7, 0.0), center + Vector2(PAD_RADIUS * 0.7, 0.0), Color(0.7, 0.9, 1.0, 0.25), 1.5)
+	draw_line(center + Vector2(0.0, -PAD_RADIUS * 0.7), center + Vector2(0.0, PAD_RADIUS * 0.7), Color(0.7, 0.9, 1.0, 0.25), 1.5)
 
 	var knob_col := Color(0.45, 0.86, 0.98, 0.85)
 	if _twitch_timer > 0.0:
