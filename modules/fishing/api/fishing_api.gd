@@ -214,6 +214,11 @@ func set_rod_steer(dir: float) -> void:
 	_controller.set_rod_steer(dir)
 
 
+## Điều hướng cần hai trục; giữ set_rod_steer(float) cho tương thích ngược.
+func set_rod_steer_vector(direction: Vector2) -> void:
+	_controller.set_rod_steer_vector(direction)
+
+
 func trigger_twitch() -> Dictionary:
 	return _controller.trigger_twitch()
 func set_drag(level: float) -> void:
