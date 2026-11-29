@@ -56,6 +56,8 @@ static func spawn_fish_for_spot(
 			# Nếu mồi phù hợp phẩm cấp cá, tăng gấp đôi tỷ lệ cắn câu
 			if tier == bait_pref_tier:
 				weight *= 2
+		if weather == "linh_trieu" and fish_tier >= 1:
+			weight *= 3 # Linh triều tăng tỷ lệ cá hiếm
 
 		total_weight += weight
 		weighted_list.append({"fish": fish_res, "weight": weight})

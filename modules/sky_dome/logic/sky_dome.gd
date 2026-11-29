@@ -8,6 +8,7 @@ var _sun_light: DirectionalLight3D
 var _mesh_instance: MeshInstance3D
 var _shader_material: ShaderMaterial
 var _last_synced_hour: float = -1.0
+var _last_synced_weather: String = ""
 
 
 func _ready() -> void:
@@ -33,6 +34,10 @@ func _sync_from_clock() -> void:
     if _last_synced_hour < 0.0 or absf(h - _last_synced_hour) >= 0.02:
         _last_synced_hour = h
         set_time_of_day(h)
+    var w: String = str(clock.call("get_weather")) if clock.has_method("get_weather") else "nang"
+    if w != _last_synced_weather:
+        _last_synced_weather = w
+        set_weather_visual(w)
 
 
 func set_time_of_day(hour: float) -> void:
@@ -82,6 +87,40 @@ func get_shader_material() -> ShaderMaterial:
 func set_sun_direction(sun_dir: Vector3) -> void:
     if _shader_material != null:
         _shader_material.set_shader_parameter("sun_direction", sun_dir)
+
+
+func set_weather_visual(weather: String, world_env: WorldEnvironment = null) -> void:
+    _last_synced_weather = weather
+    if _shader_material != null:
+        match weather:
+            "mua":
+                _shader_material.set_shader_parameter("cloud_coverage", 0.85)
+                _shader_material.set_shader_parameter("cloud_speed", 0.032)
+                _shader_material.set_shader_parameter("cloud_color", Color(0.48, 0.54, 0.62, 1.0))
+            "suong":
+                _shader_material.set_shader_parameter("cloud_coverage", 0.72)
+                _shader_material.set_shader_parameter("cloud_speed", 0.008)
+                _shader_material.set_shader_parameter("cloud_color", Color(0.86, 0.90, 0.92, 1.0))
+            "linh_trieu":
+                _shader_material.set_shader_parameter("cloud_coverage", 0.55)
+                _shader_material.set_shader_parameter("cloud_speed", 0.022)
+                _shader_material.set_shader_parameter("cloud_color", Color(0.58, 0.85, 0.98, 1.0))
+            _:
+                _shader_material.set_shader_parameter("cloud_coverage", 0.45)
+                _shader_material.set_shader_parameter("cloud_speed", 0.012)
+                _shader_material.set_shader_parameter("cloud_color", Color(0.98, 0.98, 1.0, 1.0))
+    var target_env: WorldEnvironment = world_env
+    if target_env == null and is_inside_tree() and get_tree().current_scene != null:
+        target_env = get_tree().current_scene.find_child("WorldEnvironment", true, false) as WorldEnvironment
+    if target_env != null and target_env.environment != null:
+        var fog_d: float = 0.0035
+        if weather == "mua":
+            fog_d = 0.0065
+        elif weather == "suong":
+            fog_d = 0.0160
+        elif weather == "linh_trieu":
+            fog_d = 0.0050
+        target_env.environment.fog_density = fog_d
 
 
 func _create_dome_mesh() -> void:

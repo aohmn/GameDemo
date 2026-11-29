@@ -5,9 +5,11 @@ extends Node
 
 signal hour_changed(new_hour: int)
 signal day_changed(new_day: int)
+signal weather_changed(new_weather: String)
 
 const SAVE_PATH: String = "user://game_clock.cfg"
 const SAVE_VERSION: int = 1
+const WEATHER_TYPES: Array[String] = ["nang", "mua", "suong", "linh_trieu"]
 
 # Giờ trong ngày (0.0 đến 24.0)
 var current_time: float = 8.0
@@ -39,6 +41,7 @@ func _process(delta: float) -> void:
 		var days_passed: int = int(floorf(current_time / 24.0))
 		current_day += days_passed
 		current_time = fmod(current_time, 24.0)
+		set_weather(roll_weather_for_day(current_day))
 		day_changed.emit(current_day)
 
 	var hour_int: int = int(floorf(current_time))
@@ -86,23 +89,30 @@ func get_weather() -> String:
 	return current_weather
 
 
+func roll_weather_for_day(day: int, seed_base: int = 2026) -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_base + day * 37
+	return WEATHER_TYPES[rng.randi_range(0, WEATHER_TYPES.size() - 1)]
+
+
 func set_weather(weather: String) -> void:
-	if not weather.is_empty():
+	if not weather.is_empty() and weather != current_weather:
 		current_weather = weather
+		weather_changed.emit(current_weather)
 
 
-func save() -> bool:
+func save(custom_path: String = SAVE_PATH) -> bool:
 	var cfg := ConfigFile.new()
 	cfg.set_value("meta", "version", SAVE_VERSION)
 	cfg.set_value("clock", "current_time", current_time)
 	cfg.set_value("clock", "current_day", current_day)
 	cfg.set_value("clock", "current_weather", current_weather)
-	return cfg.save(SAVE_PATH) == OK
+	return cfg.save(custom_path) == OK
 
 
-func load_save() -> bool:
+func load_save(custom_path: String = SAVE_PATH) -> bool:
 	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK:
+	if cfg.load(custom_path) != OK:
 		return false
 	if int(cfg.get_value("meta", "version", 0)) != SAVE_VERSION:
 		return false
@@ -110,4 +120,5 @@ func load_save() -> bool:
 	current_day = maxi(1, int(cfg.get_value("clock", "current_day", 1)))
 	current_weather = str(cfg.get_value("clock", "current_weather", "nang"))
 	_last_int_hour = int(floorf(current_time))
+	weather_changed.emit(current_weather)
 	return true

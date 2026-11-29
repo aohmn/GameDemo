@@ -147,6 +147,11 @@ static func mount_gear_status_hud(hud: CanvasLayer, equipment_api: RefCounted) -
 		var codex := codex_script.new() as Control
 		if codex != null:
 			hud.add_child(codex)
+	var weather_script: Script = load("res://presentation/weather_hud/weather_hud.gd") as Script
+	if weather_script != null:
+		var w_hud := weather_script.new() as Control
+		if w_hud != null:
+			hud.add_child(w_hud)
 	return node
 
 
