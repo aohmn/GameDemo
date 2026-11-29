@@ -12,6 +12,8 @@ var _map: Node
 var _ui: Control
 var _rig: Node3D
 var _fishing_api: RefCounted
+var _tutorial_ui: Control
+var _last_valid: bool = false
 
 
 func setup(player: Node3D, map: Node, ui: Control, rig: Node3D, fishing_api: RefCounted) -> void:
@@ -20,6 +22,10 @@ func setup(player: Node3D, map: Node, ui: Control, rig: Node3D, fishing_api: Ref
 	_ui = ui
 	_rig = rig
 	_fishing_api = fishing_api
+
+
+func set_tutorial_ui(tutorial_ui: Control) -> void:
+	_tutorial_ui = tutorial_ui
 
 
 func update() -> void:
@@ -44,3 +50,7 @@ func update() -> void:
 		if _map != null and _map.has_method("get_fishing_spot_at"):
 			spot_id = str(_map.call("get_fishing_spot_at", target))
 		_ui.call("set_near_fishing_spot", valid, spot_id)
+	if valid != _last_valid:
+		_last_valid = valid
+		if _tutorial_ui != null and _tutorial_ui.has_method("notify_near_spot"):
+			_tutorial_ui.call("notify_near_spot", valid)

@@ -38,6 +38,43 @@ static func mount_fishing_joystick(hud: CanvasLayer, fishing_api: RefCounted) ->
 				joy.call("set_fishing_api", fishing_api)
 
 
+static func mount_tutorial_ui(
+	hud: CanvasLayer,
+	save_manager: RefCounted,
+	settings_ui: Control,
+	inventory_ui: Control,
+	cast_coordinator: RefCounted
+) -> Control:
+	var tut_script: Script = load("res://presentation/tutorial_ui/tutorial_ui.gd") as Script
+	if tut_script == null or hud == null:
+		return null
+	var tut := tut_script.new() as Control
+	if tut == null:
+		return null
+	hud.add_child(tut)
+	if save_manager != null:
+		var done: bool = bool(save_manager.call("is_tutorial_completed"))
+		tut.call("set_completed_from_save", done)
+		if tut.has_signal("tutorial_completed"):
+			tut.connect("tutorial_completed", func() -> void:
+				save_manager.call("set_tutorial_completed", true)
+			)
+		if not done:
+			tut.call("start_tutorial", false)
+	if settings_ui != null and settings_ui.has_signal("replay_tutorial_requested"):
+		settings_ui.connect("replay_tutorial_requested", func() -> void:
+			tut.call("start_tutorial", true)
+		)
+	if inventory_ui != null and inventory_ui.has_signal("fish_action_requested"):
+		inventory_ui.connect("fish_action_requested", func(action: String, _fid: String, _cnt: int) -> void:
+			if action == "absorb":
+				tut.call("notify_inventory_absorbed")
+		)
+	if cast_coordinator != null and cast_coordinator.has_method("set_tutorial_ui"):
+		cast_coordinator.call("set_tutorial_ui", tut)
+	return tut
+
+
 static func get_equipped_line(equipment_api: RefCounted) -> Resource:
 	if equipment_api == null:
 		return null

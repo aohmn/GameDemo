@@ -1,6 +1,8 @@
 extends Control
 ## UI Cài đặt hiệu năng Android: bộ đếm FPS và 3 mức đồ họa (Thấp / Vừa / Cao).
 
+signal replay_tutorial_requested
+
 const SAVE_PATH: String = "user://settings.cfg"
 const SAVE_VERSION: int = 1
 
@@ -93,6 +95,16 @@ func _build_ui() -> void:
 		b.pressed.connect(func(): _set_quality(q_idx))
 		hbox.add_child(b)
 		_quality_btns.append(b)
+
+	var btn_replay := Button.new()
+	btn_replay.name = "BtnReplayTutorial"
+	btn_replay.text = "Xem lại hướng dẫn"
+	btn_replay.pressed.connect(func() -> void:
+		if _panel != null:
+			_panel.visible = false
+		replay_tutorial_requested.emit()
+	)
+	vbox.add_child(btn_replay)
 
 
 func _on_toggle_panel() -> void:

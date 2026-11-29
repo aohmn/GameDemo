@@ -41,6 +41,7 @@ var _shop_ui: Control
 var _ui_router: RefCounted
 var _fishing_inventory_ui: Control
 var _fishing_ui: Control
+var _settings_ui: Control
 var _fishing_rig: Node3D
 var _cast_coordinator: RefCounted
 var _save_manager: RefCounted
@@ -61,10 +62,11 @@ func _ready() -> void:
 	_create_equipment_ui()
 	_shop_ui = _ui_router.call("build_shop_ui", _hud, _shop_api, _economy_api, _cultivation_api) as Control
 	_ui_router.call("build_skill_ui", _hud, _fishing_api)
-	_ui_router.call("build_settings_ui", _hud, self)
+	_settings_ui = _ui_router.call("build_settings_ui", _hud, self) as Control
 	_create_fishing_ui()
 	_create_fishing_rig()
 	_setup_save_manager()
+	BOOT_HELPERS_SCRIPT.mount_tutorial_ui(_hud, _save_manager, _settings_ui, _fishing_inventory_ui, _cast_coordinator)
 
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.has_method("subscribe"):

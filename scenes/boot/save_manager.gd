@@ -1,10 +1,27 @@
 extends RefCounted
 ## Quản lý lưu/khôi phục toàn bộ trạng thái game.
 
+const TUTORIAL_SAVE_PATH: String = "user://tutorial.cfg"
+const TUTORIAL_SAVE_VERSION: int = 1
+
 var _map_manager: Node3D
 var _player: CharacterBody3D
 var _cultivation_api: RefCounted
 var _apis: Array[RefCounted] = []
+
+
+func is_tutorial_completed(path: String = TUTORIAL_SAVE_PATH) -> bool:
+	var cfg := ConfigFile.new()
+	if cfg.load(path) != OK:
+		return false
+	return bool(cfg.get_value("tutorial", "completed", false))
+
+
+func set_tutorial_completed(done: bool, path: String = TUTORIAL_SAVE_PATH) -> bool:
+	var cfg := ConfigFile.new()
+	cfg.set_value("tutorial", "version", TUTORIAL_SAVE_VERSION)
+	cfg.set_value("tutorial", "completed", done)
+	return cfg.save(path) == OK
 
 
 func setup(
