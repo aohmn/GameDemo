@@ -116,7 +116,10 @@ func _load_default_price_resources() -> void:
 		"res://modules/economy/data/resources/price_ca_thu.tres",
 		"res://modules/economy/data/resources/price_ca_ngu_dai_duong.tres",
 		"res://modules/economy/data/resources/price_ca_chep_linh.tres",
-		"res://modules/economy/data/resources/price_ca_tram_ngoc.tres"
+		"res://modules/economy/data/resources/price_ca_tram_ngoc.tres",
+		"res://modules/economy/data/resources/price_ca_ro_dong.tres",
+		"res://modules/economy/data/resources/price_ca_bong_suoi.tres",
+		"res://modules/economy/data/resources/price_ca_loc_linh.tres"
 	]
 	for p in price_files:
 		if ResourceLoader.exists(p):

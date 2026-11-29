@@ -142,6 +142,11 @@ static func mount_gear_status_hud(hud: CanvasLayer, equipment_api: RefCounted) -
 		hud.add_child(node)
 		if equipment_api != null and node.has_method("setup"):
 			node.call("setup", equipment_api)
+	var codex_script: Script = load("res://presentation/fish_codex_ui/fish_codex_ui.gd") as Script
+	if codex_script != null:
+		var codex := codex_script.new() as Control
+		if codex != null:
+			hud.add_child(codex)
 	return node
 
 
