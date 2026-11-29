@@ -146,7 +146,7 @@ func _end_press() -> void:
 			_fishing_api.call("trigger_twitch")
 		twitch_triggered.emit()
 	else:
-		_apply_steer(0.0)
+		_apply_steer(Vector2.ZERO)
 	queue_redraw()
 
 
@@ -214,5 +214,5 @@ func _on_state_changed(payload: Dictionary) -> void:
 		_mouse_active = false
 		_knob_offset = Vector2.ZERO
 		_twitch_timer = 0.0
-		_apply_steer(0.0)
+		_apply_steer(Vector2.ZERO)
 		queue_redraw()
