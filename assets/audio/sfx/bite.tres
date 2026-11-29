@@ -1,0 +1,7 @@
+[subresource format=4]
+
+# CC0 Squeak/Bite sound for fish biting
+duration = 0.3
+loop = false
+# Frequency modulation for "bite" quality
+base_frequency = 440.0

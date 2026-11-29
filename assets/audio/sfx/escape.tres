@@ -1,0 +1,6 @@
+[subresource format=4]
+
+# CC0 Fish escape sound - descending tone
+duration = 0.4
+loop = false
+base_frequency = 220.0

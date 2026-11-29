@@ -1,0 +1,6 @@
+[subresource format=4]
+
+# CC0 Layer upgrade sound - chime
+duration = 0.5
+loop = false
+base_frequency = 523.0
