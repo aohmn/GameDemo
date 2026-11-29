@@ -27,6 +27,7 @@ func _initialize() -> void:
 	_test_battle_hp_stamina_qi()
 	_test_battle_skill_integration()
 	_test_battle_ui_touch_isolation()
+	_test_battle_menu_buttons_hidden_and_touch()
 	_test_day_night_cycle()
 	print("=== KẾT QUẢ: %d passed, %d failed ===" % [_passed, _failed])
 	quit(1 if _failed > 0 else 0)
@@ -362,3 +363,48 @@ func _test_day_night_cycle() -> void:
 		_assert_true("Tick tự nhiên của GameClock làm đổi light_energy", e1 > e2 + 0.5)
 	sky.free()
 	sun.free()
+
+
+func _test_battle_menu_buttons_hidden_and_touch() -> void:
+	var hud := Control.new()
+	hud.size = Vector2(1280.0, 720.0)
+	get_root().add_child(hud)
+
+	const NAMES: Array[String] = ["BtnToggleInventory", "BtnToggleEquipment", "BtnToggleSkills", "BtnToggleSettings"]
+	var btns: Array[Button] = []
+	var tapped: Array[bool] = [false]
+	var helper := preload("res://presentation/fishing_ui/touch_button_helper.gd").new()
+	hud.add_child(helper)
+	for i in range(NAMES.size()):
+		var b := Button.new()
+		b.name = NAMES[i]
+		b.position = Vector2(20.0 + float(i) * 110.0, 16.0)
+		b.size = Vector2(96.0, 38.0)
+		hud.add_child(b)
+		helper.bind_tap(b, func() -> void: tapped[0] = true)
+		btns.append(b)
+
+	var battle_ui := preload("res://presentation/fishing_battle_ui/fishing_battle_ui.gd").new()
+	hud.add_child(battle_ui)
+	battle_ui.call("_on_state_changed", {"to_state": "FIGHT"})
+
+	var all_hidden := true
+	for b in btns:
+		if b.visible:
+			all_hidden = false
+	_assert_true("Khi FIGHT cả 4 nút menu đều bị ẩn", all_hidden)
+
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.index = 0
+	touch.position = Vector2(50.0, 30.0)
+	helper._input(touch)
+	_assert_true("Chạm vào vùng nút menu khi đang FIGHT không kích hoạt", not tapped[0])
+
+	battle_ui.call("_on_state_changed", {"to_state": "IDLE"})
+	var all_shown := true
+	for b in btns:
+		if not b.visible:
+			all_shown = false
+	_assert_true("Thoát FIGHT các nút menu hiện lại", all_shown)
+	hud.free()

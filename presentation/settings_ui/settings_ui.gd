@@ -43,6 +43,7 @@ func _process(delta: float) -> void:
 
 func _build_ui() -> void:
 	_btn_toggle = Button.new()
+	_btn_toggle.name = "BtnToggleSettings"
 	_btn_toggle.text = "Cài Đặt"
 	_btn_toggle.position = Vector2(280.0, 12.0)
 	_btn_toggle.custom_minimum_size = Vector2(92.0, 38.0)

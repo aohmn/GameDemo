@@ -182,12 +182,28 @@ func _on_state_changed(payload: Dictionary) -> void:
 	var to: String = str(payload.get("to_state", ""))
 	if to == "FIGHT":
 		visible = true
+		_set_menu_buttons_visible(false)
 	elif to in ["IDLE", "CAUGHT", "FAILED", "ESCAPED"]:
 		visible = false
+		_set_menu_buttons_visible(true)
 
 
 func _on_battle_ended(_payload: Dictionary) -> void:
 	visible = false
+	_set_menu_buttons_visible(true)
+
+
+func _set_menu_buttons_visible(show: bool) -> void:
+	var hud: Node = get_parent()
+	if hud == null:
+		return
+	const MENU_BTN_NAMES: Array[String] = [
+		"BtnToggleInventory", "BtnToggleEquipment", "BtnToggleSkills", "BtnToggleSettings"
+	]
+	for btn_name in MENU_BTN_NAMES:
+		var node: Node = hud.find_child(btn_name, true, false)
+		if node is Control:
+			(node as Control).visible = show
 
 
 func _on_fight_update(p: Dictionary) -> void:
