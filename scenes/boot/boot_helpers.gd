@@ -213,6 +213,16 @@ static func mount_crafting_ui(hud: CanvasLayer, crafting_api: RefCounted, coordi
 	return c_ui
 
 
+static func mount_teleport_ui(hud: CanvasLayer, map_manager: Node3D, cultivation_api: RefCounted) -> Control:
+	var t_script: Script = load("res://presentation/teleport_ui/teleport_ui.gd") as Script
+	if t_script == null or hud == null or map_manager == null:
+		return null
+	var t_ui := t_script.new() as Control
+	hud.add_child(t_ui)
+	t_ui.call("setup", map_manager, cultivation_api)
+	return t_ui
+
+
 static func setup_sky_and_sun(parent: Node, sky_script: Script, map_manager: Node3D) -> Node:
 	var sky: Node = sky_script.new()
 	parent.add_child(sky)

@@ -74,6 +74,7 @@ func _ready() -> void:
 	BOOT_HELPERS_SCRIPT.mount_npcs_and_dialog(self, _hud, _shop_ui)
 	BOOT_HELPERS_SCRIPT.mount_quests_ui(_hud, _coordinator)
 	BOOT_HELPERS_SCRIPT.mount_crafting_ui(_hud, _crafting_api, _coordinator)
+	BOOT_HELPERS_SCRIPT.mount_teleport_ui(_hud, _map_manager, _cultivation_api)
 
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.has_method("subscribe"):

@@ -5,6 +5,7 @@ extends Node3D
 
 const MapEventsContract: Script = preload("res://core/contracts/map_events.gd")
 const HARBOR_ISLAND_DEF_PATH: String = "res://maps/harbor_island/map_definition.tres"
+const MIST_LAKE_DEF_PATH: String = "res://maps/mist_lake/map_definition.tres"
 
 const SAVE_PATH: String = "user://maps.cfg"
 const SECTION_UNLOCKED: String = "unlocked_maps"
@@ -27,10 +28,11 @@ func _init() -> void:
 
 
 func _register_default_maps() -> void:
-	if ResourceLoader.exists(HARBOR_ISLAND_DEF_PATH):
-		var res: Resource = load(HARBOR_ISLAND_DEF_PATH) as Resource
-		if res != null:
-			register_map_definition(res)
+	for path in [HARBOR_ISLAND_DEF_PATH, MIST_LAKE_DEF_PATH]:
+		if ResourceLoader.exists(path):
+			var res: Resource = load(path) as Resource
+			if res != null:
+				register_map_definition(res)
 
 
 func register_map_definition(definition: Resource) -> void:

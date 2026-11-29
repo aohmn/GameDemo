@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="MapDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/contracts/map_definition.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+map_id = "mist_lake"
+display_name = "Bí Cảnh Hồ Sương"
+description = "Hồ linh sương ẩn sâu giữa núi mây, linh khí đậm đặc, yêu cầu cảnh giới Luyện Khí trở lên."
+scene_path = "res://maps/mist_lake/map.tscn"
+default_spawn_position = Vector3(0, 0.2, 8)
+is_unlocked_by_default = true
+required_realm_level = 1
+water_type = "ho"
+spiritual_energy_density = 1.6
+danger_level = 1
+connections = []
