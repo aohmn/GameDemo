@@ -8,6 +8,8 @@ var _viewport: SubViewport
 var _viewport_container: SubViewportContainer
 var _fallback_label: Label
 var _camera: Camera3D
+var _expanded: bool = false
+var _toggle_button: Button
 var _standalone_mode: bool = false
 
 
@@ -41,10 +43,10 @@ func apply_fight_update(_payload: Dictionary) -> void:
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.anchor_left = 0.62
-	_panel.anchor_top = 0.14
+	_panel.anchor_left = 0.76
+	_panel.anchor_top = 0.10
 	_panel.anchor_right = 0.98
-	_panel.anchor_bottom = 0.48
+	_panel.anchor_bottom = 0.30
 	_panel.offset_left = 0.0
 	_panel.offset_top = 0.0
 	_panel.offset_right = 0.0
@@ -64,13 +66,25 @@ func _build_ui() -> void:
 	vbox.add_theme_constant_override("separation", 2)
 	_panel.add_child(vbox)
 
+	var title_row := HBoxContainer.new()
+	title_row.add_theme_constant_override("separation", 4)
+	title_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_child(title_row)
+
 	var title := Label.new()
 	title.text = "Camera Dưới Nước"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 13)
+	title.add_theme_font_size_override("font_size", 12)
 	title.add_theme_color_override("font_color", Color(0.75, 0.94, 1.0))
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_child(title)
+	title_row.add_child(title)
+
+	_toggle_button = Button.new()
+	_toggle_button.text = "+"
+	_toggle_button.custom_minimum_size = Vector2(36.0, 36.0)
+	_toggle_button.pressed.connect(_toggle_expanded)
+	title_row.add_child(_toggle_button)
 
 	_fallback_label = Label.new()
 	_fallback_label.name = "LowQualityFallbackLabel"
@@ -142,3 +156,20 @@ func _on_fight_update(payload: Dictionary) -> void:
 func _on_fight_ended(_payload: Dictionary) -> void:
 	if not _standalone_mode:
 		visible = false
+
+
+
+func _toggle_expanded() -> void:
+	_expanded = not _expanded
+	if _expanded:
+		_panel.anchor_left = 0.52
+		_panel.anchor_top = 0.10
+		_panel.anchor_right = 0.98
+		_panel.anchor_bottom = 0.48
+		_toggle_button.text = "−"
+	else:
+		_panel.anchor_left = 0.76
+		_panel.anchor_top = 0.10
+		_panel.anchor_right = 0.98
+		_panel.anchor_bottom = 0.30
+		_toggle_button.text = "+"
