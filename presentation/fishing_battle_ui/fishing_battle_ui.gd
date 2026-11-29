@@ -1,11 +1,10 @@
 extends Control
 ## Màn hình đấu cá (Presentation thuần: nghe EventBus và gọi FishingAPI).
+## Bố cục: thanh cá (trái), cơ chế (dưới giữa), kỹ năng (dưới trái).
 
 const FishingEventsContract: Script = preload("res://core/contracts/fishing_events.gd")
-const ArenaViewScript: Script = preload("res://presentation/fishing_battle_ui/battle_arena_view.gd")
 
 var _fishing_api: RefCounted
-var _arena: Control
 var _hp_bar: ProgressBar
 var _stamina_bar: ProgressBar
 var _qi_bar: ProgressBar
@@ -21,6 +20,7 @@ var _fish_skill_label: Label
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	visible = false
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
 	_subscribe_events()
 
@@ -30,72 +30,100 @@ func set_fishing_api(api: RefCounted) -> void:
 
 
 func _build_ui() -> void:
-	var root := VBoxContainer.new()
-	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.offset_top = 88.0
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_theme_constant_override("separation", 6)
-	add_child(root)
-
-	_build_fish_hud(root)
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(spacer)
-	_build_mech_hud(root)
-	_build_controls(root)
+	_build_fish_hud()
+	_build_mech_hud()
+	_build_skill_buttons()
 
 
-func _build_fish_hud(parent: Control) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	parent.add_child(row)
-	_hp_bar = _bar(row, "HP", Color(0.90, 0.22, 0.22))
-	_stamina_bar = _bar(row, "Sức", Color(0.95, 0.72, 0.18))
-	_qi_bar = _bar(row, "Nội Năng", Color(0.25, 0.75, 0.95))
+## Thanh HP/Sức/Nội Năng: cột dọc bên trái, dưới các nút menu (y=160).
+func _build_fish_hud() -> void:
+	var col := VBoxContainer.new()
+	col.anchor_left = 0.0
+	col.anchor_top = 0.0
+	col.offset_left = 12.0
+	col.offset_top = 160.0
+	col.offset_right = 180.0
+	col.offset_bottom = 400.0
+	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_theme_constant_override("separation", 4)
+	add_child(col)
+
+	_hp_bar = _bar(col, "HP", Color(0.90, 0.22, 0.22))
+	_stamina_bar = _bar(col, "Sức", Color(0.95, 0.72, 0.18))
+	_qi_bar = _bar(col, "Nội Năng", Color(0.25, 0.75, 0.95))
 
 	_fish_skill_label = Label.new()
 	_fish_skill_label.text = ""
-	_fish_skill_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fish_skill_label.add_theme_font_size_override("font_size", 13)
 	_fish_skill_label.add_theme_color_override("font_color", Color(1.0, 0.4, 0.2))
-	parent.add_child(_fish_skill_label)
+	_fish_skill_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(_fish_skill_label)
 
+	# Nhãn hướng bơi: nhỏ, giữa trên, không che cảnh
 	_dir_label = Label.new()
-	_dir_label.text = "Hướng cá: Đứng yên"
+	_dir_label.text = ""
 	_dir_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	parent.add_child(_dir_label)
+	_dir_label.anchor_left = 0.25
+	_dir_label.anchor_right = 0.55
+	_dir_label.anchor_top = 0.0
+	_dir_label.offset_top = 10.0
+	_dir_label.offset_bottom = 32.0
+	_dir_label.add_theme_font_size_override("font_size", 13)
+	_dir_label.add_theme_color_override("font_color", Color(0.85, 0.95, 1.0, 0.75))
+	_dir_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_dir_label)
 
 
-func _build_arena(parent: Control) -> void:
-	_arena = ArenaViewScript.new()
-	_arena.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	parent.add_child(_arena)
-
-
-func _build_mech_hud(parent: Control) -> void:
+## Lực căng, độ bền, drag: thanh ngang dưới giữa, không chồng camera dưới nước.
+func _build_mech_hud() -> void:
 	var row := HBoxContainer.new()
+	row.anchor_left = 0.18
+	row.anchor_right = 0.58
+	row.anchor_top = 1.0
+	row.anchor_bottom = 1.0
+	row.offset_top = -110.0
+	row.offset_bottom = -14.0
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
-	parent.add_child(row)
-	_tension_bar = _bar(row, "Lực Căng", Color(0.95, 0.42, 0.18))
-	_durability_bar = _bar(row, "Độ Bền Dây", Color(0.55, 0.80, 0.55))
+	add_child(row)
+
+	var bars_col := VBoxContainer.new()
+	bars_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bars_col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bars_col.add_theme_constant_override("separation", 2)
+	row.add_child(bars_col)
+
+	_tension_bar = _bar(bars_col, "Lực Căng", Color(0.95, 0.42, 0.18))
+	_durability_bar = _bar(bars_col, "Độ Bền Dây", Color(0.55, 0.80, 0.55))
 
 	var drag_box := VBoxContainer.new()
 	drag_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	drag_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(drag_box)
 	_drag_label = Label.new()
 	_drag_label.text = "Drag: 50%"
+	_drag_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	drag_box.add_child(_drag_label)
 	_drag_slider = HSlider.new()
 	_drag_slider.min_value = 0.0
 	_drag_slider.max_value = 100.0
 	_drag_slider.value = 50.0
+	_drag_slider.custom_minimum_size.y = 32.0
 	_drag_slider.value_changed.connect(_on_drag_changed)
 	drag_box.add_child(_drag_slider)
 
-	# Nút kỹ năng người chơi
+
+## Nút kỹ năng: dưới trái, cao ≥44px, cách đáy ≥12px.
+func _build_skill_buttons() -> void:
 	_skill_container = HBoxContainer.new()
+	_skill_container.anchor_left = 0.0
+	_skill_container.anchor_bottom = 1.0
+	_skill_container.offset_left = 12.0
+	_skill_container.offset_right = 260.0
+	_skill_container.offset_top = -60.0
+	_skill_container.offset_bottom = -14.0
 	_skill_container.add_theme_constant_override("separation", 8)
-	parent.add_child(_skill_container)
+	add_child(_skill_container)
 	_add_skill_button("res://modules/fishing/data/skills/skill_toa_ngu.tres", "Tỏa Ngư")
 	_add_skill_button("res://modules/fishing/data/skills/skill_giam_chan.tres", "Giảm Chấn")
 
@@ -103,6 +131,7 @@ func _build_mech_hud(parent: Control) -> void:
 func _add_skill_button(spec_path: String, fallback_name: String) -> void:
 	var btn := Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.custom_minimum_size = Vector2(100.0, 44.0)
 	var spec: Resource = load(spec_path) if ResourceLoader.exists(spec_path) else null
 	btn.text = str(spec.get("display_name")) if spec != null and "display_name" in spec else fallback_name
 	btn.pressed.connect(func() -> void:
@@ -112,47 +141,25 @@ func _add_skill_button(spec_path: String, fallback_name: String) -> void:
 	_skill_container.add_child(btn)
 
 
-func _build_controls(_parent: Control) -> void:
-	# Điều hướng cần và giật cần đã chuyển sang presentation/fishing_joystick/ (không có nút thu dây).
-	pass
-
-
 func _bar(p: Control, title: String, col: Color) -> ProgressBar:
 	var box := VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(box)
 	var lbl := Label.new()
 	lbl.text = title
+	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(lbl)
 	var bar := ProgressBar.new()
 	bar.max_value = 100.0
 	bar.value = 100.0
 	bar.show_percentage = false
 	bar.modulate = col
+	bar.custom_minimum_size.y = 12.0
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(bar)
 	return bar
-
-
-func _touch_btn(p: Control, text: String) -> Button:
-	var btn := Button.new()
-	btn.text = text
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	p.add_child(btn)
-	return btn
-
-
-func _set_steer(val: float) -> void:
-	if _arena != null:
-		_arena.set("rod_steer", val)
-		_arena.queue_redraw()
-	if _fishing_api != null and _fishing_api.has_method("set_rod_steer"):
-		_fishing_api.call("set_rod_steer", val)
-
-
-func _set_reel(held: bool) -> void:
-	if _fishing_api != null and _fishing_api.has_method("reel"):
-		_fishing_api.call("reel", held)
 
 
 func _on_drag_changed(val: float) -> void:
@@ -201,16 +208,7 @@ func _on_fight_update(p: Dictionary) -> void:
 	_durability_bar.value = float(p.get("line_durability", 100.0))
 
 	var sd: int = int(p.get("fish_swim_dir", 0))
-	_dir_label.text = "◀ Bơi Trái" if sd < 0 else ("Bơi Phải ▶" if sd > 0 else "Đứng yên")
+	_dir_label.text = "◀ Trái" if sd < 0 else ("Phải ▶" if sd > 0 else "")
 
 	var tele: bool = bool(p.get("fish_telegraphing", false))
-	_fish_skill_label.text = "⚠ Cá đang thi triển kỹ năng!" if tele else ""
-
-	if _arena != null:
-		_arena.set("fish_swim_dir", sd)
-		_arena.set("fish_pos_norm", float(p.get("fish_pos_norm", 0.5)))
-		_arena.set("fish_depth_norm", float(p.get("fish_depth_norm", 0.45)))
-		_arena.set("rod_bend", float(p.get("rod_bend", 0.0)))
-		_arena.set("tension_ratio", clampf(ct / mt, 0.0, 1.0))
-		_arena.set("fish_telegraphing", tele)
-		_arena.queue_redraw()
+	_fish_skill_label.text = "⚠ Cá thi triển!" if tele else ""
