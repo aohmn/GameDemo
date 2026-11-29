@@ -21,11 +21,9 @@ var _music_player: AudioStreamPlayer3D = null
 var _sfx_player: AudioStreamPlayer = null
 
 var _initialized: bool = false
-var _tree: Tree = null
 
 
 func _init() -> void:
-	_tree = get_tree()
 	_load_settings()
 	_initialize_players()
 
@@ -39,25 +37,9 @@ func _load_settings() -> void:
 	_save_settings()
 
 
-func _save_settings() -> void:
-	var cfg := ConfigFile.new()
-	cfg.load(AUDIO_CONFIG_PATH)
-	cfg.set_value(CONFIG_SECTION, "music_volume", _music_volume)
-	cfg.set_value(CONFIG_SECTION, "sfx_volume", _sfx_volume)
-	var ok := cfg.save(AUDIO_CONFIG_PATH) == OK
-
-
 func _db_to_linear(db: float) -> float:
-	# Chuyển từ dB về linear: 10^(db/20)
+	# Chuyển dB sang linear: 10^(db/20)
 	return 10.0 ** (db / 20.0)
-
-
-func _linear_to_db(linear: float) -> float:
-# Chuyển từ linear về dB: 20 * log10(linear)
-	var v: float = clampf(linear, 0.001, 1.0)
-	# Sử dụng phép tính thay vì Math.log10
-	return -20.0 * (1.0 / (10.0 ** (-0.05 * v)))
-	# Hoặc có thể dùng: return 20.0 * log10(v) nhưng Godot có Math.log10 chưa nhất quán
 
 
 func _initialize_players() -> void:
@@ -80,8 +62,7 @@ func _initialize_players() -> void:
 	music_obj.position = Vector3(0, 0, 0)
 	# Manual volume_db calculation
 	music_obj.volume_db = _db_to_linear(-20.0 * clampf(_music_volume, 0.001, 1.0))
-	if _tree != null:
-		_tree.root.add_child(music_obj)
+	get_tree().add_child(music_obj)
 	_music_player = music_obj
 
 	# SFX player - 2D for UI/battle effects
@@ -96,31 +77,28 @@ func _initialize_players() -> void:
 
 	if _sfx_player != null:
 		_sfx_player.volume_db = _db_to_linear(-20.0 * clampf(_sfx_volume, 0.001, 1.0))
-		if _tree != null:
-			_tree.root.add_child(_sfx_player)
+		get_tree().add_child(_sfx_player)
 
 
 func subscribe_to_bus(event_name: String) -> void:
-	if _tree == null:
-		return
-	var root: Node = _tree.root
-	var event_bus: Node = root.get_node_or_null("/root/EventBus")
+	var root = get_tree().root
+	var event_bus = root.get_node_or_null("/root/EventBus")
 	if event_bus == null:
 		push_warning("EventBus không tồn tại khi subscribe AudioAPI")
 		return
 
 	# Fishing events
 	if event_bus.has_method(event_name):
-		event_bus.call(event_name, Callable(self, "_on_fishing_fish_biting"))
-		event_bus.call(event_name, Callable(self, "_on_fishing_fish_caught"))
-		event_bus.call(event_name, Callable(self, "_on_fishing_fish_escaped"))
-		event_bus.call(event_name, Callable(self, "_on_fishing_fight_update"))
+		get_tree().call_event(event_name, Callable(self, "_on_fishing_fish_biting"))
+		get_tree().call_event(event_name, Callable(self, "_on_fishing_fish_caught"))
+		get_tree().call_event(event_name, Callable(self, "_on_fishing_fish_escaped"))
+		get_tree().call_event(event_name, Callable(self, "_on_fishing_fight_update"))
 
 	# Cultivation events
-	event_bus.call("cultivation_exp_gained", Callable(self, "_on_cultivation_exp_gained"))
-	event_bus.call("cultivation_layer_upgraded", Callable(self, "_on_cultivation_layer_upgraded"))
-	event_bus.call("cultivation_breakthrough_success", Callable(self, "_on_cultivation_breakthrough_success"))
-	event_bus.call("cultivation_breakthrough_failed", Callable(self, "_on_cultivation_breakthrough_failed"))
+	get_tree().call_event("cultivation_exp_gained", Callable(self, "_on_cultivation_exp_gained"))
+	get_tree().call_event("cultivation_layer_upgraded", Callable(self, "_on_cultivation_layer_upgraded"))
+	get_tree().call_event("cultivation_breakthrough_success", Callable(self, "_on_cultivation_breakthrough_success"))
+	get_tree().call_event("cultivation_breakthrough_failed", Callable(self, "_on_cultivation_breakthrough_failed"))
 
 
 ## --- Callback xử lý sự kiện---
@@ -179,16 +157,17 @@ func _play_sfx(resource_path: String, vars: Dictionary = {}) -> AudioStreamPlaye
 		if sfx_res != null and sfx_res is AudioStreamPlayer:
 			player = sfx_res
 		else:
-			player = AudioStreamPlayer.new()
-		if player != null:
-			_tree.root.add_child(player)
-			player.play()
+			var tmp_player3d = AudioStreamPlayer3D.new()
+			if tmp_player3d != null:
+				get_tree().add_child(tmp_player3d)
+				tmp_player3d.play()
+			player = tmp_player3d
 	else:
-		var player3d: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-		if player3d != null:
-			_tree.root.add_child(player3d)
-			player3d.play()
-		player = player3d
+		var tmp_player3d: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+		if tmp_player3d != null:
+			get_tree().add_child(tmp_player3d)
+			tmp_player3d.play()
+		player = tmp_player3d
 
 	# Apply volumes
 	var vol_sfx: float = _bus_volume[1] if _bus_volume.size() > 1 else 1.0
