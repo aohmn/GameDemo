@@ -137,8 +137,14 @@ func reel(held: bool) -> void:
 
 
 func set_rod_steer(dir: float) -> void:
+	set_rod_steer_vector(Vector2(clampf(dir, -1.0, 1.0), 0.0))
+
+
+func set_rod_steer_vector(direction: Vector2) -> void:
 	if battle != null:
-		battle.rod_steer = clampf(dir, -1.0, 1.0)
+		var steer: Vector2 = direction.limit_length(1.0)
+		battle.rod_steer = steer.x
+		battle.rod_steer_y = steer.y
 
 
 func trigger_twitch() -> Dictionary:
