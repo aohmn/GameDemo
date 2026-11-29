@@ -155,6 +155,22 @@ static func mount_gear_status_hud(hud: CanvasLayer, equipment_api: RefCounted) -
 	return node
 
 
+static func mount_npcs_and_dialog(world_parent: Node3D, hud: CanvasLayer, shop_ui: Control) -> void:
+	var npc_mgr: Script = load("res://modules/npc/api/npc_manager.gd") as Script
+	if npc_mgr != null and world_parent != null:
+		npc_mgr.call("spawn_all", world_parent)
+	var dlg_script: Script = load("res://presentation/dialog_ui/dialog_ui.gd") as Script
+	if dlg_script != null and hud != null:
+		var dlg := dlg_script.new() as Control
+		if dlg != null:
+			hud.add_child(dlg)
+			if shop_ui != null and dlg.has_signal("shop_open_requested"):
+				dlg.connect("shop_open_requested", func() -> void:
+					if shop_ui.has_method("set_open"):
+						shop_ui.call("set_open", true)
+				)
+
+
 static func setup_sky_and_sun(parent: Node, sky_script: Script, map_manager: Node3D) -> Node:
 	var sky: Node = sky_script.new()
 	parent.add_child(sky)

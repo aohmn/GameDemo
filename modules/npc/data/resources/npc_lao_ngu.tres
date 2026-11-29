@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/npc/data/npc_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "npc_lao_ngu"
+display_name = "Lão Ngư"
+role_title = "Ngư Ông Cầu Tàu"
+robe_color = Color(0.24, 0.45, 0.52, 1)
+hair_color = Color(0.90, 0.90, 0.92, 1)
+dialog_lines = Array[String](["Sóng lặng chưa chắc đã êm, cá lớn thường ẩn dưới tầng sâu.", "Trời mưa ra Hồ Linh Ngư, trời Linh Triều thì chớ bỏ lỡ bến cảng!"])
+action_type = "quest"
+action_label = "Nghe Chỉ Dẫn"
+quest_text = "Nhiệm vụ Lão Ngư: Thử bắt 1 loài Linh Ngư khi trời có Linh Triều."
+schedule = [{
+"from_hour": 5,
+"position": Vector3(-2.0, 0.05, 14.5),
+"to_hour": 18
+}, {
+"from_hour": 18,
+"position": Vector3(-6.5, 0.05, 21.5),
+"to_hour": 5
+}]

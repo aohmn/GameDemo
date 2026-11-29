@@ -71,6 +71,7 @@ func _ready() -> void:
 	_create_fishing_rig()
 	_setup_save_manager()
 	BOOT_HELPERS_SCRIPT.mount_tutorial_ui(_hud, _save_manager, _settings_ui, _fishing_inventory_ui, _cast_coordinator)
+	BOOT_HELPERS_SCRIPT.mount_npcs_and_dialog(self, _hud, _shop_ui)
 
 	var eb: Node = get_node_or_null("/root/EventBus")
 	if eb != null and eb.has_method("subscribe"):

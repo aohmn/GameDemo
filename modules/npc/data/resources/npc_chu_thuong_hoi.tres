@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="NpcSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/npc/data/npc_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "npc_chu_thuong_hoi"
+display_name = "Chủ Thương Hội"
+role_title = "Thương Nhân Bến Cảng"
+robe_color = Color(0.75, 0.52, 0.18, 1)
+hair_color = Color(0.18, 0.14, 0.12, 1)
+dialog_lines = Array[String](["Chào đạo hữu! Cần câu, mồi hay dây mới đều có đủ tại Thương Hội.", "Cá ngon đem bán cho ta, Linh Thạch trao tay ngay."])
+action_type = "open_shop"
+action_label = "Mở Thương Hội"
+quest_text = ""
+schedule = [{
+"from_hour": 6,
+"position": Vector3(9.8, 0, -8.2),
+"to_hour": 20
+}, {
+"from_hour": 20,
+"position": Vector3(11.5, 0, -9.5),
+"to_hour": 6
+}]
