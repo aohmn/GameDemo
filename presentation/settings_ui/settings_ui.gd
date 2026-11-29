@@ -117,7 +117,7 @@ func _build_ui() -> void:
 	add_child(_panel)
 
 	_vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 8)
+	_vbox.add_theme_constant_override("separation", 8)
 	_panel.add_child(_vbox)
 
 	var title := Label.new()
@@ -281,56 +281,56 @@ func apply_quality() -> void:
 
 
 func set_audio_api(api: Node) -> void:
-    _audio_api = api
-    if is_instance_valid(_audio_api):
-        _audio_api.call("set_music_volume", _music_volume)
-        _audio_api.call("set_sfx_volume", _sfx_volume)
+	_audio_api = api
+	if is_instance_valid(_audio_api):
+		_audio_api.call("set_music_volume", _music_volume)
+		_audio_api.call("set_sfx_volume", _sfx_volume)
 
 
 func _on_music_volume_changed(value: float) -> void:
-    _music_volume = clampf(value, 0.0, 1.0)
-    if _music_val_label != null:
-        _music_val_label.text = "%d%%" % int(_music_volume * 100.0)
-    if is_instance_valid(_audio_api):
-        _audio_api.call("set_music_volume", _music_volume)
-    _save_settings()
+	_music_volume = clampf(value, 0.0, 1.0)
+	if _music_val_label != null:
+		_music_val_label.text = "%d%%" % int(_music_volume * 100.0)
+	if is_instance_valid(_audio_api):
+		_audio_api.call("set_music_volume", _music_volume)
+	_save_settings()
 
 
 func _on_sfx_volume_changed(value: float) -> void:
-    _sfx_volume = clampf(value, 0.0, 1.0)
-    if _sfx_val_label != null:
-        _sfx_val_label.text = "%d%%" % int(_sfx_volume * 100.0)
-    if is_instance_valid(_audio_api):
-        _audio_api.call("set_sfx_volume", _sfx_volume)
-    _save_settings()
+	_sfx_volume = clampf(value, 0.0, 1.0)
+	if _sfx_val_label != null:
+		_sfx_val_label.text = "%d%%" % int(_sfx_volume * 100.0)
+	if is_instance_valid(_audio_api):
+		_audio_api.call("set_sfx_volume", _sfx_volume)
+	_save_settings()
 
 
 func _save_settings() -> void:
-    var cfg := ConfigFile.new()
-    cfg.load(SAVE_PATH)
-    cfg.set_value("meta", "version", SAVE_VERSION)
-    cfg.set_value("graphics", "quality", _quality)
-    cfg.set_value("graphics", "show_fps", _show_fps)
-    cfg.set_value("audio", "music_volume", _music_volume)
-    cfg.set_value("audio", "sfx_volume", _sfx_volume)
-    cfg.save(SAVE_PATH)
+	var cfg := ConfigFile.new()
+	cfg.load(SAVE_PATH)
+	cfg.set_value("meta", "version", SAVE_VERSION)
+	cfg.set_value("graphics", "quality", _quality)
+	cfg.set_value("graphics", "show_fps", _show_fps)
+	cfg.set_value("audio", "music_volume", _music_volume)
+	cfg.set_value("audio", "sfx_volume", _sfx_volume)
+	cfg.save(SAVE_PATH)
 
 
 func _load_settings() -> void:
-    var cfg := ConfigFile.new()
-    if cfg.load(SAVE_PATH) != OK:
-        return
-    if int(cfg.get_value("meta", "version", 0)) != SAVE_VERSION:
-        return
-    _quality = clampi(int(cfg.get_value("graphics", "quality", Quality.HIGH)), Quality.LOW, Quality.HIGH)
-    _show_fps = bool(cfg.get_value("graphics", "show_fps", false))
-    _music_volume = clampf(float(cfg.get_value("audio", "music_volume", 1.0)), 0.0, 1.0)
-    _sfx_volume = clampf(float(cfg.get_value("audio", "sfx_volume", 1.0)), 0.0, 1.0)
-    if _music_slider != null:
-        _music_slider.set_value_no_signal(_music_volume)
-    if _sfx_slider != null:
-        _sfx_slider.set_value_no_signal(_sfx_volume)
-    if _music_val_label != null:
-        _music_val_label.text = "%d%%" % int(_music_volume * 100.0)
-    if _sfx_val_label != null:
-        _sfx_val_label.text = "%d%%" % int(_sfx_volume * 100.0)
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	if int(cfg.get_value("meta", "version", 0)) != SAVE_VERSION:
+		return
+	_quality = clampi(int(cfg.get_value("graphics", "quality", Quality.HIGH)), Quality.LOW, Quality.HIGH)
+	_show_fps = bool(cfg.get_value("graphics", "show_fps", false))
+	_music_volume = clampf(float(cfg.get_value("audio", "music_volume", 1.0)), 0.0, 1.0)
+	_sfx_volume = clampf(float(cfg.get_value("audio", "sfx_volume", 1.0)), 0.0, 1.0)
+	if _music_slider != null:
+		_music_slider.set_value_no_signal(_music_volume)
+	if _sfx_slider != null:
+		_sfx_slider.set_value_no_signal(_sfx_volume)
+	if _music_val_label != null:
+		_music_val_label.text = "%d%%" % int(_music_volume * 100.0)
+	if _sfx_val_label != null:
+		_sfx_val_label.text = "%d%%" % int(_sfx_volume * 100.0)

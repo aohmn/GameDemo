@@ -209,7 +209,6 @@ func _init_services() -> void:
 	_equipment_api = _load_api(EQUIPMENT_API_PATH, "load_save")
 	_crafting_api = _load_api(CRAFTING_API_PATH, "load_save")
 	_audio_api = _create_audio_api()
-	_ui_router.call("set_audio_api", _audio_api)
 	_coordinator = SERVICE_COORDINATOR_SCRIPT.new()
 	_coordinator.call("setup", _inventory_api, _economy_api, _shop_api, _fishing_api, _cultivation_api, _equipment_api, _crafting_api)
 	if _cultivation_api != null:

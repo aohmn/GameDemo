@@ -171,6 +171,6 @@ func build_settings_ui(hud: Node, target_root: Node) -> Control:
 	return _settings_ui
 
 
-func set_audio_api(audio_api: RefCounted) -> void:
+func set_audio_api(audio_api: Node) -> void:
 	if _settings_ui != null and _settings_ui.has_method("set_audio_api"):
 		_settings_ui.call("set_audio_api", audio_api)
