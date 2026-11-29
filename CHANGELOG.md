@@ -1,3 +1,12 @@
+# Changelog
+
+## HUD đấu cá V3
+- Thiết kế lại bảng HP, Sức và Nội Năng thành panel gọn ở góc trên trái; tinh chỉnh vùng kỹ năng và cụm lực căng/độ bền/Drag cho màn hình ngang.
+- Joystick đấu cá hỗ trợ điều khiển 2 trục và 8 hướng; giữ tín hiệu trục X và API float cũ để tương thích.
+- Bổ sung lực điều hướng trục dọc vào tính toán lực căng và tiêu hao sức cá.
+- Thu nhỏ Camera Dưới Nước, bổ sung nút phóng to/thu nhỏ.
+- Bổ sung kiểm thử hồi quy cho tác động của trục dọc.
+
 ## [Chua phat hanh] - Audio
 - Chuyen Audio API sang Node, ket noi EventBus theo subscribe/unsubscribe.
 - Tao nhac nen va hieu ung am thanh PCM, sua luu va dieu chinh am luong.
