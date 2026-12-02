@@ -1,20 +1,13 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://modules/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://modules/player/player_camera.gd" id="2_camera"]
 [ext_resource type="Script" path="res://modules/fishing/fishing_visual.gd" id="3_fishing_visual"]
+[ext_resource type="PackedScene" path="res://modules/player/player_model.tscn" id="4_model"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.45
 height = 1.8
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
-radius = 0.45
-height = 1.8
-
-[sub_resource type="StandardMaterial3D" id="Material_player"]
-albedo_color = Color(0.18, 0.55, 0.92, 1)
-roughness = 0.8
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_controller")
@@ -22,9 +15,9 @@ script = ExtResource("1_controller")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape_player")
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = SubResource("CapsuleMesh_player")
-surface_material_override/0 = SubResource("Material_player")
+[node name="Mesh" parent="." instance=ExtResource("4_model")]
+position = Vector3(0, -1.0, 0)
+scale = Vector3(0.9, 0.9, 0.9)
 
 [node name="FishingVisual" type="Node3D" parent="."]
 script = ExtResource("3_fishing_visual")

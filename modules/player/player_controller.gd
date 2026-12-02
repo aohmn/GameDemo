@@ -4,6 +4,7 @@ const MOVE_SPEED: float = 5.0
 
 @export var gravity: float = 9.8
 @onready var camera_rig: Node3D = get_node("CameraRig") as Node3D
+@onready var model_animation: AnimationPlayer = get_node("Mesh/AnimationPlayer") as AnimationPlayer
 
 func _ready() -> void:
     Registry.register(&"player", self)
@@ -26,5 +27,11 @@ func _physics_process(delta: float) -> void:
     elif velocity.y < 0.0:
         velocity.y = 0.0
     move_and_slide()
+    _update_model_animation(is_moving)
     if is_moving:
         EventBus.player_moved.emit(global_position)
+
+func _update_model_animation(is_moving: bool) -> void:
+    var animation_name: StringName = &"Walk" if is_moving else &"Idle"
+    if model_animation.current_animation != animation_name:
+        model_animation.play(animation_name)
