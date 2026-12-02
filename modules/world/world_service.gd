@@ -7,16 +7,7 @@ var _unlocked_map_ids: Array[StringName] = []
 func initialize() -> void:
     EventBus.map_change_requested.connect(_on_map_change_requested)
     EventBus.realm_changed.connect(_on_realm_changed)
-    var saved: Dictionary = Save.load_module(&"world")
-    var saved_ids: Variant = saved.get("unlocked", [])
-    if saved_ids is Array:
-        for value: Variant in saved_ids:
-            var map_id: StringName = StringName(value)
-            if Registry.get_data(&"maps", map_id) != null and not _unlocked_map_ids.has(map_id):
-                _unlocked_map_ids.append(map_id)
-    var saved_current: StringName = StringName(saved.get("current", ""))
-    if saved_current != &"" and _unlocked_map_ids.has(saved_current):
-        current_map_id = saved_current
+    load_data(Save.load_module(&"world"))
     for map_data: MapData in list_maps():
         if map_data.required_rank == 0 and not _unlocked_map_ids.has(map_data.id):
             _unlocked_map_ids.append(map_data.id)
@@ -54,11 +45,10 @@ func load_data(data: Dictionary) -> void:
     if ids is Array:
         for value: Variant in ids:
             var map_id: StringName = StringName(value)
-            if Registry.get_data(&"maps", map_id) != null:
+            if Registry.get_data(&"maps", map_id) != null and not _unlocked_map_ids.has(map_id):
                 _unlocked_map_ids.append(map_id)
     var candidate: StringName = StringName(data.get("current", ""))
     current_map_id = candidate if is_unlocked(candidate) else &""
-    _save_state()
 
 func _on_map_change_requested(map_id: StringName) -> void:
     if not is_unlocked(map_id) or Registry.get_data(&"maps", map_id) == null:

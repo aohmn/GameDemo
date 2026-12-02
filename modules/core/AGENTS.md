@@ -5,7 +5,7 @@
 | Logic | File | Entry (func/signal) |
 |---|---|---|
 | Cross-module event declarations | `core/event_bus.gd` | `map_change_requested, map_changed, map_unlocked, realm_changed` |
-| Static data scan and lookup | `core/registry.gd` | `_ready, _scan_data, get_data, list_ids` |
+| Export-safe static data scan and lookup | `core/registry.gd` | `_ready, _scan_data (ResourceLoader.list_directory), get_data, list_ids` |
 | Module service registration and lookup | `core/registry.gd` | `register_service, service` |
 | Base stats and additive modifiers | `core/stats.gd` | `set_base, add_modifier, get_value` |
 | Module save sections | `core/save.gd` | `load_module, save_module` |

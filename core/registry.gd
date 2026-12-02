@@ -7,15 +7,14 @@ func _ready() -> void:
     _scan_data()
 
 func _scan_data() -> void:
-    var root: DirAccess = DirAccess.open("res://data")
-    if root == null:
-        return
-    for kind: String in root.get_directories():
+    for kind_entry: String in ResourceLoader.list_directory("res://data"):
+        if not kind_entry.ends_with("/"):
+            continue
+        var kind: String = kind_entry.trim_suffix("/")
         var directory: String = "res://data/%s" % kind
-        var files: PackedStringArray = DirAccess.get_files_at(directory)
         var entries: Dictionary = {}
-        for file_name: String in files:
-            if file_name.get_extension() != "tres":
+        for file_name: String in ResourceLoader.list_directory(directory):
+            if file_name.ends_with("/"):
                 continue
             var resource: Resource = ResourceLoader.load("%s/%s" % [directory, file_name])
             if resource != null:
