@@ -1,5 +1,8 @@
 extends Node3D
 
+const FISHING_MODULE_SCRIPT: Script = preload("res://modules/fishing/fishing_module.gd")
+const TIMING_BAR_SCRIPT: Script = preload("res://modules/ui/timing_bar.gd")
+
 func _ready() -> void:
     var environment: Environment = Environment.new()
     environment.background_mode = Environment.BG_COLOR
@@ -11,7 +14,13 @@ func _ready() -> void:
     Registry.register_service(&"world", world)
     world.initialize()
 
+    var fishing_module: Node = FISHING_MODULE_SCRIPT.new()
+    fishing_module.name = "FishingModule"
+    add_child(fishing_module)
     var debug_panel: DebugPanel = DebugPanel.new()
     debug_panel.position = Vector2(16, 56)
     var ui_layer: CanvasLayer = get_node("UILayer") as CanvasLayer
     ui_layer.add_child(debug_panel)
+    var timing_bar: Control = TIMING_BAR_SCRIPT.new() as Control
+    timing_bar.name = "TimingBar"
+    ui_layer.add_child(timing_bar)

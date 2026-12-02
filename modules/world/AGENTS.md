@@ -11,7 +11,7 @@
 | Map switch and rank unlock handlers | `modules/world/world_service.gd` | `_on_map_change_requested, _on_realm_changed` |
 | Fishing pool and spot lookup | `modules/world/world_service.gd` | `get_fish_pool, get_spots` |
 | Map state persistence | `modules/world/world_service.gd` | `save_data, load_data, _save_state` |
-| 3D scene composition and world service registration | `scenes/main_3d.gd` | `_ready` |
+| 3D scene composition, world service, fishing module, and HUD setup | `scenes/main_3d.gd` | `_ready` |
 | Fishing interaction test layout and three spots | `scenes/test_world_3d.tscn` | `Player, FishingSpotA/B/C, GroundBody` |
 | Legacy 2D map host | `_legacy_2d/modules/world/map_host.gd` | `_ready, _on_map_changed` |
 | Legacy 2D map drawing | `_legacy_2d/modules/world/map_view.gd` | `set_map, _draw` |
@@ -20,10 +20,13 @@
 - API: WorldService.initialize/list_maps/is_unlocked/get_fish_pool/get_spots/save_data/load_data.
 - Emits: EventBus.map_changed, EventBus.map_unlocked.
 - Listens: EventBus.map_change_requested, EventBus.realm_changed.
+- Composition: main_3d.gd registers WorldService, creates FishingModule, DebugPanel, and TimingBar; modules communicate through EventBus.
 - Data: data/maps/*.tres; world section in user://save.cfg.
 - Stats keys: None.
 
 ## Needs
+- Fishing: FishingModule script instantiated by main_3d.gd.
+- UI: TimingBar script instantiated by main_3d.gd.
 
 ## Roadmap
 [x] M1 3 maps, switch, unlock by rank, save

@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://modules/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://modules/player/player_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://modules/fishing/fishing_visual.gd" id="3_fishing_visual"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.45
@@ -24,6 +25,9 @@ shape = SubResource("CapsuleShape_player")
 [node name="Mesh" type="MeshInstance3D" parent="."]
 mesh = SubResource("CapsuleMesh_player")
 surface_material_override/0 = SubResource("Material_player")
+
+[node name="FishingVisual" type="Node3D" parent="."]
+script = ExtResource("3_fishing_visual")
 
 [node name="CameraRig" type="Node3D" parent="."]
 top_level = true

@@ -9,14 +9,19 @@ const MAX_PITCH: float = 0.15
 @export var start_pitch: float = -0.28
 
 var _target: Node3D
+var _camera: Camera3D
 var _touch_index: int = -1
 var _mouse_look: bool = false
+var _shake_tween: Tween
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 func _ready() -> void:
     _target = get_parent() as Node3D
+    _camera = get_node_or_null("SpringArm3D/Camera3D") as Camera3D
     rotation.x = start_pitch
     if _target != null:
         global_position = _target.global_position + Vector3.UP * follow_height
+    EventBus.camera_shook.connect(_on_camera_shook)
 
 func _process(delta: float) -> void:
     if _target == null:
@@ -47,3 +52,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func _orbit(relative: Vector2) -> void:
     rotation.y -= relative.x * LOOK_SENSITIVITY
     rotation.x = clampf(rotation.x - relative.y * LOOK_SENSITIVITY, MIN_PITCH, MAX_PITCH)
+
+func _on_camera_shook(intensity: float) -> void:
+    if _camera == null:
+        return
+    if _shake_tween != null:
+        _shake_tween.kill()
+    _camera.position = Vector3.ZERO
+    var strength: float = clampf(intensity, 0.0, 1.0) * 0.15
+    _shake_tween = create_tween()
+    for _index: int in range(3):
+        var offset: Vector3 = Vector3(
+            _rng.randf_range(-strength, strength),
+            _rng.randf_range(-strength, strength),
+            0.0
+        )
+        _shake_tween.tween_property(_camera, "position", offset, 0.045)
+        _shake_tween.tween_property(_camera, "position", Vector3.ZERO, 0.045)

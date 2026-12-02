@@ -8,16 +8,17 @@
 | Debug state refresh | `modules/ui/debug_panel.gd` | `_on_map_unlocked, _on_realm_changed` |
 | Floating touch and mouse joystick | `modules/ui/virtual_joystick.gd` | `_gui_input, _begin, _update_stick, _finish` |
 | Contextual fishing prompt button | `modules/ui/fishing_prompt.gd` | `_ready, _on_spot_entered, _on_spot_exited, _on_button_pressed` |
+| Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _on_fishing_state_changed, _show_bar, _hide_bar` |
 
 ## Contract
-- API: DebugPanel scene node created by main_3d.gd; VirtualJoystick sends a normalized Vector2 to InputRouter; FishingPrompt displays the active FishingSpot and emits EventBus.fishing_started on button press.
+- API: DebugPanel scene node created by main_3d.gd; VirtualJoystick sends a normalized Vector2 to InputRouter; FishingPrompt displays the active FishingSpot and emits EventBus.fishing_started on button press; TimingBar is created by main_3d.gd.
 - Emits: EventBus.map_change_requested, EventBus.realm_changed, EventBus.fishing_started.
-- Listens: EventBus.map_unlocked, EventBus.realm_changed, EventBus.fishing_spot_entered, EventBus.fishing_spot_exited.
+- Listens: EventBus.map_unlocked, EventBus.realm_changed, EventBus.fishing_spot_entered, EventBus.fishing_spot_exited, EventBus.fishing_state_changed.
 - Data: Map list via Registry and WorldService; active spot via EventBus.
 - Stats keys: None.
 
 ## Needs
-- Core: `InputRouter.set_joystick_vector(Vector2)` and `get_move_vector()`; EventBus fishing_spot_entered/fishing_spot_exited/fishing_started signals carry the Area3D spot instance.
+- Core: EventBus.fishing_state_changed(state_name); InputRouter.set_joystick_vector(Vector2) and get_move_vector(); EventBus fishing_spot_entered/fishing_spot_exited/fishing_started signals carry the Area3D spot instance.
 
 ## Roadmap
 [x] M1 debug map buttons, fishing HUD

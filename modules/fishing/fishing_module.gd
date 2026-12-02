@@ -116,4 +116,6 @@ func _current_duration() -> float:
 	return 0.0
 
 func _on_state_changed(_state: FishingStateMachine.State) -> void:
-	state_changed.emit(_machine.get_state_name())
+	var state_name: StringName = _machine.get_state_name()
+	state_changed.emit(state_name)
+	EventBus.fishing_state_changed.emit(state_name)
