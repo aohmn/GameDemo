@@ -1,17 +1,18 @@
 extends Control
 
 const BAR_WIDTH: float = 300.0
-const REEL_DURATION: float = 1.0
 
 var _panel: PanelContainer
 var _marker: ColorRect
 var _tween: Tween
+var _is_reeling: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
+	EventBus.fishing_tension_changed.connect(_on_fishing_tension_changed)
 
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
@@ -41,25 +42,39 @@ func _build_ui() -> void:
 	track.add_child(_marker)
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
-	if _tween != null:
-		_tween.kill()
-	if state_name == &"REELING":
+	_is_reeling = state_name == &"REELING"
+	if _is_reeling:
 		_show_bar()
-	elif _panel.visible:
+	else:
 		_hide_bar()
 
+func _on_fishing_tension_changed(tension: float) -> void:
+	if not _is_reeling:
+		return
+	var normalized_tension: float = clampf(tension, 0.0, 1.0)
+	_marker.position.x = (BAR_WIDTH - _marker.size.x) * normalized_tension
+
 func _show_bar() -> void:
+	if _tween != null:
+		_tween.kill()
+	_reset_marker()
 	_panel.visible = true
 	_panel.modulate.a = 0.0
-	_marker.position.x = 0.0
 	_tween = create_tween()
 	_tween.tween_property(_panel, "modulate:a", 1.0, 0.15)
-	_tween.parallel().tween_property(_marker, "position:x", BAR_WIDTH - 5.0, REEL_DURATION)
 
 func _hide_bar() -> void:
+	_reset_marker()
+	if _tween != null:
+		_tween.kill()
+	if not _panel.visible:
+		return
 	_tween = create_tween()
 	_tween.tween_property(_panel, "modulate:a", 0.0, 0.15)
 	_tween.tween_callback(_hide_panel)
+
+func _reset_marker() -> void:
+	_marker.position.x = 0.0
 
 func _hide_panel() -> void:
 	_panel.visible = false
