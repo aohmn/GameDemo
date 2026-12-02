@@ -8,7 +8,7 @@ signal map_changed(map_id: StringName)
 signal map_unlocked(map_id: StringName)
 # Emitted when cultivation realm or rank changes.
 signal realm_changed(realm_id: StringName, rank: int)
-# Emitted when the player moves; direction is normalized on the XZ plane.
-signal player_moved(direction: Vector3)
+# Emitted when the player moves; carries the player's global position.
+signal player_moved(position: Vector3)
 # Requests a camera shake; intensity is a non-negative strength value.
 signal camera_shook(intensity: float)

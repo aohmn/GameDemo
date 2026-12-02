@@ -17,7 +17,7 @@ Godot 4.7 · GL Compatibility · GDScript · 3D mobile fishing + tu tiên game.
 ## Routing
 map, spot, unlock -> world | cast, bite, tension, catch -> fishing | item, stack, capacity -> inventory
 realm, linh khi, breakthrough -> cultivation | skill, cooldown -> skills | gold, sell, shop -> economy
-screen, button, HUD -> ui | event, id, stat, save, registry -> core
+screen, button, HUD -> ui | player, movement, camera -> player | event, id, stat, save, registry -> core
 
 ## Architecture
 - Layout: core/ · modules/<name>/ · data/<kind>/ . ui is a module.
