@@ -25,7 +25,8 @@
 ## Needs
 - Core: EventBus.fishing_state_changed(state_name) and EventBus.camera_shook(intensity).
 - Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook and animates the Camera3D offset.
-- UI: TimingBar listens to fishing_state_changed and displays only during REELING.
+- UI: TimingBar listens to fishing_state_changed and displays only during REELING; Fishing M1 additionally requires it to render the live tension value without redesigning its existing layout.
+- Core: EventBus must expose a typed fishing tension update signal carrying a normalized tension value for the existing TimingBar.
 
 ## Roadmap
 [ ] M1 cast>bite>tension bar>catch, 5 fish, emit fish_caught
