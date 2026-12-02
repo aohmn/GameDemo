@@ -33,6 +33,16 @@ func list_ids(kind: StringName) -> Array[StringName]:
     result.sort()
     return result
 
+func register(name: StringName, node: Node) -> void:
+    if name == &"" or node == null:
+        push_error("Registry: invalid service registration")
+        return
+    _services[name] = node
+
+# Object.get() calls this hook, exposing Registry.get(name) without shadowing its native method.
+func _get(property: StringName) -> Variant:
+    return _services.get(property)
+
 func register_service(service_id: StringName, instance: Object) -> void:
     if service_id == &"" or instance == null:
         push_error("Registry: invalid service registration")

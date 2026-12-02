@@ -16,6 +16,7 @@ EventBus="*res://core/event_bus.gd"
 Registry="*res://core/registry.gd"
 Stats="*res://core/stats.gd"
 Save="*res://core/save.gd"
+InputRouter="*res://core/input_router.gd"
 
 [display]
 
