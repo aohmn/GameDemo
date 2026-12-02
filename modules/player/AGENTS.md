@@ -24,7 +24,6 @@
 ## Needs
 - Core: InputRouter, Registry, EventBus.camera_shook.
 - Fishing: FishingVisual child script from modules/fishing/fishing_visual.gd.
-- World: verify the active map floor collision layer/mask and spawn placement; player capsule collision is present, so diagnosing a fall-through requires checking the world collision setup.
 
 ## Roadmap
 [x] M1 basic 3D movement and third-person camera

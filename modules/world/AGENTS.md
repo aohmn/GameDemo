@@ -11,9 +11,11 @@
 | Map switch request and event handling | `modules/world/world_service.gd` | `request_map_change, _on_map_change_requested` |
 | Map fishing pool and spot metadata | `modules/world/world_service.gd` | `get_fish_pool, get_spot_ids, get_spot_positions` |
 | Map state persistence and rank unlocks | `modules/world/world_service.gd` | `save_data, load_data, _save_state, _on_realm_changed` |
-| Lang Ho environment composition | `modules/world/scenes/lang_ho.tscn` | `LangHoEnvironment` scene |
-| Lang Ho primitive scenery | `modules/world/lang_ho_environment.gd` | `_ready, _build_*` |
+| Lang Ho scene orchestration and lake mesh setup | `modules/world/lang_ho_environment.gd` | `_ready, _add_builder, _add_water` |
+| Lang Ho ground, irregular ridgelines, shoreline, and mist | `modules/world/lang_ho_terrain.gd` | `_ready, _build_*, _add_ridge` |
+| Lang Ho pavilion, dock, and stone path | `modules/world/lang_ho_structures.gd` | `_ready, _build_*` |
 | Spiritual lake surface shader | `modules/world/spiritual_water.gdshader` | vertex and fragment stages |
+| Lang Ho map root and floor collision | `modules/world/scenes/lang_ho.tscn` | `LangHoEnvironment, GroundBody` |
 | Replaceable map container and shared 3D gameplay composition | `scenes/world_3d.tscn` | `MapContainer, Player, UILayer` |
 | Runtime map loading and fishing spot composition | `scenes/main_3d.gd` | `_ready, _on_map_changed` |
 | Project entry scene | `main.tscn` | `Main` scene |
@@ -26,7 +28,7 @@
 - Other modules receive map IDs/events or query metadata through the public service. World exposes no scene nodes and does not control Player, Camera, Fishing, UI, Inventory, Economy, or Cultivation.
 - MapData fields: `id, display_name, scene_path, fishing_spot_ids, fishing_spot_positions, fish_pool, required_rank`. Empty scene_path means the map is metadata-only and cannot yet be activated.
 - Save compatibility: retains the existing `unlocked` and `current` keys in the world section of `user://save.cfg`.
-- Active map: Lang Ho only. Existing Suoi Linh and Bien Dong records retain their IDs, fish pools, and unlock ranks but have no scene or spot data.
+- Active map: Lang Ho is the only active 3D map. Suoi Linh and Bien Dong remain metadata-only records with no scene or spot data.
 
 ## Scene architecture
 - `main.tscn` loads `scenes/world_3d.tscn`.
@@ -38,7 +40,7 @@
 - None. The composition root places the existing FishingSpot scene from Lang Ho spot metadata; no other module or Core changes are required.
 
 ## Roadmap
-[x] M1 3 maps, switch, unlock by rank, save
+[x] M1 Lang Ho active 3D map; Suoi Linh and Bien Dong metadata-only
 [ ] M2 real realm rank
 [ ] M3 per-spot modifiers
 [ ] M4 weather/time, scene_override
