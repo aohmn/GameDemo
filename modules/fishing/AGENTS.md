@@ -21,6 +21,9 @@
 - Stats keys: None.
 
 ## Needs
+- Core: add EventBus.fishing_state_changed(state_name) and emit it from FishingModule on every state transition.
+- Player: attach modules/fishing/fishing_visual.gd to the Player scene; consume fishing state events and play cast/catch visuals.
+- UI: add modules/ui/timing_bar.gd as a separate center-screen timing bar and connect its visibility to REELING state.
 
 ## Roadmap
 [ ] M1 cast>bite>tension bar>catch, 5 fish, emit fish_caught
