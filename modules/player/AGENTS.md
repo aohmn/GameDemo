@@ -4,10 +4,10 @@
 
 | Logic | File | Entry (func) |
 |---|---|---|
-| CharacterBody3D movement, gravity, and service registration | `player_controller.gd` | `_ready, _physics_process` |
-| Smooth camera follow, touch/mouse orbit, and camera shake | `player_camera.gd` | `_ready, _process, _unhandled_input, _orbit, _on_camera_shook` |
-| Player capsule body, mesh, camera, and FishingVisual attachment | `player.tscn` | `Player` scene |
-| Standalone movement test floor | `test_player.tscn` | `TestPlayer` scene |
+| CharacterBody3D movement, gravity, and service registration | `modules/player/player_controller.gd` | `_ready, _physics_process` |
+| Smooth camera follow, touch/mouse orbit, and camera shake | `modules/player/player_camera.gd` | `_ready, _process, _unhandled_input, _orbit, _on_camera_shook` |
+| Player capsule body, mesh, camera, and FishingVisual attachment | `modules/player/player.tscn` | `Player` scene |
+| Standalone movement test floor | `modules/player/test_player.tscn` | `TestPlayer` scene |
 
 ## Contract
 - Player is a CharacterBody3D and registers itself as `Registry.register(&"player", self)`.

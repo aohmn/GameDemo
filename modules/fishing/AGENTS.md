@@ -5,7 +5,7 @@
 | Logic | File | Entry (func/signal) |
 |---|---|---|
 | Fish resource schema | `modules/fishing/fish_data.gd` | `FishData` |
-| Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name` |
+| Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Fishing timers, weighted fish selection, tap input, and result events | `modules/fishing/fishing_module.gd` | `_ready, _process, submit_tap, _on_fishing_started, _choose_fish, _finish` |
 | Player fishing animation, bite shake request, and caught-fish visual instantiation | `modules/fishing/fishing_visual.gd` | `_ready, _on_fishing_state_changed, _play_cast, _on_fish_caught, _spawn_fish, _build_placeholder_fish` |
 | Fishing test UI and event logging | `modules/fishing/test_fishing_3d.gd` | `_ready, _start_test, _tap_test` |

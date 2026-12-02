@@ -1,11 +1,30 @@
 class_name FishingStateMachine
 extends RefCounted
 
-enum State { IDLE, CASTING, WAITING, BITE, REELING, RESULT }
-
 signal state_changed(state: State)
 
+enum State { IDLE, CASTING, WAITING, BITE, REELING, RESULT }
+
+const STATE_NAMES: Dictionary = {
+	State.IDLE: &"IDLE",
+	State.CASTING: &"CASTING",
+	State.WAITING: &"WAITING",
+	State.BITE: &"BITE",
+	State.REELING: &"REELING",
+	State.RESULT: &"RESULT",
+}
+
+const VALID_TRANSITIONS: Dictionary = {
+	State.IDLE: [State.CASTING],
+	State.CASTING: [State.WAITING, State.RESULT],
+	State.WAITING: [State.BITE, State.RESULT],
+	State.BITE: [State.REELING, State.RESULT],
+	State.REELING: [State.RESULT],
+	State.RESULT: [State.IDLE],
+}
+
 var current_state: State = State.IDLE
+
 
 func transition_to(next_state: State) -> bool:
 	if not _is_valid_transition(next_state):
@@ -14,22 +33,11 @@ func transition_to(next_state: State) -> bool:
 	state_changed.emit(current_state)
 	return true
 
+
 func get_state_name() -> StringName:
-	match current_state:
-		State.IDLE: return &"IDLE"
-		State.CASTING: return &"CASTING"
-		State.WAITING: return &"WAITING"
-		State.BITE: return &"BITE"
-		State.REELING: return &"REELING"
-		State.RESULT: return &"RESULT"
-	return &"UNKNOWN"
+	return StringName(STATE_NAMES.get(current_state, &"UNKNOWN"))
+
 
 func _is_valid_transition(next_state: State) -> bool:
-	match current_state:
-		State.IDLE: return next_state == State.CASTING
-		State.CASTING: return next_state == State.WAITING or next_state == State.RESULT
-		State.WAITING: return next_state == State.BITE or next_state == State.RESULT
-		State.BITE: return next_state == State.REELING or next_state == State.RESULT
-		State.REELING: return next_state == State.RESULT
-		State.RESULT: return next_state == State.IDLE
-	return false
+	var allowed_states: Array = VALID_TRANSITIONS.get(current_state, [])
+	return next_state in allowed_states
