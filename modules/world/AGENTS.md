@@ -12,6 +12,7 @@
 | Fishing pool and spot lookup | `modules/world/world_service.gd` | `get_fish_pool, get_spots` |
 | Map state persistence | `modules/world/world_service.gd` | `save_data, load_data, _save_state` |
 | 3D scene composition and world service registration | `scenes/main_3d.gd` | `_ready` |
+| Fishing interaction test layout and three spots | `scenes/test_world_3d.tscn` | `Player, FishingSpotA/B/C, GroundBody` |
 | Legacy 2D map host | `_legacy_2d/modules/world/map_host.gd` | `_ready, _on_map_changed` |
 | Legacy 2D map drawing | `_legacy_2d/modules/world/map_view.gd` | `set_map, _draw` |
 

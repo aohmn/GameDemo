@@ -12,3 +12,8 @@ signal realm_changed(realm_id: StringName, rank: int)
 signal player_moved(position: Vector3)
 # Requests a camera shake; intensity is a non-negative strength value.
 signal camera_shook(intensity: float)
+# Emitted when a player enters or leaves a fishing spot.
+signal fishing_spot_entered(spot: Area3D)
+signal fishing_spot_exited(spot: Area3D)
+# Emitted when the player confirms fishing at a spot.
+signal fishing_started(spot: Area3D)

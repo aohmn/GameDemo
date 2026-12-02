@@ -4,7 +4,7 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Cross-module event declarations | `core/event_bus.gd` | `map_change_requested, map_changed, map_unlocked, realm_changed, player_moved, camera_shook` |
+| Cross-module event declarations | `core/event_bus.gd` | `map_change_requested, map_changed, map_unlocked, realm_changed, player_moved, camera_shook, fishing_spot_entered, fishing_spot_exited, fishing_started` |
 | Export-safe static data scan and lookup | `core/registry.gd` | `_ready, _scan_data, get_data, list_ids` |
 | Generic singleton service registration and lookup | `core/registry.gd` | `register, _get (Object.get), register_service, service` |
 | Keyboard and UI joystick normalization to XZ movement | `core/input_router.gd` | `set_joystick_vector, get_move_vector` |
@@ -14,8 +14,7 @@
 ## Contract
 - Autoloads: EventBus, Registry, Stats, Save, InputRouter.
 - API: Registry.register/get (Object.get via _get) and register_service/service; Registry.get_data/list_ids; InputRouter.set_joystick_vector clamps UI Vector2 input to unit length and get_move_vector returns combined keyboard/joystick Vector3 on XZ; Stats.set_base/add_modifier(op="add")/get_value; Save.load_module/save_module.
-- Events: map_change_requested/map_changed/map_unlocked carry map ids; realm_changed carries realm id and rank; player_moved carries the player's global position while moving; camera_shook carries shake intensity.
-- Existing 2D EventBus contained map_change_requested, map_changed, map_unlocked, realm_changed. No fishing-specific signals existed to port.
+- Events: map_change_requested/map_changed/map_unlocked carry map ids; realm_changed carries realm id and rank; player_moved carries the player's global position while moving; camera_shook carries shake intensity; fishing_spot_entered/fishing_spot_exited/fishing_started carry the FishingSpot Area3D instance.
 - Listens: None.
 - Data: data/<kind>/*.tres; user://save.cfg.
 - Stats keys: No stat keys owned by core.
