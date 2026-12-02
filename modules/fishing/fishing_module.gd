@@ -5,22 +5,26 @@ signal state_changed(state_name: StringName)
 
 const CAST_DURATION: float = 0.5
 const BITE_DURATION: float = 1.5
-const REEL_DURATION: float = 1.0
 const RESULT_DURATION: float = 0.8
+const CATCH_PROGRESS_REQUIRED: float = 1.0
 
 var _machine: FishingStateMachine = FishingStateMachine.new()
 var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
 var _fish_data: FishData
-var _active_spot: Area3D
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-
+var _reel_held: bool = false
+var _tension: float = 0.0
+var _catch_progress: float = 0.0
 func _ready() -> void:
 	_rng.randomize()
 	_machine.state_changed.connect(_on_state_changed)
 	EventBus.fishing_started.connect(_on_fishing_started)
 
 func _process(delta: float) -> void:
+	if _machine.current_state == FishingStateMachine.State.REELING:
+		_update_reeling(delta)
+		return
 	if _machine.current_state == FishingStateMachine.State.IDLE:
 		return
 	_elapsed += delta
@@ -33,38 +37,62 @@ func _process(delta: float) -> void:
 		FishingStateMachine.State.WAITING:
 			_machine.transition_to(FishingStateMachine.State.BITE)
 			EventBus.fish_hooked.emit(_fish_data)
-			print("Fish hooked: %s" % _fish_data.display_name)
 		FishingStateMachine.State.BITE:
 			_finish(false, "bite_missed")
-		FishingStateMachine.State.REELING:
-			_finish(true, "")
 		FishingStateMachine.State.RESULT:
 			_reset_session()
 
 func submit_tap() -> void:
+	_start_reeling()
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		_handle_reel_input((event as InputEventScreenTouch).pressed)
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		_handle_reel_input((event as InputEventMouseButton).pressed)
+
+func _handle_reel_input(pressed: bool) -> void:
+	if pressed and _machine.current_state == FishingStateMachine.State.BITE:
+		_start_reeling()
+	elif _machine.current_state == FishingStateMachine.State.REELING:
+		_reel_held = pressed
+func _start_reeling() -> void:
 	if _machine.current_state != FishingStateMachine.State.BITE:
 		return
 	_elapsed = 0.0
+	_reel_held = true
 	_machine.transition_to(FishingStateMachine.State.REELING)
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch:
-		var touch: InputEventScreenTouch = event as InputEventScreenTouch
-		if touch.pressed:
-			submit_tap()
-	elif event is InputEventMouseButton:
-		var mouse: InputEventMouseButton = event as InputEventMouseButton
-		if mouse.pressed and mouse.button_index == MOUSE_BUTTON_LEFT:
-			submit_tap()
+func _update_reeling(delta: float) -> void:
+	if _fish_data == null:
+		_finish(false, "fish_data_lost")
+		return
+	if _reel_held:
+		var resistance: float = 1.0 / (1.0 + maxf(_fish_data.spawn_weight, 0.0))
+		_catch_progress += delta * (1.0 - _tension)
+		_set_tension(_tension + resistance * delta)
+	else:
+		_set_tension(_tension - delta)
+	if _catch_progress >= CATCH_PROGRESS_REQUIRED:
+		_finish(true, "")
+	elif _tension >= 1.0:
+		_finish(false, "fish_escaped_over_tension")
+func _set_tension(value: float) -> void:
+	var next_tension: float = clampf(value, 0.0, 1.0)
+	if is_equal_approx(next_tension, _tension):
+		return
+	_tension = next_tension
+	EventBus.fishing_tension_changed.emit(_tension)
 
-func _on_fishing_started(spot: Area3D) -> void:
+func _on_fishing_started(_spot: Area3D) -> void:
 	if _machine.current_state != FishingStateMachine.State.IDLE:
 		return
-	_active_spot = spot
-	_fish_data = null
 	_elapsed = 0.0
+	_wait_duration = 0.0
+	_fish_data = null
+	_reel_held = false
+	_tension = 0.0
+	_catch_progress = 0.0
 	_machine.transition_to(FishingStateMachine.State.CASTING)
-	print("Fishing state: CASTING")
 
 func _begin_waiting() -> void:
 	_fish_data = _choose_fish()
@@ -73,7 +101,6 @@ func _begin_waiting() -> void:
 		return
 	_wait_duration = _rng.randf_range(2.0, 5.0)
 	_machine.transition_to(FishingStateMachine.State.WAITING)
-
 func _choose_fish() -> FishData:
 	var candidates: Array[FishData] = []
 	var total_weight: float = 0.0
@@ -93,25 +120,27 @@ func _choose_fish() -> FishData:
 	return candidates.back()
 
 func _finish(caught: bool, reason: String) -> void:
+	_reel_held = false
+	_set_tension(0.0)
 	_machine.transition_to(FishingStateMachine.State.RESULT)
 	if caught and _fish_data != null:
 		EventBus.fish_caught.emit(_fish_data)
-		print("Fishing result: caught %s" % _fish_data.display_name)
 	else:
-		EventBus.fishing_failed.emit(reason)
-		print("Fishing result: failed (%s)" % reason)
-
+		EventBus.fishing_failed.emit(reason if not reason.is_empty() else "catch_failed")
 func _reset_session() -> void:
 	_machine.transition_to(FishingStateMachine.State.IDLE)
-	_active_spot = null
 	_fish_data = null
+	_wait_duration = 0.0
+	_elapsed = 0.0
+	_reel_held = false
+	_tension = 0.0
+	_catch_progress = 0.0
 
 func _current_duration() -> float:
 	match _machine.current_state:
 		FishingStateMachine.State.CASTING: return CAST_DURATION
 		FishingStateMachine.State.WAITING: return _wait_duration
 		FishingStateMachine.State.BITE: return BITE_DURATION
-		FishingStateMachine.State.REELING: return REEL_DURATION
 		FishingStateMachine.State.RESULT: return RESULT_DURATION
 	return 0.0
 
