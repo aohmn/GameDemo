@@ -39,7 +39,7 @@ jobs:
           fi
           for script in "${scripts[@]}"; do
             echo "::group::Checking ${script}"
-            godot --headless --path . --check-only --script "res://${script#./}"
+            godot --headless --editor --path . --check-only --script "res://${script#./}"
             echo "::endgroup::"
           done
 
