@@ -31,21 +31,41 @@ func _play_cast() -> void:
 	tween.tween_property(_body_mesh, "rotation", CAST_POSE, 0.2)
 	tween.tween_property(_body_mesh, "rotation", Vector3.ZERO, 0.3)
 
-func _on_fish_caught(_fish_data: FishData) -> void:
-	if not is_instance_valid(_active_spot):
+func _on_fish_caught(fish_data: FishData) -> void:
+	if not is_instance_valid(_active_spot) or fish_data == null:
 		return
-	_spawn_fish(_active_spot.global_position + Vector3.UP * 0.2)
+	var spawn_position: Vector3 = _active_spot.global_position + fish_data.catch_offset
+	_spawn_fish(fish_data, spawn_position)
 
-func _spawn_fish(spawn_position: Vector3) -> void:
-	var fish: Node3D = Node3D.new()
+func _spawn_fish(fish_data: FishData, spawn_position: Vector3) -> void:
+	var fish: Node3D
+	if fish_data.model_3d != null:
+		var instance: Node = fish_data.model_3d.instantiate()
+		fish = instance as Node3D
+		if fish == null:
+			instance.queue_free()
+	if fish == null:
+		fish = _build_placeholder_fish()
 	fish.name = "CaughtFishVisual"
-	var body_mesh: SphereMesh = SphereMesh.new()
-	body_mesh.radius = 0.16
-	body_mesh.height = 0.32
+	var scene_root: Node = get_tree().current_scene
+	if scene_root == null:
+		scene_root = get_tree().root
+	scene_root.add_child(fish)
+	fish.global_position = spawn_position
+	var tween: Tween = fish.create_tween()
+	tween.tween_property(fish, "global_position", spawn_position + Vector3.UP * FISH_RISE, FISH_DURATION)
+	tween.parallel().tween_property(fish, "rotation:y", TAU, FISH_DURATION)
+	tween.tween_callback(Callable(fish, "queue_free"))
+
+func _build_placeholder_fish() -> Node3D:
+	var fish: Node3D = Node3D.new()
+	var body_mesh: CapsuleMesh = CapsuleMesh.new()
+	body_mesh.radius = 0.12
+	body_mesh.height = 0.42
 	var body: MeshInstance3D = MeshInstance3D.new()
 	body.mesh = body_mesh
 	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color(1.0, 0.62, 0.16, 1.0)
+	material.albedo_color = Color(0.35, 0.65, 0.9, 1.0)
 	material.roughness = 0.65
 	body.material_override = material
 	fish.add_child(body)
@@ -59,12 +79,4 @@ func _spawn_fish(spawn_position: Vector3) -> void:
 	tail.position.x = -0.2
 	tail.material_override = material
 	fish.add_child(tail)
-	var scene_root: Node = get_tree().current_scene
-	if scene_root == null:
-		scene_root = get_tree().root
-	scene_root.add_child(fish)
-	fish.global_position = spawn_position
-	var tween: Tween = fish.create_tween()
-	tween.tween_property(fish, "global_position", spawn_position + Vector3.UP * FISH_RISE, FISH_DURATION)
-	tween.parallel().tween_property(fish, "rotation:y", TAU, FISH_DURATION)
-	tween.tween_callback(Callable(fish, "queue_free"))
+	return fish

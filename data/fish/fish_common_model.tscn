@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_common"]
+radius = 0.12
+height = 0.42
+
+[node name="FishCommon" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_common")
