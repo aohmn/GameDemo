@@ -72,8 +72,8 @@ jobs:
       - name: Lint every GDScript
         shell: bash
         run: |
-          mapfile -d '' scripts < <(find . -type f -name '*.gd' \\
-            -not -path './.git/*' \\
+          mapfile -d '' scripts < <(find . -type f -name '*.gd' \
+            -not -path './.git/*' \
             -not -path './.godot/*' -print0 | sort -z)
           if [ "${#scripts[@]}" -eq 0 ]; then
             echo "No GDScript files found."
