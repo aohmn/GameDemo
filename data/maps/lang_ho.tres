@@ -6,9 +6,8 @@
 script = ExtResource("1_map")
 id = &"lang_ho"
 display_name = "Lang Ho"
-bg_color = Color(0.28, 0.48, 0.3, 1)
-water_rect = Rect2(70.0, 350.0, 820.0, 230.0)
-fishing_spots = PackedVector2Array(240.0, 430.0, 700.0, 470.0)
+scene_path = "res://modules/world/scenes/lang_ho.tscn"
+fishing_spot_ids = Array[StringName]([&"fishing_spot_west", &"fishing_spot_east", &"fishing_spot_north"])
+fishing_spot_positions = Array[Vector3]([Vector3(-15.0, 0.0, -5.0), Vector3(15.0, 0.0, -10.0), Vector3(0.0, 0.0, -25.0)])
 fish_pool = Array[StringName]([&"fish_placeholder_river"])
 required_rank = 0
-scene_override = ""

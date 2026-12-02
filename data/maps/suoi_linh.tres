@@ -6,9 +6,8 @@
 script = ExtResource("1_map")
 id = &"suoi_linh"
 display_name = "Suoi Linh"
-bg_color = Color(0.22, 0.43, 0.38, 1)
-water_rect = Rect2(110.0, 330.0, 740.0, 250.0)
-fishing_spots = PackedVector2Array(300.0, 420.0, 650.0, 500.0)
+scene_path = ""
+fishing_spot_ids = Array[StringName]([])
+fishing_spot_positions = Array[Vector3]([])
 fish_pool = Array[StringName]([&"fish_placeholder_spirit"])
 required_rank = 1
-scene_override = ""

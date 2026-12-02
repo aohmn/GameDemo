@@ -6,9 +6,8 @@
 script = ExtResource("1_map")
 id = &"bien_dong"
 display_name = "Bien Dong"
-bg_color = Color(0.18, 0.34, 0.52, 1)
-water_rect = Rect2(0.0, 300.0, 960.0, 280.0)
-fishing_spots = PackedVector2Array(180.0, 420.0, 480.0, 480.0, 780.0, 410.0)
+scene_path = ""
+fishing_spot_ids = Array[StringName]([])
+fishing_spot_positions = Array[Vector3]([])
 fish_pool = Array[StringName]([&"fish_placeholder_sea"])
 required_rank = 2
-scene_override = ""

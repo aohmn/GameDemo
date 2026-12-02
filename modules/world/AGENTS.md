@@ -1,33 +1,41 @@
-# world — Map data, map switching, rank-based unlocks, and map presentation.
+# world — Map metadata, unlocks, persistence, and active map lifecycle.
 
 ## Map
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Map resource fields | `modules/world/map_data.gd` | `@export fields` |
-| Service boot and save restore | `modules/world/world_service.gd` | `initialize` |
-| Current map state | `modules/world/world_service.gd` | `current_map_id` |
-| Map listing and lock state | `modules/world/world_service.gd` | `list_maps, is_unlocked` |
-| Map switch and rank unlock handlers | `modules/world/world_service.gd` | `_on_map_change_requested, _on_realm_changed` |
-| Fishing pool and spot lookup | `modules/world/world_service.gd` | `get_fish_pool, get_spots` |
-| Map state persistence | `modules/world/world_service.gd` | `save_data, load_data, _save_state` |
-| 3D world composition: sky/fog, ground, pond, player, and touch UI | `scenes/world_3d.tscn` | `World3D` scene |
-| Runtime world services and fishing/cultivation modules | `scenes/main_3d.gd` | `_ready` |
+| Map metadata and scene/spot identifiers | `modules/world/map_data.gd` | `@export fields` |
+| World service boot and save restore | `modules/world/world_service.gd` | `initialize` |
+| Map listing and metadata lookup | `modules/world/world_service.gd` | `list_maps, get_map, get_current_map` |
+| Current map ID and unlock state | `modules/world/world_service.gd` | `get_current_map_id, is_unlocked` |
+| Map switch request and event handling | `modules/world/world_service.gd` | `request_map_change, _on_map_change_requested` |
+| Map fishing pool and spot metadata | `modules/world/world_service.gd` | `get_fish_pool, get_spot_ids, get_spot_positions` |
+| Map state persistence and rank unlocks | `modules/world/world_service.gd` | `save_data, load_data, _save_state, _on_realm_changed` |
+| Lang Ho environment composition | `modules/world/scenes/lang_ho.tscn` | `LangHoEnvironment` scene |
+| Lang Ho primitive scenery | `modules/world/lang_ho_environment.gd` | `_ready, _build_*` |
+| Spiritual lake surface shader | `modules/world/spiritual_water.gdshader` | vertex and fragment stages |
+| Replaceable map container and shared 3D gameplay composition | `scenes/world_3d.tscn` | `MapContainer, Player, UILayer` |
+| Runtime map loading and fishing spot composition | `scenes/main_3d.gd` | `_ready, _on_map_changed` |
 | Project entry scene | `main.tscn` | `Main` scene |
 | Fishing interaction test layout and three spots | `scenes/test_world_3d.tscn` | `Player, FishingSpotA/B/C, GroundBody` |
 
 ## Contract
-- API: WorldService.initialize/list_maps/is_unlocked/get_fish_pool/get_spots/save_data/load_data.
-- Emits: EventBus.map_changed, EventBus.map_unlocked.
-- Listens: EventBus.map_change_requested, EventBus.realm_changed.
-- Composition: world_3d.tscn owns the 3D play area and Player/UI nodes; main_3d.gd registers WorldService and creates FishingModule, CultivationModule, DebugPanel, TimingBar, and CultivationHUD. Modules communicate through EventBus.
-- Data: data/maps/*.tres; world section in user://save.cfg.
-- Stats keys: None.
+- Service: WorldService is registered as Registry service `world`.
+- Public API: `list_maps, get_map, get_current_map_id, get_current_map, is_unlocked, request_map_change, get_fish_pool, get_spot_ids, get_spot_positions, save_data, load_data`.
+- Map change request: callers use `WorldService.request_map_change(id)`; World emits/handles EventBus.map_change_requested and emits EventBus.map_changed after an accepted switch.
+- Other modules receive map IDs/events or query metadata through the public service. World exposes no scene nodes and does not control Player, Camera, Fishing, UI, Inventory, Economy, or Cultivation.
+- MapData fields: `id, display_name, scene_path, fishing_spot_ids, fishing_spot_positions, fish_pool, required_rank`. Empty scene_path means the map is metadata-only and cannot yet be activated.
+- Save compatibility: retains the existing `unlocked` and `current` keys in the world section of `user://save.cfg`.
+- Active map: Lang Ho only. Existing Suoi Linh and Bien Dong records retain their IDs, fish pools, and unlock ranks but have no scene or spot data.
+
+## Scene architecture
+- `main.tscn` loads `scenes/world_3d.tscn`.
+- `world_3d.tscn` owns the persistent Player, its Camera, touch controls, HUD layer, lighting, and MapContainer.
+- `main_3d.gd` replaces only MapContainer's child when EventBus.map_changed fires. It composes existing FishingSpot instances from WorldService spot metadata under the active map root.
+- Map scenes are selected from MapData.scene_path; no future map scenes are created by this milestone.
 
 ## Needs
-- Fishing: FishingModule script instantiated by main_3d.gd; FishingSpot scenes placed in Water.
-- Player: Player scene instantiated by world_3d.tscn at (0, 1, 0).
-- UI: VirtualJoystick and FishingPrompt scenes placed in UILayer; TimingBar and CultivationHUD created by main_3d.gd.
+- None. The composition root places the existing FishingSpot scene from Lang Ho spot metadata; no other module or Core changes are required.
 
 ## Roadmap
 [x] M1 3 maps, switch, unlock by rank, save
