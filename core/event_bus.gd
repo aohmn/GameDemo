@@ -17,3 +17,7 @@ signal fishing_spot_entered(spot: Area3D)
 signal fishing_spot_exited(spot: Area3D)
 # Emitted when the player confirms fishing at a spot.
 signal fishing_started(spot: Area3D)
+# Emitted when a fish bites, a catch succeeds, or a fishing attempt fails.
+signal fish_hooked(fish_data: FishData)
+signal fish_caught(fish_data: FishData)
+signal fishing_failed(reason: String)
