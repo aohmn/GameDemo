@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MapData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/world/map_data.gd" id="1_map"]
+
+[resource]
+script = ExtResource("1_map")
+id = &"lang_ho"
+display_name = "Lang Ho"
+bg_color = Color(0.28, 0.48, 0.3, 1)
+water_rect = Rect2(70.0, 350.0, 820.0, 230.0)
+fishing_spots = PackedVector2Array(240.0, 430.0, 700.0, 470.0)
+fish_pool = Array[StringName]([&"fish_placeholder_river"])
+required_rank = 0
+scene_override = ""
