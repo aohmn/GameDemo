@@ -27,26 +27,56 @@ jobs:
       - name: Import project and build class cache
         run: godot --headless --editor --path . --import --quit
 
-      - name: Parse every GDScript with Godot
+      - name: Parse every GDScript with Godot 4.7.2
         shell: bash
         run: |
-          mapfile -d '' scripts < <(find . -type f -name '*.gd' \
-            -not -path './.git/*' \
+          cat > .godot/ci_check_all.gd <<'GDSCRIPT'
+          extends SceneTree
+
+          var checked_count: int = 0
+          var failed_count: int = 0
+
+          func _initialize() -> void:
+              _scan_directory("res://")
+              print("Godot checked %d GDScript files; failures: %d." % [checked_count, failed_count])
+              quit(1 if failed_count > 0 else 0)
+
+          func _scan_directory(path: String) -> void:
+              var directory: DirAccess = DirAccess.open(path)
+              if directory == null:
+                  push_error("Unable to open directory: %s" % path)
+                  failed_count += 1
+                  return
+              directory.list_dir_begin()
+              var entry: String = directory.get_next()
+              while not entry.is_empty():
+                  if entry != "." and entry != "..":
+                      if directory.current_is_dir():
+                          if entry != ".git" and entry != ".godot":
+                              _scan_directory(path.path_join(entry))
+                      elif entry.ends_with(".gd"):
+                          _check_script(path.path_join(entry))
+                  entry = directory.get_next()
+              directory.list_dir_end()
+
+          func _check_script(script_path: String) -> void:
+              checked_count += 1
+              print("Checking ", script_path)
+              var script: GDScript = ResourceLoader.load(script_path, "GDScript") as GDScript
+              if script == null or not script.can_instantiate():
+                  push_error("Failed to parse GDScript: %s" % script_path)
+                  failed_count += 1
+          GDSCRIPT
+          godot --headless --path . --script res://.godot/ci_check_all.gd
+
+      - name: Lint every GDScript
+        shell: bash
+        run: |
+          mapfile -d '' scripts < <(find . -type f -name '*.gd' \\
+            -not -path './.git/*' \\
             -not -path './.godot/*' -print0 | sort -z)
           if [ "${#scripts[@]}" -eq 0 ]; then
             echo "No GDScript files found."
             exit 1
           fi
-          for script in "${scripts[@]}"; do
-            echo "::group::Checking ${script}"
-            godot --headless --editor --path . --check-only --script "res://${script#./}"
-            echo "::endgroup::"
-          done
-
-      - name: Lint every GDScript
-        shell: bash
-        run: |
-          mapfile -d '' scripts < <(find . -type f -name '*.gd' \
-            -not -path './.git/*' \
-            -not -path './.godot/*' -print0 | sort -z)
           gdlint "${scripts[@]}"
