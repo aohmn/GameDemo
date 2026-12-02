@@ -1,5 +1,5 @@
 # AGENTS.md
-Godot 4.7 · GL Compatibility · GDScript · 2D touch-first fishing + tu tiên game.
+Godot 4.7 · GL Compatibility · GDScript · 3D mobile fishing + tu tiên game.
 
 ## Output
 - Reply to user in Vietnamese, max 3 lines: what changed, what to test.
@@ -22,7 +22,7 @@ screen, button, HUD -> ui | event, id, stat, save, registry -> core
 ## Architecture
 - Layout: core/ · modules/<name>/ · data/<kind>/ . ui is a module.
 - Autoload ONLY: EventBus, Registry, Stats, Save.
-- Modules talk ONLY via: (1) EventBus signals carrying ids, (2) public API of a module service found by Registry.service(id) (registered in main.gd), (3) Registry.get_data(kind,id).
+- Modules talk ONLY via: (1) EventBus signals carrying ids, (2) public API of a module service found by Registry.service(id) (registered in scenes/main_3d.gd), (3) Registry.get_data(kind,id).
 - Never load/preload/get_node another module's files/nodes/variables. Dependency: ui -> modules -> core.
 - Effects (skill, realm, rod, bait) = Stats.add_modifier(source_id, stat_key, op, value). Read with Stats.get_value(stat_key). Keys: module.name (fishing.pull_power).
 - Save: module implements save_data()/load_data(d); Save merges into user://save.cfg (ConfigFile), one section per module.

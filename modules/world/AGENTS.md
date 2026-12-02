@@ -11,9 +11,9 @@
 | Map switch and rank unlock handlers | `modules/world/world_service.gd` | `_on_map_change_requested, _on_realm_changed` |
 | Fishing pool and spot lookup | `modules/world/world_service.gd` | `get_fish_pool, get_spots` |
 | Map state persistence | `modules/world/world_service.gd` | `save_data, load_data, _save_state` |
-| Map host creation and map_changed wiring | `modules/world/map_host.gd` | `_ready, _on_map_changed` |
-| Map visuals | `modules/world/map_view.gd` | `set_map, _draw` |
-| World service registration and node composition | `main.gd` | `_ready` |
+| 3D scene composition and world service registration | `scenes/main_3d.gd` | `_ready` |
+| Legacy 2D map host | `_legacy_2d/modules/world/map_host.gd` | `_ready, _on_map_changed` |
+| Legacy 2D map drawing | `_legacy_2d/modules/world/map_view.gd` | `set_map, _draw` |
 
 ## Contract
 - API: WorldService.initialize/list_maps/is_unlocked/get_fish_pool/get_spots/save_data/load_data.
