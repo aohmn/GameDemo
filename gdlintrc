@@ -1,5 +1,0 @@
-max-line-length: 150
-max-file-lines: 150
-excluded_directories: !!set
-  .git: null
-  .godot: null
