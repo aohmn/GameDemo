@@ -7,6 +7,7 @@
 script = ExtResource("1_fish_data")
 display_name = "Legendary Fish"
 spawn_weight = 1.0
+reel_resistance = 0.70
 cultivation_yield = 10.0
 model_3d = ExtResource("2_model")
 catch_offset = Vector3(0, 0.35, 0)

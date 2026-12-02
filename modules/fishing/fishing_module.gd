@@ -67,7 +67,7 @@ func _update_reeling(delta: float) -> void:
 		_finish(false, "fish_data_lost")
 		return
 	if _reel_held:
-		var resistance: float = 1.0 / (1.0 + maxf(_fish_data.spawn_weight, 0.0))
+		var resistance: float = clampf(_fish_data.reel_resistance, 0.0, 1.0)
 		_catch_progress += delta * (1.0 - _tension)
 		_set_tension(_tension + resistance * delta)
 	else:
