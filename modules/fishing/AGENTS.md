@@ -15,6 +15,9 @@
 - Stats keys: None.
 
 ## Needs
+- Core: add `fish_hooked(fish_data)`, `fish_caught(fish_data)`, and `fishing_failed(reason)` EventBus signals.
+- Data: provide `FishData` Resource class and at least one `data/fish/*.tres`; current main branch has no discoverable FishData/spawn_weight implementation.
+- Test: confirm test-scene ownership; requested `test_fishing_3d.tscn` can live in this module unless a shared UI module is required.
 
 ## Roadmap
 [ ] M1 cast>bite>tension bar>catch, 5 fish, emit fish_caught
