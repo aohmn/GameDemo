@@ -21,7 +21,7 @@ func _ready() -> void:
     add_child(fishing_module)
 
     var debug_panel: DebugPanel = DebugPanel.new()
-    debug_panel.position = Vector2(16, 56)
+    debug_panel.position = Vector2(720, 16)
     var ui_layer: CanvasLayer = get_node("UILayer") as CanvasLayer
     ui_layer.add_child(debug_panel)
     var timing_bar: Control = TIMING_BAR_SCRIPT.new() as Control

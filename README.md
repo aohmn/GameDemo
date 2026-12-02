@@ -1,7 +1,19 @@
 # GameDemo
 
-Dự án game đang trong giai đoạn khởi tạo.
+GameDemo là game 3D mobile câu cá và tu tiên, đang phát triển theo vertical slice M1 trên Godot 4.7 (GL Compatibility).
 
-Ý tưởng, thể loại và lối chơi hiện chưa được quyết định; README sẽ được cập nhật khi định hướng dự án được chốt.
+## How to run M1 (3D)
 
-Dự án hiện sử dụng Godot 4.7.
+1. Mở project bằng **Godot 4.7** (chọn thư mục chứa `project.godot`).
+2. Nhấn **F6** để chạy scene `main.tscn`, hoặc **F5** để chạy project.
+3. Player xuất hiện tại `(0, 1, 0)`; di chuyển về phía hồ nước màu xanh.
+4. Khi vào vùng điểm câu, nút **Câu cá** xuất hiện. Nhấn nút để bắt đầu.
+5. Chờ cá cắn câu (2–5 giây), sau đó chạm màn hình hoặc nhấn chuột trái trong lúc trạng thái BITE để kéo cá.
+6. Khi bắt thành công, cá hiện lên cạnh hồ và thanh tu vi tăng. Tiến trình được lưu tại `user://save.json`.
+
+### Điều khiển
+
+- **Điện thoại:** joystick ảo bên trái để di chuyển; kéo bên phải để xoay camera; chạm màn hình khi cá cắn câu.
+- **PC:** WASD để di chuyển; kéo chuột ở nửa phải màn hình để xoay camera; nhấn chuột trái khi cá cắn câu.
+
+M1 dùng model cá placeholder 3D; các scene model có thể được thay bằng asset hoàn chỉnh sau.

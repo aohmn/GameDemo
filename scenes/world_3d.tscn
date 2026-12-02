@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/main_3d.gd" id="1_world_script"]
+[ext_resource type="PackedScene" path="res://modules/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://modules/fishing/fishing_spot.tscn" id="3_fishing_spot"]
+[ext_resource type="PackedScene" path="res://modules/ui/virtual_joystick.tscn" id="4_joystick"]
+[ext_resource type="PackedScene" path="res://modules/ui/fishing_prompt.tscn" id="5_fishing_prompt"]
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(50, 50)
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.16, 0.32, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="GroundCollisionShape"]
+size = Vector3(50, 0.2, 50)
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+size = Vector2(22, 16)
+
+[sub_resource type="StandardMaterial3D" id="WaterMaterial"]
+albedo_color = Color(0.04, 0.32, 0.58, 1)
+roughness = 0.3
+
+[sub_resource type="BoxShape3D" id="WaterAreaShape"]
+size = Vector3(22, 1, 16)
+
+[node name="World3D" type="Node3D"]
+script = ExtResource("1_world_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -32, 0)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("GroundMesh")
+surface_material_override/0 = SubResource("GroundMaterial")
+
+[node name="GroundBody" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundBody"]
+shape = SubResource("GroundCollisionShape")
+
+[node name="Water" type="Area3D" parent="."]
+position = Vector3(0, 0.03, -10)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+
+[node name="WaterCollision" type="CollisionShape3D" parent="Water"]
+position = Vector3(0, 0.5, 0)
+shape = SubResource("WaterAreaShape")
+
+[node name="WaterMesh" type="MeshInstance3D" parent="Water"]
+mesh = SubResource("WaterMesh")
+surface_material_override/0 = SubResource("WaterMaterial")
+
+[node name="FishingSpotCenter" parent="Water" instance=ExtResource("3_fishing_spot")]
+
+[node name="FishingSpotLeft" parent="Water" instance=ExtResource("3_fishing_spot")]
+position = Vector3(-7, 0, 0)
+
+[node name="FishingSpotRight" parent="Water" instance=ExtResource("3_fishing_spot")]
+position = Vector3(7, 0, 0)
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_player")]
+position = Vector3(0, 1, 0)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="VirtualJoystick" parent="UILayer" instance=ExtResource("4_joystick")]
+
+[node name="FishingPrompt" parent="UILayer" instance=ExtResource("5_fishing_prompt")]
