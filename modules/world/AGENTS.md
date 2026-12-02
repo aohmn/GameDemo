@@ -15,8 +15,6 @@
 | Runtime world services and fishing/cultivation modules | `scenes/main_3d.gd` | `_ready` |
 | Project entry scene | `main.tscn` | `Main` scene |
 | Fishing interaction test layout and three spots | `scenes/test_world_3d.tscn` | `Player, FishingSpotA/B/C, GroundBody` |
-| Legacy 2D map host | `_legacy_2d/modules/world/map_host.gd` | `_ready, _on_map_changed` |
-| Legacy 2D map drawing | `_legacy_2d/modules/world/map_view.gd` | `set_map, _draw` |
 
 ## Contract
 - API: WorldService.initialize/list_maps/is_unlocked/get_fish_pool/get_spots/save_data/load_data.
