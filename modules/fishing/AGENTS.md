@@ -14,10 +14,10 @@
 | Fishing spot collision and script attachment | `modules/fishing/fishing_spot.tscn` | `FishingSpot` scene |
 
 ## Contract
-- API: FishingModule listens to EventBus.fishing_started and accepts tap input during BITE; FishData exports display_name and spawn_weight.
+- API: FishingModule listens to EventBus.fishing_started and accepts tap input during BITE; FishData exports display_name, spawn_weight, and cultivation_yield.
 - Emits: EventBus.fishing_state_changed carries the current state name on every transition; EventBus.fish_hooked/fish_caught carry FishData; EventBus.fishing_failed carries a reason string. FishingModule.state_changed remains a local notification.
 - Listens: EventBus.fishing_started.
-- Data: Registry.list_ids/get_data(`&"fish"`) loads data/fish/*.tres; weighted selection ignores missing or non-positive weights.
+- Data: Registry.list_ids/get_data(`&"fish"`) loads data/fish/*.tres; weighted selection ignores missing or non-positive weights. Each fish resource supplies cultivation_yield.
 - Timing: CASTING 0.5s; WAITING random 2–5s; BITE 1.5s; REELING 1s; RESULT displays for 0.8s before IDLE.
 - Visuals: CASTING and caught-fish motion use Tween; BITE requests camera shake at intensity 0.3. Player scene attaches FishingVisual.
 - Stats keys: None.

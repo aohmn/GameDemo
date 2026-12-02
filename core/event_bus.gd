@@ -6,6 +6,8 @@ signal map_change_requested(map_id: StringName)
 signal map_changed(map_id: StringName)
 # Emitted when a map becomes available; carries the unlocked map id.
 signal map_unlocked(map_id: StringName)
+# Emitted when cultivation progress or its current threshold changes.
+signal cultivation_changed(total: float, threshold: float)
 # Emitted when cultivation realm or rank changes.
 signal realm_changed(realm_id: StringName, rank: int)
 # Emitted when the player moves; carries the player's global position.

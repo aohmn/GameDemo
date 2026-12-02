@@ -6,3 +6,4 @@
 script = ExtResource("1_fish_data")
 display_name = "River Carp"
 spawn_weight = 1.0
+cultivation_yield = 5.0
