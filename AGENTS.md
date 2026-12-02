@@ -10,6 +10,7 @@ Godot 4.7 · GL Compatibility · GDScript · 2D touch-first fishing + tu tiên g
 - Layout: `core/` · `modules/<name>/` · `data/<kind>/` · `ui` is a module.
 - Modules: fishing, inventory, cultivation, skills, world, economy, ui. Each has `module.md`: API / Emits / Listens / Data / Stat keys.
 - Autoload ONLY: EventBus, Registry, Stats, Save. Do not add more.
+- Module services are resolved via `Registry.service(id)`; each module registers its service during boot in `main.gd`. Never keep direct references to another module's service or nodes.
 - Cross-module talk ONLY via:
   1. EventBus signals carrying ids (`fish_caught(fish_id, size)`).
   2. Public API of a module's service script (documented in module.md).
