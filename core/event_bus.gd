@@ -21,6 +21,8 @@ signal fishing_spot_exited(spot: Area3D)
 signal fishing_started(spot: Area3D)
 # Emitted whenever the fishing state machine changes state.
 signal fishing_state_changed(state_name: StringName)
+# Emitted with normalized fishing tension in the range 0.0–1.0.
+signal fishing_tension_changed(tension: float)
 # Emitted when a fish bites, a catch succeeds, or a fishing attempt fails.
 signal fish_hooked(fish_data: FishData)
 signal fish_caught(fish_data: FishData)
