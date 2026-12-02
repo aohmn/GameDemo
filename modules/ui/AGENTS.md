@@ -15,6 +15,7 @@
 - Stats keys: None.
 
 ## Needs
+- Core: `InputRouter.set_joystick_vector(Vector2)` and `get_move_vector()` must consume the UI joystick value.
 
 ## Roadmap
 [ ] M1 debug map buttons, fishing HUD
