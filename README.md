@@ -2,6 +2,8 @@
 
 GameDemo là game 3D mobile câu cá và tu tiên, đang phát triển theo vertical slice M1 trên Godot 4.7 (GL Compatibility).
 
+[![Godot Check](https://github.com/aohmn/GameDemo/actions/workflows/godot-check.yml/badge.svg)](https://github.com/aohmn/GameDemo/actions/workflows/godot-check.yml)
+
 ## How to run M1 (3D)
 
 1. Mở project bằng **Godot 4.7** (chọn thư mục chứa `project.godot`).

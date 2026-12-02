@@ -1,0 +1,52 @@
+name: Godot Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.7.2
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+
+      - name: Install GDScript lint tools
+        run: python -m pip install gdtoolkit==4.5.0
+
+      - name: Import project and build class cache
+        run: godot --headless --editor --path . --import --quit
+
+      - name: Parse every GDScript with Godot
+        shell: bash
+        run: |
+          mapfile -d '' scripts < <(find . -type f -name '*.gd' \
+            -not -path './.git/*' \
+            -not -path './.godot/*' -print0 | sort -z)
+          if [ "${#scripts[@]}" -eq 0 ]; then
+            echo "No GDScript files found."
+            exit 1
+          fi
+          for script in "${scripts[@]}"; do
+            echo "::group::Checking ${script}"
+            godot --headless --path . --check-only --script "res://${script#./}"
+            echo "::endgroup::"
+          done
+
+      - name: Lint every GDScript
+        shell: bash
+        run: |
+          mapfile -d '' scripts < <(find . -type f -name '*.gd' \
+            -not -path './.git/*' \
+            -not -path './.godot/*' -print0 | sort -z)
+          gdlint "${scripts[@]}"
