@@ -7,13 +7,13 @@
 | Cross-module event declarations | `core/event_bus.gd` | `map_change_requested, map_changed, map_unlocked, realm_changed, player_moved, camera_shook` |
 | Export-safe static data scan and lookup | `core/registry.gd` | `_ready, _scan_data, get_data, list_ids` |
 | Generic singleton service registration and lookup | `core/registry.gd` | `register, _get (Object.get), register_service, service` |
-| WASD and left-touch normalization to XZ movement | `core/input_router.gd` | `_input, get_move_vector` |
+| Keyboard and UI joystick normalization to XZ movement | `core/input_router.gd` | `set_joystick_vector, get_move_vector` |
 | Base stats and additive modifiers | `core/stats.gd` | `set_base, add_modifier, get_value` |
 | Module save sections | `core/save.gd` | `load_module, save_module` |
 
 ## Contract
 - Autoloads: EventBus, Registry, Stats, Save, InputRouter.
-- API: Registry.register/get (Object.get via _get) and register_service/service; Registry.get_data/list_ids; InputRouter.get_move_vector returns a combined keyboard/touch Vector3 on XZ; Stats.set_base/add_modifier(op="add")/get_value; Save.load_module/save_module.
+- API: Registry.register/get (Object.get via _get) and register_service/service; Registry.get_data/list_ids; InputRouter.set_joystick_vector clamps UI Vector2 input to unit length and get_move_vector returns combined keyboard/joystick Vector3 on XZ; Stats.set_base/add_modifier(op="add")/get_value; Save.load_module/save_module.
 - Events: map_change_requested/map_changed/map_unlocked carry map ids; realm_changed carries realm id and rank; player_moved carries the player's global position while moving; camera_shook carries shake intensity.
 - Existing 2D EventBus contained map_change_requested, map_changed, map_unlocked, realm_changed. No fishing-specific signals existed to port.
 - Listens: None.
