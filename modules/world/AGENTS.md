@@ -59,6 +59,11 @@
 - Player: registered `player` service exposing `teleport_to(Vector3)`.
 - Fishing: `modules/fishing/fishing_spot.tscn` is instantiated from MapData.fishing_spots.
 
+## Owner-authorized exceptions
+
+- By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
+- Scope of this exception: improve Map 1's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
+
 ## Roadmap
 
 [x] M1 Lang Ho fishing loop and map metadata
