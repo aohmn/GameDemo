@@ -123,7 +123,8 @@ func _start_reeling() -> void:
 		0.95
 	)
 	var resistance_bonus: float = clampf(_fish_data.reel_resistance, 0.0, 1.0) * 0.35
-	_marker_speed = lerpf(MARKER_SPEED_MIN, MARKER_SPEED_MAX, difficulty) * (1.0 + resistance_bonus)
+	_marker_speed = lerpf(MARKER_SPEED_MIN, MARKER_SPEED_MAX, difficulty)
+	_marker_speed *= 1.0 + resistance_bonus
 	_hits_required = _hits_for_rarity(_fish_data.rarity)
 	_hits = 0
 	_marker_position = 0.0
