@@ -142,11 +142,9 @@ func _on_map_locked(_map_id: StringName, required_rank: int) -> void:
 		if realm != null and realm.rank == required_rank:
 			EventBus.toast_requested.emit("Cần đạt %s để vào" % realm.display_name)
 			return
-
 func _apply_spirit_density() -> void:
 	var map_data: MapData = get_current_map()
 	if map_data != null:
 		Stats.set_modifier(&"world:map", &"world.spirit_density", map_data.spirit_density)
-
 func _save_state() -> void:
 	Save.save_module(&"world", save_data())
