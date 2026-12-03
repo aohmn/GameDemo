@@ -41,66 +41,66 @@ func _add_path_segment(start: Vector3, finish: Vector3, width: float, steps: int
 
 func _add_ponds() -> void:
     for pond: Rect2 in _data.ponds:
-        var center := Vector3(
-            pond.position.x + pond.size.x * 0.5,
-            0.02,
-            pond.position.y + pond.size.y * 0.5
-        )
+        var center := Vector3(pond.get_center().x, 0.0, pond.get_center().y)
         _add_pond_bank(pond, center)
-        var water_mesh := PlaneMesh.new()
-        water_mesh.size = pond.size
-        var water_shader_name := StringName("water_%s" % _data.id)
-        var water_material := WorldShaderLibrary.get_material(_data.id, water_shader_name)
+        var basin := _make_oval_mesh(pond, true)
+        var basin_material := MapBuilderTerrain._material(_materials, &"pond_bed", Color(0.31, 0.34, 0.25))
+        MapBuilderTerrain._add_mesh(_root, basin, basin_material, center)
+        var water := _make_oval_mesh(pond, false)
+        var water_name := StringName("water_%s" % _data.id)
+        var water_material := WorldShaderLibrary.get_material(_data.id, water_name)
         if water_material != null:
-            water_mesh.subdivide_width = 24
-            water_mesh.subdivide_depth = 24
-            MapBuilderTerrain._add_shader_mesh(_root, _materials,
-                water_mesh,
-                _data.id,
-                water_shader_name,
-                center,
-                &"water",
-                _data.water_color,
-                {&"wave_phase": 0.0}
-            )
+            MapBuilderTerrain._add_shader_mesh(_root, _materials, water, _data.id, water_name, center, &"water", _data.water_color, {&"wave_phase": 0.0})
         else:
-            MapBuilderTerrain._add_mesh(_root, water_mesh, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center)
-        var body := StaticBody3D.new()
-        body.position = Vector3(center.x, 0.75, center.z)
-        var shape := BoxShape3D.new()
-        shape.size = Vector3(pond.size.x, 2.0, pond.size.y)
-        var collision := CollisionShape3D.new()
-        collision.shape = shape
-        body.add_child(collision)
-        _root.add_child(body)
+            MapBuilderTerrain._add_mesh(_root, water, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center)
+
+func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
+    var tool := SurfaceTool.new()
+    tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var segments := 32
+    var rings := 6
+    var radii := pond.size * 0.5
+    for segment: int in range(segments):
+        var a0 := TAU * float(segment) / float(segments)
+        var a1 := TAU * float(segment + 1) / float(segments)
+        var p0 := Vector2(cos(a0), sin(a0))
+        var p1 := Vector2(cos(a1), sin(a1))
+        var center := Vector3(0.0, -1.25 if bowl else 0.025, 0.0)
+        var edge0 := Vector3(p0.x * radii.x, -0.08 if bowl else 0.025, p0.y * radii.y)
+        var edge1 := Vector3(p1.x * radii.x, -0.08 if bowl else 0.025, p1.y * radii.y)
+        tool.set_uv(Vector2(0.5, 0.5))
+        tool.add_vertex(center)
+        tool.set_uv(Vector2(p1.x * 0.5 + 0.5, p1.y * 0.5 + 0.5))
+        tool.add_vertex(edge1)
+        tool.set_uv(Vector2(p0.x * 0.5 + 0.5, p0.y * 0.5 + 0.5))
+        tool.add_vertex(edge0)
+        for ring: int in range(1, rings):
+            var inner := float(ring) / float(rings)
+            var outer := float(ring + 1) / float(rings)
+            var y0 := -0.08 - (1.0 - inner * inner) * 1.17 if bowl else 0.025
+            var y1 := -0.08 - (1.0 - outer * outer) * 1.17 if bowl else 0.025
+            var q0 := Vector3(p0.x * radii.x * inner, y0, p0.y * radii.y * inner)
+            var q1 := Vector3(p1.x * radii.x * inner, y0, p1.y * radii.y * inner)
+            var r0 := Vector3(p0.x * radii.x * outer, y1, p0.y * radii.y * outer)
+            var r1 := Vector3(p1.x * radii.x * outer, y1, p1.y * radii.y * outer)
+            for vertex: Vector3 in [q0, r1, q1, q0, r0, r1]:
+                tool.set_uv(Vector2(vertex.x / pond.size.x + 0.5, vertex.z / pond.size.y + 0.5))
+                tool.add_vertex(vertex)
+    tool.generate_normals()
+    return tool.commit()
 
 func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
-    var bank_mesh := PlaneMesh.new()
-    bank_mesh.size = pond.size + Vector2(2.2, 2.2)
-    MapBuilderTerrain._add_mesh(_root,
-        bank_mesh,
-        MapBuilderTerrain._material(_materials, &"pond_bank", Color(0.34, 0.3, 0.22)),
-        Vector3(center.x, 0.005, center.z)
-    )
     var stone_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"shore_stone")
     var stone_material := MapBuilderTerrain._material(_materials, &"shore_stone", Color(0.43, 0.42, 0.36))
     var rng := RandomNumberGenerator.new()
     rng.seed = int(round(pond.position.x * 31.0 + pond.position.y * 17.0 + pond.size.x * 7.0))
-    for side: int in range(4):
-        for segment: int in range(9):
-            var ratio := float(segment) / 8.0
-            var point := Vector3.ZERO
-            if side == 0:
-                point = Vector3(lerpf(pond.position.x, pond.end.x, ratio), 0.1, pond.position.y)
-            elif side == 1:
-                point = Vector3(pond.end.x, 0.1, lerpf(pond.position.y, pond.end.y, ratio))
-            elif side == 2:
-                point = Vector3(lerpf(pond.end.x, pond.position.x, ratio), 0.1, pond.end.y)
-            else:
-                point = Vector3(pond.position.x, 0.1, lerpf(pond.end.y, pond.position.y, ratio))
-            point.x += rng.randf_range(-0.22, 0.22)
-            point.z += rng.randf_range(-0.22, 0.22)
-            var scale := rng.randf_range(0.22, 0.48)
-            var stone := MapBuilderTerrain._mesh_node(stone_mesh, stone_material, point)
-            stone.scale = Vector3(scale * 1.5, scale * 0.42, scale)
-            _root.add_child(stone)
+    for index: int in range(40):
+        var angle := TAU * float(index) / 40.0
+        var radius := Vector2(pond.size.x * 0.5 + 0.45, pond.size.y * 0.5 + 0.45)
+        var point := Vector3(center.x + cos(angle) * radius.x, 0.08, center.z + sin(angle) * radius.y)
+        point.x += rng.randf_range(-0.28, 0.28)
+        point.z += rng.randf_range(-0.28, 0.28)
+        var scale := rng.randf_range(0.2, 0.48)
+        var stone := MapBuilderTerrain._mesh_node(stone_mesh, stone_material, point)
+        stone.scale = Vector3(scale * 1.5, scale * 0.55, scale)
+        _root.add_child(stone)
