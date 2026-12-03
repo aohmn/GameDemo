@@ -7,7 +7,7 @@
 | Realm resource schema | `modules/cultivation/realm_data.gd` | exported fields |
 | Realm progression, fish yield, and persistence | `modules/cultivation/cultivation_module.gd` | `_ready, _on_fish_caught, _on_breakthrough_requested, save_data, load_data` |
 | Top-left cultivation progress HUD | `modules/cultivation/ui/cultivation_hud.gd` | `_ready, _build_ui, _layout_panel, _on_cultivation_state_changed` |
-| Cultivation panel | `modules/cultivation/ui/cultivation_panel.gd` | `_ready, _on_state_changed, _on_breakthrough_pressed` |
+| Cultivation panel | `modules/cultivation/ui/cultivation_panel.gd` | `_ready, _on_state_changed, _on_breakthrough_pressed, _build_realm_rows, _refresh_realm_states` |
 
 ## Contract
 - API: CultivationModule.rank and total_cultivation; save_data/load_data; realm thresholds are data-driven.
@@ -27,3 +27,4 @@
 [x] M1 fish yield, persisted cultivation total, and progress HUD
 [x] P1 top-left safe-area cultivation HUD
 [x] M2 realms, persistence, breakthrough and panel
+[x] M4 visual polish — cultivation HUD and realm panel
