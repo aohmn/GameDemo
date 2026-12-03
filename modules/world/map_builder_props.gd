@@ -26,7 +26,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			root,
 			meshes,
 			materials,
-			data.id == &"lang_ho"
+			data.id == &"novice_village"
 		)
 		placed += 1
 
