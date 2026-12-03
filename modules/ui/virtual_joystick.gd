@@ -11,6 +11,8 @@ var _mouse_active: bool = false
 var _origin: Vector2 = Vector2.ZERO
 var _knob_position: Vector2 = Vector2.ZERO
 var _output: Vector2 = Vector2.ZERO
+var _knob_scale: float = 1.0
+var _press_tween: Tween
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -59,6 +61,7 @@ func _begin(position: Vector2) -> bool:
 	if position.distance_to(_origin) > JOYSTICK_RADIUS * 1.6:
 		return false
 	_active = true
+	_animate_knob_scale(1.12)
 	_update_stick(position)
 	return true
 
@@ -81,10 +84,22 @@ func _finish() -> void:
 	_touch_index = -1
 	_mouse_active = false
 	_knob_position = _origin
+	_animate_knob_scale(1.0)
 	_set_output(Vector2.ZERO)
 	queue_redraw()
 
+func _animate_knob_scale(target_scale: float) -> void:
+	if _press_tween != null:
+		_press_tween.kill()
+	_press_tween = create_tween()
+	_press_tween.tween_property(self, "_knob_scale", target_scale, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_press_tween.tween_callback(queue_redraw)
+
 func _draw() -> void:
-	draw_circle(_origin, JOYSTICK_RADIUS, Color(0.08, 0.1, 0.14, 0.48))
-	draw_arc(_origin, JOYSTICK_RADIUS, 0.0, TAU, 48, Color(0.8, 0.86, 0.95, 0.7), 3.0)
-	draw_circle(_knob_position, KNOB_RADIUS, Color(0.72, 0.82, 0.96, 0.88))
+	draw_circle(_origin, JOYSTICK_RADIUS, Color(UITheme.JADE_COLOR, 0.10))
+	draw_arc(_origin, JOYSTICK_RADIUS, 0.0, TAU, 64, Color(UITheme.JADE_COLOR, 0.48), 3.0, true)
+	draw_arc(_origin, JOYSTICK_RADIUS - 7.0, 0.0, TAU, 64, Color(UITheme.GOLD_COLOR, 0.18), 1.5, true)
+	var knob_radius: float = KNOB_RADIUS * _knob_scale
+	draw_circle(_knob_position, knob_radius, Color(UITheme.JADE_COLOR, 0.82))
+	draw_arc(_knob_position, knob_radius, 0.0, TAU, 48, Color(UITheme.GOLD_COLOR, 0.94), 3.0, true)
+	draw_circle(_knob_position, knob_radius * 0.58, Color(UITheme.INK_COLOR, 0.22))
