@@ -52,7 +52,7 @@ func _add_ponds() -> void:
         if MapBuilderTerrain._is_novice_village(_data):
             water_mesh.subdivide_width = 24
             water_mesh.subdivide_depth = 24
-            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
+            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials,
                 water_mesh,
                 &"water/water_pond",
                 center,
@@ -74,7 +74,7 @@ func _add_ponds() -> void:
 func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
     var bank_mesh := PlaneMesh.new()
     bank_mesh.size = pond.size + Vector2(2.2, 2.2)
-    MapBuilderTerrain._add_mesh(_root, 
+    MapBuilderTerrain._add_mesh(_root,
         bank_mesh,
         MapBuilderTerrain._material(_materials, &"pond_bank", Color(0.34, 0.3, 0.22)),
         Vector3(center.x, 0.005, center.z)
