@@ -49,6 +49,7 @@ func _add_ponds() -> void:
             0.02,
             pond.position.y + pond.size.y * 0.5
         )
+        _add_pond_bank(pond, center)
         var water_mesh := PlaneMesh.new()
         water_mesh.size = pond.size
         _add_mesh(water_mesh, _material(&"water", _data.water_color), center)
@@ -60,6 +61,38 @@ func _add_ponds() -> void:
         collision.shape = shape
         body.add_child(collision)
         _root.add_child(body)
+
+
+func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
+    var bank_mesh := PlaneMesh.new()
+    bank_mesh.size = pond.size + Vector2(2.2, 2.2)
+    _add_mesh(
+        bank_mesh,
+        _material(&"pond_bank", Color(0.34, 0.3, 0.22)),
+        Vector3(center.x, 0.005, center.z)
+    )
+    var stone_mesh := _sphere_mesh(&"shore_stone")
+    var stone_material := _material(&"shore_stone", Color(0.43, 0.42, 0.36))
+    var rng := RandomNumberGenerator.new()
+    rng.seed = int(round(pond.position.x * 31.0 + pond.position.y * 17.0 + pond.size.x * 7.0))
+    for side: int in range(4):
+        for segment: int in range(9):
+            var ratio := float(segment) / 8.0
+            var point := Vector3.ZERO
+            if side == 0:
+                point = Vector3(lerpf(pond.position.x, pond.end.x, ratio), 0.1, pond.position.y)
+            elif side == 1:
+                point = Vector3(pond.end.x, 0.1, lerpf(pond.position.y, pond.end.y, ratio))
+            elif side == 2:
+                point = Vector3(lerpf(pond.end.x, pond.position.x, ratio), 0.1, pond.end.y)
+            else:
+                point = Vector3(pond.position.x, 0.1, lerpf(pond.end.y, pond.position.y, ratio))
+            point.x += rng.randf_range(-0.22, 0.22)
+            point.z += rng.randf_range(-0.22, 0.22)
+            var scale := rng.randf_range(0.22, 0.48)
+            var stone := _mesh_node(stone_mesh, stone_material, point)
+            stone.scale = Vector3(scale * 1.5, scale * 0.42, scale)
+            _root.add_child(stone)
 
 func _add_fishing_spots() -> void:
     for index: int in range(_data.fishing_spots.size()):
@@ -122,6 +155,15 @@ func _box_mesh(key: StringName, size: Vector3) -> BoxMesh:
         mesh.size = size
         _meshes[key] = mesh
     return _meshes[key] as BoxMesh
+
+
+func _sphere_mesh(key: StringName) -> SphereMesh:
+    if not _meshes.has(key):
+        var mesh := SphereMesh.new()
+        mesh.radial_segments = 8
+        mesh.rings = 4
+        _meshes[key] = mesh
+    return _meshes[key] as SphereMesh
 
 func _material(key: StringName, color: Color) -> StandardMaterial3D:
     if not _materials.has(key):
