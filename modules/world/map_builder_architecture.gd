@@ -44,7 +44,7 @@ static func _add(
 	instance.material_override = material
 	instance.position = at
 	instance.rotation = rotation
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	if not instance_parameters.is_empty():
 		WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
 	root.add_child(instance)
