@@ -30,6 +30,7 @@ const STATE_DURATIONS: Dictionary = {
 	FishingStateMachine.State.RESULT: RESULT_DURATION,
 }
 
+var equipped_rod_id: StringName = &"rod_bamboo"
 var _machine: FishingStateMachine = FishingStateMachine.new()
 var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
@@ -42,7 +43,6 @@ var _zone_start: float = 0.0
 var _zone_width: float = ZONE_WIDTH_EASY
 var _hits: int = 0
 var _hits_required: int = 1
-var equipped_rod_id: StringName = &"rod_bamboo"
 
 
 func _ready() -> void:
