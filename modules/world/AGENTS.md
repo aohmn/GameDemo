@@ -14,7 +14,7 @@
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Map-owned procedural shader variants | `modules/world/<mapname>/shaders/` | Each map selects and maintains its own shader files |
-| Novice Village foliage shader variants | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint variation, wind deformation, backlighting, bottom AO |
+| Novice Village foliage shader variants | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint variation, wind deformation, optional bobbing, backlighting, bottom AO |
 | Novice Village trunk bark shader | `modules/world/novice_village/shaders/trunk_bark.gdshader` | spatial shader: vertical grooves/strata, moss, wet base edge, instance tint |
 | Novice Village ground shader | `modules/world/novice_village/shaders/ground_grass_dirt_rock.gdshader` | spatial shader: three-octave patches, dirt path mask, slope rock, fake normal, distance fade |
 | Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader`, `pond_floating.gdshader` | map-owned water and floating-plant spatial shaders |
