@@ -4,4 +4,4 @@ Procedural ground variants blending grass, dirt, and rock using surface slope an
 
 ## Implemented variants
 
-- `ground/ground_grass_dirt_rock`: blends grass and dirt using procedural XZ noise, then blends rock by surface slope. Includes subtle procedural detail and per-instance tint/variation. Terrain normals must be meaningful; set slope thresholds for the terrain's normal orientation. Instance parameters: `instance_tint`, `terrain_variation`.
+- `ground/ground_grass_dirt_rock`: blends grass and dirt using broad and patch-scale XZ noise, adds dry-grass patches, fine grain, and sparse pebble flecks, then blends rock by surface slope. Includes per-instance tint/variation. Terrain normals must be meaningful; set slope thresholds for the terrain's normal orientation. Instance parameters: `instance_tint`, `terrain_variation`.
