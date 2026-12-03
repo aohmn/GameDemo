@@ -1,9 +1,7 @@
 extends Control
-
 const BAR_WIDTH: float = 300.0
 const BAR_HEIGHT: float = 18.0
 const BAR_TITLE: String = "CANH ĐÚNG NHỊP"
-
 var _panel: PanelContainer
 var _track: Panel
 var _zone: Panel
@@ -16,7 +14,6 @@ var _fishing_service: FishingModule
 var _last_hits: int = 0
 var _hits_required: int = 0
 var _has_minigame_update: bool = false
-
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -25,7 +22,6 @@ func _ready() -> void:
 	call_deferred("_connect_fishing_service")
 	get_viewport().size_changed.connect(_layout_panel)
 	_layout_panel()
-
 func _connect_fishing_service() -> void:
 	_fishing_service = Registry.service(&"fishing") as FishingModule
 	if _fishing_service == null:
@@ -33,7 +29,6 @@ func _connect_fishing_service() -> void:
 	var callback: Callable = Callable(self, "_on_minigame_updated")
 	if not _fishing_service.minigame_updated.is_connected(callback):
 		_fishing_service.minigame_updated.connect(callback)
-
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.custom_minimum_size = Vector2(340.0, 112.0)
@@ -80,7 +75,6 @@ func _build_ui() -> void:
 	_progress_label = Label.new()
 	_progress_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layout.add_child(_progress_label)
-
 func _layout_panel() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var safe_area: Rect2 = UITheme.safe_area_rect(viewport_size)
@@ -93,7 +87,6 @@ func _layout_panel() -> void:
 	_panel.offset_right = center_shift.x + 170.0
 	_panel.offset_top = center_shift.y - 56.0
 	_panel.offset_bottom = center_shift.y + 56.0
-
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	var was_reeling: bool = _is_reeling
 	_is_reeling = state_name == &"REELING"
@@ -103,7 +96,6 @@ func _on_fishing_state_changed(state_name: StringName) -> void:
 		if was_reeling and _hits_required > 0 and _last_hits < _hits_required:
 			_flash_result(false)
 		_hide_bar()
-
 func _on_minigame_updated(
 	marker_position: float,
 	zone_start: float,
@@ -125,14 +117,12 @@ func _on_minigame_updated(
 	_zone.size = Vector2(BAR_WIDTH * zone_width, BAR_HEIGHT)
 	_marker.position.x = (BAR_WIDTH - _marker.size.x) * marker_position
 	_progress_label.text = "Trúng: %d/%d" % [hits, hits_required]
-
 func _flash_result(success: bool) -> void:
 	if _flash_tween != null:
 		_flash_tween.kill()
 	_track.modulate = Color(0.72, 1.18, 0.88, 1.0) if success else Color(1.25, 0.62, 0.52, 1.0)
 	_flash_tween = create_tween()
 	_flash_tween.tween_property(_track, "modulate", Color.WHITE, 0.24)
-
 func _show_bar() -> void:
 	if _tween != null:
 		_tween.kill()
@@ -145,7 +135,6 @@ func _show_bar() -> void:
 	_panel.modulate.a = 0.0
 	_tween = create_tween()
 	_tween.tween_property(_panel, "modulate:a", 1.0, 0.15)
-
 func _hide_bar() -> void:
 	if _tween != null:
 		_tween.kill()
@@ -154,12 +143,10 @@ func _hide_bar() -> void:
 	_tween = create_tween()
 	_tween.tween_property(_panel, "modulate:a", 0.0, 0.15)
 	_tween.tween_callback(_hide_panel)
-
 func _reset_bar() -> void:
 	_marker.position.x = 0.0
 	_zone.position.x = 0.0
 	_zone.size = Vector2.ZERO
 	_progress_label.text = ""
-
 func _hide_panel() -> void:
 	_panel.visible = false
