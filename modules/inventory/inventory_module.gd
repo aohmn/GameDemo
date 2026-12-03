@@ -62,10 +62,11 @@ func list() -> Array[Dictionary]:
 	item_ids.sort()
 	for raw_id: Variant in item_ids:
 		var item_id: StringName = StringName(String(raw_id))
+		var stacks: Array = _items.get(String(raw_id), [])
 		result.append({
 			"item_id": item_id,
 			"count": count(item_id),
-			"stacks": (_items[String(raw_id)] as Array).duplicate()
+			"stacks": stacks.duplicate()
 		})
 	return result
 
