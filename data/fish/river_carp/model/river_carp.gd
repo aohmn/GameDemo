@@ -10,16 +10,24 @@ const RANK_COLORS: Array[Color] = [
 ]
 
 var _fish_parts: Array[MeshInstance3D] = []
+var _rank_order: int = 0
+var _is_boss: bool = false
 
 func _ready() -> void:
 	_build_model()
-	set_rank_style(0, false)
+	_apply_rank_style()
 
 func set_rank_style(rank_order: int, is_boss: bool) -> void:
-	var color_index: int = clampi(rank_order, 0, RANK_COLORS.size() - 1)
-	var body_color: Color = Color(0.82, 0.48, 0.16) if is_boss else RANK_COLORS[color_index]
+	_rank_order = rank_order
+	_is_boss = is_boss
+	if not _fish_parts.is_empty():
+		_apply_rank_style()
+
+func _apply_rank_style() -> void:
+	var color_index: int = clampi(_rank_order, 0, RANK_COLORS.size() - 1)
+	var body_color: Color = Color(0.82, 0.48, 0.16) if _is_boss else RANK_COLORS[color_index]
 	var accent_color: Color = body_color.lightened(0.28)
-	var glow_color: Color = Color(0.3, 0.75, 1.0) if is_boss else body_color
+	var glow_color: Color = Color(0.3, 0.75, 1.0) if _is_boss else body_color
 	for part: MeshInstance3D in _fish_parts:
 		var material: ShaderMaterial = part.material_override as ShaderMaterial
 		if material == null:
