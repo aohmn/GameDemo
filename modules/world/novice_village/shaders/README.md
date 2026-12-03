@@ -15,5 +15,5 @@ Shaders in this directory belong only to the `novice_village` map.
 
 ## Pond presentation
 - `water_pond.gdshader` shades the procedural oval from blue-grey depth to a soft green shallow rim, with radial edge tint and two faint moving fish silhouettes.
-- `pond_floating.gdshader` drives low-amplitude bobbing and subtle wind drift for the lily-pad and lotus MultiMeshes using `INSTANCE_ID` and instance colors.
+- Lily-pad and lotus MultiMeshes reuse `foliage_bush.gdshader`; optional `bob_amplitude` and `bob_speed` uniforms provide low-amplitude time-based bobbing without adding a shader ID. Instance colors supply natural variation.
 - Pond reeds/cattails and shoreline grass use the existing foliage shaders, with MultiMesh color variation and shader wind sway. All pond meshes are generated procedurally; no textures or imported assets.
