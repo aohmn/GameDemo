@@ -1,11 +1,9 @@
 extends VBoxContainer
-
 const BREAKTHROUGH_LABEL: String = "✦  Đột phá  ✦"
 const GOLD: Color = Color("#E8C45A")
 const JADE: Color = Color("#3FB68B")
 const INK: Color = Color("#122329")
 const TEXT_COLOR: Color = Color("#F1F5F2")
-
 var _realm_label: Label
 var _progress: ProgressBar
 var _value_label: Label
@@ -14,12 +12,10 @@ var _breakthrough_button: Button
 var _progress_tween: Tween
 var _pulse_tween: Tween
 var _last_rank: int = -1
-
 func _ready() -> void:
 	add_theme_constant_override("separation", 10)
 	_build_panel()
 	EventBus.cultivation_state_changed.connect(_on_state_changed)
-
 func _build_panel() -> void:
 	var title: Label = Label.new()
 	title.text = "Cảnh giới tu luyện"
@@ -81,7 +77,6 @@ func _build_panel() -> void:
 	_breakthrough_button.add_theme_stylebox_override("disabled", disabled_style)
 	_breakthrough_button.pressed.connect(_on_breakthrough_pressed)
 	add_child(_breakthrough_button)
-
 func _build_realm_rows() -> void:
 	for child: Node in _realm_list.get_children():
 		child.queue_free()
@@ -102,7 +97,6 @@ func _build_realm_rows() -> void:
 		rank_label.text = "Cấp %d" % realm.rank
 		row.add_child(rank_label)
 		_realm_list.add_child(row)
-
 func _set_breakthrough_pulse(enabled: bool) -> void:
 	if _pulse_tween != null and _pulse_tween.is_running():
 		_pulse_tween.kill()
@@ -112,7 +106,6 @@ func _set_breakthrough_pulse(enabled: bool) -> void:
 	_pulse_tween = create_tween().set_loops()
 	_pulse_tween.tween_property(_breakthrough_button, "scale", Vector2(1.035, 1.035), 0.5)
 	_pulse_tween.tween_property(_breakthrough_button, "scale", Vector2.ONE, 0.5)
-
 func _on_state_changed(
 	realm_name: String, realm_rank: int, total: float, threshold: float, can_breakthrough: bool
 ) -> void:
@@ -131,7 +124,6 @@ func _on_state_changed(
 		_play_breakthrough_flash()
 	_last_rank = realm_rank
 	_refresh_realm_states(realm_rank)
-
 func _refresh_realm_states(current_rank: int) -> void:
 	for row_node: Node in _realm_list.get_children():
 		var row: HBoxContainer = row_node as HBoxContainer
@@ -141,14 +133,15 @@ func _refresh_realm_states(current_rank: int) -> void:
 		var rank_label: Label = row.get_child(1) as Label
 		var realm_rank: int = int(rank_label.text.trim_prefix("Cấp "))
 		var is_current: bool = realm_rank == current_rank
-		realm_label.add_theme_color_override("font_color", GOLD if is_current else (TEXT_COLOR if realm_rank < current_rank else Color(TEXT_COLOR, 0.42)))
+		var row_color: Color = GOLD if is_current else TEXT_COLOR
+		if realm_rank > current_rank:
+			row_color = Color(TEXT_COLOR, 0.42)
+		realm_label.add_theme_color_override("font_color", row_color)
 		rank_label.add_theme_color_override("font_color", GOLD if is_current else Color(TEXT_COLOR, 0.5))
 		realm_label.text = ("✦  " if is_current else ("✓  " if realm_rank < current_rank else "🔒  ")) + realm_label.text.trim_prefix("✦  ").trim_prefix("✓  ").trim_prefix("🔒  ")
-
 func _play_breakthrough_flash() -> void:
 	modulate = Color(1.0, 0.88, 0.55)
 	var flash: Tween = create_tween()
 	flash.tween_property(self, "modulate", Color.WHITE, 0.32)
-
 func _on_breakthrough_pressed() -> void:
 	EventBus.breakthrough_requested.emit()
