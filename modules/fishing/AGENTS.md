@@ -6,6 +6,7 @@
 |---|---|---|
 | Species resource schema and legacy rarity/minigame fields | `modules/fishing/fish_data.gd` | `FishData` |
 | Per-species rank resource schema | `modules/fishing/fish_rank_data.gd` | `FishRankData` |
+| Per-species rank resource folders for all six registered fish | `data/fish/<fish_id>/ranks/` | `river_carp, silver_minnow, jade_catfish, spirit_koi, thunder_eel, golden_dragonfish` |
 | Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
 | Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
@@ -38,7 +39,7 @@
 - Each species will have 5–8 rank resources. Do not hardcode eight ranks into code; rank count is defined by the resources. The final/highest rank for each species is its boss and is marked explicitly.
 - Kg and rank both affect presentation: rank chooses the model/appearance and visual scale range; rolled kg determines scale within that range. Rank also owns its combat/difficulty values, skill IDs, and personality ID.
 - Keep cultivation rank separate from the existing rarity field. Existing rarity is legacy presentation/minigame data and must not be silently reinterpreted as a cultivation rank; migrate its remaining uses deliberately in a later task.
-- `FishRankData` is implemented as a standalone Resource schema. It exports rank identity/order, min/max kg, conditional spawn weight, resistance/yield/difficulty, model/catch offset, skill IDs, personality ID, boss flag, and min/max visual scale. Species integration, .tres resources, selection logic, skills, personalities, and models remain future tasks.
+- `FishRankData` is implemented as a standalone Resource schema. It exports rank identity/order, min/max kg, conditional spawn weight, resistance/yield/difficulty, model/catch offset, skill IDs, personality ID, boss flag, and min/max visual scale. Each of the six registered species now has a tracked `data/fish/<fish_id>/ranks/` directory. Species integration, rank .tres resources, selection logic, skills, personalities, and models remain future tasks.
 
 ## Needs
 
@@ -58,3 +59,4 @@
 [x] P3 hooked-fish presentation — instantiate the actual selected fish model, swim it toward the bobber, and show a matching dark surface shadow; no rarity/weight scaling yet
 [x] P4 fish-rank resource architecture — species resource + per-species rank resources; 5–8 ranks, boss final, kg/rank-driven stats and appearance
 [x] P5 FishRankData Resource schema — typed fields for rank identity, kg range, spawn weight, gameplay stats, model, skills, personality, boss, and visual scale
+[x] P6 create per-species rank directories for all six existing fish IDs
