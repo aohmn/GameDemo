@@ -34,7 +34,7 @@ jobs:
             echo "No GDScript files found."
             exit 1
           fi
-          gdformat --config gdformatrc "${scripts[@]}"
+          gdformat "${scripts[@]}"
 
       - name: Commit and push formatting changes
         shell: bash
