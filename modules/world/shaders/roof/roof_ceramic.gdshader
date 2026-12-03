@@ -16,8 +16,8 @@ uniform float tile_irregularity : hint_range(0.0, 0.12) = 0.025;
 uniform float edge_wear_strength : hint_range(0.0, 1.0) = 0.18;
 uniform float bottom_grime_height : hint_range(0.0, 0.5) = 0.12;
 uniform float bottom_grime_strength : hint_range(0.0, 1.0) = 0.2;
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float instance_variation = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float instance_variation = 0.0;
 
 varying vec2 roof_uv;
 
