@@ -18,6 +18,7 @@ func build(map_data: MapData) -> Node3D:
     _meshes.clear()
     _materials.clear()
     _add_ground()
+    _add_terrain_ridges()
     _add_stone_paths()
     _add_ponds()
     _add_fishing_spots()
@@ -43,6 +44,37 @@ func _add_ground() -> void:
         Vector3(0.0, -0.25, 0.0)
     )
 
+
+
+func _add_terrain_ridges() -> void:
+    var hill_mesh := _sphere_mesh(&"terrain_ridge")
+    var hill_material := _material(&"terrain_ridge", _data.ground_color.darkened(0.16))
+    var half_width: float = _data.ground_size.x * 0.5
+    var half_depth: float = _data.ground_size.y * 0.5
+    var placements: Array[Vector3] = [
+        Vector3(-half_width * 0.78, 1.15, -half_depth * 0.82),
+        Vector3(-half_width * 0.34, 0.75, -half_depth * 0.91),
+        Vector3(half_width * 0.28, 0.9, -half_depth * 0.88),
+        Vector3(half_width * 0.8, 1.35, -half_depth * 0.72),
+        Vector3(-half_width * 0.88, 1.0, half_depth * 0.38),
+        Vector3(half_width * 0.9, 1.1, half_depth * 0.3),
+        Vector3(-half_width * 0.72, 0.85, half_depth * 0.86),
+        Vector3(half_width * 0.68, 1.0, half_depth * 0.88)
+    ]
+    var scales: Array[Vector3] = [
+        Vector3(8.0, 2.8, 5.5),
+        Vector3(7.0, 2.1, 4.2),
+        Vector3(8.5, 2.5, 4.8),
+        Vector3(9.0, 3.2, 5.6),
+        Vector3(5.5, 2.4, 7.0),
+        Vector3(5.8, 2.6, 7.5),
+        Vector3(8.0, 2.3, 5.0),
+        Vector3(8.5, 2.7, 5.2)
+    ]
+    for index: int in range(placements.size()):
+        var ridge := _mesh_node(hill_mesh, hill_material, placements[index])
+        ridge.scale = scales[index]
+        _root.add_child(ridge)
 
 func _add_stone_paths() -> void:
     var path_material := _material(&"stone_path", Color(0.39, 0.37, 0.32))
