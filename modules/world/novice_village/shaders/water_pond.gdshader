@@ -1,17 +1,17 @@
 shader_type spatial;
 render_mode cull_disabled, blend_mix, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
 
-uniform vec4 shallow_color : source_color = vec4(0.36, 0.53, 0.35, 1.0);
-uniform vec4 deep_color : source_color = vec4(0.17, 0.29, 0.34, 1.0);
-uniform vec4 edge_color : source_color = vec4(0.49, 0.62, 0.40, 1.0);
-uniform vec4 reflection_color : source_color = vec4(0.61, 0.75, 0.76, 1.0);
+uniform vec4 shallow_color : source_color = vec4(0.29, 0.55, 0.43, 1.0);
+uniform vec4 deep_color : source_color = vec4(0.10, 0.32, 0.43, 1.0);
+uniform vec4 edge_color : source_color = vec4(0.43, 0.66, 0.48, 1.0);
+uniform vec4 reflection_color : source_color = vec4(0.67, 0.83, 0.84, 1.0);
 uniform vec4 foam_color : source_color = vec4(0.72, 0.81, 0.70, 1.0);
 uniform float wave_scale : hint_range(0.1, 8.0) = 1.4;
 uniform float wave_speed : hint_range(0.0, 5.0) = 0.8;
-uniform float wave_height : hint_range(0.0, 0.3) = 0.025;
+uniform float wave_height : hint_range(0.0, 0.3) = 0.018;
 uniform float wave_detail : hint_range(0.0, 4.0) = 1.8;
 uniform float fresnel_power : hint_range(0.5, 8.0) = 3.0;
-uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.32;
+uniform float fresnel_strength : hint_range(0.0, 1.0) = 0.38;
 uniform float normal_scale : hint_range(1.0, 80.0) = 24.0;
 uniform float normal_speed : hint_range(0.0, 4.0) = 0.55;
 uniform float normal_strength : hint_range(0.0, 0.35) = 0.06;
@@ -20,7 +20,7 @@ uniform float foam_softness : hint_range(0.001, 0.2) = 0.045;
 uniform float foam_strength : hint_range(0.0, 1.0) = 0.18;
 uniform float sparkle_scale : hint_range(4.0, 120.0) = 48.0;
 uniform float sparkle_speed : hint_range(0.0, 8.0) = 1.5;
-uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.10;
+uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.075;
 uniform vec4 instance_tint : source_color = vec4(1.0);
 uniform float wave_phase = 0.0;
 
