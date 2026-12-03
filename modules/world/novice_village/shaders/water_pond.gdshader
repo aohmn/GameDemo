@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
+render_mode cull_disabled, blend_mix, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
 
 uniform vec4 shallow_color : source_color = vec4(0.36, 0.53, 0.35, 1.0);
 uniform vec4 deep_color : source_color = vec4(0.17, 0.29, 0.34, 1.0);
