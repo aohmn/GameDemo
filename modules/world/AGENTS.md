@@ -18,9 +18,10 @@
 | Procedural ceramic roof shader variant | `modules/world/shaders/roof/roof_ceramic.gdshader` | spatial shader: staggered tile courses, mortar gaps, wear, per-instance tint |
 | Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: 3D value noise, slope darkening, per-instance tint |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
+| Device-clock-driven procedural sky, ambient color, fog tint, and sun direction/intensity | `modules/world/world_day_night.gd` | `configure, update_time` |
+| Active map replacement, environment, player spawn, and Map 1 day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
-| Active map replacement, environment, and player spawn | `modules/world/map_host.gd` | `_ready, _on_map_changed, _apply_environment` |
 | Map listing, rank unlocks, save restore, lock feedback, and spirit-density modifier | `modules/world/world_service.gd` | `initialize, list_maps, get_map, is_unlocked, _on_realm_changed, _on_map_locked, save_data, load_data` |
 | Shared 3D gameplay composition | `scenes/world_3d.tscn` | `MapRoot, Player, UILayer, environment, light` |
 | Initial map-change dispatch and persistent modules | `scenes/main_3d.gd` | `_ready` |
@@ -53,6 +54,7 @@
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 - Map 1 (Làng Hồ) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
+- Map 1's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog tint, and directional sun angle/energy. Other maps keep their map-defined static environment.
 
 ## Needs
 
@@ -65,6 +67,7 @@
 - By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
 - Scope of this exception: improve Map 1's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Làng Hồ only.
+- Visual pass 2 complete: add device-clock day/night sky and sun lighting to Làng Hồ only.
 - Visual work remains in progress; the map is not considered visually finished.
 
 ## Roadmap
