@@ -5,8 +5,8 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Map build orchestration, fishing spots, portals, interactables, and shared portal mesh/material helpers | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
-| Ground and ridge geometry, shared meshes, and Novice Village terrain shader hookup | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges` |
+| Public MapBuilder entry point, map build orchestration, fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
+| Ground and ridge geometry, shared mesh/material/shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
 | Seeded stone paths, ponds, pond banks, and shared water/shore geometry | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
