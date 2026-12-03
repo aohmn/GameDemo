@@ -37,26 +37,25 @@ func _process(delta: float) -> void:
 	_update_fishing_line()
 
 func _build_rod_visuals() -> void:
-	if _body_mesh == null:
-		return
-	var rod_material: StandardMaterial3D = StandardMaterial3D.new()
-	rod_material.albedo_color = Color(0.34, 0.19, 0.09, 1.0)
-	rod_material.roughness = 0.78
-	var rod_mesh: CylinderMesh = CylinderMesh.new()
-	rod_mesh.top_radius = 0.012
-	rod_mesh.bottom_radius = 0.025
-	rod_mesh.height = 1.0
-	var rod: MeshInstance3D = MeshInstance3D.new()
-	rod.name = "FishingRod"
-	rod.mesh = rod_mesh
-	rod.material_override = rod_material
-	rod.position = Vector3(0.34, 0.9, 0.16)
-	rod.rotation.z = -0.58
-	_body_mesh.add_child(rod)
-	_rod_tip = Node3D.new()
-	_rod_tip.name = "RodTip"
-	_rod_tip.position = Vector3(0.0, 0.53, 0.0)
-	rod.add_child(_rod_tip)
+	if _body_mesh != null:
+		var rod_material: StandardMaterial3D = StandardMaterial3D.new()
+		rod_material.albedo_color = Color(0.34, 0.19, 0.09, 1.0)
+		rod_material.roughness = 0.78
+		var rod_mesh: CylinderMesh = CylinderMesh.new()
+		rod_mesh.top_radius = 0.012
+		rod_mesh.bottom_radius = 0.025
+		rod_mesh.height = 1.0
+		var rod: MeshInstance3D = MeshInstance3D.new()
+		rod.name = "FishingRod"
+		rod.mesh = rod_mesh
+		rod.material_override = rod_material
+		rod.position = Vector3(0.34, 0.9, 0.16)
+		rod.rotation.z = -0.58
+		_body_mesh.add_child(rod)
+		_rod_tip = Node3D.new()
+		_rod_tip.name = "RodTip"
+		_rod_tip.position = Vector3(0.0, 0.53, 0.0)
+		rod.add_child(_rod_tip)
 
 	var line_mesh: CylinderMesh = CylinderMesh.new()
 	line_mesh.top_radius = 0.004
@@ -113,6 +112,8 @@ func _on_fishing_started(spot: Area3D) -> void:
 	_active_spot = spot
 	_bobber_time = 0.0
 	_bite_active = false
+	if _bobber == null:
+		return
 	_bobber.visible = true
 	_fishing_line.visible = true
 	_bobber.global_position = spot.global_position + Vector3.UP * BOBBER_HEIGHT
