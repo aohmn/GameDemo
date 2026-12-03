@@ -248,7 +248,7 @@ func _add_shader_mesh(
     _root.add_child(instance)
 
 func _is_lang_ho() -> bool:
-    return _data.id == &"lang_ho"
+    return _data.id == &"novice_village"
 
 func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
