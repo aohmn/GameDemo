@@ -18,7 +18,7 @@
 - UITheme builds the shared dark-ink Theme with jade #3FB68B accents, gold #E8C45A highlights, layered shadows/borders, disabled states, common header/gold-button helpers, and safe-area geometry.
 - ActionButton tracks context-action offers and displays the highest-priority valid source in a 112px jade/gold round control with a gentle offer pulse; press emits EventBus.context_action_pressed(action_id, source). It is hidden when there are no offers.
 - Toast queues EventBus.toast_requested messages and displays each for two seconds with a short slide/fade entrance.
-- PanelHost opens settings, cultivation, inventory, shop, and skills panels; modal panels fade/scale over a dim overlay with a gold title underline. Top-right settings, bag, and skills buttons are 64px and safe-area anchored. Unknown panel ids toast "Sắp có".
+- PanelHost opens settings, cultivation, inventory, shop, and skills panels; modal panels fade/scale over a dim overlay with a gold title underline. Top-right HUD uses one safe-area-anchored HBoxContainer: wallet label first, then settings, inventory, and skills buttons with 12px separation; buttons are at least 64x64. Unknown panel ids toast "Sắp có".
 - GamePanels renders inventory.list() counts, inventory-backed shop rows with ItemData.sell_price and "Bán 1"/"Bán hết" requests, wallet balance, and Registry skill resources with skill state/cooldown. It only reads Inventory/Economy services and emits shop_sell_requested/skill_requested.
 - DebugPanel lists unlocked maps and exposes "+1 rank" only in debug builds; it sends debug_rank_requested.
 - Emits: EventBus.map_change_requested, panel_requested, breakthrough_requested, debug_rank_requested, shop_sell_requested, skill_requested.
