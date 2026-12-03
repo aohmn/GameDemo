@@ -2,9 +2,14 @@ class_name WorldService
 extends RefCounted
 
 const REALM_KIND: StringName = &"realms"
+const GAME_SECONDS_PER_REAL_SECOND: float = 60.0
+const GAME_DAY_SECONDS: float = 86400.0
+const DEFAULT_GAME_TIME_SECONDS: float = 28800.0
 
 var _current_map_id: StringName = &""
 var _unlocked_map_ids: Array[StringName] = []
+var _game_day: int = 1
+var _game_time_seconds: float = DEFAULT_GAME_TIME_SECONDS
 
 func initialize() -> void:
 	EventBus.map_change_requested.connect(_on_map_change_requested)
@@ -45,13 +50,52 @@ func request_map_change(map_id: StringName) -> bool:
 	EventBus.map_change_requested.emit(map_id)
 	return true
 
+func advance_game_time(delta: float) -> void:
+	if delta <= 0.0:
+		return
+	var previous_day: int = _game_day
+	var previous_hour: int = floori(_game_time_seconds / 3600.0)
+	_game_time_seconds += delta * GAME_SECONDS_PER_REAL_SECOND
+	while _game_time_seconds >= GAME_DAY_SECONDS:
+		_game_time_seconds -= GAME_DAY_SECONDS
+		_game_day += 1
+	var current_hour: int = floori(_game_time_seconds / 3600.0)
+	if _game_day != previous_day or current_hour != previous_hour:
+		_save_state()
+
+func get_game_state() -> Dictionary:
+	var hour: int = floori(_game_time_seconds / 3600.0)
+	var minute: int = floori(fmod(_game_time_seconds, 3600.0) / 60.0)
+	return {
+		"day": _game_day,
+		"hour": hour,
+		"minute": minute,
+		"weather": String(get_weather_id())
+	}
+
+func get_weather_id() -> StringName:
+	match _game_day % 4:
+		1:
+			return &"sunny"
+		2:
+			return &"cloudy"
+		3:
+			return &"rainy"
+		_:
+			return &"windy"
+
 func get_fish_pool(map_id: StringName = &"") -> Array[StringName]:
 	var target_id: StringName = _current_map_id if map_id == &"" else map_id
 	var map_data: MapData = get_map(target_id)
 	return map_data.fish_pool.duplicate() if map_data != null else []
 
 func save_data() -> Dictionary:
-	return {"unlocked": _unlocked_map_ids.duplicate(), "current": String(_current_map_id)}
+	return {
+		"unlocked": _unlocked_map_ids.duplicate(),
+		"current": String(_current_map_id),
+		"game_day": _game_day,
+		"game_time_seconds": _game_time_seconds
+	}
 
 func load_data(data: Dictionary) -> void:
 	var ids: Variant = data.get("unlocked", [])
@@ -63,7 +107,12 @@ func load_data(data: Dictionary) -> void:
 				_unlocked_map_ids.append(map_id)
 	var candidate: StringName = StringName(data.get("current", ""))
 	_current_map_id = candidate if is_unlocked(candidate) and get_map(candidate) != null else &""
-
+	_game_day = maxi(1, int(data.get("game_day", 1)))
+	_game_time_seconds = clampf(
+		float(data.get("game_time_seconds", DEFAULT_GAME_TIME_SECONDS)),
+		0.0,
+		GAME_DAY_SECONDS - 0.001
+	)
 
 func _get_default_hub_id() -> StringName:
 	for map_data: MapData in list_maps():
