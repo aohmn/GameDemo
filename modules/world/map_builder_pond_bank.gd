@@ -24,6 +24,26 @@ func build(pond: Rect2, center: Vector3, root: Node3D) -> void:
         dirt_colors.append(Color(0.39, 0.29, 0.18).lerp(Color(0.58, 0.43, 0.27), rng.randf()))
     _add_multimesh(root, dirt_mesh, dirt_transforms, dirt_colors, 0.42)
 
+    var mud_mesh := SphereMesh.new()
+    mud_mesh.radial_segments = 10
+    mud_mesh.rings = 5
+    var mud_transforms: Array[Transform3D] = []
+    var mud_colors: Array[Color] = []
+    for index: int in range(72):
+        var angle: float = TAU * (float(index) + rng.randf_range(-0.22, 0.22)) / 72.0
+        if absf(wrapf(angle - 2.03, -PI, PI)) < 0.24:
+            continue
+        var edge: float = MapBuilderPondGeometry.new().edge_wobble(angle)
+        var point := Vector3(
+            center.x + cos(angle) * (radii.x * edge + 0.10), 0.045,
+            center.z + sin(angle) * (radii.y * edge + 0.10)
+        )
+        var size := rng.randf_range(0.34, 0.68)
+        var scale := Vector3(size, rng.randf_range(0.025, 0.045), size * rng.randf_range(0.55, 0.9))
+        mud_transforms.append(Transform3D(Basis.from_euler(Vector3(0.0, angle + rng.randf_range(-0.3, 0.3), 0.0)).scaled(scale), point))
+        mud_colors.append(Color(0.20, 0.19, 0.13).lerp(Color(0.39, 0.32, 0.21), rng.randf()))
+    _add_multimesh(root, mud_mesh, mud_transforms, mud_colors, 1.0)
+
     var rock_mesh := SphereMesh.new()
     rock_mesh.radial_segments = 12
     rock_mesh.rings = 8
