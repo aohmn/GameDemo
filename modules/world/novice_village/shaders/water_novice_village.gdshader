@@ -8,6 +8,7 @@ uniform vec4 foam_color : source_color = vec4(0.55, 0.61, 0.52, 1.0);
 uniform float wave_scale : hint_range(0.1, 5.0) = 1.15;
 uniform float wave_speed : hint_range(0.0, 3.0) = 0.42;
 uniform float wave_height : hint_range(0.0, 0.12) = 0.018;
+uniform float wave_phase = 0.0;
 uniform float normal_scale : hint_range(2.0, 48.0) = 13.0;
 uniform float normal_speed : hint_range(0.0, 2.0) = 0.28;
 uniform float normal_strength : hint_range(0.0, 0.25) = 0.055;
@@ -35,8 +36,8 @@ float value_noise(vec2 point) {
 
 void vertex() {
 	vec2 point = VERTEX.xz * wave_scale;
-	float wave_a = sin(dot(point, vec2(0.78, 0.62)) + TIME * wave_speed);
-	float wave_b = cos(dot(point, vec2(-0.48, 0.88)) * 1.37 - TIME * wave_speed * 0.73);
+	float wave_a = sin(dot(point, vec2(0.78, 0.62)) + TIME * wave_speed + wave_phase);
+	float wave_b = cos(dot(point, vec2(-0.48, 0.88)) * 1.37 - TIME * wave_speed * 0.73 + wave_phase * 1.31);
 	VERTEX.y += (wave_a + wave_b * 0.42) * wave_height;
 }
 
