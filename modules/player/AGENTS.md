@@ -13,7 +13,8 @@
 ## Contract
 - Player is a CharacterBody3D and registers itself as `Registry.register(&"player", self)`.
 - Movement reads `InputRouter.get_move_vector()`; WASD and left-half touch joystick are supported by InputRouter.
-- Movement is camera-yaw-relative on XZ at 5 m/s; gravity uses the project default value.
+- Movement is camera-yaw-relative on XZ at 5 m/s; character facing remains fixed while moving.
+- Gravity uses the project default value.
 - EventBus.player_moved carries the player's global position each physics frame while moving.
 - PlayerModel is a separate native 3D scene. It owns its AnimationPlayer and AnimationLibrary (Idle, Walk, Run); the controller selects Idle/Walk from movement input. It contains no movement or fishing logic.
 - Camera follows smoothly; right-half touch drag or right-half mouse drag orbits the SpringArm3D camera; camera_shook animates a short Camera3D position offset with Tween.
