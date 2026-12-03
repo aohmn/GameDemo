@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, diffuse_lambert, specular_disabled;
+render_mode cull_disabled, unshaded;
 
 uniform vec4 grass_color : source_color = vec4(0.22, 0.43, 0.14, 1.0);
 uniform vec4 grass_tip_color : source_color = vec4(0.48, 0.64, 0.24, 1.0);
