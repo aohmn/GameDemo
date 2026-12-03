@@ -7,7 +7,8 @@
 | Fish resource schema, rarity, and minigame difficulty | `modules/fishing/fish_data.gd` | `FishData, rarity, difficulty` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Context action routing, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, _process, _input, submit_tap, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
-| Player fishing animation, bite shake request, and caught-fish visual instantiation | `modules/fishing/fishing_visual.gd` | `_ready, _on_fishing_state_changed, _play_cast, _on_fish_caught, _spawn_fish, _build_placeholder_fish` |
+| Player fishing animation, primitive rod/line/bobber, splash particles, and caught-fish arc/rarity glow | `modules/fishing/fishing_visual.gd` | `_ready, _build_rod_visuals, _on_fishing_state_changed, _play_cast, _play_splash, _on_fish_caught, _spawn_fish, _apply_rarity_glow` |
+| Fishing spot water visuals and expanding ripple rings | `modules/fishing/fishing_spot.gd` | `_ready, _process, _build_visuals, _on_fishing_started, _on_body_entered, _on_body_exited` |
 | Fishing test UI and event logging | `modules/fishing/test_fishing_3d.gd` | `_ready, _start_test, _tap_test` |
 | Fishing area detection, visuals, and context-action offer/clear | `modules/fishing/fishing_spot.gd` | `_ready, _build_visuals, _on_body_entered, _on_body_exited, _on_fishing_started` |
 | Fishing spot collision and script attachment | `modules/fishing/fishing_spot.tscn` | `FishingSpot` |
@@ -23,6 +24,7 @@
 - Timing: CASTING 0.5s; WAITING random 2–5s; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
 - Minigame: REELING moves a marker between 0 and 1 at lerp(0.8, 1.6, difficulty). The sweet-spot width is clamp(lerp(0.35, 0.12, difficulty) + Stats.get_value(&"fishing.zone_width"), 0.05, 0.95). A tap inside scores a hit and rerolls the zone; a miss displays "Cá thoát!". Common/rare/legendary require 1/2/3 hits.
 - Success displays "Câu được <name>!" and emits fish_caught. BITE still requests camera shake at intensity 0.3. Caught-fish visuals instantiate FishData.model_3d at spot.global_position + catch_offset, with primitive fallback.
+- Visual-only fishing presentation: FishingVisual builds a primitive rod, line, bobber and CPUParticles3D splash; the bobber bobs and dips during BITE. FishingSpot animates expanding translucent ripple rings. Caught fish follow a two-segment jump arc; rare fish glow blue and legendary fish glow gold. These visuals do not alter state transitions, timers, events, or Registry access.
 - UI TimingBar only draws the marker, sweet spot, and hit progress from FishingModule.minigame_updated; it does not own fishing logic.
 
 ## Needs
@@ -39,3 +41,4 @@
 [ ] M2 rod tiers via Stats
 [ ] M3 bait, element, skill hooks
 [ ] M4 boss fish, auto-fish
+[x] P2 visual polish — primitive rod/line/bobber, cast and bite splashes, expanding water ripples, catch arc, rarity glow
