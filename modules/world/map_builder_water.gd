@@ -54,6 +54,7 @@ func _add_ponds() -> void:
         else:
             MapBuilderTerrain._add_mesh(_root, water, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center)
         _add_pond_plants(pond, center)
+        _add_pond_collision(pond, center)
 
 func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
     var tool := SurfaceTool.new()
@@ -120,3 +121,19 @@ func _add_pond_plants(pond: Rect2, center: Vector3) -> void:
         pad.scale = Vector3(rng.randf_range(0.35, 0.65), 0.035, rng.randf_range(0.28, 0.5))
         pad.rotation.y = angle
         _root.add_child(pad)
+
+func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
+    var body := StaticBody3D.new()
+    body.position = center
+    var radii := pond.size * 0.5
+    for index: int in range(32):
+        var angle := TAU * float(index) / 32.0
+        var tangent := Vector3(-sin(angle) * radii.x, 0.0, cos(angle) * radii.y)
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = Vector3(1.1, 0.8, 0.7)
+        collision.shape = shape
+        collision.position = Vector3(cos(angle) * (radii.x + 0.15), 0.4, sin(angle) * (radii.y + 0.15))
+        collision.rotation.y = atan2(tangent.x, tangent.z)
+        body.add_child(collision)
+    _root.add_child(body)
