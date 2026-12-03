@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 	if _bobber == null or not is_instance_valid(_active_spot):
 		return
 	_bobber_time += delta
-	var dip: float = BITE_DIP if _bite_active else 0.0
+	var dip: float = BITE_DIP * absf(sin(_bobber_time * BITE_DIP_SPEED)) if _bite_active else 0.0
 	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
 	_bobber.global_position = _active_spot.global_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
 	_update_fishing_line()
