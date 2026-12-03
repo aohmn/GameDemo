@@ -36,7 +36,7 @@ void fragment() {
 	float bevel = smoothstep(gap_width, gap_width + edge_bevel, edge_distance);
 	float wear_noise = hash_tile(floor(roof_uv * grid * 5.0));
 	float wear = smoothstep(1.0 - wear_amount, 1.0, wear_noise);
-	vec3 base_color = mix(tile_color.rgb, tile_light_color.rgb, seed * color_variation + instance_variation);
+	vec3 base_color = mix(tile_color.rgb, tile_light_color.rgb, clamp(seed * color_variation + instance_variation, 0.0, 1.0));
 	base_color = mix(base_color, mortar_color.rgb, wear * wear_amount * 0.35);
 	base_color *= mix(0.78, 1.0, bevel);
 	ALBEDO = mix(mortar_color.rgb, base_color, tile_mask) * instance_tint.rgb;
