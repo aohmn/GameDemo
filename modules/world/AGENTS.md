@@ -9,7 +9,8 @@
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, clustered tree canopies/bamboo, and shared meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
-| Reusable procedural material shader variants | `modules/world/shaders/` | Shader library structure; lookup API pending |
+| Reusable procedural material shader variants | `modules/world/shaders/` | Shader library structure |
+| Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Active map replacement, environment, and player spawn | `modules/world/map_host.gd` | `_ready, _on_map_changed, _apply_environment` |
@@ -32,6 +33,9 @@
 - Asset library owns reusable visual scenes grouped by category. Each asset has a stable ID and owns only its geometry, local hierarchy, pivot, and asset-specific collision where gameplay requires it.
 - Shader library owns shader implementations, variants, shared ShaderMaterial resources, defaults, and per-instance parameter application. Asset scenes request variants by ID; they must not preload shader internals or manage shader resources.
 - Stable shader IDs use `<group>/<variant>`, e.g. `water/water_pond`, `foliage/foliage_tree`, and `roof/roof_ceramic`. A group may contain many variants; no category is limited to one shader.
+- `WorldShaderLibrary.get_material(&"water/water_pond")` loads `res://modules/world/shaders/water/water_pond.gdshader` and caches one shared ShaderMaterial per ID. Missing variants return null with a warning.
+- `WorldShaderLibrary.apply_instance_parameters(geometry_instance, parameters)` applies values declared as instance uniforms by the selected shader. The caller must use exact declared parameter names.
+- `WorldShaderLibrary.clear_cache()` clears cached material references; it does not alter source shader files.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 
@@ -50,5 +54,6 @@
 [ ] M4 weather/time and scene overrides
 [x] M5 reusable world asset and shader library folder structure + ownership contracts
 [ ] M6 asset scene pipeline and stable asset-ID lookup API
-[ ] M7 shader variant implementation and shader-ID lookup/material API
+[x] M7a shader ID lookup, shared material cache, and per-instance parameter API
+[ ] M7b procedural shader variants for foliage, trunk, ground, water, wall, roof, and rock
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
