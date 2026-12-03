@@ -14,7 +14,7 @@ static func build_pavilion(root: Node3D, at: Vector3, meshes: Dictionary, materi
 		for z: float in [-1.35, 1.35]:
 			_add(root, _box(&"pavilion_column_foot", Vector3(0.48, 0.22, 0.48), meshes), trim, at + Vector3(x, 0.63, z))
 			_add(root, _cylinder(&"pavilion_column", 2.55, 0.14, meshes), wood, at + Vector3(x, 1.98, z))
-			_add(root, _box(&"pavilion_column_cap", Vector3(0.42, 0.18, 0.42), trim, meshes), at + Vector3(x, 3.25, z))
+			_add(root, _box(&"pavilion_column_cap", Vector3(0.42, 0.18, 0.42), meshes), at + Vector3(x, 3.25, z))
 
 	_add(root, _box(&"pavilion_beam_x", Vector3(4.15, 0.24, 0.28), meshes), wood, at + Vector3(0.0, 3.22, -1.35))
 	_add(root, _box(&"pavilion_beam_x_back", Vector3(4.15, 0.24, 0.28), meshes), wood, at + Vector3(0.0, 3.22, 1.35))
