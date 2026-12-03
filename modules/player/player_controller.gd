@@ -2,11 +2,13 @@ extends CharacterBody3D
 
 const MOVE_SPEED: float = 5.0
 const IDLE_STATE: StringName = &"IDLE"
+const ANIMATION_BLEND: float = 0.18
 
 @export var gravity: float = 9.8
 var _movement_locked: bool = false
 @onready var camera_rig: Node3D = get_node("CameraRig") as Node3D
 @onready var model_animation: AnimationPlayer = get_node("Mesh/AnimationPlayer") as AnimationPlayer
+@onready var dust_particles: CPUParticles3D = get_node("RunDust") as CPUParticles3D
 
 func _ready() -> void:
 	add_to_group(&"player")
@@ -24,6 +26,7 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector3 = Vector3(input_vector.x, 0.0, input_vector.z)
 	direction = direction.rotated(Vector3.UP, camera_rig.global_rotation.y)
 	var is_moving: bool = direction.length_squared() > 0.001
+	var is_running: bool = input_vector.length() > 0.8 and is_moving
 	if is_moving:
 		direction = direction.normalized()
 		velocity.x = direction.x * MOVE_SPEED
@@ -37,14 +40,17 @@ func _physics_process(delta: float) -> void:
 	elif velocity.y < 0.0:
 		velocity.y = 0.0
 	move_and_slide()
-	_update_model_animation(is_moving)
+	_update_model_animation(input_vector.length(), is_moving)
+	dust_particles.emitting = is_running and is_on_floor()
 	if is_moving:
 		EventBus.player_moved.emit(global_position)
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	_movement_locked = state_name != IDLE_STATE
 
-func _update_model_animation(is_moving: bool) -> void:
-	var animation_name: StringName = &"Walk" if is_moving else &"Idle"
+func _update_model_animation(input_strength: float, is_moving: bool) -> void:
+	var animation_name: StringName = &"Idle"
+	if is_moving:
+		animation_name = &"Run" if input_strength > 0.8 else &"Walk"
 	if model_animation.current_animation != animation_name:
-		model_animation.play(animation_name)
+		model_animation.play(animation_name, ANIMATION_BLEND)
