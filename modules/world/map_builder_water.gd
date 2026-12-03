@@ -75,10 +75,25 @@ func _add_ponds() -> void:
             MapBuilderTerrain._add_mesh(
                 _root, water, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center
             )
+        _add_pond_cast_surface(water, center)
         _plants.build(pond, center, _root, _data.id)
         _add_pond_collision(pond, center)
         if _data.id == &"novice_village":
             _pier.build(pond, center, _root)
+
+func _add_pond_cast_surface(water_mesh: ArrayMesh, center: Vector3) -> void:
+    var shape := ConcavePolygonShape3D.new()
+    shape.set_faces(water_mesh.get_faces())
+    var collision := CollisionShape3D.new()
+    collision.shape = shape
+    var surface := StaticBody3D.new()
+    surface.name = "PondCastSurface"
+    surface.position = center
+    surface.collision_layer = 2
+    surface.collision_mask = 0
+    surface.add_child(collision)
+    _root.add_child(surface)
+
 
 func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
     var body := StaticBody3D.new()
