@@ -20,7 +20,11 @@ func configure(environment: Environment, sun: DirectionalLight3D, game_hour: flo
 	_environment.background_mode = Environment.BG_SKY
 	_environment.sky = sky
 	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_sun.shadow_enabled = false
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_sun.directional_shadow_max_distance = 48.0
+	_sun.shadow_bias = 0.035
+	_sun.shadow_normal_bias = 1.0
 	update_time(game_hour)
 
 func update_time(game_hour: float) -> void:
@@ -49,8 +53,10 @@ func update_time(game_hour: float) -> void:
 	_environment.fog_height_density = 0.018
 	_environment.fog_aerial_perspective = 0.05
 	var sun_progress: float = clampf((hour - 6.0) / 12.0, 0.0, 1.0)
-	_sun.rotation_degrees.x = lerpf(0.0, -180.0, sun_progress)
+	_sun.rotation_degrees = Vector3(lerpf(0.0, -180.0, sun_progress), lerpf(-90.0, 90.0, sun_progress), 0.0)
 	var daylight_color: Color = Color(1.0, 0.72, 0.52).lerp(Color(1.0, 0.96, 0.88), 1.0 - warm_light)
 	var moon_mix: float = clampf(1.0 - daylight * 1.5, 0.0, 1.0) * (1.0 - warm_light * 0.75)
 	_sun.light_color = daylight_color.lerp(Color(0.52, 0.62, 0.82), moon_mix)
 	_sun.light_energy = maxf(0.12, daylight * 1.15)
+	_sun.shadow_enabled = daylight > 0.04
+	_sun.shadow_opacity = lerpf(0.12, 0.82, daylight)
