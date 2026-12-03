@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scenes/main_3d.gd" id="1_world_script"]
 [ext_resource type="PackedScene" path="res://modules/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://modules/ui/virtual_joystick.tscn" id="3_joystick"]
-[ext_resource type="PackedScene" path="res://modules/ui/fishing_prompt.tscn" id="4_fishing_prompt"]
 
 [node name="World3D" type="Node3D"]
 script = ExtResource("1_world_script")
@@ -24,4 +23,3 @@ position = Vector3(0, 1, 0)
 
 [node name="VirtualJoystick" parent="UILayer" instance=ExtResource("3_joystick")]
 
-[node name="FishingPrompt" parent="UILayer" instance=ExtResource("4_fishing_prompt")]
