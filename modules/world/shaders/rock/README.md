@@ -4,7 +4,7 @@ Procedural stone/cliff surface variants using noise, slope response, and control
 
 ## Implemented: `rock/rock_stone`
 
-- Texture-free 3D value noise combines broad stone color regions with finer surface variation.
+- Texture-free layered 3D value noise combines broad stone regions, fine grain, subtle warm mineral seams, and weathering variation.
 - Slope darkening responds to the absolute local normal Y component; tune `slope_darkening` for the mesh orientation.
 - Controls: `stone_dark`, `stone_mid`, `stone_light`, `noise_scale`, `detail_scale`, `slope_darkening`, and `color_contrast`.
 - Instance parameters: `instance_tint` and `instance_variation`.
