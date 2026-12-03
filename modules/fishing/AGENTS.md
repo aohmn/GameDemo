@@ -30,9 +30,9 @@
 
 ## Needs
 
-- Core: EventBus.context_action_offered/cleared/pressed, fishing_started, fishing_state_changed, fish_hooked, fish_caught, fishing_failed, toast_requested.
-- Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook.
-- World: Registry.service(&"world").get_fish_pool() returns the current map's fish ids.
+- Core: EventBus.context_action_offered/cleared/pressed, fishing_started, fishing_state_changed, fish_hooked, fish_caught, fishing_failed, toast_requested. Water-target casting additionally needs a primitive-payload signal such as `fishing_cast_requested(Vector3)`; do not pass Nodes across modules.
+- Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook. For water-target casting, Player must send the selected world-space water position through the Core signal.
+- World: Registry.service(&"world").get_fish_pool() returns the current map's fish ids. Water-target casting requires a queryable pond surface/collision target, while shoreline/deep-water collision prevents the Player entering the pond.
 - UI: ActionButton renders offered context actions; TimingBar subscribes to FishingModule.minigame_updated and only draws the minigame.
 
 ## Roadmap
