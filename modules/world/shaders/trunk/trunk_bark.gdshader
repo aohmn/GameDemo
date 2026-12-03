@@ -15,8 +15,8 @@ uniform float moss_upward_threshold : hint_range(0.0, 1.0) = 0.45;
 uniform float wet_edge_height : hint_range(0.05, 2.0) = 0.32;
 uniform float wet_edge_strength : hint_range(0.0, 1.0) = 0.28;
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float bark_variation = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float bark_variation = 0.0;
 
 varying vec3 trunk_local_position;
 varying vec3 trunk_local_normal;
