@@ -28,6 +28,7 @@
 
 ## Needs
 - Core: EventBus context-action, toast, panel, map, realm, cultivation, fishing, inventory, wallet, and skill UI signals; Registry get_data/list_ids/service; InputRouter.set_joystick_vector/get_move_vector.
+- World: Registry service `world` read-only `get_game_state()`.
 - Inventory: Registry service `inventory` read-only `list()`.
 - Economy: Registry service `economy` read-only `balance()`.
 - Skills: Registry `skills` data and skill_state_changed/skill_requested events.
