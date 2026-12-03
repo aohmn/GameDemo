@@ -38,7 +38,7 @@ func _add_ground() -> void:
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
-    if _is_lang_ho():
+    if _is_novice_village():
         _add_shader_mesh(
             _box_mesh(&"ground", size),
             &"ground/ground_grass_dirt_rock",
@@ -81,7 +81,7 @@ func _add_terrain_ridges() -> void:
     ]
     for index: int in range(placements.size()):
         var ridge_position: Vector3 = placements[index]
-        if _is_lang_ho():
+        if _is_novice_village():
             _add_shader_mesh(
                 hill_mesh,
                 &"rock/rock_stone",
@@ -131,7 +131,7 @@ func _add_ponds() -> void:
         _add_pond_bank(pond, center)
         var water_mesh := PlaneMesh.new()
         water_mesh.size = pond.size
-        if _is_lang_ho():
+        if _is_novice_village():
             water_mesh.subdivide_width = 24
             water_mesh.subdivide_depth = 24
             _add_shader_mesh(
@@ -247,7 +247,7 @@ func _add_shader_mesh(
     WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
     _root.add_child(instance)
 
-func _is_lang_ho() -> bool:
+func _is_novice_village() -> bool:
     return _data.id == &"novice_village"
 
 func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
