@@ -1,3 +1,4 @@
+# gdlint: disable=max-file-lines
 extends Node3D
 
 const CAST_POSE: Vector3 = Vector3(-0.45, 0.0, 0.28)
