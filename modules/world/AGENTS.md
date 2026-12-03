@@ -10,7 +10,7 @@
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Active map replacement, environment, and player spawn | `modules/world/map_host.gd` | `_ready, _on_map_changed, _apply_environment` |
-| Map listing, unlocks, save restore, and spirit-density modifier | `modules/world/world_service.gd` | `initialize, list_maps, get_map, is_unlocked, request_map_change, save_data, load_data` |
+| Map listing, rank unlocks, save restore, lock feedback, and spirit-density modifier | `modules/world/world_service.gd` | `initialize, list_maps, get_map, is_unlocked, _on_realm_changed, _on_map_locked, save_data, load_data` |
 | Shared 3D gameplay composition | `scenes/world_3d.tscn` | `MapRoot, Player, UILayer, environment, light` |
 | Initial map-change dispatch and persistent modules | `scenes/main_3d.gd` | `_ready` |
 
@@ -22,13 +22,13 @@
 - MapData includes kind, rank, element, spirit density, environment colors, ground, XZ ponds, spawn, fishing spots, portal targets/positions, interactable IDs/positions/labels, seeded prop settings, fish pool, and optional scene override.
 - Portals offer `enter_portal` at priority 20 when unlocked; locked entry emits `map_locked(map_id, required_rank)`. Interactables offer `interact` at priority 15 and emit `interact_requested(id)`. Both clear their offer on player exit.
 - WorldService preserves `unlocked` and `current` save keys, defaults a fresh save to the first rank-0 hub, and updates `world.spirit_density` through `Stats.set_modifier(&"world:map", ...)` on activation.
+- Rank changes unlock eligible maps, emit `map_unlocked`, and toast "Mở khóa: <map name>". Locked-map feedback uses the realm name for required_rank.
 - MapHost replaces the active map, applies map environment/light values with shadows disabled, and calls the registered Player service's `teleport_to(spawn)`.
 - Map changes are emitted by WorldService after accepted requests; main_3d emits the initial current map once after initialize.
-- Stats dependency: `Stats.set_modifier(source_id, stat_key, value)` upserts the world spirit-density modifier.
 
 ## Needs
 
-- Core: EventBus map/context-action/interact/lock signals; Registry service/data lookup; Stats.set_modifier.
+- Core: EventBus map/context-action/interact/lock/realm/toast signals; Registry service/data lookup; Stats.set_modifier.
 - Player: registered `player` service exposing `teleport_to(Vector3)`.
 - Fishing: `modules/fishing/fishing_spot.tscn` is instantiated from MapData.fishing_spots.
 
@@ -36,6 +36,6 @@
 
 [x] M1 Lang Ho fishing loop and map metadata
 [x] P2 data-driven hub, portals, interactables, seeded props, and rank-gated maps
-[ ] M2 realm progression and breakthrough
+[x] M2 realm progression and rank-based map unlocks
 [ ] M3 per-map modifiers and map-specific encounters
 [ ] M4 weather/time and scene overrides

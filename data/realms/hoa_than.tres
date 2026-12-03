@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RealmData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/cultivation/realm_data.gd" id="1_realm"]
+
+[resource]
+script = ExtResource("1_realm")
+id = &"hoa_than"
+display_name = "Hóa Thần"
+rank = 4
+threshold = 5000.0
