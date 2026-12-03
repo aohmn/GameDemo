@@ -68,7 +68,7 @@ func _add_terrain_ridges() -> void:
     for index: int in range(placements.size()):
         var ridge_position: Vector3 = placements[index]
         if MapBuilderTerrain._is_novice_village(_data):
-            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials,
+            MapBuilderTerrain._add_shader_mesh(_root, _materials,
                 hill_mesh,
                 &"rock/rock_stone",
                 ridge_position,
