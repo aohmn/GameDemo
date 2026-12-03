@@ -40,18 +40,18 @@ func _add_prop(kind: StringName, at: Vector3, scale: float, root: Node3D, meshes
 			_material(&"bark", Color(0.3, 0.19, 0.1), materials),
 			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root
 		)
-		_add_mesh(
-			_sphere(&"tree_crown", meshes),
-			_material(&"leaves", Color(0.16, 0.34, 0.2), materials),
-			at + Vector3(0.0, 2.1 * scale, 0.0),
-			Vector3(1.3, 1.5, 1.3) * scale, root
-		)
+		var foliage := _material(&"leaves", Color(0.16, 0.34, 0.2), materials)
+		var crown := _sphere(&"tree_crown", meshes)
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root)
+		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root)
+		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root)
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root)
 	elif kind == &"bamboo":
-		_add_mesh(
-			_cylinder(&"bamboo", 2.8, 0.07, meshes),
-			_material(&"bamboo_green", Color(0.28, 0.48, 0.22), materials),
-			at + Vector3(0.0, 1.4 * scale, 0.0), Vector3.ONE * scale, root
-		)
+		var bamboo_material := _material(&"bamboo_green", Color(0.28, 0.48, 0.22), materials)
+		var bamboo_mesh := _cylinder(&"bamboo", 2.8, 0.07, meshes)
+		_add_mesh(bamboo_mesh, bamboo_material, at + Vector3(0.0, 1.4 * scale, 0.0), Vector3.ONE * scale, root)
+		_add_mesh(bamboo_mesh, bamboo_material, at + Vector3(-0.22 * scale, 1.25 * scale, 0.12 * scale), Vector3(0.82, 0.9, 0.82) * scale, root)
+		_add_mesh(bamboo_mesh, bamboo_material, at + Vector3(0.2 * scale, 1.32 * scale, -0.1 * scale), Vector3(0.9, 0.94, 0.9) * scale, root)
 	elif kind == &"lantern":
 		_add_mesh(
 			_box(&"lantern", Vector3(0.45, 0.7, 0.45), meshes),
