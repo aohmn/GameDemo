@@ -182,7 +182,7 @@ func _add_pond_plants(pond: Rect2, center: Vector3) -> void:
         if index % 3 == 0:
             flower_transforms.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * rng.randf_range(0.72, 0.95)), point + Vector3(0.0, 0.10, 0.0)))
             flower_colors.append(Color.WHITE)
-    var float_shader := WorldShaderLibrary.get_material(_data.id, &"pond_floating")
+    var float_shader := WorldShaderLibrary.get_material(_data.id, &"foliage_bush")
     if float_shader != null:
         var pads := _add_multimesh(_make_lily_mesh(), float_shader, pad_transforms, pad_colors)
         WorldShaderLibrary.apply_instance_parameters(pads, {&"bob_amplitude": 0.035, &"bob_speed": 0.62, &"sway_strength": 0.012})
