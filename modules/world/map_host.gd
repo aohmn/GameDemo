@@ -33,7 +33,7 @@ func _on_map_changed(map_id: StringName) -> void:
 	_active_map = builder.build(map_data)
 	add_child(_active_map)
 	_apply_environment(map_data)
-	_day_night_active = map_id == &"lang_ho"
+	_day_night_active = map_id == &"novice_village"
 	_day_night_elapsed = 0.0
 	if _day_night_active:
 		_day_night.configure(_environment_node.environment, _directional_light)
