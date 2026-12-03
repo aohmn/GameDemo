@@ -18,8 +18,6 @@ uniform sampler2D scene_depth_texture : hint_depth_texture, repeat_disable, filt
 instance uniform vec4 instance_tint : source_color = vec4(1.0);
 instance uniform float wave_phase = 0.0;
 
-varying float wave_height_value;
-
 void vertex() {
 	vec2 position = VERTEX.xz * wave_scale;
 	float phase_a = dot(position, vec2(0.82, 0.57)) + TIME * wave_speed + wave_phase;
@@ -32,7 +30,6 @@ void vertex() {
 	derivative_z += cos(phase_b) * 0.92 * wave_scale * wave_detail * wave_height * 0.55;
 	VERTEX.y += (wave_a + wave_b * 0.55) * wave_height;
 	NORMAL = normalize(vec3(-derivative_x, 1.0, -derivative_z));
-	wave_height_value = VERTEX.y;
 }
 
 void fragment() {
