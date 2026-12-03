@@ -25,7 +25,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			root,
 			meshes,
 			materials,
-			data.id == &"novice_village"
+			data.id
 		)
 		placed += 1
 	var grass: MapBuilderGrass = GRASS_SCRIPT.new()
@@ -42,15 +42,15 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 	return false
 func _add_prop(
 	kind: StringName, at: Vector3, scale: float, root: Node3D,
-	meshes: Dictionary, materials: Dictionary, use_visual_shaders: bool
+	meshes: Dictionary, materials: Dictionary, map_id: StringName
 ) -> void:
 	if kind == &"tree":
 		_add_mesh(
 			_cylinder(&"tree_trunk", 2.0, 0.16, meshes),
-			_visual_material(&"bark", Color(0.3, 0.19, 0.1), &"trunk/trunk_bark", materials, use_visual_shaders),
+			_visual_material(&"bark", Color(0.3, 0.19, 0.1), &"trunk_bark", materials, map_id),
 			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root, {}, true
 		)
-		var foliage := _visual_material(&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders)
+		var foliage := _visual_material(&"leaves", Color(0.16, 0.34, 0.2), &"foliage_tree", materials, map_id)
 		var crown := _sphere(&"tree_crown", meshes)
 		var tree_variation: float = sin(at.x * 12.9898 + at.z * 78.233)
 		var tint_level: float = 1.0 + tree_variation * 0.045
@@ -79,16 +79,16 @@ func _add_prop(
 	else:
 		_add_mesh(
 			_sphere(&"rock", meshes),
-			_visual_material(&"rock_gray", Color(0.38, 0.4, 0.38), &"rock/rock_stone", materials, use_visual_shaders),
+			_visual_material(&"rock_gray", Color(0.38, 0.4, 0.38), &"rock_stone", materials, map_id),
 			at + Vector3(0.0, 0.45 * scale, 0.0),
 			Vector3(1.0, 0.7, 0.9) * scale, root
 		)
 func _visual_material(
 	key: StringName, color: Color, shader_id: StringName,
-	materials: Dictionary, use_shader: bool
+	materials: Dictionary, map_id: StringName
 ) -> Material:
 	if not materials.has(key):
-		var material: Material = WorldShaderLibrary.get_material(shader_id) if use_shader else null
+		var material: Material = WorldShaderLibrary.get_material(map_id, shader_id)
 		if material == null:
 			var standard := StandardMaterial3D.new()
 			standard.albedo_color = color
