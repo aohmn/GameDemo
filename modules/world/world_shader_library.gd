@@ -32,20 +32,30 @@ static func get_material(shader_id: StringName) -> ShaderMaterial:
 	return material
 
 
-## Applies instance-uniform values to one visual instance.
-## Parameter names must be declared as instance uniforms by the selected shader.
+## Applies per-node values through a unique material copy.
+## Parameter names must match regular uniforms in the selected shader.
 static func apply_instance_parameters(
 	instance: GeometryInstance3D,
 	parameters: Dictionary
 ) -> void:
-	if instance == null:
+	if instance == null or parameters.is_empty():
+		return
+
+	var shared_material := instance.material_override as ShaderMaterial
+	if shared_material == null:
+		return
+
+	var unique_material := shared_material.duplicate() as ShaderMaterial
+	if unique_material == null:
 		return
 
 	for parameter_name: Variant in parameters:
-		instance.set_instance_shader_parameter(
+		unique_material.set_shader_parameter(
 			StringName(parameter_name),
 			parameters[parameter_name]
 		)
+
+	instance.material_override = unique_material
 
 
 ## Clears cached materials, useful when explicitly reloading shader resources.
