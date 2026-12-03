@@ -16,6 +16,7 @@
 | Procedural pond water shader variant | `modules/world/shaders/water/water_pond.gdshader` | spatial shader: vertex waves, depth tint, Fresnel highlight |
 | Procedural brick wall shader variant | `modules/world/shaders/wall/wall_brick.gdshader` | spatial shader: staggered brick pattern, mortar, per-instance tint |
 | Procedural ceramic roof shader variant | `modules/world/shaders/roof/roof_ceramic.gdshader` | spatial shader: staggered tile courses, mortar gaps, wear, per-instance tint |
+| Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: 3D value noise, slope darkening, per-instance tint |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -48,6 +49,7 @@
 - Implemented `water/water_pond`: two-direction vertex waves with analytic normals, scene-depth shallow/deep tint, and Fresnel highlight. Use a subdivided water plane; the depth texture is sampled per fragment. Instance parameters are documented in `shaders/water/README.md`.
 - Implemented `wall/wall_brick`: procedural staggered brick courses, mortar gaps, restrained per-brick tone variation, surface grain, and instance tint. Visible wall faces need normalized UVs with U horizontal and V vertical. Parameters are documented in `shaders/wall/README.md`.
 - Implemented `roof/roof_ceramic`: procedural staggered ceramic tile pattern, mortar gaps, edge shading, wear variation, and instance tint. Use normalized roof UVs; the shader does not displace geometry or create raised tile silhouettes. Parameters are documented in `shaders/roof/README.md`.
+- Implemented `rock/rock_stone`: texture-free broad and fine 3D value noise, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 
@@ -67,7 +69,7 @@
 [x] M5 reusable world asset and shader library folder structure + ownership contracts
 [ ] M6 asset scene pipeline and stable asset-ID lookup API
 [x] M7a shader ID lookup, shared material cache, and per-instance parameter API
-[ ] M7b procedural shader variants for foliage, trunk, ground, water, wall, roof, and rock
+[x] M7b procedural shader variants for foliage, trunk, ground, water, wall, roof, and rock
 [x] M7b-1 foliage tree shader prototype
 [x] M7b-2 foliage bush and grass variants
 [x] M7b-3 procedural trunk bark variant
@@ -75,4 +77,5 @@
 [x] M7b-5 procedural pond water variant
 [x] M7b-6 procedural brick wall variant
 [x] M7b-7 procedural ceramic roof variant
+[x] M7b-8 procedural rock surface variant
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
