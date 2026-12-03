@@ -43,7 +43,10 @@ func make_lotus_mesh() -> ArrayMesh:
     for index: int in range(7):
         var a0: float = TAU * float(index) / 7.0
         var a1: float = TAU * float(index + 1) / 7.0
-        _triangle_color(tool, Vector3(0.0, 0.18, 0.0), Vector3(cos(a1) * 0.09, 0.12, sin(a1) * 0.09), Vector3(cos(a0) * 0.09, 0.12, sin(a0) * 0.09), Color(0.96, 0.75, 0.31))
+        var center := Vector3(0.0, 0.18, 0.0)
+        var first := Vector3(cos(a1) * 0.09, 0.12, sin(a1) * 0.09)
+        var second := Vector3(cos(a0) * 0.09, 0.12, sin(a0) * 0.09)
+        _triangle_color(tool, center, first, second, Color(0.96, 0.75, 0.31))
     tool.generate_normals()
     return tool.commit()
 
