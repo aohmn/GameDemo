@@ -19,7 +19,7 @@
 
 - API: FishingModule exposes `equipped_rod_id` and `set_rod(rod_id: StringName) -> bool`; valid rod IDs load from Registry data kind `rods`. It listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
 - FishingSpot offers action id &"fish", label "Câu cá", priority 10 when the player enters; it clears the offer when the player exits.
-- Current FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, rarity (`common|rare|legendary`), difficulty (0.0–1.0), model_3d, and catch_offset.
+- FishData exports species-level display_name and spawn_weight, legacy reel_resistance/cultivation_yield/rarity/difficulty/model_3d/catch_offset fields, plus an ordered typed `Array[FishRankData]` named `ranks`.
 - Current fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive FishData.spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
 - Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Current models are shared by rarity: common, rare, legendary.
 - Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; toast_requested carries user-facing toast text. FishingModule.state_changed remains a local state notification.
@@ -39,7 +39,7 @@
 - Each species will have 5–8 rank resources. Do not hardcode eight ranks into code; rank count is defined by the resources. The final/highest rank for each species is its boss and is marked explicitly.
 - Kg and rank both affect presentation: rank chooses the model/appearance and visual scale range; rolled kg determines scale within that range. Rank also owns its combat/difficulty values, skill IDs, and personality ID.
 - Keep cultivation rank separate from the existing rarity field. Existing rarity is legacy presentation/minigame data and must not be silently reinterpreted as a cultivation rank; migrate its remaining uses deliberately in a later task.
-- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; species integration, rank selection, kg rolls, skills, personalities, and rank-specific models remain future tasks.
+- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. `FishData.ranks` now exposes an ordered typed array for these resources; the six species `.tres` files have not yet populated that array. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; rank selection, kg rolls, skills, personalities, and rank-specific models remain future tasks.
 
 ## Needs
 
@@ -61,3 +61,4 @@
 [x] P5 FishRankData Resource schema — typed fields for rank identity, kg range, spawn weight, gameplay stats, model, skills, personality, boss, and visual scale
 [x] P6 create per-species rank directories for all six existing fish IDs
 [x] P7 create five provisional rank `.tres` resources per species, with final rank marked as boss
+[x] P8 add typed ordered FishRankData array to FishData
