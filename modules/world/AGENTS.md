@@ -5,9 +5,9 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive map geometry, low-poly terrain ridges around map edges, seeded stone paths between hub areas, pond bank layers and shoreline stones, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
+| Primitive map geometry, low-poly terrain ridges, seeded stone paths, pond banks/shoreline, fishing spots, portals, interactables; Map 1 shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
-| Seeded prop placement, clustered tree canopies/bamboo, and shared meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Seeded prop placement, clustered tree canopies/bamboo, shared meshes/materials; Map 1 foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Reusable procedural material shader variants | `modules/world/shaders/` | Variant files grouped by material purpose |
 | Tree, bush, and grass foliage shader variants | `modules/world/shaders/foliage/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint, procedural color, wind deformation |
@@ -52,6 +52,7 @@
 - Implemented `rock/rock_stone`: texture-free broad and fine 3D value noise, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
+- Map 1 (Làng Hồ) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
 
 ## Needs
 
@@ -63,6 +64,8 @@
 
 - By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
 - Scope of this exception: improve Map 1's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
+- Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Làng Hồ only.
+- Visual work remains in progress; the map is not considered visually finished.
 
 ## Roadmap
 
