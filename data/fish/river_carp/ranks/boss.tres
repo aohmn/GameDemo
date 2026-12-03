@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="FishRankData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FishRankData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_rank_data.gd" id="1_rank_data"]
+[ext_resource type="PackedScene" path="res://data/fish/river_carp/model/river_carp.tscn" id="2_model"]
 
 [resource]
 script = ExtResource("1_rank_data")
@@ -13,6 +14,7 @@ spawn_weight = 1
 reel_resistance = 0.4
 cultivation_yield = 3.84
 difficulty = 0.288
+model_3d = ExtResource("2_model")
 catch_offset = Vector3(0, 0.2, 0)
 is_boss = true
 min_visual_scale = 1.45
