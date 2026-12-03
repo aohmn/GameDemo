@@ -53,6 +53,7 @@ func _add_ponds() -> void:
             MapBuilderTerrain._add_shader_mesh(_root, _materials, water, _data.id, water_name, center, &"water", _data.water_color, {&"wave_phase": 0.0})
         else:
             MapBuilderTerrain._add_mesh(_root, water, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center)
+        _add_pond_plants(pond, center)
 
 func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
     var tool := SurfaceTool.new()
@@ -105,3 +106,17 @@ func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
         var stone := MapBuilderTerrain._mesh_node(stone_mesh, stone_material, point)
         stone.scale = Vector3(scale * 1.5, scale * 0.55, scale)
         _root.add_child(stone)
+
+func _add_pond_plants(pond: Rect2, center: Vector3) -> void:
+    var mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"lily_pad")
+    var material := MapBuilderTerrain._material(_materials, &"lily_pad", Color(0.16, 0.42, 0.18))
+    var rng := RandomNumberGenerator.new()
+    rng.seed = int(round(pond.position.x * 19.0 + pond.position.y * 13.0 + pond.size.y * 5.0))
+    for index: int in range(8):
+        var angle := rng.randf_range(0.0, TAU)
+        var radius := rng.randf_range(0.18, 0.72)
+        var point := Vector3(center.x + cos(angle) * pond.size.x * 0.5 * radius, 0.45, center.z + sin(angle) * pond.size.y * 0.5 * radius)
+        var pad := MapBuilderTerrain._mesh_node(mesh, material, point)
+        pad.scale = Vector3(rng.randf_range(0.35, 0.65), 0.035, rng.randf_range(0.28, 0.5))
+        pad.rotation.y = angle
+        _root.add_child(pad)
