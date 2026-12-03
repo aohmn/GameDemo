@@ -15,8 +15,8 @@ uniform float edge_wear_strength : hint_range(0.0, 1.0) = 0.22;
 uniform float bottom_grime_height : hint_range(0.0, 0.5) = 0.18;
 uniform float bottom_grime_strength : hint_range(0.0, 1.0) = 0.32;
 
-instance uniform vec4 instance_tint = vec4(1.0);
-instance uniform float instance_variation = 0.0;
+uniform vec4 instance_tint = vec4(1.0);
+uniform float instance_variation = 0.0;
 
 float cell_hash(vec2 cell) {
 	return fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
