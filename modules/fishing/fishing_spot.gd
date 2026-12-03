@@ -10,7 +10,6 @@ var _ripples: Array[MeshInstance3D] = []
 var _ripple_materials: Array[StandardMaterial3D] = []
 var _ripple_time: float = 0.0
 var _ripple_active: bool = false
-var _splash: CPUParticles3D
 
 func _ready() -> void:
 	collision_layer = 0
@@ -18,7 +17,6 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	EventBus.fishing_started.connect(_on_fishing_started)
-	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	_build_visuals()
 
 func _process(delta: float) -> void:
@@ -70,31 +68,6 @@ func _build_visuals() -> void:
 		_ripples.append(ripple)
 		_ripple_materials.append(ripple_material)
 
-	_splash = CPUParticles3D.new()
-	_splash.name = "SpotSplash"
-	_splash.position = Vector3(0.0, 0.12, 0.0)
-	_splash.amount = 24
-	_splash.lifetime = 0.65
-	_splash.one_shot = true
-	_splash.explosiveness = 1.0
-	_splash.emitting = false
-	var splash_process: ParticleProcessMaterial = ParticleProcessMaterial.new()
-	splash_process.direction = Vector3.UP
-	splash_process.spread = 55.0
-	splash_process.initial_velocity_min = 0.8
-	splash_process.initial_velocity_max = 2.1
-	splash_process.gravity = Vector3(0.0, -4.8, 0.0)
-	_splash.process_material = splash_process
-	var splash_mesh: SphereMesh = SphereMesh.new()
-	splash_mesh.radius = 0.025
-	splash_mesh.height = 0.05
-	_splash.mesh = splash_mesh
-	var splash_material: StandardMaterial3D = StandardMaterial3D.new()
-	splash_material.albedo_color = Color(0.55, 0.86, 1.0, 0.9)
-	splash_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_splash.material_override = splash_material
-	add_child(_splash)
-
 	var marker_mesh: TorusMesh = TorusMesh.new()
 	marker_mesh.inner_radius = 0.92
 	marker_mesh.outer_radius = 1.05
@@ -124,22 +97,3 @@ func _on_fishing_started(spot: Area3D) -> void:
 	_ripple_active = spot == self
 	if _ripple_active:
 		_ripple_time = 0.0
-
-func _on_fishing_state_changed(state_name: StringName) -> void:
-	if not _ripple_active:
-		return
-	match state_name:
-		&"CASTING":
-			var tween: Tween = create_tween()
-			tween.tween_interval(0.35)
-			tween.tween_callback(_play_splash)
-		&"BITE":
-			_play_splash()
-		&"IDLE":
-			_ripple_active = false
-
-func _play_splash() -> void:
-	if _splash == null:
-		return
-	_splash.restart()
-	_splash.emitting = true
