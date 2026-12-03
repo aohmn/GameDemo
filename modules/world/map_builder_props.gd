@@ -10,8 +10,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 		attempts += 1
 		var point := Vector3(
 			rng.randf_range(-data.ground_size.x * 0.5 + 3.0, data.ground_size.x * 0.5 - 3.0),
-			0.0,
-			rng.randf_range(-data.ground_size.y * 0.5 + 3.0, data.ground_size.y * 0.5 - 3.0)
+			0.0, rng.randf_range(-data.ground_size.y * 0.5 + 3.0, data.ground_size.y * 0.5 - 3.0)
 		)
 		if _is_blocked(data, point):
 			continue
@@ -42,13 +41,8 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 			return true
 	return false
 func _add_prop(
-	kind: StringName,
-	at: Vector3,
-	scale: float,
-	root: Node3D,
-	meshes: Dictionary,
-	materials: Dictionary,
-	use_visual_shaders: bool
+	kind: StringName, at: Vector3, scale: float, root: Node3D,
+	meshes: Dictionary, materials: Dictionary, use_visual_shaders: bool
 ) -> void:
 	if kind == &"tree":
 		_add_mesh(
@@ -56,9 +50,7 @@ func _add_prop(
 			_visual_material(&"bark", Color(0.3, 0.19, 0.1), &"trunk/trunk_bark", materials, use_visual_shaders),
 			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root, {}, true
 		)
-		var foliage := _visual_material(
-			&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders
-		)
+		var foliage := _visual_material(&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders)
 		var crown := _sphere(&"tree_crown", meshes)
 		var tree_variation: float = sin(at.x * 12.9898 + at.z * 78.233)
 		var tint_level: float = 1.0 + tree_variation * 0.045
@@ -92,11 +84,8 @@ func _add_prop(
 			Vector3(1.0, 0.7, 0.9) * scale, root
 		)
 func _visual_material(
-	key: StringName,
-	color: Color,
-	shader_id: StringName,
-	materials: Dictionary,
-	use_shader: bool
+	key: StringName, color: Color, shader_id: StringName,
+	materials: Dictionary, use_shader: bool
 ) -> Material:
 	if not materials.has(key):
 		var material: Material = WorldShaderLibrary.get_material(shader_id) if use_shader else null
@@ -108,13 +97,8 @@ func _visual_material(
 		materials[key] = material
 	return materials[key] as Material
 func _add_mesh(
-	mesh: Mesh,
-	material: Material,
-	at: Vector3,
-	scale: Vector3,
-	root: Node3D,
-	instance_parameters: Dictionary = {},
-	cast_shadow: bool = false
+	mesh: Mesh, material: Material, at: Vector3, scale: Vector3,
+	root: Node3D, instance_parameters: Dictionary = {}, cast_shadow: bool = false
 ) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
