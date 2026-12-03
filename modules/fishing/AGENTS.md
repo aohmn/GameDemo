@@ -54,7 +54,8 @@
 [x] M1 cast>bite>tap timing minigame>catch or escape>result>idle, 6 map-specific fish, emit fish_caught/fishing_failed
 [x] P1 route fish context action through ActionButton
 [x] M2 rod tiers via Stats
-[x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale\n[ ] M3 bait, element, skill hooks
+[x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
+[ ] M3 bait, element, skill hooks
 [ ] M4 boss fish, auto-fish
 [x] P2 visual polish — primitive rod/line/bobber, cast and bite splashes, expanding water ripples, catch arc, rarity glow
 [x] P3 hooked-fish presentation — approach/shadow animation now instantiates rank model with sphere fallback
