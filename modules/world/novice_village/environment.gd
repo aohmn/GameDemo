@@ -1,8 +1,8 @@
 extends Node3D
 
-const WATER_SHADER: Shader = preload("res://modules/world/shaders/spiritual_water.gdshader")
-const TERRAIN_SCRIPT: Script = preload("res://modules/world/terrain.gd")
-const STRUCTURES_SCRIPT: Script = preload("res://modules/world/structures.gd")
+
+const TERRAIN_SCRIPT: Script = preload("res://modules/world/novice_village/terrain.gd")
+const STRUCTURES_SCRIPT: Script = preload("res://modules/world/novice_village/structures.gd")
 
 func _ready() -> void:
 	_add_builder(TERRAIN_SCRIPT, "Terrain")
@@ -20,8 +20,10 @@ func _add_water() -> void:
 	lake.size = Vector2(38.0, 29.0)
 	lake.subdivide_width = 96
 	lake.subdivide_depth = 72
-	var water := ShaderMaterial.new()
-	water.shader = WATER_SHADER
+	var water: ShaderMaterial = WorldShaderLibrary.get_material(&"water/spiritual_water")
+	if water == null:
+		push_warning("NoviceVillage: spiritual water shader is unavailable")
+		return
 	var surface := MeshInstance3D.new()
 	surface.name = "SpiritualLake"
 	surface.mesh = lake
