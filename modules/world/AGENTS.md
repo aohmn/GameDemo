@@ -18,7 +18,7 @@
 | Novice Village foliage shader variants | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint variation, wind deformation, optional bobbing, backlighting, bottom AO |
 | Novice Village trunk bark shader | `modules/world/novice_village/shaders/trunk_bark.gdshader` | spatial shader: vertical grooves/strata, moss, wet base edge, instance tint |
 | Novice Village ground shader | `modules/world/novice_village/shaders/ground_grass_dirt_rock.gdshader` | spatial shader: three-octave patches, dirt path mask, slope rock, fake normal, distance fade |
-| Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader`, `pond_floating.gdshader` | map-owned water and floating-plant spatial shaders |
+| Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader` | map-owned water shaders; floating plants reuse optional bobbing uniforms on `foliage_bush.gdshader` |
 | Novice Village brick wall shader | `modules/world/novice_village/shaders/wall_brick.gdshader` | spatial shader: irregular staggered bricks, edge wear, bottom grime, instance variation |
 | Novice Village ceramic roof shader | `modules/world/novice_village/shaders/roof_ceramic.gdshader` | spatial shader: irregular ceramic tiles, edge wear, bottom grime, instance variation |
 | Novice Village rock shader | `modules/world/novice_village/shaders/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
