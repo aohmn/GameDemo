@@ -62,10 +62,13 @@ func _migrate_module_data(
     from_version: int,
     to_version: int
 ) -> Dictionary:
-    var hook: Variant = _migration_hooks.get(module_id, Callable())
-    if not hook is Callable or not (hook as Callable).is_valid():
+    var hook_value: Variant = _migration_hooks.get(module_id, Callable())
+    if not hook_value is Callable:
         return data
-    var migrated: Variant = (hook as Callable).call(data, from_version, to_version)
+    var hook: Callable = hook_value
+    if not hook.is_valid():
+        return data
+    var migrated: Variant = hook.call(data, from_version, to_version)
     if migrated is Dictionary:
         return migrated as Dictionary
     push_warning("Save: migration hook for %s returned invalid data" % String(module_id))
