@@ -20,13 +20,7 @@ func configure(environment: Environment, sun: DirectionalLight3D) -> void:
 	_environment.background_mode = Environment.BG_SKY
 	_environment.sky = sky
 	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_sun.shadow_enabled = true
-	_sun.shadow_blur = 1.15
-	_sun.shadow_opacity = 0.82
-	_sun.shadow_bias = 0.08
-	_sun.shadow_normal_bias = 1.5
-	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_sun.directional_shadow_max_distance = 58.0
+	_sun.shadow_enabled = false
 	update_time()
 
 func update_time() -> void:
