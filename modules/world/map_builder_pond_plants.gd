@@ -19,7 +19,7 @@ func build(pond: Rect2, center: Vector3, root: Node3D, map_id: StringName) -> vo
         var point := Vector3(center.x + cos(angle) * radii.x * distance, 0.04, center.z + sin(angle) * radii.y * distance)
         var scale := Vector3(rng.randf_range(0.8, 1.2), rng.randf_range(0.8, 1.25), rng.randf_range(0.8, 1.2))
         reeds_t.append(Transform3D(Basis.from_euler(Vector3(0.0, rng.randf_range(0.0, TAU), 0.0)).scaled(scale), point))
-        reeds_c.append(Color(0.75, 0.83, 0.61).lerp(Color(0.91, 0.72, 0.43), rng.randf() * 0.35))
+        reeds_c.append(Color(0.24, 0.43, 0.18).lerp(Color(0.66, 0.67, 0.34), rng.randf() * 0.55))
     var reed_mesh := _meshes.make_blade_mesh(7, 0.72, 0.055)
     var reeds := _shader_multimesh(
         root, reed_mesh, reeds_t, reeds_c, map_id, &"foliage_bush",
@@ -36,7 +36,7 @@ func build(pond: Rect2, center: Vector3, root: Node3D, map_id: StringName) -> vo
         var point := Vector3(center.x + cos(angle) * radii.x * distance, 0.02, center.z + sin(angle) * radii.y * distance)
         var scale := Vector3(rng.randf_range(0.7, 1.2), rng.randf_range(0.75, 1.3), rng.randf_range(0.7, 1.2))
         grass_t.append(Transform3D(Basis.from_euler(Vector3(0.0, rng.randf_range(0.0, TAU), 0.0)).scaled(scale), point))
-        grass_c.append(Color(0.72, 0.86, 0.62).lerp(Color(0.78, 0.69, 0.42), rng.randf() * 0.24))
+        grass_c.append(Color(0.25, 0.46, 0.18).lerp(Color(0.68, 0.67, 0.35), rng.randf() * 0.38))
     var grass_mesh := _meshes.make_blade_mesh(6, 0.65, 0.075)
     var grass := _shader_multimesh(
         root, grass_mesh, grass_t, grass_c, map_id, &"foliage_grass",
@@ -61,13 +61,13 @@ func build(pond: Rect2, center: Vector3, root: Node3D, map_id: StringName) -> vo
             flowers_c.append(Color.WHITE)
     var pads := _shader_multimesh(
         root, _meshes.make_lily_mesh(), pads_t, pads_c, map_id, &"foliage_bush",
-        {&"bob_amplitude": 0.035, &"bob_speed": 0.62, &"sway_strength": 0.012},
-        Color(0.16, 0.43, 0.18)
+        {&"bob_amplitude": 0.025, &"bob_speed": 0.62, &"sway_strength": 0.006, &"bottom_ao_strength": 0.06, &"translucency_strength": 0.12},
+        Color(0.20, 0.46, 0.18)
     )
     pads.name = "LilyPads"
     var flowers := _shader_multimesh(
         root, _meshes.make_lotus_mesh(), flowers_t, flowers_c, map_id, &"foliage_bush",
-        {&"bob_amplitude": 0.055, &"bob_speed": 0.62, &"sway_strength": 0.025},
+        {&"bob_amplitude": 0.045, &"bob_speed": 0.62, &"sway_strength": 0.018, &"bottom_ao_strength": 0.12},
         Color(0.91, 0.42, 0.59)
     )
     flowers.name = "PinkLotusFlowers"
