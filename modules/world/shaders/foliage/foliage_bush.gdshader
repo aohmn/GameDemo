@@ -13,10 +13,10 @@ uniform float translucency_strength : hint_range(0.0, 1.0) = 0.24;
 uniform float bottom_ao_strength : hint_range(0.0, 1.0) = 0.3;
 uniform vec2 wind_direction = vec2(1.0, 0.2);
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float wind_phase = 0.0;
-instance uniform float sway_strength : hint_range(0.0, 0.35) = 0.035;
-instance uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float wind_phase = 0.0;
+uniform float sway_strength : hint_range(0.0, 0.35) = 0.035;
+uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
 
 varying vec3 foliage_local_normal;
 varying float foliage_height_factor;
