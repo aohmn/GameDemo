@@ -12,11 +12,11 @@
 | Reusable procedural material shader variants | `modules/world/shaders/` | Variant files grouped by material purpose |
 | Tree, bush, and grass foliage shader variants | `modules/world/shaders/foliage/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint, procedural color, wind deformation |
 | Procedural trunk bark shader variant | `modules/world/shaders/trunk/trunk_bark.gdshader` | spatial shader: root-to-tip gradient, bark grain, instance tint |
-| Procedural ground blend shader variant | `modules/world/shaders/ground/ground_grass_dirt_rock.gdshader` | spatial shader: grass/dirt noise blend, slope-based rock, instance tint |
+| Procedural ground blend shader variant | `modules/world/shaders/ground/ground_grass_dirt_rock.gdshader` | spatial shader: layered grass/dirt patches, dry-grass areas, fine grain, pebble flecks, slope-based rock, instance tint |
 | Procedural pond water shader variant | `modules/world/shaders/water/water_pond.gdshader` | spatial shader: vertex waves, depth tint, Fresnel highlight |
 | Procedural brick wall shader variant | `modules/world/shaders/wall/wall_brick.gdshader` | spatial shader: staggered brick pattern, mortar, per-instance tint |
 | Procedural ceramic roof shader variant | `modules/world/shaders/roof/roof_ceramic.gdshader` | spatial shader: staggered tile courses, mortar gaps, wear, per-instance tint |
-| Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: 3D value noise, slope darkening, per-instance tint |
+| Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: layered 3D stone grain, mineral seams, weathering, slope darkening, per-instance tint |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Novice Village device-clock sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure, update_time` |
 | Novice Village map-specific environment, terrain, structures, scene, and water shader | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/spiritual_water.gdshader` |
@@ -45,13 +45,13 @@
 - `WorldShaderLibrary.get_material(&"water/water_pond")` loads `res://modules/world/shaders/water/water_pond.gdshader` and caches one shared ShaderMaterial per ID. Missing variants return null with a warning.
 - `WorldShaderLibrary.apply_instance_parameters(geometry_instance, parameters)` applies values declared as instance uniforms by the selected shader. The caller must use exact declared parameter names.
 - `WorldShaderLibrary.clear_cache()` clears cached material references; it does not alter source shader files.
-- Implemented `foliage/foliage_tree`, `foliage/foliage_bush`, and `foliage/foliage_grass`: double-sided low-poly foliage, per-instance tint, and wind deformation. Tree/bush geometry should use a base-origin pivot with positive local Y toward the canopy; grass uses `blade_height` for its height gradient and bend weighting. Instance parameters are documented in `shaders/foliage/README.md`.
+- Implemented `foliage/foliage_tree`, `foliage/foliage_bush`, and `foliage/foliage_grass`: double-sided low-poly foliage, per-instance tint, and wind deformation. Grass adds blade-height color gradients, restrained dry tips, and subtle UV-based streak variation; provide blade UVs and set `blade_height` for its local height. Tree/bush geometry should use a base-origin pivot with positive local Y toward the canopy; grass uses `blade_height` for its height gradient and bend weighting. Instance parameters are documented in `shaders/foliage/README.md`.
 - Implemented `trunk/trunk_bark`: procedural vertical grain, root-to-tip color gradient, and instance tint/variation. The mesh local Y runs from base to top; configure `trunk_height` to match the mesh. Instance parameters are documented in `shaders/trunk/README.md`.
-- Implemented `ground/ground_grass_dirt_rock`: procedural XZ noise blends grass/dirt on flatter surfaces and slope blends rock on steeper surfaces. Terrain normals must be meaningful; tune slope thresholds for mesh orientation. Instance parameters are documented in `shaders/ground/README.md`.
+- Implemented `ground/ground_grass_dirt_rock`: broad and patch-scale XZ noise blend grass/dirt, dry-grass patches, fine grain, sparse pebble flecks, and slope-based rock. Terrain normals must be meaningful; tune slope thresholds for mesh orientation. Instance parameters are documented in `shaders/ground/README.md`.
 - Implemented `water/water_pond`: two-direction vertex waves with analytic normals, scene-depth shallow/deep tint, and Fresnel highlight. Use a subdivided water plane; the depth texture is sampled per fragment. Instance parameters are documented in `shaders/water/README.md`.
 - Implemented `wall/wall_brick`: procedural staggered brick courses, mortar gaps, restrained per-brick tone variation, surface grain, and instance tint. Visible wall faces need normalized UVs with U horizontal and V vertical. Parameters are documented in `shaders/wall/README.md`.
 - Implemented `roof/roof_ceramic`: procedural staggered ceramic tile pattern, mortar gaps, edge shading, wear variation, and instance tint. Use normalized roof UVs; the shader does not displace geometry or create raised tile silhouettes. Parameters are documented in `shaders/roof/README.md`.
-- Implemented `rock/rock_stone`: texture-free broad and fine 3D value noise, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
+- Implemented `rock/rock_stone`: layered 3D value noise adds broad stone regions, fine grain, restrained warm mineral seams, weathering, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
@@ -73,6 +73,7 @@
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Novice Village only.
 - Visual pass 2 complete: add device-clock day/night sky and sun lighting to Novice Village only.
 - Visual pass 3 complete: increase shared terrain, shoreline, foliage, rock, bamboo, and pavilion-column mesh resolution while retaining mesh reuse for Android.
+- Visual pass 4 complete: improve ground material layering, natural stone surface variation, and grass blade color detail using texture-free procedural shader changes only.
 - Visual work remains in progress; the map is not considered visually finished.
 
 ## Roadmap
