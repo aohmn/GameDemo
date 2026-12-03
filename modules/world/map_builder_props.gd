@@ -1,8 +1,6 @@
 class_name MapBuilderProps
 extends RefCounted
-
 const GRASS_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
-
 func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
@@ -33,7 +31,6 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 		placed += 1
 	var grass: MapBuilderGrass = GRASS_SCRIPT.new()
 	grass.scatter(data, root, data.prop_seed)
-
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
 		return true
@@ -44,7 +41,6 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 		if Vector2(point.x - portal.x, point.z - portal.z).length() < 4.0:
 			return true
 	return false
-
 func _add_prop(
 	kind: StringName,
 	at: Vector3,
@@ -73,9 +69,9 @@ func _add_prop(
 			&"tint_variation": tree_variation * 0.5
 		}
 		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root, foliage_parameters, true)
-		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root, foliage_parameters)
-		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root, foliage_parameters)
-		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root, foliage_parameters)
+		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root, foliage_parameters, true)
+		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root, foliage_parameters, true)
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root, foliage_parameters, true)
 	elif kind == &"bamboo":
 		var bamboo_material := _material(&"bamboo_green", Color(0.28, 0.48, 0.22), materials)
 		var bamboo_mesh := _cylinder(&"bamboo", 2.8, 0.07, meshes)
@@ -95,7 +91,6 @@ func _add_prop(
 			at + Vector3(0.0, 0.45 * scale, 0.0),
 			Vector3(1.0, 0.7, 0.9) * scale, root
 		)
-
 func _visual_material(
 	key: StringName,
 	color: Color,
@@ -112,7 +107,6 @@ func _visual_material(
 			material = standard
 		materials[key] = material
 	return materials[key] as Material
-
 func _add_mesh(
 	mesh: Mesh,
 	material: Material,
@@ -134,14 +128,12 @@ func _add_mesh(
 	if not instance_parameters.is_empty():
 		WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
 	root.add_child(instance)
-
 func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
 	if not meshes.has(key):
 		var mesh := BoxMesh.new()
 		mesh.size = size
 		meshes[key] = mesh
 	return meshes[key] as BoxMesh
-
 func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
 	if not meshes.has(key):
 		var mesh := SphereMesh.new()
@@ -149,7 +141,6 @@ func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
 		mesh.rings = 24
 		meshes[key] = mesh
 	return meshes[key] as SphereMesh
-
 func _cylinder(key: StringName, height: float, radius: float, meshes: Dictionary) -> CylinderMesh:
 	if not meshes.has(key):
 		var mesh := CylinderMesh.new()
@@ -159,7 +150,6 @@ func _cylinder(key: StringName, height: float, radius: float, meshes: Dictionary
 		mesh.radial_segments = 16
 		meshes[key] = mesh
 	return meshes[key] as CylinderMesh
-
 func _material(key: StringName, color: Color, materials: Dictionary) -> StandardMaterial3D:
 	if not materials.has(key):
 		var material := StandardMaterial3D.new()
