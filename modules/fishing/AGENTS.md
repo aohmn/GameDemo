@@ -4,7 +4,8 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Fish resource schema, rarity, and minigame difficulty | `modules/fishing/fish_data.gd` | `FishData, rarity, difficulty` |
+| Species resource schema and legacy rarity/minigame fields | `modules/fishing/fish_data.gd` | `FishData` |
+| Per-species rank resource schema (planned) | `modules/fishing/fish_rank_data.gd` | `FishRankData` |
 | Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
 | Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
@@ -17,16 +18,27 @@
 
 - API: FishingModule exposes `equipped_rod_id` and `set_rod(rod_id: StringName) -> bool`; valid rod IDs load from Registry data kind `rods`. It listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
 - FishingSpot offers action id &"fish", label "Câu cá", priority 10 when the player enters; it clears the offer when the player exits.
-- FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, rarity (`common|rare|legendary`), difficulty (0.0–1.0), model_3d, and catch_offset.
-- Fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
-- Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Models are shared by rarity: common, rare, legendary.
+- Current FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, rarity (`common|rare|legendary`), difficulty (0.0–1.0), model_3d, and catch_offset.
+- Current fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive FishData.spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
+- Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Current models are shared by rarity: common, rare, legendary.
 - Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; toast_requested carries user-facing toast text. FishingModule.state_changed remains a local state notification.
 - Timing: CASTING 0.5s; WAITING random 2–5s multiplied by the equipped rod's effective `fishing.bite_time_mult`; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
 - Rods: `data/rods/rod_bamboo.tres` is the default (0.00 width bonus, 1.00 bite multiplier); jade adds 0.04 width and uses 0.90 bite time; spirit adds 0.08 width and uses 0.80 bite time. RodData is sell-neutral: rods do not change fish sale value. The module persists `equipped_rod_id` using Save.load_module/save_module(&"fishing"). Stats modifiers use source `&"fishing_rod"`; bite_time_mult is stored as an additive offset from 1.0 because Stats supports additive modifiers.
-- Minigame: REELING moves a marker between 0 and 1 at lerp(0.8, 1.6, difficulty). The sweet-spot width is clamp(lerp(0.35, 0.12, difficulty) + Stats.get_value(&"fishing.zone_width"), 0.05, 0.95). A tap inside scores a hit and rerolls the zone; a miss displays "Cá thoát!". Common/rare/legendary require 1/2/3 hits.
+- Minigame: REELING moves a marker between 0 and 1 at lerp(0.8, 1.6, difficulty). The sweet-spot width is clamp(lerp(0.35, 0.12, difficulty) + Stats.get_value(&"fishing.zone_width"), 0.05, 0.95). A tap inside scores a hit and rerolls the zone; a miss displays "Cá thoát!". Common/rare/legendary currently require 1/2/3 hits.
 - Success displays "Câu được <name>!" and emits fish_caught. BITE still requests camera shake at intensity 0.3. Caught-fish visuals instantiate FishData.model_3d at spot.global_position + catch_offset, with primitive fallback.
 - Visual-only fishing presentation: FishingVisual builds a primitive rod, line, bobber and CPUParticles3D splash; the bobber bobs and dips during BITE. On fish_hooked it instantiates the selected FishData.model_3d (or the existing placeholder fallback) and swims it from underwater toward the bobber while a dark fish-shaped surface shadow follows above it. The approach fish and shadow are cleared when reeling/result/idle begins. FishingSpot animates expanding translucent ripple rings. Caught fish follow a two-segment jump arc; rarity glow remains on the caught-fish presentation. These visuals do not alter state transitions, timers, events, or Registry access.
 - UI TimingBar only draws the marker, sweet spot, and hit progress from FishingModule.minigame_updated; it does not own fishing logic.
+
+## Fish rank resource design (approved, not implemented yet)
+
+- Folder layout: `data/fish/<fish_id>/<fish_id>.tres` is the species resource; its rank resources live in `data/fish/<fish_id>/ranks/*.tres`. Preserve the six existing fish IDs so World map pools and Registry lookups remain compatible.
+- `FishData` represents the species: species display name, species-level spawn weight (the current `spawn_weight` role), and an ordered `Array[FishRankData]` containing that species' ranks.
+- A new `FishRankData` Resource represents one rank: stable rank ID/name/order, minimum and maximum weight in kg, rank spawn weight within the species, reel resistance, cultivation yield, difficulty, rank model, catch offset, skill IDs, personality ID, boss flag, and visual scale range across that rank's weight range.
+- Selection order: choose a species from the current map pool using species spawn weight; then choose one of that species' rank resources using rank spawn weight; then roll a kg value inside that rank's min/max range. Rank chance is conditional on the selected species, not a second global map-pool chance.
+- Each species will have 5–8 rank resources. Do not hardcode eight ranks into code; rank count is defined by the resources. The final/highest rank for each species is its boss and is marked explicitly.
+- Kg and rank both affect presentation: rank chooses the model/appearance and visual scale range; rolled kg determines scale within that range. Rank also owns its combat/difficulty values, skill IDs, and personality ID.
+- Keep cultivation rank separate from the existing rarity field. Existing rarity is legacy presentation/minigame data and must not be silently reinterpreted as a cultivation rank; migrate its remaining uses deliberately in a later task.
+- This task only approves the schema and selection contract. No Resource script, .tres migration, selection logic, skills, personalities, or models have been changed yet.
 
 ## Needs
 
@@ -44,3 +56,4 @@
 [ ] M4 boss fish, auto-fish
 [x] P2 visual polish — primitive rod/line/bobber, cast and bite splashes, expanding water ripples, catch arc, rarity glow
 [x] P3 hooked-fish presentation — instantiate the actual selected fish model, swim it toward the bobber, and show a matching dark surface shadow; no rarity/weight scaling yet
+[x] P4 fish-rank resource architecture — species resource + per-species rank resources; 5–8 ranks, boss final, kg/rank-driven stats and appearance (design only)
