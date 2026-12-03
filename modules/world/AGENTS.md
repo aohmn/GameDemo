@@ -96,5 +96,5 @@
 [x] M7b-6 procedural brick wall variant
 [x] M7b-7 procedural ceramic roof variant
 [x] M7b-8 procedural rock surface variant
-[x] M7b-9 Novice Village procedural realism shader pass
+[ ] M7b-9 Novice Village procedural realism shader pass (implementation complete; CI blocked by existing file-length lint violations outside this task)
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
