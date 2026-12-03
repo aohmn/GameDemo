@@ -6,6 +6,7 @@
 |---|---|---|
 | Fish resource schema, rarity, and minigame difficulty | `modules/fishing/fish_data.gd` | `FishData, rarity, difficulty` |
 | Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
+| Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Context action routing, persistent rod selection, Stats modifiers, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, set_rod, _process, _input, submit_tap, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
 | Player fishing animation, primitive rod/line/bobber, splash particles, and caught-fish arc/rarity glow | `modules/fishing/fishing_visual.gd` | `_ready, _build_rod_visuals, _on_fishing_state_changed, _play_cast, _play_splash, _on_fish_caught, _spawn_fish, _apply_rarity_glow` |
