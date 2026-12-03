@@ -14,6 +14,6 @@ Shaders in this directory belong only to the `novice_village` map.
 - Keep shader cost appropriate for Android GL Compatibility; avoid unnecessary texture/depth reads and expensive loops.
 
 ## Pond presentation
-- `water_pond.gdshader` shades the procedural oval from blue-grey depth to a soft green shallow rim, with radial edge tint and two faint moving fish silhouettes.
-- Lily-pad and lotus MultiMeshes reuse `foliage_bush.gdshader`; optional `bob_amplitude` and `bob_speed` uniforms provide low-amplitude time-based bobbing without adding a shader ID. Instance colors supply natural variation.
-- Pond reeds/cattails and shoreline grass use the existing foliage shaders, with MultiMesh color variation and shader wind sway. All pond meshes are generated procedurally; no textures or imported assets.
+- `water_pond.gdshader` shades the procedural oval from blue-green depth to a brighter green shallow rim, with restrained reflections, radial edge tint, and two faint moving fish silhouettes.
+- Lily-pad and lotus MultiMeshes reuse `foliage_bush.gdshader`; lily pads use a notched low-poly silhouette, subtle raised surface, and visible radial veins. Optional bobbing remains low-amplitude. Instance colors supply natural variation while reduced bottom AO prevents flat pads from becoming excessively dark.
+- Pond reeds/cattails and shoreline grass use the existing foliage shaders, with green/yellow-green variation and shader wind sway. The bank adds a narrow dark mud band between the water edge and stones. All pond meshes are generated procedurally; no textures or imported assets.
