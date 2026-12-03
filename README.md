@@ -11,7 +11,7 @@ GameDemo là game 3D mobile câu cá và tu tiên, đang phát triển theo vert
 3. Player xuất hiện tại `(0, 1, 0)`; di chuyển về phía hồ nước màu xanh.
 4. Khi vào vùng điểm câu, nút **Câu cá** xuất hiện. Nhấn nút để bắt đầu.
 5. Chờ cá cắn câu (2–5 giây), sau đó chạm màn hình hoặc nhấn chuột trái trong lúc trạng thái BITE để kéo cá.
-6. Khi bắt thành công, cá hiện lên cạnh hồ và thanh tu vi tăng. Tiến trình được lưu tại `user://save.json`.
+6. Khi bắt thành công, cá hiện lên cạnh hồ và thanh tu vi tăng. Tiến trình được lưu tại `user://save.cfg`.
 
 ### Điều khiển
 
