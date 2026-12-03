@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
     var target_position: Vector3 = _target.global_position + Vector3.UP * follow_height
     global_position = global_position.lerp(target_position, 1.0 - exp(-follow_speed * delta))
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
     var screen_width: float = get_viewport().get_visible_rect().size.x
     if event is InputEventScreenTouch:
         var touch: InputEventScreenTouch = event as InputEventScreenTouch
