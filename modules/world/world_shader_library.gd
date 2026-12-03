@@ -1,24 +1,28 @@
 class_name WorldShaderLibrary
 extends RefCounted
-## Loads and caches shared ShaderMaterial resources by stable group/variant ID.
-
-const SHADER_ROOT: String = "res://modules/world/shaders/"
+## Loads map-owned ShaderMaterial resources and caches them per map and shader.
 
 static var _material_cache: Dictionary = {}
 
-
-## Returns a shared material for an ID such as "water/water_pond".
-## Returns null when the ID is invalid or its shader file does not exist.
-static func get_material(shader_id: StringName) -> ShaderMaterial:
-	var shader_path: String = _get_shader_path(shader_id)
-	if shader_path.is_empty():
+## Loads a shader from res://modules/world/<map_id>/shaders/<shader_name>.gdshader.
+static func get_material(map_id: StringName, shader_name: StringName) -> ShaderMaterial:
+	var map_text: String = str(map_id)
+	var shader_text: String = str(shader_name)
+	if map_text.is_empty() or shader_text.is_empty():
+		return null
+	if map_text.contains("/") or map_text.contains("..") or map_text.contains("\\"):
+		push_warning("WorldShaderLibrary: invalid map ID: %s" % map_text)
+		return null
+	if shader_text.contains("/") or shader_text.contains("..") or shader_text.contains("\\"):
+		push_warning("WorldShaderLibrary: invalid shader name: %s" % shader_text)
 		return null
 
-	if _material_cache.has(shader_id):
-		return _material_cache[shader_id] as ShaderMaterial
+	var cache_key: StringName = StringName("%s/%s" % [map_text, shader_text])
+	if _material_cache.has(cache_key):
+		return _material_cache[cache_key] as ShaderMaterial
 
+	var shader_path: String = "res://modules/world/%s/shaders/%s.gdshader" % [map_text, shader_text]
 	if not ResourceLoader.exists(shader_path, "Shader"):
-		push_warning("WorldShaderLibrary: shader variant not found: %s" % shader_id)
 		return null
 
 	var shader: Shader = ResourceLoader.load(shader_path) as Shader
@@ -28,56 +32,23 @@ static func get_material(shader_id: StringName) -> ShaderMaterial:
 
 	var material := ShaderMaterial.new()
 	material.shader = shader
-	_material_cache[shader_id] = material
+	_material_cache[cache_key] = material
 	return material
 
-
 ## Applies per-node values through a unique material copy.
-## Parameter names must match regular uniforms in the selected shader.
-static func apply_instance_parameters(
-	instance: GeometryInstance3D,
-	parameters: Dictionary
-) -> void:
+static func apply_instance_parameters(instance: GeometryInstance3D, parameters: Dictionary) -> void:
 	if instance == null or parameters.is_empty():
 		return
-
 	var shared_material := instance.material_override as ShaderMaterial
 	if shared_material == null:
 		return
-
 	var unique_material := shared_material.duplicate() as ShaderMaterial
 	if unique_material == null:
 		return
-
 	for parameter_name: Variant in parameters:
-		unique_material.set_shader_parameter(
-			StringName(parameter_name),
-			parameters[parameter_name]
-		)
-
+		unique_material.set_shader_parameter(StringName(parameter_name), parameters[parameter_name])
 	instance.material_override = unique_material
 
-
-## Clears cached materials, useful when explicitly reloading shader resources.
+## Clears cached materials, useful when explicitly reloading map shaders.
 static func clear_cache() -> void:
 	_material_cache.clear()
-
-
-static func _get_shader_path(shader_id: StringName) -> String:
-	if shader_id == &"water/spiritual_water":
-		return "res://modules/world/novice_village/shaders/spiritual_water.gdshader"
-	if shader_id == &"water/water_novice_village":
-		return "res://modules/world/novice_village/shaders/water_novice_village.gdshader"
-
-	var id_text: String = str(shader_id)
-	var parts: PackedStringArray = id_text.split("/")
-	if parts.size() != 2:
-		push_warning("WorldShaderLibrary: invalid shader ID: %s" % id_text)
-		return ""
-
-	for part: String in parts:
-		if part.is_empty() or part.contains("..") or part.contains("\\"):
-			push_warning("WorldShaderLibrary: invalid shader ID: %s" % id_text)
-			return ""
-
-	return SHADER_ROOT + id_text + ".gdshader"
