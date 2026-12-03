@@ -64,7 +64,7 @@ func _add_path_segment(start: Vector3, finish: Vector3, width: float, steps: int
         var point := start.lerp(finish, ratio)
         point.x += rng.randf_range(-0.16, 0.16)
         point.z += rng.randf_range(-0.16, 0.16)
-        var tile := _mesh_node(mesh, material, Vector3(point.x, 0.08, point.z))
+        var tile := _mesh_node(mesh, material, Vector3(point.x, 0.06, point.z))
         tile.scale = Vector3(width * rng.randf_range(0.82, 1.08), 1.0, rng.randf_range(0.78, 1.12))
         tile.rotation = tile_rotation
         _root.add_child(tile)
