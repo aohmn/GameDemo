@@ -58,11 +58,14 @@ func load_data(data: Dictionary) -> void:
 	_unlocked_map_ids.clear()
 	if ids is Array:
 		for value: Variant in ids:
-			var map_id: StringName = StringName(value)
+			var map_id: StringName = _migrate_map_id(StringName(value))
 			if get_map(map_id) != null and not _unlocked_map_ids.has(map_id):
 				_unlocked_map_ids.append(map_id)
-	var candidate: StringName = StringName(data.get("current", ""))
+	var candidate: StringName = _migrate_map_id(StringName(data.get("current", "")))
 	_current_map_id = candidate if is_unlocked(candidate) and get_map(candidate) != null else &""
+
+func _migrate_map_id(map_id: StringName) -> StringName:
+	return &"novice_village" if map_id == &"lang_ho" else map_id
 
 func _get_default_hub_id() -> StringName:
 	for map_data: MapData in list_maps():
