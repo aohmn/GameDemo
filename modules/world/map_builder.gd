@@ -5,6 +5,8 @@ const FISHING_SPOT_SCENE: PackedScene = preload("res://modules/fishing/fishing_s
 const PORTAL_SCRIPT: Script = preload("res://modules/world/portal.gd")
 const INTERACTABLE_SCRIPT: Script = preload("res://modules/world/interactable.gd")
 const PROPS_SCRIPT: Script = preload("res://modules/world/map_builder_props.gd")
+const TERRAIN_SCRIPT: Script = preload("res://modules/world/map_builder_terrain.gd")
+const WATER_SCRIPT: Script = preload("res://modules/world/map_builder_water.gd")
 
 var _data: MapData
 var _root: Node3D
@@ -17,8 +19,10 @@ func build(map_data: MapData) -> Node3D:
     _root.name = String(map_data.id)
     _meshes.clear()
     _materials.clear()
-    var terrain := MapBuilderTerrain.new()
+    var terrain: MapBuilderTerrain = TERRAIN_SCRIPT.new()
     terrain.build(_data, _root, _meshes, _materials)
+    var water: MapBuilderWater = WATER_SCRIPT.new()
+    water.build(_data, _root, _meshes, _materials)
     _add_fishing_spots()
     _add_portals()
     _add_interactables()
