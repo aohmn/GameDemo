@@ -21,7 +21,7 @@ static func get_material(shader_id: StringName) -> ShaderMaterial:
 		push_warning("WorldShaderLibrary: shader variant not found: %s" % shader_id)
 		return null
 
-	var shader: Shader = load(shader_path) as Shader
+	var shader: Shader = ResourceLoader.load(shader_path) as Shader
 	if shader == null:
 		push_warning("WorldShaderLibrary: failed to load shader: %s" % shader_path)
 		return null
