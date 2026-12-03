@@ -61,9 +61,8 @@
 - Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 - Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
-- Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog color/density/height, and directional sun/moon tint. Its directional light uses two shadow splits, bounded shadow distance, and subtle blur/opacity for mobile; other maps keep their map-defined environment.
+- Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog color/density/height, and directional sun/moon tint. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable; its directional light uses two shadow splits, bounded shadow distance, and subtle blur/opacity for mobile; other maps keep their map-defined environment.
 - The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
-- Tông Môn uses a neutral daylight sky/fog palette, reduced fog density, and brighter neutral directional light to preserve ground and structure readability.
 
 ## Needs
 
