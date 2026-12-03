@@ -1,28 +1,54 @@
 class_name FishingModule
 extends Node
+
 signal state_changed(state_name: StringName)
+signal minigame_updated(
+	marker_position: float,
+	zone_start: float,
+	zone_width: float,
+	hits: int,
+	hits_required: int
+)
+
 const CAST_DURATION: float = 0.5
 const BITE_DURATION: float = 1.5
 const RESULT_DURATION: float = 0.8
-const CATCH_PROGRESS_REQUIRED: float = 1.0
+const ZONE_WIDTH_EASY: float = 0.35
+const ZONE_WIDTH_HARD: float = 0.12
+const MARKER_SPEED_MIN: float = 0.8
+const MARKER_SPEED_MAX: float = 1.6
+const TOAST_NO_FISH: String = "Không có cá ở đây"
+const TOAST_BITE_MISSED: String = "Cá chạy mất!"
+const TOAST_FISH_ESCAPED: String = "Cá thoát!"
+const TOAST_CAUGHT_FORMAT: String = "Câu được %s!"
+
 const STATE_DURATIONS: Dictionary = {
 	FishingStateMachine.State.CASTING: CAST_DURATION,
 	FishingStateMachine.State.BITE: BITE_DURATION,
 	FishingStateMachine.State.RESULT: RESULT_DURATION,
 }
+
 var _machine: FishingStateMachine = FishingStateMachine.new()
 var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
 var _fish_data: FishData
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-var _reel_held: bool = false
-var _tension: float = 0.0
-var _catch_progress: float = 0.0
+var _marker_position: float = 0.0
+var _marker_direction: float = 1.0
+var _marker_speed: float = MARKER_SPEED_MIN
+var _zone_start: float = 0.0
+var _zone_width: float = ZONE_WIDTH_EASY
+var _hits: int = 0
+var _hits_required: int = 1
+
+
 func _ready() -> void:
 	_rng.randomize()
 	_machine.state_changed.connect(_on_state_changed)
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.context_action_pressed.connect(_on_context_action_pressed)
+
+
 func _process(delta: float) -> void:
 	if _machine.current_state == FishingStateMachine.State.REELING:
 		_update_reeling(delta)
@@ -43,44 +69,97 @@ func _process(delta: float) -> void:
 			_finish(false, "bite_missed")
 		FishingStateMachine.State.RESULT:
 			_reset_session()
+
+
 func submit_tap() -> void:
-	_start_reeling()
+	match _machine.current_state:
+		FishingStateMachine.State.BITE:
+			_start_reeling()
+		FishingStateMachine.State.REELING:
+			_evaluate_minigame_hit()
+
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		_handle_reel_input((event as InputEventScreenTouch).pressed)
-	elif event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
-		_handle_reel_input((event as InputEventMouseButton).pressed)
-func _handle_reel_input(pressed: bool) -> void:
-	if pressed and _machine.current_state == FishingStateMachine.State.BITE:
-		_start_reeling()
-	elif _machine.current_state == FishingStateMachine.State.REELING:
-		_reel_held = pressed
+		if (event as InputEventScreenTouch).pressed:
+			submit_tap()
+	elif event is InputEventMouseButton:
+		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
+		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
+			submit_tap()
+
+
 func _start_reeling() -> void:
-	if _machine.current_state != FishingStateMachine.State.BITE:
+	if _machine.current_state != FishingStateMachine.State.BITE or _fish_data == null:
 		return
 	_elapsed = 0.0
-	_reel_held = true
+	var difficulty: float = clampf(_fish_data.difficulty, 0.0, 1.0)
+	_zone_width = clampf(
+		lerpf(ZONE_WIDTH_EASY, ZONE_WIDTH_HARD, difficulty)
+		+ Stats.get_value(&"fishing.zone_width"),
+		0.05,
+		0.95
+	)
+	_marker_speed = lerpf(MARKER_SPEED_MIN, MARKER_SPEED_MAX, difficulty)
+	_hits_required = _hits_for_rarity(_fish_data.rarity)
+	_hits = 0
+	_marker_position = 0.0
+	_marker_direction = 1.0
+	_roll_zone()
 	_machine.transition_to(FishingStateMachine.State.REELING)
+	_emit_minigame_updated()
+
+
 func _update_reeling(delta: float) -> void:
 	if _fish_data == null:
 		_finish(false, "fish_data_lost")
 		return
-	if _reel_held:
-		var resistance: float = clampf(_fish_data.reel_resistance, 0.0, 1.0)
-		_catch_progress += delta * (1.0 - _tension)
-		_set_tension(_tension + resistance * delta)
-	else:
-		_set_tension(_tension - delta)
-	if _catch_progress >= CATCH_PROGRESS_REQUIRED:
-		_finish(true, "")
-	elif _tension >= 1.0:
-		_finish(false, "fish_escaped_over_tension")
-func _set_tension(value: float) -> void:
-	var next_tension: float = clampf(value, 0.0, 1.0)
-	if is_equal_approx(next_tension, _tension):
+	_marker_position += _marker_direction * _marker_speed * delta
+	if _marker_position >= 1.0:
+		_marker_position = 1.0
+		_marker_direction = -1.0
+	elif _marker_position <= 0.0:
+		_marker_position = 0.0
+		_marker_direction = 1.0
+	_emit_minigame_updated()
+
+
+func _evaluate_minigame_hit() -> void:
+	if _marker_position < _zone_start or _marker_position > _zone_start + _zone_width:
+		_finish(false, "fish_escaped")
 		return
-	_tension = next_tension
-	EventBus.fishing_tension_changed.emit(_tension)
+	_hits += 1
+	if _hits >= _hits_required:
+		_finish(true, "")
+		return
+	_roll_zone()
+	_emit_minigame_updated()
+
+
+func _hits_for_rarity(rarity: StringName) -> int:
+	match rarity:
+		&"rare":
+			return 2
+		&"legendary":
+			return 3
+		_:
+			return 1
+
+
+func _roll_zone() -> void:
+	_zone_start = _rng.randf_range(0.0, 1.0 - _zone_width)
+
+
+func _emit_minigame_updated() -> void:
+	minigame_updated.emit(
+		_marker_position,
+		_zone_start,
+		_zone_width,
+		_hits,
+		_hits_required
+	)
+
+
 func _on_context_action_pressed(action_id: StringName, source: Node) -> void:
 	if action_id != &"fish":
 		return
@@ -88,28 +167,36 @@ func _on_context_action_pressed(action_id: StringName, source: Node) -> void:
 	if spot == null:
 		return
 	EventBus.fishing_started.emit(spot)
+
+
 func _on_fishing_started(_spot: Area3D) -> void:
 	if _machine.current_state != FishingStateMachine.State.IDLE:
 		return
-	_elapsed = 0.0
-	_wait_duration = 0.0
-	_fish_data = null
-	_reel_held = false
-	_tension = 0.0
-	_catch_progress = 0.0
-	_machine.transition_to(FishingStateMachine.State.CASTING)
-func _begin_waiting() -> void:
 	_fish_data = _choose_fish()
 	if _fish_data == null:
-		_finish(false, "no_fish_data")
+		EventBus.toast_requested.emit(TOAST_NO_FISH)
+		EventBus.fishing_failed.emit("empty_fish_pool")
 		return
+	_elapsed = 0.0
+	_wait_duration = 0.0
+	_machine.transition_to(FishingStateMachine.State.CASTING)
+
+
+func _begin_waiting() -> void:
 	_wait_duration = _rng.randf_range(2.0, 5.0)
 	_machine.transition_to(FishingStateMachine.State.WAITING)
+
+
 func _choose_fish() -> FishData:
+	var world_service: Variant = Registry.service(&"world")
+	if world_service == null:
+		return null
+	var fish_ids: Array = world_service.get_fish_pool()
 	var candidates: Array[FishData] = []
 	var total_weight: float = 0.0
-	for fish_id: StringName in Registry.list_ids(&"fish"):
-		var fish: FishData = Registry.get_data(&"fish", fish_id) as FishData
+	for fish_id: Variant in fish_ids:
+		var id: StringName = StringName(str(fish_id))
+		var fish: FishData = Registry.get_data(&"fish", id) as FishData
 		if fish == null or fish.spawn_weight <= 0.0:
 			continue
 		candidates.append(fish)
@@ -122,26 +209,38 @@ func _choose_fish() -> FishData:
 		if roll <= 0.0:
 			return fish
 	return candidates.back()
+
+
 func _finish(caught: bool, reason: String) -> void:
-	_reel_held = false
-	_set_tension(0.0)
 	_machine.transition_to(FishingStateMachine.State.RESULT)
 	if caught and _fish_data != null:
+		EventBus.toast_requested.emit(TOAST_CAUGHT_FORMAT % _fish_data.display_name)
 		EventBus.fish_caught.emit(_fish_data)
 	else:
+		if reason == "bite_missed":
+			EventBus.toast_requested.emit(TOAST_BITE_MISSED)
+		elif reason == "fish_escaped":
+			EventBus.toast_requested.emit(TOAST_FISH_ESCAPED)
 		EventBus.fishing_failed.emit(reason if not reason.is_empty() else "catch_failed")
+
+
 func _reset_session() -> void:
 	_machine.transition_to(FishingStateMachine.State.IDLE)
 	_fish_data = null
 	_wait_duration = 0.0
 	_elapsed = 0.0
-	_reel_held = false
-	_tension = 0.0
-	_catch_progress = 0.0
+	_marker_position = 0.0
+	_zone_start = 0.0
+	_hits = 0
+	_hits_required = 1
+
+
 func _current_duration() -> float:
 	if _machine.current_state == FishingStateMachine.State.WAITING:
 		return _wait_duration
 	return float(STATE_DURATIONS.get(_machine.current_state, 0.0))
+
+
 func _on_state_changed(_state: FishingStateMachine.State) -> void:
 	var state_name: StringName = _machine.get_state_name()
 	state_changed.emit(state_name)
