@@ -1,10 +1,15 @@
-[gd_resource type="Resource" script_class="FishData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FishData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://data/fish/fish_common_model.tscn" id="2_model"]
 
 [resource]
 script = ExtResource("1_fish_data")
-display_name = "River Carp"
-spawn_weight = 1.0
-reel_resistance = 0.35
-cultivation_yield = 5.0
+display_name = "Cá Chép Sông"
+spawn_weight = 8.0
+reel_resistance = 0.25
+cultivation_yield = 2.4
+rarity = &"common"
+difficulty = 0.18
+model_3d = ExtResource("2_model")
+catch_offset = Vector3(0, 0.2, 0)
