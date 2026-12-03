@@ -4,24 +4,35 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Debug map buttons and rank control | `modules/ui/debug_panel.gd` | `_ready, _refresh_maps, _on_map_pressed, _on_rank_pressed` |
-| Debug state refresh | `modules/ui/debug_panel.gd` | `_on_map_unlocked, _on_realm_changed` |
-| Floating touch and mouse joystick | `modules/ui/virtual_joystick.gd` | `_gui_input, _begin, _update_stick, _finish` |
-| Contextual fishing prompt button | `modules/ui/fishing_prompt.gd` | `_ready, _on_spot_entered, _on_spot_exited, _on_button_pressed` |
-| Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _on_fishing_state_changed, _on_fishing_tension_changed, _show_bar, _hide_bar, _reset_marker` |
+| Shared code-built theme and safe-area geometry | `modules/ui/ui_theme.gd` | `build_theme, safe_area_rect` |
+| Highest-priority contextual action button | `modules/ui/action_button.gd` | `_ready, _layout_button, _on_action_offered, _on_action_cleared, _refresh_button, _on_pressed` |
+| Queued top-center notifications | `modules/ui/toast.gd` | `_ready, _layout_toast, _on_toast_requested, _show_next` |
+| Modal panel host and settings panel | `modules/ui/panel_host.gd` | `_ready, _layout_panel, _on_panel_requested, close_panel` |
+| Debug map buttons and rank control | `modules/ui/debug_panel.gd` | `_ready, _refresh_maps, _on_map_pressed, _on_rank_pressed, _on_map_unlocked, _on_realm_changed` |
+| Fixed bottom-left touch and mouse joystick | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
+| Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _on_fishing_tension_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
 
 ## Contract
-- API: DebugPanel scene node created by main_3d.gd; VirtualJoystick sends a normalized Vector2 to InputRouter; FishingPrompt displays the active FishingSpot and emits EventBus.fishing_started on button press; TimingBar is created by main_3d.gd.
-- Emits: EventBus.map_change_requested, EventBus.realm_changed, EventBus.fishing_started.
-- Listens: EventBus.map_unlocked, EventBus.realm_changed, EventBus.fishing_spot_entered, EventBus.fishing_spot_exited, EventBus.fishing_state_changed, EventBus.fishing_tension_changed(float).
-- Data: Map list via Registry and WorldService; active spot via EventBus.
+- UI renders data and sends requests through EventBus; gameplay systems own state and behavior.
+- UITheme builds the shared dark-ink Theme with jade #3FB68B accents, gold #E8C45A highlights, 22px default text, and safe-area geometry.
+- ActionButton tracks context-action offers and displays the highest-priority valid source; press emits EventBus.context_action_pressed(action_id, source). It is hidden when there are no offers.
+- Toast queues EventBus.toast_requested messages and displays each for two seconds.
+- PanelHost opens the settings modal on EventBus.panel_requested(&"settings"), closes through its close button, and requests toast "Sắp có" for unknown ids. DebugPanel is embedded only in debug builds.
+- Layout: cultivation HUD top-left; settings button top-right; safe-area anchored joystick bottom-left; ActionButton bottom-right; TimingBar centered. Anchors/containers and DisplayServer safe area are used for UI placement. Touch controls are at least 64px.
+- DebugPanel lists unlocked maps and exposes debug rank control only in debug builds.
+- Emits: EventBus.map_change_requested, EventBus.realm_changed, EventBus.panel_requested.
+- Listens: EventBus.context_action_offered/cleared, toast_requested, panel_requested, map_unlocked, realm_changed, fishing_state_changed, fishing_tension_changed.
+- Data: Map list via Registry and WorldService.
 - Stats keys: None.
 
 ## Needs
-- Core: EventBus.fishing_state_changed(state_name); EventBus.fishing_tension_changed(tension: float), normalized to 0.0–1.0; InputRouter.set_joystick_vector(Vector2) and get_move_vector(); EventBus fishing_spot_entered/fishing_spot_exited/fishing_started signals carry the Area3D spot instance.
+- Core: EventBus context-action, toast, panel, map, realm and fishing UI signals; InputRouter.set_joystick_vector/get_move_vector.
+- Cultivation: EventBus.cultivation_changed.
+- Fishing: EventBus.fishing_state_changed/fishing_tension_changed.
 
 ## Roadmap
 [x] M1 debug map buttons, fishing HUD
+[x] P1 touch-first theme, context action, toast, modal host, and safe-area HUD layout
 [ ] M2 cultivation panel
 [ ] M3 inventory/shop/skills panels
-[ ] M4 settings, polish
+[ ] M4 settings polish

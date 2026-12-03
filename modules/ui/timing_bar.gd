@@ -1,6 +1,8 @@
 extends Control
 
 const BAR_WIDTH: float = 300.0
+const BAR_HEIGHT: float = 18.0
+const BAR_TITLE: String = "ĐANG CÂU"
 
 var _panel: PanelContainer
 var _marker: ColorRect
@@ -13,33 +15,41 @@ func _ready() -> void:
 	_build_ui()
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.fishing_tension_changed.connect(_on_fishing_tension_changed)
+	get_viewport().size_changed.connect(_layout_panel)
+	_layout_panel()
 
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
-	_panel.anchor_left = 0.5
-	_panel.anchor_top = 0.5
-	_panel.anchor_right = 0.5
-	_panel.anchor_bottom = 0.5
-	_panel.offset_left = -170.0
-	_panel.offset_top = -38.0
-	_panel.offset_right = 170.0
-	_panel.offset_bottom = 38.0
+	_panel.custom_minimum_size = Vector2(340.0, 88.0)
 	_panel.visible = false
 	add_child(_panel)
 	var layout: VBoxContainer = VBoxContainer.new()
 	_panel.add_child(layout)
 	var title: Label = Label.new()
-	title.text = "REEL!"
+	title.text = BAR_TITLE
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layout.add_child(title)
 	var track: ColorRect = ColorRect.new()
-	track.custom_minimum_size = Vector2(BAR_WIDTH, 18.0)
-	track.color = Color(0.12, 0.2, 0.24, 1.0)
+	track.custom_minimum_size = Vector2(BAR_WIDTH, BAR_HEIGHT)
+	track.color = Color("#243B3E")
 	layout.add_child(track)
 	_marker = ColorRect.new()
-	_marker.size = Vector2(5.0, 18.0)
-	_marker.color = Color(1.0, 0.82, 0.24, 1.0)
+	_marker.size = Vector2(6.0, BAR_HEIGHT)
+	_marker.color = UITheme.GOLD_COLOR
 	track.add_child(_marker)
+
+func _layout_panel() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var safe_area: Rect2 = UITheme.safe_area_rect(viewport_size)
+	var center_shift: Vector2 = safe_area.get_center() - viewport_size * 0.5
+	_panel.anchor_left = 0.5
+	_panel.anchor_top = 0.5
+	_panel.anchor_right = 0.5
+	_panel.anchor_bottom = 0.5
+	_panel.offset_left = center_shift.x - 170.0
+	_panel.offset_right = center_shift.x + 170.0
+	_panel.offset_top = center_shift.y - 44.0
+	_panel.offset_bottom = center_shift.y + 44.0
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	_is_reeling = state_name == &"REELING"
