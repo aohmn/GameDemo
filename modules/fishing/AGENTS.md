@@ -4,7 +4,7 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Species resource schema and legacy rarity/minigame fields | `modules/fishing/fish_data.gd` | `FishData` |
+| Species resource schema, legacy rarity, selected rank, and rolled kg result fields | `modules/fishing/fish_data.gd` | `FishData` |
 | Per-species rank resource schema | `modules/fishing/fish_rank_data.gd` | `FishRankData` |
 | Per-species rank resources (five cultivation ranks per species) | `data/fish/<fish_id>/ranks/*.tres` | `juvenile, young, mature, elite, boss` for all six registered fish |
 | Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
@@ -19,8 +19,8 @@
 
 - API: FishingModule exposes `equipped_rod_id` and `set_rod(rod_id: StringName) -> bool`; valid rod IDs load from Registry data kind `rods`. It listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
 - FishingSpot offers action id &"fish", label "Câu cá", priority 10 when the player enters; it clears the offer when the player exits.
-- FishData exports species-level display_name and spawn_weight, legacy reel_resistance/cultivation_yield/rarity/difficulty/model_3d/catch_offset fields, plus an ordered typed `Array[FishRankData]` named `ranks`.
-- Current fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive FishData.spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
+- FishData exports species-level display_name and spawn_weight, legacy reel_resistance/cultivation_yield/rarity/difficulty/model_3d/catch_offset fields, plus an ordered typed `Array[FishRankData]` named `ranks` and runtime result fields `selected_rank` and `weight_kg`. The caught FishData is a deep duplicate, so rank stats do not mutate Registry data.
+- Current fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted species selection using positive FishData.spawn_weight. It then selects a rank conditionally using positive FishRankData.spawn_weight and rolls weight_kg inside that rank's valid min/max range. The caught FishData is a deep runtime duplicate with selected_rank, weight_kg, rank combat stats, and rank model/catch offset (when assigned); the Registry resource is never mutated. An empty or invalid pool/rank list emits toast "Không có cá ở đây" and aborts.
 - Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Current models are shared by rarity: common, rare, legendary.
 - Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; toast_requested carries user-facing toast text. FishingModule.state_changed remains a local state notification.
 - Timing: CASTING 0.5s; WAITING random 2–5s multiplied by the equipped rod's effective `fishing.bite_time_mult`; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
@@ -39,7 +39,7 @@
 - Each species will have 5–8 rank resources. Do not hardcode eight ranks into code; rank count is defined by the resources. The final/highest rank for each species is its boss and is marked explicitly.
 - Kg and rank both affect presentation: rank chooses the model/appearance and visual scale range; rolled kg determines scale within that range. Rank also owns its combat/difficulty values, skill IDs, and personality ID.
 - Keep cultivation rank separate from the existing rarity field. Existing rarity is legacy presentation/minigame data and must not be silently reinterpreted as a cultivation rank; migrate its remaining uses deliberately in a later task.
-- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. `FishData.ranks` now exposes an ordered typed array for these resources; all six species `.tres` files now reference their five ordered rank resources. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; rank selection, kg rolls, skills, personalities, and rank-specific models remain future tasks.
+- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. `FishData.ranks` now exposes an ordered typed array for these resources; all six species `.tres` files now reference their five ordered rank resources. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; rank-specific models, skills, and personalities remain future tasks. Rank selection and kg rolls are implemented in FishingModule; rank models override the species model only when assigned.
 
 ## Needs
 
@@ -63,3 +63,4 @@
 [x] P7 create five provisional rank `.tres` resources per species, with final rank marked as boss
 [x] P8 add typed ordered FishRankData array to FishData
 [x] P9 create five provisional rank resources per species and connect them to all six FishData resources
+[x] P10 weighted rank selection after species selection; roll kg and apply rank stats to a runtime FishData duplicate
