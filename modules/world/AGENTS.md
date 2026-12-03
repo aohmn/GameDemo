@@ -1,13 +1,15 @@
-# world — Data-driven maps, hub portals, interactables, and map lifecycle.
+# world — Data-driven maps, reusable world assets, shader library, portals, interactables, and map lifecycle.
 
 ## Map
 
-| Logic | File | Entry (func/signal) |
+| Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
 | Primitive map geometry, low-poly terrain ridges around map edges, seeded stone paths between hub areas, pond bank layers and shoreline stones, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, clustered tree canopies/bamboo, and shared meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
+| Reusable procedural material shader variants | `modules/world/shaders/` | Shader library structure; lookup API pending |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Active map replacement, environment, and player spawn | `modules/world/map_host.gd` | `_ready, _on_map_changed, _apply_environment` |
@@ -27,6 +29,11 @@
 - Rank changes unlock eligible maps, emit `map_unlocked`, and toast "Mở khóa: <map name>". Locked-map feedback uses the realm name for required_rank.
 - MapHost replaces the active map, applies map environment/light values with shadows disabled, and calls the registered Player service's `teleport_to(spawn)`.
 - Map changes are emitted by WorldService after accepted requests; main_3d emits the initial current map once after initialize.
+- Asset library owns reusable visual scenes grouped by category. Each asset has a stable ID and owns only its geometry, local hierarchy, pivot, and asset-specific collision where gameplay requires it.
+- Shader library owns shader implementations, variants, shared ShaderMaterial resources, defaults, and per-instance parameter application. Asset scenes request variants by ID; they must not preload shader internals or manage shader resources.
+- Stable shader IDs use `<group>/<variant>`, e.g. `water/water_pond`, `foliage/foliage_tree`, and `roof/roof_ceramic`. A group may contain many variants; no category is limited to one shader.
+- Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
+- Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 
 ## Needs
 
@@ -41,3 +48,7 @@
 [x] M2 realm progression and rank-based map unlocks
 [ ] M3 per-map modifiers and map-specific encounters
 [ ] M4 weather/time and scene overrides
+[x] M5 reusable world asset and shader library folder structure + ownership contracts
+[ ] M6 asset scene pipeline and stable asset-ID lookup API
+[ ] M7 shader variant implementation and shader-ID lookup/material API
+[ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
