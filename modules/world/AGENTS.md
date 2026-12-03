@@ -53,15 +53,16 @@
 - Implemented `rock/rock_stone`: texture-free broad and fine 3D value noise, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
-- Map 1 (Làng Hồ) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
-- Map 1's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog tint, and directional sun angle/energy. Other maps keep their map-defined static environment.
+- Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
+- Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog tint, and directional sun angle/energy. Other maps keep their map-defined static environment.
+- The map resource is `data/maps/novice_village.tres`, its resource ID and filename stem are `novice_village`, and its display name is `Novice Village`.
 
 ## Needs
 
 - Core: EventBus map/context-action/interact/lock/realm/toast signals; Registry service/data lookup; Stats.set_modifier.
 - Player: registered `player` service exposing `teleport_to(Vector3)`.
 - Fishing: `modules/fishing/fishing_spot.tscn` is instantiated from MapData.fishing_spots.
-- Data: `data/maps/lang_ho.tres` must be renamed to `data/maps/novice_village.tres` and its resource ID changed; this is outside the world module boundary, so the full map-ID migration is blocked pending owner authorization to expand scope.
+- Data: map resources are owned by `data/maps/*.tres`; the `novice_village` resource is the stable ID and display name.
 
 ## Owner-authorized exceptions
 
@@ -70,6 +71,7 @@
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Làng Hồ only.
 - Visual pass 2 complete: add device-clock day/night sky and sun lighting to Làng Hồ only.
 - Visual work remains in progress; the map is not considered visually finished.
+- By explicit project-owner authorization, the Lang Ho map was renamed end-to-end to `novice_village` / `Novice Village`, including its data resource, world visual checks, and migration of saved `lang_ho` IDs.
 
 ## Roadmap
 
