@@ -99,9 +99,14 @@ func _build_settings_content() -> Control:
 
 func _build_toolbar() -> void:
 	_toolbar = HBoxContainer.new()
-	_toolbar.add_theme_constant_override("separation", 8)
+	_toolbar.add_theme_constant_override("separation", 12)
 	_toolbar.z_index = 2
 	add_child(_toolbar)
+	var wallet_label: Label = _game_panels.create_hud_wallet_label()
+	wallet_label.custom_minimum_size = Vector2(190.0, 64.0)
+	wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	wallet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_toolbar.add_child(wallet_label)
 	var settings_button: Button = UITheme.make_gold_accent_button("⚙")
 	settings_button.custom_minimum_size = Vector2(64.0, 64.0)
 	settings_button.pressed.connect(_on_toolbar_pressed.bind(SETTINGS_PANEL_ID))
@@ -116,11 +121,19 @@ func _build_toolbar() -> void:
 	_toolbar.add_child(skills_button)
 
 func _layout_toolbar() -> void:
-	var safe_area: Rect2 = UITheme.safe_area_rect(get_viewport_rect().size)
-	_toolbar.position = Vector2(
-		safe_area.position.x + safe_area.size.x - _toolbar.size.x - 12.0,
-		safe_area.position.y + 12.0
-	)
+	var viewport_size: Vector2 = get_viewport_rect().size
+	var safe_area: Rect2 = UITheme.safe_area_rect(viewport_size)
+	var toolbar_size: Vector2 = _toolbar.get_combined_minimum_size()
+	var right_offset: float = safe_area.position.x + safe_area.size.x - viewport_size.x - 12.0
+	var top_offset: float = safe_area.position.y + 12.0
+	_toolbar.anchor_left = 1.0
+	_toolbar.anchor_top = 0.0
+	_toolbar.anchor_right = 1.0
+	_toolbar.anchor_bottom = 0.0
+	_toolbar.offset_left = right_offset - toolbar_size.x
+	_toolbar.offset_right = right_offset
+	_toolbar.offset_top = top_offset
+	_toolbar.offset_bottom = top_offset + toolbar_size.y
 
 func _layout_panel() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
