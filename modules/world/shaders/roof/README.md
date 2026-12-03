@@ -5,8 +5,8 @@ Procedural roof variants for ceramic tiles, thatch, and other roof materials. Su
 ## Implemented: `roof/roof_ceramic`
 
 - Texture-free staggered ceramic tile courses with mortar gaps and a simple edge bevel.
-- Controls: `tile_columns`, `tile_rows`, `gap_width`, `edge_bevel`, `wear_amount`, and `color_variation`.
+- Controls: `tile_color`, `tile_light_color`, `mortar_color`, `edge_wear_color`, `bottom_grime_color`, `tile_columns`, `tile_rows`, `gap_width`, `edge_bevel`, `wear_amount`, `color_variation`, `tile_irregularity`, `edge_wear_strength`, `bottom_grime_height`, and `bottom_grime_strength`.
 - Instance parameters: `instance_tint` and `instance_variation`.
 - Use normalized UVs across the roof surface; U runs across the courses and V runs along them. Adjust row/column counts to the roof mesh proportions.
 - The shader is a color/pattern treatment, not displaced geometry; it does not create raised tile silhouettes.
-- Mobile note: procedural hash work is small and texture-free; keep tile counts reasonable on large roof surfaces.
+- Mobile cost: two inexpensive cell-hash evaluations plus fixed UV, edge, and color blends per fragment; no textures, loops, or screen/depth reads. Keep tile counts reasonable on large roof surfaces.
