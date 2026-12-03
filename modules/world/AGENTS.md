@@ -49,7 +49,7 @@
 - Portals offer `enter_portal` at priority 20 when unlocked; locked entry emits `map_locked(map_id, required_rank)`. Interactables offer `interact` at priority 15 and emit `interact_requested(id)`. Both clear their offer on player exit.
 - WorldService preserves `unlocked` and `current` save keys, defaults a fresh save to the first rank-0 hub, and updates `world.spirit_density` through `Stats.set_modifier(&"world:map", ...)` on activation.
 - Rank changes unlock eligible maps, emit `map_unlocked`, and toast "Mở khóa: <map name>". Locked-map feedback uses the realm name for required_rank.
-- MapHost replaces the active map, applies map environment/light values with shadows disabled, and calls the registered Player service's `teleport_to(spawn)`.
+- MapHost replaces the active map, applies map environment/light values, enables simulated-time directional shadows for Novice Village, and calls the registered Player service's `teleport_to(spawn)`.
 - Map changes are emitted by WorldService after accepted requests; main_3d emits the initial current map once after initialize.
 - Asset library owns reusable visual scenes grouped by category. Each asset has a stable ID and owns only its geometry, local hierarchy, pivot, and asset-specific collision where gameplay requires it.
 - Each map owns its shader implementations and variants under `modules/world/<mapname>/shaders/`; maps may choose different shader files or omit shaders and use StandardMaterial fallbacks. `WorldShaderLibrary` is only a map-aware loader/cache and per-instance parameter helper.
@@ -70,7 +70,7 @@
 - Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Shared asset categories remain documented under `assets/`; every map documents its own shader set in its local `shaders/README.md`.
 - Map builders look for optional map-owned ground, rock, water, bark, foliage, and roof shader files for every map. Novice Village currently supplies the complete procedural set; maps without a matching file retain StandardMaterial3D fallbacks. Water shader lookup uses `water_pond.gdshader` for Novice Village and `water_<mapname>.gdshader` for other maps.
-- Novice Village uses simulated game time for its sky/ambient/fog/sun presentation. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable; dynamic shadows are disabled for mobile stability.
+- Novice Village uses simulated game time for its sky/ambient/fog/sun presentation. The directional sun follows a daily elevation and azimuth arc; two-split directional shadows are enabled during daylight, fade with daylight intensity, and turn off at night. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable. The pond spatial shader keeps default shadow reception enabled so moving world shadows can shade the water surface.
 - The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
 
 ## Needs
@@ -91,6 +91,7 @@
 - Visual pass 5 complete: procedural ground patch/path/fake-normal detail; foliage wind/backlighting/AO/tint; bark and rock strata/moss/wet edges; brick/roof irregularity, wear and grime; depth-free pond/spiritual water foam, Fresnel and sparkles; and Novice Village fog tuning with dynamic shadows disabled for mobile stability. Visual work remains in progress;
 - Visual pass 6 complete: rebuild the Novice Village pond as an irregular 22 × 16 m basin with procedural dirt/stone banks, MultiMesh reeds/grass/lily pads/lotus, a one-sided timber/bamboo fishing pier, and map-data fishing spots anchored at the pier and pond edge.
 - Visual pass 7 complete: improve pond readability with green low-poly lily pads and visible veins, richer reeds/cattails, brighter blue-green water reflections, and a soft muddy shoreline transition. Player-attached water ripples are outside this module and remain a separate Player-module task.
+- Visual pass 8 complete: enable simulated-time directional sun shadows for Novice Village with a moving daily light arc, two-split mobile shadow coverage, daylight-weighted opacity, and night-time shadow shutdown; the pond shader receives standard spatial lighting shadows.
 
 ## Roadmap
 
