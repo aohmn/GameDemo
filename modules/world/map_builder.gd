@@ -38,13 +38,21 @@ func _add_ground() -> void:
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
-    _add_mesh(
-        _box_mesh(&"ground", size),
-        _material(&"ground", _data.ground_color),
-        Vector3(0.0, -0.25, 0.0)
-    )
-
-
+    if _is_lang_ho():
+        _add_shader_mesh(
+            _box_mesh(&"ground", size),
+            &"ground/ground_grass_dirt_rock",
+            Vector3(0.0, -0.25, 0.0),
+            &"ground",
+            _data.ground_color,
+            {&"terrain_variation": 0.12}
+        )
+    else:
+        _add_mesh(
+            _box_mesh(&"ground", size),
+            _material(&"ground", _data.ground_color),
+            Vector3(0.0, -0.25, 0.0)
+        )
 
 func _add_terrain_ridges() -> void:
     var hill_mesh := _sphere_mesh(&"terrain_ridge")
@@ -72,9 +80,21 @@ func _add_terrain_ridges() -> void:
         Vector3(8.5, 2.7, 5.2)
     ]
     for index: int in range(placements.size()):
-        var ridge := _mesh_node(hill_mesh, hill_material, placements[index])
-        ridge.scale = scales[index]
-        _root.add_child(ridge)
+        var ridge_position: Vector3 = placements[index]
+        if _is_lang_ho():
+            _add_shader_mesh(
+                hill_mesh,
+                &"rock/rock_stone",
+                ridge_position,
+                &"terrain_ridge",
+                _data.ground_color.darkened(0.16),
+                {&"instance_variation": float(index) * 0.035}
+            )
+        else:
+            var ridge := _mesh_node(hill_mesh, hill_material, ridge_position)
+            _root.add_child(ridge)
+        var ridge_node := _root.get_child(_root.get_child_count() - 1) as MeshInstance3D
+        ridge_node.scale = scales[index]
 
 func _add_stone_paths() -> void:
     var path_material := _material(&"stone_path", Color(0.39, 0.37, 0.32))
@@ -111,7 +131,19 @@ func _add_ponds() -> void:
         _add_pond_bank(pond, center)
         var water_mesh := PlaneMesh.new()
         water_mesh.size = pond.size
-        _add_mesh(water_mesh, _material(&"water", _data.water_color), center)
+        if _is_lang_ho():
+            water_mesh.subdivide_width = 24
+            water_mesh.subdivide_depth = 24
+            _add_shader_mesh(
+                water_mesh,
+                &"water/water_pond",
+                center,
+                &"water",
+                _data.water_color,
+                {&"wave_phase": 0.0}
+            )
+        else:
+            _add_mesh(water_mesh, _material(&"water", _data.water_color), center)
         var body := StaticBody3D.new()
         body.position = Vector3(center.x, 0.75, center.z)
         var shape := BoxShape3D.new()
@@ -120,7 +152,6 @@ func _add_ponds() -> void:
         collision.shape = shape
         body.add_child(collision)
         _root.add_child(body)
-
 
 func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
     var bank_mesh := PlaneMesh.new()
@@ -200,6 +231,25 @@ func _add_interactables() -> void:
 func _add_mesh(mesh: Mesh, material: Material, at: Vector3) -> void:
     _root.add_child(_mesh_node(mesh, material, at))
 
+func _add_shader_mesh(
+    mesh: Mesh,
+    shader_id: StringName,
+    at: Vector3,
+    fallback_key: StringName,
+    fallback_color: Color,
+    instance_parameters: Dictionary
+) -> void:
+    var shader_material := WorldShaderLibrary.get_material(shader_id)
+    if shader_material == null:
+        _add_mesh(mesh, _material(fallback_key, fallback_color), at)
+        return
+    var instance := _mesh_node(mesh, shader_material, at)
+    WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
+    _root.add_child(instance)
+
+func _is_lang_ho() -> bool:
+    return _data.id == &"lang_ho"
+
 func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
     instance.mesh = mesh
@@ -214,7 +264,6 @@ func _box_mesh(key: StringName, size: Vector3) -> BoxMesh:
         mesh.size = size
         _meshes[key] = mesh
     return _meshes[key] as BoxMesh
-
 
 func _sphere_mesh(key: StringName) -> SphereMesh:
     if not _meshes.has(key):
