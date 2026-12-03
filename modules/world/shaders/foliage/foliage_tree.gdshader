@@ -15,7 +15,10 @@ instance uniform vec4 instance_tint : source_color = vec4(1.0);
 instance uniform float wind_phase = 0.0;
 instance uniform float sway_strength : hint_range(0.0, 0.5) = 0.08;
 
+varying vec3 foliage_local_normal;
+
 void vertex() {
+	foliage_local_normal = NORMAL;
 	float height_weight = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0);
 	float wave = sin(TIME * wind_speed + VERTEX.x * wind_frequency + wind_phase);
 	float secondary_wave = sin(TIME * wind_speed * 0.63 + VERTEX.z * wind_frequency * 0.7 + wind_phase);
@@ -24,7 +27,7 @@ void vertex() {
 }
 
 void fragment() {
-	float upward = clamp(NORMAL.y * 0.5 + 0.5, 0.0, 1.0);
+	float upward = clamp(dot(normalize(foliage_local_normal), vec3(0.0, 1.0, 0.0)) * 0.5 + 0.5, 0.0, 1.0);
 	float band = smoothstep(0.25 - color_band, 0.75 + color_band, upward);
 	vec3 shaded_leaf = mix(leaf_shadow.rgb, leaf_color.rgb, band);
 	shaded_leaf = mix(shaded_leaf, leaf_highlight.rgb, smoothstep(0.72, 1.0, upward) * 0.45);
