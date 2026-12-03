@@ -12,7 +12,7 @@
 | Debug map buttons and rank control | `modules/ui/debug_panel.gd` | `_ready, _refresh_maps, _on_map_pressed, _on_rank_pressed, _on_map_unlocked` |
 | Fixed bottom-left touch and mouse joystick script | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
 | Fixed bottom-left touch and mouse joystick scene | `modules/ui/virtual_joystick.tscn` | `VirtualJoystick` scene |
-| Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _on_fishing_tension_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
+| Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
 
 ## Contract
 - UI renders data and sends requests through EventBus; gameplay systems own state and behavior.
