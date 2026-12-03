@@ -11,13 +11,19 @@ func _ready() -> void:
 	EventBus.map_changed.connect(_on_map_changed)
 
 func _process(delta: float) -> void:
+	var world: WorldService = Registry.service(&"world") as WorldService
+	if world == null:
+		return
+	world.advance_game_time(delta)
 	if not _day_night_active:
 		return
 	_day_night_elapsed += delta
 	if _day_night_elapsed < 10.0:
 		return
 	_day_night_elapsed = 0.0
-	_day_night.update_time()
+	var game_state: Dictionary = world.get_game_state()
+	var game_hour: float = float(game_state.get("hour", 8)) + float(game_state.get("minute", 0)) / 60.0
+	_day_night.update_time(game_hour)
 
 func _on_map_changed(map_id: StringName) -> void:
 	var world: WorldService = Registry.service(&"world") as WorldService
@@ -36,7 +42,9 @@ func _on_map_changed(map_id: StringName) -> void:
 	_day_night_active = map_id == &"novice_village"
 	_day_night_elapsed = 0.0
 	if _day_night_active:
-		_day_night.configure(_environment_node.environment, _directional_light)
+		var game_state: Dictionary = world.get_game_state()
+		var game_hour: float = float(game_state.get("hour", 8)) + float(game_state.get("minute", 0)) / 60.0
+		_day_night.configure(_environment_node.environment, _directional_light, game_hour)
 	var player: Node = Registry.service(&"player") as Node
 	if player != null:
 		player.call("teleport_to", map_data.spawn)
