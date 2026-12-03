@@ -5,7 +5,7 @@
 | Logic | File | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive map geometry, seeded stone paths between hub areas, pond bank layers and shoreline stones, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
+| Primitive map geometry, low-poly terrain ridges around map edges, seeded stone paths between hub areas, pond bank layers and shoreline stones, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, clustered tree canopies/bamboo, and shared meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
