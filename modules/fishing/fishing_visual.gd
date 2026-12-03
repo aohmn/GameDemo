@@ -158,11 +158,8 @@ func _on_fish_hooked(fish_data: FishData) -> void:
 	away_direction = away_direction.normalized()
 	var bobber_position: Vector3 = _active_spot.global_position + Vector3.UP * BOBBER_HEIGHT
 	var approach_start: Vector3 = bobber_position + away_direction * BITE_FISH_APPROACH_DISTANCE
-	var fish_instance: Node = fish_data.model_3d.instantiate() if fish_data.model_3d != null else _build_placeholder_fish()
-	_bite_fish = fish_instance as Node3D
-	if _bite_fish == null:
-		fish_instance.queue_free()
-		_bite_fish = _build_placeholder_fish()
+	var fish_instance: Node3D = _build_rank_ball(fish_data)
+	_bite_fish = fish_instance
 	_bite_fish.name = "BitingFish"
 	scene_root.add_child(_bite_fish)
 	_bite_fish.global_position = approach_start - Vector3.UP * BITE_FISH_SWIM_DEPTH
@@ -196,23 +193,14 @@ func _build_fish_shadow() -> Node3D:
 	shadow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	shadow_material.albedo_color = Color(0.015, 0.025, 0.035, 0.48)
 	shadow_material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	var body_mesh: SphereMesh = SphereMesh.new()
-	body_mesh.radius = 0.28
-	body_mesh.height = 0.12
-	var body: MeshInstance3D = MeshInstance3D.new()
-	body.mesh = body_mesh
-	body.material_override = shadow_material
-	body.scale = Vector3(0.9, 0.45, 1.65)
-	shadow_root.add_child(body)
-	var tail_mesh: SphereMesh = SphereMesh.new()
-	tail_mesh.radius = 0.16
-	tail_mesh.height = 0.08
-	var tail: MeshInstance3D = MeshInstance3D.new()
-	tail.mesh = tail_mesh
-	tail.material_override = shadow_material
-	tail.position.z = -0.36
-	tail.scale = Vector3(1.5, 0.4, 1.0)
-	shadow_root.add_child(tail)
+	var shadow_mesh: SphereMesh = SphereMesh.new()
+	shadow_mesh.radius = 0.28
+	shadow_mesh.height = 0.12
+	var shadow: MeshInstance3D = MeshInstance3D.new()
+	shadow.mesh = shadow_mesh
+	shadow.material_override = shadow_material
+	shadow.scale = Vector3(1.0, 0.35, 1.0)
+	shadow_root.add_child(shadow)
 	return shadow_root
 
 
@@ -268,14 +256,7 @@ func _on_fish_caught(fish_data: FishData) -> void:
 	_spawn_fish(fish_data, spawn_position)
 
 func _spawn_fish(fish_data: FishData, catch_position: Vector3) -> void:
-	var fish: Node3D
-	if fish_data.model_3d != null:
-		var instance: Node = fish_data.model_3d.instantiate()
-		fish = instance as Node3D
-		if fish == null:
-			instance.queue_free()
-	if fish == null:
-		fish = _build_placeholder_fish()
+	var fish: Node3D = _build_rank_ball(fish_data)
 	fish.name = "CaughtFishVisual"
 	var scene_root: Node = get_tree().current_scene
 	if scene_root == null:
@@ -307,26 +288,31 @@ func _apply_rarity_glow(fish: Node3D, rarity: StringName) -> void:
 		if mesh_instance != null:
 			mesh_instance.material_overlay = glow_material
 
-func _build_placeholder_fish() -> Node3D:
-	var fish: Node3D = Node3D.new()
-	var body_mesh: CapsuleMesh = CapsuleMesh.new()
-	body_mesh.radius = 0.12
-	body_mesh.height = 0.42
+func _build_rank_ball(fish_data: FishData) -> Node3D:
+	var ball: Node3D = Node3D.new()
+	var ball_mesh: SphereMesh = SphereMesh.new()
+	ball_mesh.radius = 0.2
+	ball_mesh.height = 0.4
 	var body: MeshInstance3D = MeshInstance3D.new()
-	body.mesh = body_mesh
+	body.mesh = ball_mesh
 	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color(0.35, 0.65, 0.9, 1.0)
-	material.roughness = 0.65
+	material.albedo_color = Color(0.85, 0.55, 0.2, 1.0) if (
+		fish_data.selected_rank != null and fish_data.selected_rank.is_boss
+	) else Color(0.35, 0.65, 0.9, 1.0)
+	material.roughness = 0.45
 	body.material_override = material
-	fish.add_child(body)
-	var tail_mesh: CylinderMesh = CylinderMesh.new()
-	tail_mesh.top_radius = 0.0
-	tail_mesh.bottom_radius = 0.09
-	tail_mesh.height = 0.18
-	var tail: MeshInstance3D = MeshInstance3D.new()
-	tail.mesh = tail_mesh
-	tail.rotation.z = PI * 0.5
-	tail.position.x = -0.2
-	tail.material_override = material
-	fish.add_child(tail)
-	return fish
+	ball.add_child(body)
+	var visual_scale: float = 1.0
+	var rank: FishRankData = fish_data.selected_rank
+	if rank != null:
+		var weight_range: float = rank.max_weight_kg - rank.min_weight_kg
+		var weight_ratio: float = 0.0
+		if weight_range > 0.0:
+			weight_ratio = clampf(
+				(fish_data.weight_kg - rank.min_weight_kg) / weight_range,
+				0.0,
+				1.0
+			)
+		visual_scale = lerpf(rank.min_visual_scale, rank.max_visual_scale, weight_ratio)
+	ball.scale = Vector3.ONE * visual_scale
+	return ball
