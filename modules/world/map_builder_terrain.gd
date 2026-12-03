@@ -11,8 +11,8 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _root = root
     _meshes = meshes
     _materials = materials
-	_add_ground()
-	_add_terrain_ridges()
+    _add_ground()
+    _add_terrain_ridges()
 
 func _add_ground() -> void:
     var size := Vector3(_data.ground_size.x, 0.5, _data.ground_size.y)
