@@ -54,6 +54,15 @@ func _add_multimesh(root: Node3D, mesh: Mesh, transforms: Array[Transform3D], co
     multimesh.use_colors = true
     multimesh.mesh = mesh
     multimesh.instance_count = transforms.size()
+    var bounds := AABB()
+    for index: int in range(transforms.size()):
+        var transform: Transform3D = transforms[index]
+        var scale: Vector3 = transform.basis.get_scale()
+        var radius: float = maxf(scale.x, maxf(scale.y, scale.z)) + 0.12
+        var extent := Vector3.ONE * radius
+        var instance_bounds := AABB(transform.origin - extent, extent * 2.0)
+        bounds = instance_bounds if index == 0 else bounds.merge(instance_bounds)
+    multimesh.custom_aabb = bounds
     for index: int in range(transforms.size()):
         multimesh.set_instance_transform(index, transforms[index])
         multimesh.set_instance_color(index, colors[index])
