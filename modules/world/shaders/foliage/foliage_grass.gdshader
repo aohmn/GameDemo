@@ -39,8 +39,7 @@ void fragment() {
 	grass_tone = mix(grass_tone, grass_tip_color.rgb, smoothstep(tip_gradient, 1.0, grass_height_factor));
 	grass_tone = mix(grass_tone, dry_tip_color.rgb, blade_dryness);
 	grass_tone *= 1.0 + blade_variation;
-	float backlight = pow(max(dot(-normalize(NORMAL), normalize(LIGHT)), 0.0), 1.4) * translucency_strength;
-	grass_tone = mix(grass_tone, backlight_color.rgb, backlight);
+	BACKLIGHT = backlight_color.rgb * translucency_strength;
 	float bottom_ao = mix(1.0 - bottom_ao_strength, 1.0, smoothstep(0.0, 0.5, grass_height_factor));
 	float tint_shift = 1.0 + tint_variation * 0.08;
 	ALBEDO = grass_tone * instance_tint.rgb * tint_shift * bottom_ao;
