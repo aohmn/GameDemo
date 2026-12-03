@@ -54,7 +54,7 @@ func _add_ponds() -> void:
             water_mesh.subdivide_depth = 24
             MapBuilderTerrain._add_shader_mesh(_root, _materials,
                 water_mesh,
-                &"water/water_pond",
+                &"water/water_novice_village",
                 center,
                 &"water",
                 _data.water_color,
