@@ -13,6 +13,7 @@
 | Tree, bush, and grass foliage shader variants | `modules/world/shaders/foliage/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint, procedural color, wind deformation |
 | Procedural trunk bark shader variant | `modules/world/shaders/trunk/trunk_bark.gdshader` | spatial shader: root-to-tip gradient, bark grain, instance tint |
 | Procedural ground blend shader variant | `modules/world/shaders/ground/ground_grass_dirt_rock.gdshader` | spatial shader: grass/dirt noise blend, slope-based rock, instance tint |
+| Procedural pond water shader variant | `modules/world/shaders/water/water_pond.gdshader` | spatial shader: vertex waves, depth tint, Fresnel highlight |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -42,6 +43,7 @@
 - Implemented `foliage/foliage_tree`, `foliage/foliage_bush`, and `foliage/foliage_grass`: double-sided low-poly foliage, per-instance tint, and wind deformation. Tree/bush geometry should use a base-origin pivot with positive local Y toward the canopy; grass uses `blade_height` for its height gradient and bend weighting. Instance parameters are documented in `shaders/foliage/README.md`.
 - Implemented `trunk/trunk_bark`: procedural vertical grain, root-to-tip color gradient, and instance tint/variation. The mesh local Y runs from base to top; configure `trunk_height` to match the mesh. Instance parameters are documented in `shaders/trunk/README.md`.
 - Implemented `ground/ground_grass_dirt_rock`: procedural XZ noise blends grass/dirt on flatter surfaces and slope blends rock on steeper surfaces. Terrain normals must be meaningful; tune slope thresholds for mesh orientation. Instance parameters are documented in `shaders/ground/README.md`.
+- Implemented `water/water_pond`: two-direction vertex waves with analytic normals, scene-depth shallow/deep tint, and Fresnel highlight. Use a subdivided water plane; the depth texture is sampled per fragment. Instance parameters are documented in `shaders/water/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 
@@ -66,4 +68,5 @@
 [x] M7b-2 foliage bush and grass variants
 [x] M7b-3 procedural trunk bark variant
 [x] M7b-4 procedural grass/dirt/rock ground variant
+[x] M7b-5 procedural pond water variant
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
