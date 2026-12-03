@@ -16,10 +16,10 @@ instance uniform float wind_phase = 0.0;
 instance uniform float sway_strength : hint_range(0.0, 0.5) = 0.08;
 
 void vertex() {
-	float height_weight: float = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0);
-	float wave: float = sin(TIME * wind_speed + VERTEX.x * wind_frequency + wind_phase);
-	float secondary_wave: float = sin(TIME * wind_speed * 0.63 + VERTEX.z * wind_frequency * 0.7 + wind_phase);
-	vec2 direction: vec2 = normalize(wind_direction);
+	float height_weight = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0);
+	float wave = sin(TIME * wind_speed + VERTEX.x * wind_frequency + wind_phase);
+	float secondary_wave = sin(TIME * wind_speed * 0.63 + VERTEX.z * wind_frequency * 0.7 + wind_phase);
+	vec2 direction = wind_direction / max(length(wind_direction), 0.001);
 	VERTEX.xz += direction * (wave + secondary_wave * 0.35) * sway_strength * height_weight * height_weight;
 }
 
