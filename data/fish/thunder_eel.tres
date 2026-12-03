@@ -17,10 +17,10 @@ cultivation_yield = 9.0
 rarity = &"rare"
 difficulty = 0.72
 catch_offset = Vector3(0, 0.32, 0)
-ranks = Array[ExtResource("3_rank_juvenile")](
+ranks = Array[ExtResource("3_rank_juvenile")]([
 	ExtResource("3_rank_juvenile"),
 	ExtResource("4_rank_young"),
 	ExtResource("5_rank_mature"),
 	ExtResource("6_rank_elite"),
 	ExtResource("7_rank_boss")
-)
+])
