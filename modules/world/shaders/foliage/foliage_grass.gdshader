@@ -1,19 +1,23 @@
 shader_type spatial;
-render_mode cull_disabled, unshaded;
+render_mode cull_disabled, diffuse_lambert, specular_disabled;
 
 uniform vec4 grass_color : source_color = vec4(0.22, 0.43, 0.14, 1.0);
 uniform vec4 grass_tip_color : source_color = vec4(0.48, 0.64, 0.24, 1.0);
 uniform vec4 grass_base_color : source_color = vec4(0.10, 0.27, 0.10, 1.0);
 uniform vec4 dry_tip_color : source_color = vec4(0.55, 0.48, 0.25, 1.0);
+uniform vec4 backlight_color : source_color = vec4(0.58, 0.76, 0.38, 1.0);
 uniform float tip_gradient : hint_range(0.0, 1.0) = 0.65;
 uniform float wind_speed : hint_range(0.0, 8.0) = 2.0;
 uniform float wind_frequency : hint_range(0.0, 8.0) = 1.8;
+uniform float translucency_strength : hint_range(0.0, 1.0) = 0.3;
+uniform float bottom_ao_strength : hint_range(0.0, 1.0) = 0.42;
 uniform vec2 wind_direction = vec2(1.0, 0.3);
 
 instance uniform vec4 instance_tint : source_color = vec4(1.0);
 instance uniform float wind_phase = 0.0;
 instance uniform float blade_height = 0.8;
 instance uniform float bend_strength : hint_range(0.0, 0.8) = 0.22;
+instance uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
 
 varying float grass_height_factor;
 varying vec2 grass_uv;
@@ -35,6 +39,10 @@ void fragment() {
 	grass_tone = mix(grass_tone, grass_tip_color.rgb, smoothstep(tip_gradient, 1.0, grass_height_factor));
 	grass_tone = mix(grass_tone, dry_tip_color.rgb, blade_dryness);
 	grass_tone *= 1.0 + blade_variation;
-	ALBEDO = grass_tone * instance_tint.rgb;
+	float backlight = pow(max(dot(-normalize(NORMAL), normalize(LIGHT)), 0.0), 1.4) * translucency_strength;
+	grass_tone = mix(grass_tone, backlight_color.rgb, backlight);
+	float bottom_ao = mix(1.0 - bottom_ao_strength, 1.0, smoothstep(0.0, 0.5, grass_height_factor));
+	float tint_shift = 1.0 + tint_variation * 0.08;
+	ALBEDO = grass_tone * instance_tint.rgb * tint_shift * bottom_ao;
 	ROUGHNESS = 1.0;
 }
