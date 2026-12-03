@@ -73,7 +73,7 @@ void fragment() {
     float sparkle_pattern = sin(UV.x * sparkle_scale + TIME * sparkle_speed) * cos(UV.y * sparkle_scale * 0.73 - TIME * sparkle_speed * 0.81);
     float sparkle = pow(max(sparkle_pattern, 0.0), 12.0) * sparkle_strength;
     ALBEDO = (water_color + reflection_color.rgb * sparkle) * instance_tint.rgb;
-    ALPHA = 0.70;
+    ALPHA = 1.0;
     ROUGHNESS = 0.28;
     METALLIC = 0.02;
 }
