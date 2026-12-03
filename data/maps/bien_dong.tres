@@ -29,5 +29,5 @@ interact_labels = PackedStringArray()
 prop_seed = 404
 prop_count = 12
 prop_kinds = Array[StringName]([&"tree", &"bamboo", &"rock", &"lantern"])
-fish_pool = Array[StringName]([&"river_carp", &"fish_rare", &"fish_legendary"])
+fish_pool = Array[StringName]([&"thunder_eel", &"golden_dragonfish"])
 scene_override = ""
