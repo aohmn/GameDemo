@@ -20,6 +20,7 @@
 - Fishing data: FishData.cultivation_yield.
 - UI: UITheme.safe_area_rect supplies safe-area placement.
 - World composition: scenes/main_3d.gd instantiates CultivationModule and CultivationHUD.
+- World integration required for P3: WorldService must listen to EventBus.realm_changed and unlock rank-gated maps; edit requires `world` to be added to the task's Allowed modules.
 
 ## Roadmap
 [x] M1 fish yield, persisted cultivation total, and progress HUD
