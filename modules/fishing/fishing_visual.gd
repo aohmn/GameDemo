@@ -289,21 +289,8 @@ func _apply_rarity_glow(fish: Node3D, rarity: StringName) -> void:
 			mesh_instance.material_overlay = glow_material
 
 func _build_rank_ball(fish_data: FishData) -> Node3D:
-	var ball: Node3D = Node3D.new()
-	var ball_mesh: SphereMesh = SphereMesh.new()
-	ball_mesh.radius = 0.2
-	ball_mesh.height = 0.4
-	var body: MeshInstance3D = MeshInstance3D.new()
-	body.mesh = ball_mesh
-	var material: StandardMaterial3D = StandardMaterial3D.new()
-	material.albedo_color = Color(0.85, 0.55, 0.2, 1.0) if (
-		fish_data.selected_rank != null and fish_data.selected_rank.is_boss
-	) else Color(0.35, 0.65, 0.9, 1.0)
-	material.roughness = 0.45
-	body.material_override = material
-	ball.add_child(body)
-	var visual_scale: float = 1.0
 	var rank: FishRankData = fish_data.selected_rank
+	var visual_scale: float = 1.0
 	if rank != null:
 		var weight_range: float = rank.max_weight_kg - rank.min_weight_kg
 		var weight_ratio: float = 0.0
@@ -314,5 +301,27 @@ func _build_rank_ball(fish_data: FishData) -> Node3D:
 				1.0
 			)
 		visual_scale = lerpf(rank.min_visual_scale, rank.max_visual_scale, weight_ratio)
-	ball.scale = Vector3.ONE * visual_scale
-	return ball
+
+	if rank != null and rank.model_3d != null:
+		var model: Node3D = rank.model_3d.instantiate() as Node3D
+		if model != null:
+			model.scale = Vector3.ONE * visual_scale
+			if model.has_method("set_rank_style"):
+				model.call("set_rank_style", rank.order, rank.is_boss)
+			return model
+
+	var fallback: Node3D = Node3D.new()
+	var ball_mesh: SphereMesh = SphereMesh.new()
+	ball_mesh.radius = 0.2
+	ball_mesh.height = 0.4
+	var body: MeshInstance3D = MeshInstance3D.new()
+	body.mesh = ball_mesh
+	var material: StandardMaterial3D = StandardMaterial3D.new()
+	material.albedo_color = Color(0.85, 0.55, 0.2, 1.0) if (
+		rank != null and rank.is_boss
+	) else Color(0.35, 0.65, 0.9, 1.0)
+	material.roughness = 0.45
+	body.material_override = material
+	fallback.add_child(body)
+	fallback.scale = Vector3.ONE * visual_scale
+	return fallback
