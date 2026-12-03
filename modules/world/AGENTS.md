@@ -79,7 +79,7 @@
 - Visual pass 2 complete: add device-clock day/night sky and sun lighting to Novice Village only.
 - Visual pass 3 complete: increase shared terrain, shoreline, foliage, rock, bamboo, and pavilion-column mesh resolution while retaining mesh reuse for Android.
 - Visual pass 4 complete: improve ground material layering, natural stone surface variation, and grass blade color detail using texture-free procedural shader changes only.
-- Visual pass 5 complete: procedural ground patch/path/fake-normal detail; foliage wind/backlighting/AO/tint; bark and rock strata/moss/wet edges; brick/roof irregularity, wear and grime; depth-free pond/spiritual water foam, Fresnel and sparkles; and Novice Village fog/soft-shadow tuning. Visual work remains in progress;
+- Visual pass 5 complete: procedural ground patch/path/fake-normal detail; foliage wind/backlighting/AO/tint; bark and rock strata/moss/wet edges; brick/roof irregularity, wear and grime; depth-free pond/spiritual water foam, Fresnel and sparkles; and Novice Village fog tuning with dynamic shadows disabled for mobile stability. Visual work remains in progress;
 
 ## Roadmap
 
