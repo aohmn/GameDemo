@@ -24,9 +24,9 @@ func _add_ground() -> void:
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
-    if MapBuilder._is_novice_village(_data):
-        MapBuilder._add_shader_mesh(_root, _meshes, _materials, 
-            MapBuilder._box_mesh(_meshes, &"ground", size),
+    if MapBuilderTerrain._is_novice_village(_data):
+        MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
+            MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
             &"ground/ground_grass_dirt_rock",
             Vector3(0.0, -0.25, 0.0),
             &"ground",
@@ -34,15 +34,15 @@ func _add_ground() -> void:
             {&"terrain_variation": 0.12}
         )
     else:
-        MapBuilder._add_mesh(_root, 
-            MapBuilder._box_mesh(_meshes, &"ground", size),
-            MapBuilder._material(_materials, &"ground", _data.ground_color),
+        MapBuilderTerrain._add_mesh(_root, 
+            MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
+            MapBuilderTerrain._material(_materials, &"ground", _data.ground_color),
             Vector3(0.0, -0.25, 0.0)
         )
 
 func _add_terrain_ridges() -> void:
-    var hill_mesh := MapBuilder._sphere_mesh(_meshes, &"terrain_ridge")
-    var hill_material := MapBuilder._material(_materials, &"terrain_ridge", _data.ground_color.darkened(0.16))
+    var hill_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"terrain_ridge")
+    var hill_material := MapBuilderTerrain._material(_materials, &"terrain_ridge", _data.ground_color.darkened(0.16))
     var half_width: float = _data.ground_size.x * 0.5
     var half_depth: float = _data.ground_size.y * 0.5
     var placements: Array[Vector3] = [
@@ -67,8 +67,8 @@ func _add_terrain_ridges() -> void:
     ]
     for index: int in range(placements.size()):
         var ridge_position: Vector3 = placements[index]
-        if MapBuilder._is_novice_village(_data):
-            MapBuilder._add_shader_mesh(_root, _meshes, _materials, 
+        if MapBuilderTerrain._is_novice_village(_data):
+            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
                 hill_mesh,
                 &"rock/rock_stone",
                 ridge_position,
@@ -77,7 +77,67 @@ func _add_terrain_ridges() -> void:
                 {&"instance_variation": float(index) * 0.035}
             )
         else:
-            var ridge := MapBuilder._mesh_node(hill_mesh, hill_material, ridge_position)
+            var ridge := MapBuilderTerrain._mesh_node(hill_mesh, hill_material, ridge_position)
             _root.add_child(ridge)
         var ridge_node := _root.get_child(_root.get_child_count() - 1) as MeshInstance3D
         ridge_node.scale = scales[index]
+
+static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3) -> void:
+    root.add_child(MapBuilderTerrain._mesh_node(mesh, material, at))
+
+static func _add_shader_mesh(
+    root: Node3D,
+    meshes: Dictionary,
+    materials: Dictionary,
+    mesh: Mesh,
+    shader_id: StringName,
+    at: Vector3,
+    fallback_key: StringName,
+    fallback_color: Color,
+    instance_parameters: Dictionary
+) -> void:
+    var shader_material := WorldShaderLibrary.get_material(shader_id)
+    if shader_material == null:
+        MapBuilderTerrain._add_mesh(root, mesh, MapBuilderTerrain._material(materials, fallback_key, fallback_color), at)
+        return
+    var instance := MapBuilderTerrain._mesh_node(mesh, shader_material, at)
+    WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
+    root.add_child(instance)
+
+static func _is_novice_village(data: MapData) -> bool:
+    return data.id == &"novice_village"
+
+static func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.mesh = mesh
+    instance.material_override = material
+    instance.position = at
+    instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    return instance
+
+static func _box_mesh(meshes: Dictionary, key: StringName, size: Vector3) -> BoxMesh:
+    if not meshes.has(key):
+        var mesh := BoxMesh.new()
+        mesh.size = size
+        meshes[key] = mesh
+    return meshes[key] as BoxMesh
+
+static func _sphere_mesh(meshes: Dictionary, key: StringName) -> SphereMesh:
+    if not meshes.has(key):
+        var mesh := SphereMesh.new()
+        mesh.radial_segments = 48
+        mesh.rings = 32
+        meshes[key] = mesh
+    return meshes[key] as SphereMesh
+
+static func _material(materials: Dictionary, key: StringName, color: Color) -> StandardMaterial3D:
+    if not materials.has(key):
+        var material := StandardMaterial3D.new()
+        material.albedo_color = color
+        material.roughness = 0.88
+        if String(key).begins_with("portal_"):
+            material.emission_enabled = true
+            material.emission = color
+            material.emission_energy_multiplier = 0.55
+        materials[key] = material
+    return materials[key] as StandardMaterial3D
