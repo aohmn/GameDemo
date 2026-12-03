@@ -13,6 +13,7 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _materials = materials
     _add_ground()
     _add_terrain_ridges()
+    _add_boundary_collisions()
 
 func _add_ground() -> void:
     var size := Vector3(_data.ground_size.x, 0.5, _data.ground_size.y)
@@ -71,7 +72,25 @@ func _add_terrain_ridges() -> void:
         )
         var ridge_node := _root.get_child(_root.get_child_count() - 1) as MeshInstance3D
         ridge_node.scale = scales[index]
-
+func _add_boundary_collisions() -> void:
+    var half_width: float = _data.ground_size.x * 0.5
+    var half_depth: float = _data.ground_size.y * 0.5
+    var wall_height := 12.0
+    var wall_specs: Array[Dictionary] = [
+        {"size": Vector3(3.0, wall_height, _data.ground_size.y), "at": Vector3(-half_width + 1.5, wall_height * 0.5, 0.0)},
+        {"size": Vector3(3.0, wall_height, _data.ground_size.y), "at": Vector3(half_width - 1.5, wall_height * 0.5, 0.0)},
+        {"size": Vector3(_data.ground_size.x, wall_height, 3.0), "at": Vector3(0.0, wall_height * 0.5, -half_depth + 1.5)},
+        {"size": Vector3(_data.ground_size.x, wall_height, 3.0), "at": Vector3(0.0, wall_height * 0.5, half_depth - 1.5)}
+    ]
+    for spec: Dictionary in wall_specs:
+        var body := StaticBody3D.new()
+        body.position = spec["at"]
+        var shape := BoxShape3D.new()
+        shape.size = spec["size"]
+        var collision := CollisionShape3D.new()
+        collision.shape = shape
+        body.add_child(collision)
+        _root.add_child(body)
 static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3) -> void:
     root.add_child(MapBuilderTerrain._mesh_node(mesh, material, at))
 
