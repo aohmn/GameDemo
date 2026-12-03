@@ -104,8 +104,6 @@ func _build_toolbar() -> void:
 	add_child(_toolbar)
 	var wallet_label: Control = _game_panels.create_hud_wallet_label()
 	wallet_label.custom_minimum_size = Vector2(190.0, 64.0)
-	wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	wallet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_toolbar.add_child(wallet_label)
 	var settings_button: Button = UITheme.make_gold_accent_button("⚙")
 	settings_button.custom_minimum_size = Vector2(64.0, 64.0)
