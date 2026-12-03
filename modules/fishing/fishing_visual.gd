@@ -133,7 +133,8 @@ func _on_fishing_state_changed(state_name: StringName) -> void:
 		&"REELING", &"RESULT", &"IDLE":
 			_bite_active = false
 			if state_name == &"IDLE":
-				_bobber.visible = false
+				if _bobber != null:
+					_bobber.visible = false
 				_fishing_line.visible = false
 
 func _schedule_cast_splash() -> void:
