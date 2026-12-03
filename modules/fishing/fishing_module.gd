@@ -227,12 +227,49 @@ func _choose_fish() -> FishData:
 	if candidates.is_empty() or total_weight <= 0.0:
 		return null
 	var roll: float = _rng.randf_range(0.0, total_weight)
+	var selected_species: FishData = candidates.back()
 	for fish: FishData in candidates:
 		roll -= fish.spawn_weight
 		if roll <= 0.0:
-			return fish
-	return candidates.back()
+			selected_species = fish
+			break
+	var selected_rank: FishRankData = _choose_rank(selected_species)
+	if selected_rank == null:
+		return null
+	var caught_fish: FishData = selected_species.duplicate(true) as FishData
+	if caught_fish == null:
+		return null
+	caught_fish.selected_rank = selected_rank
+	caught_fish.weight_kg = _rng.randf_range(selected_rank.min_weight_kg, selected_rank.max_weight_kg)
+	caught_fish.reel_resistance = selected_rank.reel_resistance
+	caught_fish.cultivation_yield = selected_rank.cultivation_yield
+	caught_fish.difficulty = selected_rank.difficulty
+	caught_fish.catch_offset = selected_rank.catch_offset
+	if selected_rank.model_3d != null:
+		caught_fish.model_3d = selected_rank.model_3d
+	return caught_fish
 
+
+func _choose_rank(fish: FishData) -> FishRankData:
+	var candidates: Array[FishRankData] = []
+	var total_weight: float = 0.0
+	for rank: FishRankData in fish.ranks:
+		if rank == null:
+			continue
+		if rank.spawn_weight <= 0.0 or rank.min_weight_kg < 0.0:
+			continue
+		if rank.max_weight_kg < rank.min_weight_kg:
+			continue
+		candidates.append(rank)
+		total_weight += rank.spawn_weight
+	if candidates.is_empty() or total_weight <= 0.0:
+		return null
+	var roll: float = _rng.randf_range(0.0, total_weight)
+	for rank: FishRankData in candidates:
+		roll -= rank.spawn_weight
+		if roll <= 0.0:
+			return rank
+	return candidates.back()
 
 func _finish(caught: bool, reason: String) -> void:
 	_machine.transition_to(FishingStateMachine.State.RESULT)
