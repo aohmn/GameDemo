@@ -11,8 +11,8 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _root = root
     _meshes = meshes
     _materials = materials
-	_add_stone_paths()
-	_add_ponds()
+    _add_stone_paths()
+    _add_ponds()
 
 func _add_stone_paths() -> void:
     var path_material := _material(&"stone_path", Color(0.39, 0.37, 0.32))
