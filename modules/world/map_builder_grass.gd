@@ -1,10 +1,10 @@
 class_name MapBuilderGrass
 extends RefCounted
 
-const CLUSTER_COUNT: int = 120
-const BLADES_PER_CLUSTER: int = 8
+const CLUSTER_COUNT: int = 360
+const BLADES_PER_CLUSTER: int = 12
 const BLADE_HEIGHT: float = 1.15
-const NEAR_SPAWN_COUNT: int = 72
+const NEAR_SPAWN_COUNT: int = 300
 
 func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 	if data.id != &"novice_village":
@@ -48,7 +48,7 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 func _random_point(data: MapData, rng: RandomNumberGenerator, near_spawn: bool) -> Vector3:
 	if near_spawn:
 		var angle := rng.randf_range(0.0, TAU)
-		var radius := rng.randf_range(5.0, 20.0)
+		var radius := rng.randf_range(4.5, 24.0)
 		return Vector3(
 			data.spawn.x + cos(angle) * radius,
 			0.025,
