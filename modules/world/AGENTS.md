@@ -5,7 +5,8 @@
 | Logic | File | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive-only map geometry, ponds, fishing spots, portals, huts, and seeded props | `modules/world/map_builder.gd` | `build, _add_*, _mesh_node` |
+| Primitive map geometry, ponds, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
+| Detailed pavilion platforms, columns, beams, and layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement and shared primitive meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -19,6 +20,7 @@
 - Service: WorldService is registered as Registry service `world`; map resources are loaded from `data/maps/*.tres`.
 - Public API: `list_maps, get_map, get_current_map_id, get_current_map, is_unlocked, request_map_change, get_fish_pool, save_data, load_data`.
 - MapData is flat and typed. A map's geometry and gameplay placements come entirely from one `.tres`; MapBuilder creates primitives and FishingSpot instances without per-map scripts/scenes.
+- MapBuilderArchitecture creates shared-mesh pavilion structures for interactable locations; it does not own interaction logic.
 - MapData includes kind, rank, element, spirit density, environment colors, ground, XZ ponds, spawn, fishing spots, portal targets/positions, interactable IDs/positions/labels, seeded prop settings, fish pool, and optional scene override.
 - Portals offer `enter_portal` at priority 20 when unlocked; locked entry emits `map_locked(map_id, required_rank)`. Interactables offer `interact` at priority 15 and emit `interact_requested(id)`. Both clear their offer on player exit.
 - WorldService preserves `unlocked` and `current` save keys, defaults a fresh save to the first rank-0 hub, and updates `world.spirit_density` through `Stats.set_modifier(&"world:map", ...)` on activation.
