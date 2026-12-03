@@ -64,10 +64,18 @@ func _add_prop(
 			&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders
 		)
 		var crown := _sphere(&"tree_crown", meshes)
-		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root)
-		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root)
-		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root)
-		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root)
+		var tree_variation: float = sin(at.x * 12.9898 + at.z * 78.233)
+		var tint_level: float = 1.0 + tree_variation * 0.045
+		var foliage_parameters: Dictionary = {
+			&"instance_tint": Color(0.96 * tint_level, tint_level, 0.92 * tint_level, 1.0),
+			&"wind_phase": fposmod(at.x * 1.73 + at.z * 2.41, TAU),
+			&"sway_strength": 0.075,
+			&"tint_variation": tree_variation * 0.5
+		}
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root, foliage_parameters)
+		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root, foliage_parameters)
+		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root, foliage_parameters)
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root, foliage_parameters)
 	elif kind == &"bamboo":
 		var bamboo_material := _material(&"bamboo_green", Color(0.28, 0.48, 0.22), materials)
 		var bamboo_mesh := _cylinder(&"bamboo", 2.8, 0.07, meshes)
@@ -105,13 +113,22 @@ func _visual_material(
 		materials[key] = material
 	return materials[key] as Material
 
-func _add_mesh(mesh: Mesh, material: Material, at: Vector3, scale: Vector3, root: Node3D) -> void:
+func _add_mesh(
+	mesh: Mesh,
+	material: Material,
+	at: Vector3,
+	scale: Vector3,
+	root: Node3D,
+	instance_parameters: Dictionary = {}
+) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.position = at
 	instance.scale = scale
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not instance_parameters.is_empty():
+		WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
 	root.add_child(instance)
 
 func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
