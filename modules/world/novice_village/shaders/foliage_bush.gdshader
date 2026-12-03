@@ -14,12 +14,16 @@ uniform vec2 wind_direction = vec2(1.0, 0.2);
 uniform vec4 instance_tint : source_color = vec4(1.0);
 uniform float wind_phase = 0.0;
 uniform float sway_strength : hint_range(0.0, 0.35) = 0.035;
+uniform float bob_amplitude : hint_range(0.0, 0.15) = 0.0;
+uniform float bob_speed : hint_range(0.0, 2.0) = 0.62;
 uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
 varying vec3 foliage_local_normal;
 varying float foliage_height_factor;
 void vertex() {
     foliage_local_normal = NORMAL;
     foliage_height_factor = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0);
+    float bob_phase = float(INSTANCE_ID) * 2.399963 + VERTEX.x * 1.7 + VERTEX.z * 1.3;
+    VERTEX.y += sin(TIME * bob_speed + bob_phase) * bob_amplitude;
     float wave = sin(TIME * sway_speed + VERTEX.x * sway_frequency + wind_phase);
     float cross_wave = cos(TIME * sway_speed * 0.7 + VERTEX.z * sway_frequency + wind_phase);
     vec2 direction = wind_direction / max(length(wind_direction), 0.001);
