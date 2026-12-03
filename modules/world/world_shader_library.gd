@@ -54,6 +54,9 @@ static func clear_cache() -> void:
 
 
 static func _get_shader_path(shader_id: StringName) -> String:
+	if shader_id == &"water/spiritual_water":
+		return "res://modules/world/novice_village/shaders/spiritual_water.gdshader"
+
 	var id_text: String = str(shader_id)
 	var parts: PackedStringArray = id_text.split("/")
 	if parts.size() != 2:
