@@ -5,7 +5,9 @@ static func build_pavilion(root: Node3D, at: Vector3, meshes: Dictionary, materi
 	var stone := _material(&"pavilion_stone", Color(0.42, 0.43, 0.39), materials)
 	var wood := _material(&"pavilion_wood", Color(0.24, 0.13, 0.08), materials)
 	var trim := _material(&"pavilion_trim", Color(0.48, 0.29, 0.13), materials)
-	var roof := _material(&"pavilion_roof", Color(0.12, 0.19, 0.2), materials)
+	var roof: Material = WorldShaderLibrary.get_material(&"roof/roof_ceramic")
+	if roof == null:
+		roof = _material(&"pavilion_roof", Color(0.12, 0.19, 0.2), materials)
 
 	_add(root, _box(&"pavilion_base", Vector3(4.8, 0.35, 4.2), meshes), stone, at + Vector3(0.0, 0.18, 0.0))
 	_add(root, _box(&"pavilion_step", Vector3(4.2, 0.18, 3.8), meshes), stone, at + Vector3(0.0, 0.43, 0.0))
