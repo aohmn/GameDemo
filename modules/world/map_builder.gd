@@ -18,6 +18,7 @@ func build(map_data: MapData) -> Node3D:
     _meshes.clear()
     _materials.clear()
     _add_ground()
+    _add_stone_paths()
     _add_ponds()
     _add_fishing_spots()
     _add_portals()
@@ -41,6 +42,32 @@ func _add_ground() -> void:
         _material(&"ground", _data.ground_color),
         Vector3(0.0, -0.25, 0.0)
     )
+
+
+func _add_stone_paths() -> void:
+    var path_material := _material(&"stone_path", Color(0.39, 0.37, 0.32))
+    var path_mesh := _box_mesh(&"stone_path_tile", Vector3(1.15, 0.12, 0.82))
+    _add_path_segment(Vector3(0.0, 0.0, 8.0), Vector3(0.0, 0.0, 17.0), 1.9, 12, path_mesh, path_material, 11)
+    _add_path_segment(Vector3(0.0, 0.0, 17.0), Vector3(-14.0, 0.0, 18.0), 1.65, 14, path_mesh, path_material, 23)
+    _add_path_segment(Vector3(0.0, 0.0, 17.0), Vector3(14.0, 0.0, 18.0), 1.65, 14, path_mesh, path_material, 37)
+    _add_path_segment(Vector3(0.0, 0.0, 8.0), Vector3(0.0, 0.0, 3.0), 1.8, 7, path_mesh, path_material, 49)
+    _add_path_segment(Vector3(0.0, 0.0, 3.0), Vector3(-8.0, 0.0, 2.2), 1.5, 9, path_mesh, path_material, 61)
+    _add_path_segment(Vector3(0.0, 0.0, 3.0), Vector3(8.0, 0.0, 2.2), 1.5, 9, path_mesh, path_material, 73)
+
+func _add_path_segment(start: Vector3, finish: Vector3, width: float, steps: int, mesh: Mesh, material: Material, seed: int) -> void:
+    var rng := RandomNumberGenerator.new()
+    rng.seed = seed
+    var direction := start.direction_to(finish)
+    var tile_rotation := Vector3(0.0, atan2(direction.x, direction.z), 0.0)
+    for index: int in range(steps):
+        var ratio := (float(index) + 0.5) / float(steps)
+        var point := start.lerp(finish, ratio)
+        point.x += rng.randf_range(-0.16, 0.16)
+        point.z += rng.randf_range(-0.16, 0.16)
+        var tile := _mesh_node(mesh, material, Vector3(point.x, 0.08, point.z))
+        tile.scale = Vector3(width * rng.randf_range(0.82, 1.08), 1.0, rng.randf_range(0.78, 1.12))
+        tile.rotation = tile_rotation
+        _root.add_child(tile)
 
 func _add_ponds() -> void:
     for pond: Rect2 in _data.ponds:
