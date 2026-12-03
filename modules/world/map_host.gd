@@ -1,11 +1,23 @@
 extends Node3D
 
 var _active_map: Node3D
+var _day_night := WorldDayNight.new()
+var _day_night_active: bool = false
+var _day_night_elapsed: float = 0.0
 @onready var _environment_node: WorldEnvironment = get_parent().get_node("WorldEnvironment") as WorldEnvironment
 @onready var _directional_light: DirectionalLight3D = get_parent().get_node("DirectionalLight3D") as DirectionalLight3D
 
 func _ready() -> void:
 	EventBus.map_changed.connect(_on_map_changed)
+
+func _process(delta: float) -> void:
+	if not _day_night_active:
+		return
+	_day_night_elapsed += delta
+	if _day_night_elapsed < 10.0:
+		return
+	_day_night_elapsed = 0.0
+	_day_night.update_time()
 
 func _on_map_changed(map_id: StringName) -> void:
 	var world: WorldService = Registry.service(&"world") as WorldService
@@ -21,6 +33,10 @@ func _on_map_changed(map_id: StringName) -> void:
 	_active_map = builder.build(map_data)
 	add_child(_active_map)
 	_apply_environment(map_data)
+	_day_night_active = map_id == &"lang_ho"
+	_day_night_elapsed = 0.0
+	if _day_night_active:
+		_day_night.configure(_environment_node.environment, _directional_light)
 	var player: Node = Registry.service(&"player") as Node
 	if player != null:
 		player.call("teleport_to", map_data.spawn)
