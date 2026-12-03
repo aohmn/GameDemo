@@ -6,7 +6,7 @@
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
 | Primitive map geometry, ponds, fishing spots, portals, and interactable placement | `modules/world/map_builder.gd` | `build, _add_*` |
-| Detailed pavilion platforms, columns, beams, and layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
+| Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement and shared primitive meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
