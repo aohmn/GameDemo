@@ -49,13 +49,15 @@ func _add_ponds() -> void:
         _add_pond_bank(pond, center)
         var water_mesh := PlaneMesh.new()
         water_mesh.size = pond.size
-        if MapBuilderTerrain._is_novice_village(_data):
+        var water_shader_name := StringName("water_%s" % _data.id)
+        var water_material := WorldShaderLibrary.get_material(_data.id, water_shader_name)
+        if water_material != null:
             water_mesh.subdivide_width = 24
             water_mesh.subdivide_depth = 24
             MapBuilderTerrain._add_shader_mesh(_root, _materials,
                 water_mesh,
                 _data.id,
-                &"water_novice_village",
+                water_shader_name,
                 center,
                 &"water",
                 _data.water_color,
