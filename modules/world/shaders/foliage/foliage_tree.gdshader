@@ -24,9 +24,9 @@ void vertex() {
 }
 
 void fragment() {
-	float upward: float = clamp(NORMAL.y * 0.5 + 0.5, 0.0, 1.0);
-	float band: float = smoothstep(0.25 - color_band, 0.75 + color_band, upward);
-	vec3 shaded_leaf: vec3 = mix(leaf_shadow.rgb, leaf_color.rgb, band);
+	float upward = clamp(NORMAL.y * 0.5 + 0.5, 0.0, 1.0);
+	float band = smoothstep(0.25 - color_band, 0.75 + color_band, upward);
+	vec3 shaded_leaf = mix(leaf_shadow.rgb, leaf_color.rgb, band);
 	shaded_leaf = mix(shaded_leaf, leaf_highlight.rgb, smoothstep(0.72, 1.0, upward) * 0.45);
 	ALBEDO = shaded_leaf * instance_tint.rgb;
 	ROUGHNESS = 1.0;
