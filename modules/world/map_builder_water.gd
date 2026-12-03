@@ -80,6 +80,7 @@ func _add_ponds() -> void:
         _add_pond_collision(pond, center)
         if _data.id == &"novice_village":
             _pier.build(pond, center, _root)
+            _add_pier_water_barrier(pond, center)
 
 func _add_pond_cast_surface(water_mesh: ArrayMesh, center: Vector3) -> void:
     var shape := ConcavePolygonShape3D.new()
@@ -112,4 +113,28 @@ func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
         collision.position = Vector3(cos(angle) * (radii.x * edge + 0.12), 0.4, sin(angle) * (radii.y * edge + 0.12))
         collision.rotation.y = atan2(tangent.x, tangent.z)
         body.add_child(collision)
+    _root.add_child(body)
+
+
+func _add_pier_water_barrier(pond: Rect2, center: Vector3) -> void:
+    var body := StaticBody3D.new()
+    body.name = "PondPierWaterBarrier"
+    body.collision_layer = 1
+    body.collision_mask = 0
+    var pier_x: float = center.x - 4.0
+    var shore_z: float = pond.position.y + pond.size.y + 0.12
+    var end_z: float = shore_z - 7.0
+    for side: float in [-1.0, 1.0]:
+        var side_shape := BoxShape3D.new()
+        side_shape.size = Vector3(0.18, 1.9, 7.4)
+        var side_collision := CollisionShape3D.new()
+        side_collision.shape = side_shape
+        side_collision.position = Vector3(pier_x + side * 1.48, 0.95, (shore_z + end_z) * 0.5)
+        body.add_child(side_collision)
+    var end_shape := BoxShape3D.new()
+    end_shape.size = Vector3(3.15, 1.9, 0.18)
+    var end_collision := CollisionShape3D.new()
+    end_collision.shape = end_shape
+    end_collision.position = Vector3(pier_x, 0.95, end_z - 0.25)
+    body.add_child(end_collision)
     _root.add_child(body)
