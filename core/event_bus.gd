@@ -8,6 +8,7 @@ signal cultivation_state_changed(realm_name: String, rank: int, total: float, th
 signal breakthrough_requested()
 signal debug_rank_requested()
 signal player_moved(position: Vector3)
+@warning_ignore("unused_signal")
 signal camera_shook(intensity: float)
 signal fishing_spot_entered(spot: Area3D)
 signal fishing_spot_exited(spot: Area3D)
