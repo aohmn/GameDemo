@@ -1,6 +1,8 @@
 class_name MapBuilderProps
 extends RefCounted
 
+const GRASS_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
+
 func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
@@ -29,6 +31,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			data.id == &"novice_village"
 		)
 		placed += 1
+	var grass: MapBuilderGrass = GRASS_SCRIPT.new()
+	grass.scatter(data, root, data.prop_seed)
 
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
