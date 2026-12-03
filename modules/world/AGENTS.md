@@ -5,10 +5,10 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Per-map pond placement, fish pools, portals, and spawn data | `data/maps/*.tres` | `MapData` resources; each pond is the default fishing area |
-| Public MapBuilder entry point, map build orchestration, fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
+| Per-map pond placement, fish pools, portals, fishing-spot coordinates, and spawn data | `data/maps/*.tres` | `MapData` resources; each pond is the default fishing area |
+| Public MapBuilder entry point, map build orchestration, data-positioned fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
 | Ground, ridge geometry, four-sided perimeter collision, shared mesh/material and map-owned shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _add_boundary_collisions, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
-| Seeded stone paths, oval pond bowls with shallow-to-deep floors, translucent water surfaces, and irregular stone shorelines | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds, _make_oval_mesh, _add_pond_bank, _add_pond_plants` |
+| Seeded paths, irregular noise-wobbled pond bowls, radial water, MultiMesh dirt/rock banks, reeds/cattails, grass, bobbing lotus pads/flowers, timber pier, and pond collision | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds, _make_oval_mesh, _add_pond_bank, _add_pond_plants, _add_pier` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
@@ -17,7 +17,7 @@
 | Novice Village foliage shader variants | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint variation, wind deformation, backlighting, bottom AO |
 | Novice Village trunk bark shader | `modules/world/novice_village/shaders/trunk_bark.gdshader` | spatial shader: vertical grooves/strata, moss, wet base edge, instance tint |
 | Novice Village ground shader | `modules/world/novice_village/shaders/ground_grass_dirt_rock.gdshader` | spatial shader: three-octave patches, dirt path mask, slope rock, fake normal, distance fade |
-| Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader` | map-owned spatial shaders; pond shader is the active water material |
+| Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader`, `pond_floating.gdshader` | map-owned water and floating-plant spatial shaders |
 | Novice Village brick wall shader | `modules/world/novice_village/shaders/wall_brick.gdshader` | spatial shader: irregular staggered bricks, edge wear, bottom grime, instance variation |
 | Novice Village ceramic roof shader | `modules/world/novice_village/shaders/roof_ceramic.gdshader` | spatial shader: irregular ceramic tiles, edge wear, bottom grime, instance variation |
 | Novice Village rock shader | `modules/world/novice_village/shaders/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
@@ -40,7 +40,8 @@
 - MapHost advances the shared clock regardless of the active map. Novice Village's existing sky/ambient/fog/sun presentation reads the simulated game hour rather than the phone clock.
 - WorldService preserves the `unlocked` and `current` save keys and adds `game_day` and `game_time_seconds`.
 - MapBuilderTerrain adds four invisible StaticBody3D collision walls along the ground_size perimeter (12 units high), preventing the player from leaving the rectangular map; existing ridge meshes provide the visible rocky boundary. MapBuilder creates the map's base ground and ridges through MapBuilderTerrain, then builds stone paths and pond banks/water through MapBuilderWater before adding gameplay placements; the public MapBuilder.build(MapData) entry point and creation order remain unchanged.
-- Ponds are generated as oval meshes from each MapData rectangle: a six-ring concave basin slopes about 0.36 units from the shallow rim to its center, a matching translucent water surface reveals the bed, 40 seeded shoreline stones soften the raised edge above the flat ground plane, eight seeded lily pads add surface detail, and 32 collision segments keep the player on the shoreline while preserving fishing access. MapBuilder creates one invisible fishing interaction area centered on each pond; legacy `fishing_spots` coordinates are ignored.
+- Novice Village's pond uses one 22 × 16 m irregular oval footprint. A seven-ring basin slopes from a soft green shallow shelf to a blue-grey center; radial water adds subtle waves, edge tint, faint animated fish silhouettes, Fresnel, and restrained foam/sparkle. Shoreline dressing uses low-poly MultiMeshes for packed dirt, rounded varied stones, reeds/cattails, wind-swayed grass, lily pads, and pink lotus flowers. A single vertex-colored pier mesh contains the timber deck, support posts, one-sided bamboo rails, chair, clay jar, and crate. Pond collision follows the wobbled shoreline and leaves a gap for the pier.
+- The fishing Area3D scene and interaction logic are unchanged. MapBuilder places instances using MapData.fishing_spots, falling back to pond centers when the array is empty; Novice Village's first spot is at the pier end, with two additional spots around the pond.
 - MapData is flat and typed. A map's geometry and gameplay placements come entirely from one `.tres`; MapBuilder creates primitives and FishingSpot instances without per-map scripts/scenes.
 - MapBuilderArchitecture creates shared-mesh pavilion structures for interactable locations; it does not own interaction logic.
 - MapData includes kind, rank, element, spirit density, environment colors, ground, XZ ponds, spawn, fishing spots, portal targets/positions, interactable IDs/positions/labels, seeded prop settings, fish pool, and optional scene override.
@@ -86,6 +87,7 @@
 - Visual pass 3 complete: increase shared terrain, shoreline, foliage, rock, bamboo, and pavilion-column mesh resolution while retaining mesh reuse for Android.
 - Visual pass 4 complete: improve ground material layering, natural stone surface variation, and grass blade color detail using texture-free procedural shader changes only.
 - Visual pass 5 complete: procedural ground patch/path/fake-normal detail; foliage wind/backlighting/AO/tint; bark and rock strata/moss/wet edges; brick/roof irregularity, wear and grime; depth-free pond/spiritual water foam, Fresnel and sparkles; and Novice Village fog tuning with dynamic shadows disabled for mobile stability. Visual work remains in progress;
+- Visual pass 6 complete: rebuild the Novice Village pond as an irregular 22 × 16 m basin with procedural dirt/stone banks, MultiMesh reeds/grass/lily pads/lotus, a one-sided timber/bamboo fishing pier, and map-data fishing spots anchored at the pier and pond edge.
 
 ## Roadmap
 
@@ -106,5 +108,6 @@
 [x] M7b-6 procedural brick wall variant
 [x] M7b-7 procedural ceramic roof variant
 [x] M7b-8 procedural rock surface variant
+[x] V1 Novice Village pond and fishing pier procedural rebuild
 [ ] M7b-9 Novice Village procedural realism shader pass (implementation complete; CI blocked by existing file-length lint violations outside this task)
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
