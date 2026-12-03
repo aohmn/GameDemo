@@ -71,5 +71,5 @@ func _add_interactables() -> void:
         var label: String = _data.interact_labels[index] if index < _data.interact_labels.size() else String(_data.interact_ids[index])
         interactable.set("action_label", label)
         interactable.position = _data.interact_positions[index]
-        MapBuilderArchitecture.build_pavilion(interactable, Vector3.ZERO, _meshes, _materials)
+        MapBuilderArchitecture.build_pavilion(_data.id, interactable, Vector3.ZERO, _meshes, _materials)
         _root.add_child(interactable)
