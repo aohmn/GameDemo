@@ -6,7 +6,8 @@
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
 | Map build orchestration, fishing spots, portals, interactables, and shared portal mesh/material helpers | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
-| Primitive terrain geometry, 48×32 shared sphere meshes for ridges and shoreline stones, seeded stone paths, pond banks, and Novice Village shader-material hookup | `modules/world/map_builder_terrain.gd` | `build, _add_*` |
+| Ground and ridge geometry, shared meshes, and Novice Village terrain shader hookup | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges` |
+| Seeded stone paths, ponds, pond banks, and shared water/shore geometry | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
