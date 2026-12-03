@@ -7,7 +7,7 @@
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
 | Per-map pond and fishing-zone placement, fish pools, portals, and spawn data | `data/maps/*.tres` | `MapData` resources; hub pond has a center fishing spot; Novice Village zones sit at the near and far pond ends within 3.5-unit reach |
 | Public MapBuilder entry point, map build orchestration, fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
-| Ground and ridge geometry, shared mesh/material and map-owned shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
+| Ground, ridge geometry, four-sided perimeter collision, shared mesh/material and map-owned shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _add_boundary_collisions, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
 | Seeded stone paths, ponds, pond banks, and water/shore geometry with optional map-owned water shader | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
@@ -39,7 +39,7 @@
 - Weather is a deterministic game-world cycle, shared across maps and stable for each in-game day: sunny, cloudy, rainy, windy, repeating every four days. It does not query real-world weather.
 - MapHost advances the shared clock regardless of the active map. Novice Village's existing sky/ambient/fog/sun presentation reads the simulated game hour rather than the phone clock.
 - WorldService preserves the `unlocked` and `current` save keys and adds `game_day` and `game_time_seconds`.
-- MapBuilder creates the map's base ground and ridges through MapBuilderTerrain, then builds stone paths and pond banks/water through MapBuilderWater before adding gameplay placements; the public MapBuilder.build(MapData) entry point and creation order remain unchanged.
+- MapBuilderTerrain adds four invisible StaticBody3D collision walls along the ground_size perimeter (12 units high), preventing the player from leaving the rectangular map; existing ridge meshes provide the visible rocky boundary. MapBuilder creates the map's base ground and ridges through MapBuilderTerrain, then builds stone paths and pond banks/water through MapBuilderWater before adding gameplay placements; the public MapBuilder.build(MapData) entry point and creation order remain unchanged.
 - MapData is flat and typed. A map's geometry and gameplay placements come entirely from one `.tres`; MapBuilder creates primitives and FishingSpot instances without per-map scripts/scenes.
 - MapBuilderArchitecture creates shared-mesh pavilion structures for interactable locations; it does not own interaction logic.
 - MapData includes kind, rank, element, spirit density, environment colors, ground, XZ ponds, spawn, fishing spots, portal targets/positions, interactable IDs/positions/labels, seeded prop settings, fish pool, and optional scene override.
