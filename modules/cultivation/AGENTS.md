@@ -4,19 +4,19 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Fish-catch yield accumulation, JSON persistence, and module data API | `modules/cultivation/cultivation_module.gd` | `_ready, _on_fish_caught, save_data, load_data, _load_json, _save_json` |
+| Fish-catch yield accumulation and module persistence | `modules/cultivation/cultivation_module.gd` | `_ready, _on_fish_caught, save_data, load_data, _emit_changed` |
 | Cultivation progress HUD | `modules/cultivation/ui/cultivation_hud.gd` | `_ready, _build_ui, _on_cultivation_changed` |
 
 ## Contract
 - API: CultivationModule.total_cultivation; save_data/load_data; one M1 threshold of 100.0.
+- Persistence: Save.load_module/save_module(&"cultivation") stores a Dictionary section in user://save.cfg. No JSON or separate save file.
 - Emits: EventBus.cultivation_changed(total, threshold).
 - Listens: EventBus.fish_caught(fish_data); adds positive FishData.cultivation_yield.
-- Persistence: reads/writes user://save.json as JSON; missing/invalid data starts at zero.
-- UI: CultivationHUD listens only to EventBus.cultivation_changed and clamps the progress bar to the threshold.
+- UI: CultivationHUD listens to EventBus.cultivation_changed and clamps the progress bar to the threshold.
 - Stats keys: None.
 
 ## Needs
-- Core: EventBus.cultivation_changed(total, threshold).
+- Core: EventBus.cultivation_changed(total, threshold), Save.load_module/save_module.
 - Fishing data: FishData.cultivation_yield.
 - World composition: scenes/main_3d.gd instantiates CultivationModule and CultivationHUD.
 
