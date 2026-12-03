@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled, blend_mix, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
+render_mode cull_disabled, blend_mix, depth_draw_never, diffuse_lambert, specular_schlick_ggx;
 
 uniform vec4 shallow_color : source_color = vec4(0.29, 0.55, 0.43, 1.0);
 uniform vec4 deep_color : source_color = vec4(0.10, 0.32, 0.43, 1.0);
@@ -73,7 +73,7 @@ void fragment() {
     float sparkle_pattern = sin(UV.x * sparkle_scale + TIME * sparkle_speed) * cos(UV.y * sparkle_scale * 0.73 - TIME * sparkle_speed * 0.81);
     float sparkle = pow(max(sparkle_pattern, 0.0), 12.0) * sparkle_strength;
     ALBEDO = (water_color + reflection_color.rgb * sparkle) * instance_tint.rgb;
-    ALPHA = 1.0;
+    ALPHA = 0.62;
     ROUGHNESS = 0.28;
     METALLIC = 0.02;
 }
