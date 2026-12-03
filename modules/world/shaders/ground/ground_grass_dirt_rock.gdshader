@@ -8,7 +8,6 @@ uniform vec4 rock_color : source_color = vec4(0.39, 0.39, 0.36, 1.0);
 uniform float grass_dirt_noise_scale : hint_range(0.05, 8.0) = 1.2;
 uniform float rock_slope_start : hint_range(0.0, 1.0) = 0.58;
 uniform float rock_slope_end : hint_range(0.0, 1.0) = 0.82;
-uniform float blend_softness : hint_range(0.01, 0.5) = 0.16;
 uniform float detail_scale : hint_range(0.1, 30.0) = 7.0;
 uniform float detail_strength : hint_range(0.0, 0.3) = 0.06;
 
