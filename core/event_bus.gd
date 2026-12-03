@@ -19,6 +19,8 @@ signal fish_caught(fish_data: FishData)
 signal inventory_changed(item_id: StringName, count: int)
 signal wallet_changed(balance: int)
 signal shop_sell_requested(item_id: StringName, count: int)
+signal skill_requested(id: StringName)
+signal skill_state_changed(id: StringName, state: StringName, remaining: float)
 signal fishing_failed(reason: String)
 
 signal context_action_offered(source: Node, action_id: StringName, label: String, priority: int)
