@@ -19,11 +19,18 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
-	_fishing_service = Registry.service(&"fishing") as FishingModule
-	if _fishing_service != null:
-		_fishing_service.minigame_updated.connect(_on_minigame_updated)
+	call_deferred("_connect_fishing_service")
 	get_viewport().size_changed.connect(_layout_panel)
 	_layout_panel()
+
+
+func _connect_fishing_service() -> void:
+	_fishing_service = Registry.service(&"fishing") as FishingModule
+	if _fishing_service == null:
+		return
+	var callback: Callable = Callable(self, "_on_minigame_updated")
+	if not _fishing_service.minigame_updated.is_connected(callback):
+		_fishing_service.minigame_updated.connect(callback)
 
 
 func _build_ui() -> void:
