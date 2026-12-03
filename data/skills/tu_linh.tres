@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/skills/skill_data.gd" id="1_skill_data"]
+
+[resource]
+script = ExtResource("1_skill_data")
+display_name = "Tu Linh"
+stat_key = &"fishing.zone_width"
+modifier_value = 0.15
+duration = 10.0
+cooldown = 60.0
+min_rank = 0
