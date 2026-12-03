@@ -4,5 +4,5 @@ Procedural water variants such as pond, lake, stream, and waterfall. Variants ma
 
 ## Implemented variants
 
-- `water/water_pond`: vertex-displaced two-direction pond waves, analytic wave normals, Fresnel highlight, and shallow/deep color based on the scene depth texture. Use a sufficiently subdivided plane; enable a depth prepass/depth texture in the active camera environment. Instance parameters: `instance_tint`, `wave_phase`.
-- Mobile note: the shader samples the scene depth texture once per fragment. Keep the water surface area and overdraw modest on Android; it intentionally avoids screen-space refraction.
+- `water/water_pond`: two-direction vertex waves with analytic normals, two scrolling sine-based fake-normal layers, Fresnel reflection, UV-edge shoreline foam, and procedural sparkle highlights. The shoreline foam assumes normalized plane UVs with edges at 0/1. Instance parameters: `instance_tint`, `wave_phase`. Material parameters: `shallow_color`, `deep_color`, `reflection_color`, `foam_color`, `wave_scale`, `wave_speed`, `wave_height`, `wave_detail`, `fresnel_power`, `fresnel_strength`, `normal_scale`, `normal_speed`, `normal_strength`, `foam_width`, `foam_softness`, `foam_strength`, `sparkle_scale`, `sparkle_speed`, `sparkle_strength`.
+- Mobile cost: two vertex sine waves and four inexpensive fragment sine/cosine operations plus fixed Fresnel/UV blends; no textures, depth reads, screen reads, or loops. Use a subdivided plane only as needed for vertex waves.
