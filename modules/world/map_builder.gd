@@ -268,8 +268,8 @@ func _box_mesh(key: StringName, size: Vector3) -> BoxMesh:
 func _sphere_mesh(key: StringName) -> SphereMesh:
     if not _meshes.has(key):
         var mesh := SphereMesh.new()
-        mesh.radial_segments = 24
-        mesh.rings = 16
+        mesh.radial_segments = 32
+        mesh.rings = 24
         _meshes[key] = mesh
     return _meshes[key] as SphereMesh
 
