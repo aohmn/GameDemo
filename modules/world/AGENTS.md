@@ -61,6 +61,7 @@
 - Core: EventBus map/context-action/interact/lock/realm/toast signals; Registry service/data lookup; Stats.set_modifier.
 - Player: registered `player` service exposing `teleport_to(Vector3)`.
 - Fishing: `modules/fishing/fishing_spot.tscn` is instantiated from MapData.fishing_spots.
+- Data: `data/maps/lang_ho.tres` must be renamed to `data/maps/novice_village.tres` and its resource ID changed; this is outside the world module boundary, so the full map-ID migration is blocked pending owner authorization to expand scope.
 
 ## Owner-authorized exceptions
 
