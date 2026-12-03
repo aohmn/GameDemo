@@ -65,8 +65,8 @@ func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
         var a1 := TAU * float(segment + 1) / float(segments)
         var p0 := Vector2(cos(a0), sin(a0))
         var p1 := Vector2(cos(a1), sin(a1))
-        var center := Vector3(0.0, -1.25 if bowl else 0.025, 0.0)
-        var edge_y := -0.08 - (1.0 - 1.0 / float(rings * rings)) * 1.17 if bowl else 0.025
+        var center := Vector3(0.0, 0.02 if bowl else 0.42, 0.0)
+        var edge_y := 0.38 - (1.0 - 1.0 / float(rings * rings)) * 0.36 if bowl else 0.42
         var edge0 := Vector3(p0.x * radii.x / float(rings), edge_y, p0.y * radii.y / float(rings))
         var edge1 := Vector3(p1.x * radii.x / float(rings), edge_y, p1.y * radii.y / float(rings))
         tool.set_uv(Vector2(0.5, 0.5))
@@ -78,8 +78,8 @@ func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
         for ring: int in range(1, rings):
             var inner := float(ring) / float(rings)
             var outer := float(ring + 1) / float(rings)
-            var y0 := -0.08 - (1.0 - inner * inner) * 1.17 if bowl else 0.025
-            var y1 := -0.08 - (1.0 - outer * outer) * 1.17 if bowl else 0.025
+            var y0 := 0.38 - (1.0 - inner * inner) * 0.36 if bowl else 0.42
+            var y1 := 0.38 - (1.0 - outer * outer) * 0.36 if bowl else 0.42
             var q0 := Vector3(p0.x * radii.x * inner, y0, p0.y * radii.y * inner)
             var q1 := Vector3(p1.x * radii.x * inner, y0, p1.y * radii.y * inner)
             var r0 := Vector3(p0.x * radii.x * outer, y1, p0.y * radii.y * outer)
@@ -98,7 +98,7 @@ func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
     for index: int in range(40):
         var angle := TAU * float(index) / 40.0
         var radius := Vector2(pond.size.x * 0.5 + 0.45, pond.size.y * 0.5 + 0.45)
-        var point := Vector3(center.x + cos(angle) * radius.x, 0.08, center.z + sin(angle) * radius.y)
+        var point := Vector3(center.x + cos(angle) * radius.x, 0.34, center.z + sin(angle) * radius.y)
         point.x += rng.randf_range(-0.28, 0.28)
         point.z += rng.randf_range(-0.28, 0.28)
         var scale := rng.randf_range(0.2, 0.48)
