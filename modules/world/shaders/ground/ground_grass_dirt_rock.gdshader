@@ -18,8 +18,8 @@ uniform float normal_detail_strength : hint_range(0.0, 0.25) = 0.055;
 uniform float distance_fade_start : hint_range(5.0, 100.0) = 28.0;
 uniform float distance_fade_end : hint_range(10.0, 180.0) = 72.0;
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float terrain_variation = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float terrain_variation = 0.0;
 
 varying vec3 ground_local_position;
 varying vec3 ground_local_normal;
