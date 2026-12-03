@@ -49,6 +49,7 @@ static func _cylinder(key: StringName, height: float, radius: float, meshes: Dic
 		mesh.height = height
 		mesh.top_radius = radius
 		mesh.bottom_radius = radius
+		mesh.radial_segments = 24
 		meshes[key] = mesh
 	return meshes[key] as CylinderMesh
 
