@@ -1,11 +1,15 @@
-[gd_resource type="Resource" script_class="FishData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FishData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_data.gd" id="1_fish_data"]
+[ext_resource type="PackedScene" path="res://data/fish/fish_common_model.tscn" id="2_model"]
 
 [resource]
 script = ExtResource("1_fish_data")
-display_name = "Silver Minnow"
-spawn_weight = 2.0
-reel_resistance = 0.25
-cultivation_yield = 3.0
+display_name = "Cá Bạc"
+spawn_weight = 12.0
+reel_resistance = 0.15
+cultivation_yield = 1.8
+rarity = &"common"
+difficulty = 0.10
+model_3d = ExtResource("2_model")
 catch_offset = Vector3(0, 0.2, 0)
