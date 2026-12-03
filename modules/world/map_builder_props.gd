@@ -58,7 +58,7 @@ func _add_prop(
 		_add_mesh(
 			_cylinder(&"tree_trunk", 2.0, 0.16, meshes),
 			_visual_material(&"bark", Color(0.3, 0.19, 0.1), &"trunk/trunk_bark", materials, use_visual_shaders),
-			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root
+			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root, {}, true
 		)
 		var foliage := _visual_material(
 			&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders
@@ -72,7 +72,7 @@ func _add_prop(
 			&"sway_strength": 0.075,
 			&"tint_variation": tree_variation * 0.5
 		}
-		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root, foliage_parameters)
+		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root, foliage_parameters, true)
 		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root, foliage_parameters)
 		_add_mesh(crown, foliage, at + Vector3(0.58 * scale, 2.38 * scale, -0.12 * scale), Vector3(0.82, 0.92, 0.8) * scale, root, foliage_parameters)
 		_add_mesh(crown, foliage, at + Vector3(0.0, 2.85 * scale, 0.0), Vector3(0.72, 0.82, 0.72) * scale, root, foliage_parameters)
@@ -119,14 +119,18 @@ func _add_mesh(
 	at: Vector3,
 	scale: Vector3,
 	root: Node3D,
-	instance_parameters: Dictionary = {}
+	instance_parameters: Dictionary = {},
+	cast_shadow: bool = false
 ) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.position = at
 	instance.scale = scale
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	instance.cast_shadow = (
+		GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if cast_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	)
 	if not instance_parameters.is_empty():
 		WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
 	root.add_child(instance)
