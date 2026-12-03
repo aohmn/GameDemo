@@ -5,7 +5,7 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive map geometry, 32×24 shared sphere meshes for terrain ridges and shoreline stones, seeded stone paths, pond banks, fishing spots, portals, interactables; Novice Village shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
+| Primitive map geometry, 48×32 shared sphere meshes for terrain ridges and shoreline stones, seeded stone paths, pond banks, fishing spots, portals, interactables; Novice Village shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, 32×24 shared sphere canopies/rocks, 16-segment trunks and bamboo, shared meshes/materials; Novice Village foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
