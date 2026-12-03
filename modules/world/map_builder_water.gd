@@ -365,7 +365,6 @@ func _add_shader_multimesh(mesh: Mesh, transforms: Array[Transform3D], colors: A
 func _add_multimesh(mesh: Mesh, material: Material, transforms: Array[Transform3D], colors: Array[Color]) -> MultiMeshInstance3D:
     var multimesh := MultiMesh.new()
     multimesh.transform_format = MultiMesh.TRANSFORM_3D
-    multimesh.color_format = MultiMesh.COLOR_8BIT
     multimesh.use_colors = true
     multimesh.mesh = mesh
     multimesh.instance_count = transforms.size()
