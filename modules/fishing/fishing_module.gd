@@ -247,8 +247,6 @@ func _choose_fish() -> FishData:
 	caught_fish.cultivation_yield = selected_rank.cultivation_yield
 	caught_fish.difficulty = selected_rank.difficulty
 	caught_fish.catch_offset = selected_rank.catch_offset
-	if selected_rank.model_3d != null:
-		caught_fish.model_3d = selected_rank.model_3d
 	return caught_fish
 
 
