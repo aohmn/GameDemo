@@ -65,7 +65,8 @@ void fragment() {
 	water_color = mix(water_color, foam_color.rgb, shore * shore_ripple * foam_strength);
 
 	ALBEDO = water_color;
-	ROUGHNESS = 0.48;
+	ALPHA = 0.62;
+	ROUGHNESS = 0.2;
 	METALLIC = 0.0;
 	SPECULAR = 0.28;
 }
