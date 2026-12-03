@@ -31,10 +31,12 @@ func build(map_data: MapData) -> Node3D:
     return _root
 
 func _add_fishing_spots() -> void:
-    for index: int in range(_data.fishing_spots.size()):
-        var spot := FISHING_SPOT_SCENE.instantiate() as Node3D
-        spot.name = "FishingSpot_%02d" % index
-        spot.position = _data.fishing_spots[index]
+    for index: int in range(_data.ponds.size()):
+        var pond: Rect2 = _data.ponds[index]
+        var spot := FISHING_SPOT_SCENE.instantiate() as Area3D
+        spot.name = "PondFishingArea_%02d" % index
+        spot.position = Vector3(pond.get_center().x, 0.0, pond.get_center().y)
+        spot.visible = false
         _root.add_child(spot)
 
 func _add_portals() -> void:
