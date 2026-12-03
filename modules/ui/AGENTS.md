@@ -10,7 +10,8 @@
 | Modal panel host, toolbar, settings/cultivation/data panels | `modules/ui/panel_host.gd` | `_ready, _layout_panel, _on_panel_requested, close_panel` |
 | Inventory, shop, skill data views, and game-clock HUD status | `modules/ui/game_panels.gd` | `create_hud_wallet_label, _refresh_game_clock, build_panel, refresh, _refresh_items, _refresh_skills` |
 | Debug map buttons and rank control | `modules/ui/debug_panel.gd` | `_ready, _refresh_maps, _on_map_pressed, _on_rank_pressed, _on_map_unlocked` |
-| Fixed bottom-left touch and mouse joystick | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
+| Fixed bottom-left touch and mouse joystick script | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
+| Fixed bottom-left touch and mouse joystick scene | `modules/ui/virtual_joystick.tscn` | `VirtualJoystick` scene |
 | Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _on_fishing_tension_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
 
 ## Contract
@@ -22,7 +23,7 @@
 - GamePanels renders inventory.list() counts, inventory-backed shop rows with ItemData.sell_price and "Bán 1"/"Bán hết" requests, wallet balance, simulated day/time/weather from WorldService, and Registry skill resources with skill state/cooldown. It only reads World/Inventory/Economy services and emits shop_sell_requested/skill_requested.
 - DebugPanel lists unlocked maps and exposes "+1 rank" only in debug builds; it sends debug_rank_requested.
 - Emits: EventBus.map_change_requested, panel_requested, breakthrough_requested, debug_rank_requested, shop_sell_requested, skill_requested.
-- Listens: EventBus.context_action_offered/cleared, toast_requested, panel_requested, interact_requested, map_unlocked, cultivation_state_changed, fishing_state_changed, fishing_tension_changed, inventory_changed, wallet_changed, skill_state_changed.
+- Listens: EventBus.context_action_offered/cleared, toast_requested, panel_requested, interact_requested, map_unlocked, cultivation_state_changed, fishing_state_changed, inventory_changed, wallet_changed, skill_state_changed.
 - Data: Map list via Registry and WorldService; items and skills via Registry; inventory/economy via read-only service APIs.
 - Stats keys: None.
 
@@ -33,7 +34,7 @@
 - Economy: Registry service `economy` read-only `balance()`.
 - Skills: Registry `skills` data and skill_state_changed/skill_requested events.
 - Cultivation: EventBus.cultivation_state_changed.
-- Fishing: EventBus.fishing_state_changed/fishing_tension_changed.
+- Fishing: EventBus.fishing_state_changed.
 
 ## Roadmap
 [x] M1 debug map buttons, fishing HUD

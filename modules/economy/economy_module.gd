@@ -3,7 +3,6 @@ extends Node
 
 const SAVE_MODULE_ID: StringName = &"economy"
 const ITEM_KIND: StringName = &"items"
-const CURRENCY_NAME: String = "linh thach"
 
 var _balance: int = 0
 

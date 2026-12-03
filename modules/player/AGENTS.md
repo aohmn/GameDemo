@@ -8,7 +8,6 @@
 | Low-poly cultivation robe, sash, hair, blob shadow, and owned Idle/Walk/Run AnimationLibrary | `modules/player/player_model.tscn` | `PlayerModel` scene |
 | Player collision, model, camera, and FishingVisual attachment | `modules/player/player.tscn` | `Player` scene |
 | Smooth camera follow, touch/mouse orbit, pitch clamp, run FOV, and camera shake | `modules/player/player_camera.gd` | `_ready, _process, _input, _orbit, _on_camera_shook` |
-| Standalone movement test floor | `modules/player/test_player.tscn` | `TestPlayer` scene |
 
 ## Contract
 - Player is a CharacterBody3D and registers itself as `Registry.register(&"player", self)`.
