@@ -36,7 +36,6 @@ func _add_ground() -> void:
 
 func _add_terrain_ridges() -> void:
     var hill_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"terrain_ridge")
-    var hill_material := MapBuilderTerrain._material(_materials, &"terrain_ridge", _data.ground_color.darkened(0.16))
     var half_width: float = _data.ground_size.x * 0.5
     var half_depth: float = _data.ground_size.y * 0.5
     var placements: Array[Vector3] = [
