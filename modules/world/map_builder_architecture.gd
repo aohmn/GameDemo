@@ -21,19 +21,32 @@ static func build_pavilion(root: Node3D, at: Vector3, meshes: Dictionary, materi
 	_add(root, _box(&"pavilion_beam_z", Vector3(0.28, 0.24, 3.0), meshes), wood, at + Vector3(-1.65, 3.22, 0.0))
 	_add(root, _box(&"pavilion_beam_z_right", Vector3(0.28, 0.24, 3.0), meshes), wood, at + Vector3(1.65, 3.22, 0.0))
 
-	_add(root, _box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, -0.78), Vector3(0.42, 0.0, 0.0))
-	_add(root, _box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, 0.78), Vector3(-0.42, 0.0, 0.0))
+	var roof_parameters: Dictionary = {
+		&"instance_tint": Color(0.94, 0.98, 1.0, 1.0),
+		&"instance_variation": 0.08
+	}
+	_add(root, _box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, -0.78), Vector3(0.42, 0.0, 0.0), roof_parameters)
+	_add(root, _box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, 0.78), Vector3(-0.42, 0.0, 0.0), roof_parameters)
 	_add(root, _box(&"pavilion_eave_front", Vector3(5.7, 0.16, 0.2), meshes), trim, at + Vector3(0.0, 3.35, -2.02))
 	_add(root, _box(&"pavilion_eave_back", Vector3(5.7, 0.16, 0.2), meshes), trim, at + Vector3(0.0, 3.35, 2.02))
 	_add(root, _box(&"pavilion_ridge", Vector3(5.65, 0.2, 0.24), meshes), trim, at + Vector3(0.0, 4.35, 0.0))
 
-static func _add(root: Node3D, mesh: Mesh, material: Material, at: Vector3, rotation: Vector3 = Vector3.ZERO) -> void:
+static func _add(
+	root: Node3D,
+	mesh: Mesh,
+	material: Material,
+	at: Vector3,
+	rotation: Vector3 = Vector3.ZERO,
+	instance_parameters: Dictionary = {}
+) -> void:
 	var instance := MeshInstance3D.new()
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.position = at
 	instance.rotation = rotation
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not instance_parameters.is_empty():
+		WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
 	root.add_child(instance)
 
 static func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
