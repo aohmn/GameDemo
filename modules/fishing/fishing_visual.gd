@@ -9,6 +9,9 @@ const BOBBER_AMPLITUDE: float = 0.055
 const BOBBER_SPEED: float = 2.4
 const BITE_DIP: float = 0.22
 const BITE_DIP_SPEED: float = 12.0
+const BITE_FISH_APPROACH_DISTANCE: float = 3.5
+const BITE_FISH_SWIM_DEPTH: float = 0.18
+const BITE_FISH_APPROACH_TIME: float = 0.95
 
 var _body_mesh: MeshInstance3D
 var _active_spot: Area3D
@@ -19,6 +22,8 @@ var _splash: CPUParticles3D
 var _bobber_time: float = 0.0
 var _bite_active: bool = false
 var _cast_generation: int = 0
+var _bite_fish: Node3D
+var _bite_shadow: Node3D
 
 func _ready() -> void:
 	var player: Node = get_parent()
@@ -26,6 +31,7 @@ func _ready() -> void:
 	_build_rod_visuals()
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
+	EventBus.fish_hooked.connect(_on_fish_hooked)
 	EventBus.fish_caught.connect(_on_fish_caught)
 
 func _process(delta: float) -> void:
@@ -131,10 +137,92 @@ func _on_fishing_state_changed(state_name: StringName) -> void:
 			EventBus.camera_shook.emit(0.3)
 		&"REELING", &"RESULT", &"IDLE":
 			_bite_active = false
+			_clear_bite_fish()
 			if state_name == &"IDLE":
 				if _bobber != null:
 					_bobber.visible = false
 				_fishing_line.visible = false
+
+
+func _on_fish_hooked(fish_data: FishData) -> void:
+	if fish_data == null or not is_instance_valid(_active_spot):
+		return
+	_clear_bite_fish()
+	var scene_root: Node = get_tree().current_scene
+	if scene_root == null:
+		scene_root = get_tree().root
+	var away_direction: Vector3 = global_position.direction_to(_active_spot.global_position)
+	away_direction.y = 0.0
+	if away_direction.length_squared() < 0.001:
+		away_direction = Vector3.FORWARD
+	away_direction = away_direction.normalized()
+	var bobber_position: Vector3 = _active_spot.global_position + Vector3.UP * BOBBER_HEIGHT
+	var approach_start: Vector3 = bobber_position + away_direction * BITE_FISH_APPROACH_DISTANCE
+	var fish_instance: Node = fish_data.model_3d.instantiate() if fish_data.model_3d != null else _build_placeholder_fish()
+	_bite_fish = fish_instance as Node3D
+	if _bite_fish == null:
+		fish_instance.queue_free()
+		_bite_fish = _build_placeholder_fish()
+	_bite_fish.name = "BitingFish"
+	scene_root.add_child(_bite_fish)
+	_bite_fish.global_position = approach_start - Vector3.UP * BITE_FISH_SWIM_DEPTH
+	_bite_fish.look_at(bobber_position - Vector3.UP * BITE_FISH_SWIM_DEPTH, Vector3.UP)
+	var shadow_root: Node3D = _build_fish_shadow()
+	_bite_shadow = shadow_root
+	shadow_root.name = "BitingFishShadow"
+	scene_root.add_child(shadow_root)
+	shadow_root.global_position = approach_start + Vector3.UP * 0.025
+	shadow_root.look_at(bobber_position + Vector3.UP * 0.025, Vector3.UP)
+	var fish_tween: Tween = create_tween()
+	fish_tween.set_parallel(true)
+	fish_tween.tween_property(
+		_bite_fish,
+		"global_position",
+		bobber_position - Vector3.UP * BITE_FISH_SWIM_DEPTH,
+		BITE_FISH_APPROACH_TIME
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	fish_tween.tween_property(
+		shadow_root,
+		"global_position",
+		bobber_position + Vector3.UP * 0.025,
+		BITE_FISH_APPROACH_TIME
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _build_fish_shadow() -> Node3D:
+	var shadow_root: Node3D = Node3D.new()
+	var shadow_material: StandardMaterial3D = StandardMaterial3D.new()
+	shadow_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shadow_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	shadow_material.albedo_color = Color(0.015, 0.025, 0.035, 0.48)
+	shadow_material.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	var body_mesh: SphereMesh = SphereMesh.new()
+	body_mesh.radius = 0.28
+	body_mesh.height = 0.12
+	var body: MeshInstance3D = MeshInstance3D.new()
+	body.mesh = body_mesh
+	body.material_override = shadow_material
+	body.scale = Vector3(0.9, 0.45, 1.65)
+	shadow_root.add_child(body)
+	var tail_mesh: SphereMesh = SphereMesh.new()
+	tail_mesh.radius = 0.16
+	tail_mesh.height = 0.08
+	var tail: MeshInstance3D = MeshInstance3D.new()
+	tail.mesh = tail_mesh
+	tail.material_override = shadow_material
+	tail.position.z = -0.36
+	tail.scale = Vector3(1.5, 0.4, 1.0)
+	shadow_root.add_child(tail)
+	return shadow_root
+
+
+func _clear_bite_fish() -> void:
+	if is_instance_valid(_bite_fish):
+		_bite_fish.queue_free()
+	_bite_fish = null
+	if is_instance_valid(_bite_shadow):
+		_bite_shadow.queue_free()
+	_bite_shadow = null
 
 func _schedule_cast_splash() -> void:
 	_cast_generation += 1
