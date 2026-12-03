@@ -66,8 +66,9 @@ func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
         var p0 := Vector2(cos(a0), sin(a0))
         var p1 := Vector2(cos(a1), sin(a1))
         var center := Vector3(0.0, -1.25 if bowl else 0.025, 0.0)
-        var edge0 := Vector3(p0.x * radii.x, -0.08 if bowl else 0.025, p0.y * radii.y)
-        var edge1 := Vector3(p1.x * radii.x, -0.08 if bowl else 0.025, p1.y * radii.y)
+        var edge_y := -0.08 - (1.0 - 1.0 / float(rings * rings)) * 1.17 if bowl else 0.025
+        var edge0 := Vector3(p0.x * radii.x / float(rings), edge_y, p0.y * radii.y / float(rings))
+        var edge1 := Vector3(p1.x * radii.x / float(rings), edge_y, p1.y * radii.y / float(rings))
         tool.set_uv(Vector2(0.5, 0.5))
         tool.add_vertex(center)
         tool.set_uv(Vector2(p1.x * 0.5 + 0.5, p1.y * 0.5 + 0.5))
@@ -83,7 +84,7 @@ func _make_oval_mesh(pond: Rect2, bowl: bool) -> ArrayMesh:
             var q1 := Vector3(p1.x * radii.x * inner, y0, p1.y * radii.y * inner)
             var r0 := Vector3(p0.x * radii.x * outer, y1, p0.y * radii.y * outer)
             var r1 := Vector3(p1.x * radii.x * outer, y1, p1.y * radii.y * outer)
-            for vertex: Vector3 in [q0, r1, q1, q0, r0, r1]:
+            for vertex: Vector3 in [q0, q1, r1, q0, r1, r0]:
                 tool.set_uv(Vector2(vertex.x / pond.size.x + 0.5, vertex.z / pond.size.y + 0.5))
                 tool.add_vertex(vertex)
     tool.generate_normals()
