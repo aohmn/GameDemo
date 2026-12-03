@@ -34,8 +34,6 @@ func _process(delta: float) -> void:
 			cooldown = maxf(cooldown - delta, 0.0)
 			_cooldown_remaining[skill_id] = cooldown
 			_emit_skill_state_if_second_changed(skill_id, cooldown)
-		elif _reported_remaining.has(skill_id):
-			_emit_skill_state(skill_id)
 
 func _on_skill_requested(skill_id: StringName) -> void:
 	var skill: SkillData = _get_skill(skill_id)
