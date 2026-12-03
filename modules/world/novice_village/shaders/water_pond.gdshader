@@ -58,7 +58,7 @@ void fragment() {
     float fresnel = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), fresnel_power);
     float radius = length((UV - vec2(0.5)) * 2.0);
     float shallow_mask = smoothstep(0.54, 0.96, radius);
-    float edge_mask = 1.0 - smoothstep(0.79, 0.99, radius);
+    float edge_mask = smoothstep(0.79, 0.99, radius);
     vec3 water_color = mix(deep_color.rgb, shallow_color.rgb, shallow_mask);
     water_color = mix(water_color, edge_color.rgb, edge_mask * 0.42);
     water_color = mix(water_color, reflection_color.rgb, fresnel * fresnel_strength);
