@@ -19,7 +19,15 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			data.prop_kinds[rng.randi_range(0, data.prop_kinds.size() - 1)]
 			if not data.prop_kinds.is_empty() else &"rock"
 		)
-		_add_prop(kind, point, rng.randf_range(0.8, 1.25), root, meshes, materials)
+		_add_prop(
+			kind,
+			point,
+			rng.randf_range(0.8, 1.25),
+			root,
+			meshes,
+			materials,
+			data.id == &"lang_ho"
+		)
 		placed += 1
 
 func _is_blocked(data: MapData, point: Vector3) -> bool:
@@ -33,14 +41,24 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 			return true
 	return false
 
-func _add_prop(kind: StringName, at: Vector3, scale: float, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+func _add_prop(
+	kind: StringName,
+	at: Vector3,
+	scale: float,
+	root: Node3D,
+	meshes: Dictionary,
+	materials: Dictionary,
+	use_visual_shaders: bool
+) -> void:
 	if kind == &"tree":
 		_add_mesh(
 			_cylinder(&"tree_trunk", 2.0, 0.16, meshes),
-			_material(&"bark", Color(0.3, 0.19, 0.1), materials),
+			_visual_material(&"bark", Color(0.3, 0.19, 0.1), &"trunk/trunk_bark", materials, use_visual_shaders),
 			at + Vector3(0.0, scale, 0.0), Vector3.ONE * scale, root
 		)
-		var foliage := _material(&"leaves", Color(0.16, 0.34, 0.2), materials)
+		var foliage := _visual_material(
+			&"leaves", Color(0.16, 0.34, 0.2), &"foliage/foliage_tree", materials, use_visual_shaders
+		)
 		var crown := _sphere(&"tree_crown", meshes)
 		_add_mesh(crown, foliage, at + Vector3(0.0, 2.1 * scale, 0.0), Vector3(1.05, 1.2, 1.05) * scale, root)
 		_add_mesh(crown, foliage, at + Vector3(-0.62 * scale, 2.45 * scale, 0.08 * scale), Vector3(0.78, 0.9, 0.82) * scale, root)
@@ -61,10 +79,27 @@ func _add_prop(kind: StringName, at: Vector3, scale: float, root: Node3D, meshes
 	else:
 		_add_mesh(
 			_sphere(&"rock", meshes),
-			_material(&"rock_gray", Color(0.38, 0.4, 0.38), materials),
+			_visual_material(&"rock_gray", Color(0.38, 0.4, 0.38), &"rock/rock_stone", materials, use_visual_shaders),
 			at + Vector3(0.0, 0.45 * scale, 0.0),
 			Vector3(1.0, 0.7, 0.9) * scale, root
 		)
+
+func _visual_material(
+	key: StringName,
+	color: Color,
+	shader_id: StringName,
+	materials: Dictionary,
+	use_shader: bool
+) -> Material:
+	if not materials.has(key):
+		var material: Material = WorldShaderLibrary.get_material(shader_id) if use_shader else null
+		if material == null:
+			var standard := StandardMaterial3D.new()
+			standard.albedo_color = color
+			standard.roughness = 0.88
+			material = standard
+		materials[key] = material
+	return materials[key] as Material
 
 func _add_mesh(mesh: Mesh, material: Material, at: Vector3, scale: Vector3, root: Node3D) -> void:
 	var instance := MeshInstance3D.new()
