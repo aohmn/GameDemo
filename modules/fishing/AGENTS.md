@@ -5,8 +5,9 @@
 | Logic | File | Entry (func/signal) |
 |---|---|---|
 | Fish resource schema, rarity, and minigame difficulty | `modules/fishing/fish_data.gd` | `FishData, rarity, difficulty` |
+| Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
-| Context action routing, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, _process, _input, submit_tap, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
+| Context action routing, persistent rod selection, Stats modifiers, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, set_rod, _process, _input, submit_tap, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
 | Player fishing animation, primitive rod/line/bobber, splash particles, and caught-fish arc/rarity glow | `modules/fishing/fishing_visual.gd` | `_ready, _build_rod_visuals, _on_fishing_state_changed, _play_cast, _play_splash, _on_fish_caught, _spawn_fish, _apply_rarity_glow` |
 | Fishing test UI and event logging | `modules/fishing/test_fishing_3d.gd` | `_ready, _start_test, _tap_test` |
 | Fishing area detection, water visuals, expanding ripple rings, and context-action offer/clear | `modules/fishing/fishing_spot.gd` | `_ready, _process, _build_visuals, _on_fishing_started, _on_body_entered, _on_body_exited` |
@@ -14,13 +15,14 @@
 
 ## Contract
 
-- API: FishingModule listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
+- API: FishingModule exposes `equipped_rod_id` and `set_rod(rod_id: StringName) -> bool`; valid rod IDs load from Registry data kind `rods`. It listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
 - FishingSpot offers action id &"fish", label "Câu cá", priority 10 when the player enters; it clears the offer when the player exits.
 - FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, rarity (`common|rare|legendary`), difficulty (0.0–1.0), model_3d, and catch_offset.
 - Fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
 - Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Models are shared by rarity: common, rare, legendary.
 - Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; toast_requested carries user-facing toast text. FishingModule.state_changed remains a local state notification.
-- Timing: CASTING 0.5s; WAITING random 2–5s; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
+- Timing: CASTING 0.5s; WAITING random 2–5s multiplied by the equipped rod's effective `fishing.bite_time_mult`; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
+- Rods: `data/rods/rod_bamboo.tres` is the default (0.00 width bonus, 1.00 bite multiplier); jade adds 0.04 width and uses 0.90 bite time; spirit adds 0.08 width and uses 0.80 bite time. RodData is sell-neutral: rods do not change fish sale value. The module persists `equipped_rod_id` using Save.load_module/save_module(&"fishing"). Stats modifiers use source `&"fishing_rod"`; bite_time_mult is stored as an additive offset from 1.0 because Stats supports additive modifiers.
 - Minigame: REELING moves a marker between 0 and 1 at lerp(0.8, 1.6, difficulty). The sweet-spot width is clamp(lerp(0.35, 0.12, difficulty) + Stats.get_value(&"fishing.zone_width"), 0.05, 0.95). A tap inside scores a hit and rerolls the zone; a miss displays "Cá thoát!". Common/rare/legendary require 1/2/3 hits.
 - Success displays "Câu được <name>!" and emits fish_caught. BITE still requests camera shake at intensity 0.3. Caught-fish visuals instantiate FishData.model_3d at spot.global_position + catch_offset, with primitive fallback.
 - Visual-only fishing presentation: FishingVisual builds a primitive rod, line, bobber and CPUParticles3D splash; the bobber bobs and dips during BITE. FishingSpot animates expanding translucent ripple rings. Caught fish follow a two-segment jump arc; rare fish glow blue and legendary fish glow gold. These visuals do not alter state transitions, timers, events, or Registry access.
@@ -37,7 +39,7 @@
 
 [x] M1 cast>bite>tap timing minigame>catch or escape>result>idle, 6 map-specific fish, emit fish_caught/fishing_failed
 [x] P1 route fish context action through ActionButton
-[ ] M2 rod tiers via Stats
+[x] M2 rod tiers via Stats
 [ ] M3 bait, element, skill hooks
 [ ] M4 boss fish, auto-fish
 [x] P2 visual polish — primitive rod/line/bobber, cast and bite splashes, expanding water ripples, catch arc, rarity glow
