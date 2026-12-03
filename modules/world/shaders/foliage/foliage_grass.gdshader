@@ -13,11 +13,11 @@ uniform float translucency_strength : hint_range(0.0, 1.0) = 0.3;
 uniform float bottom_ao_strength : hint_range(0.0, 1.0) = 0.42;
 uniform vec2 wind_direction = vec2(1.0, 0.3);
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float wind_phase = 0.0;
-instance uniform float blade_height = 0.8;
-instance uniform float bend_strength : hint_range(0.0, 0.8) = 0.22;
-instance uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float wind_phase = 0.0;
+uniform float blade_height = 0.8;
+uniform float bend_strength : hint_range(0.0, 0.8) = 0.22;
+uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
 
 varying float grass_height_factor;
 varying vec2 grass_uv;
