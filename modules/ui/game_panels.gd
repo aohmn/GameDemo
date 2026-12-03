@@ -5,9 +5,12 @@ extends Control
 const INVENTORY_ID: StringName = &"inventory"
 const SHOP_ID: StringName = &"shop"
 const SKILLS_ID: StringName = &"skills"
+const CLOCK_REFRESH_SECONDS: float = 1.0
 
 var _lists: Dictionary = {}
 var _wallet_label: Label
+var _game_clock_label: Label
+var _clock_elapsed: float = 0.0
 var _skill_states: Dictionary = {}
 
 func _ready() -> void:
@@ -15,11 +18,56 @@ func _ready() -> void:
 	EventBus.wallet_changed.connect(_on_wallet_changed)
 	EventBus.skill_state_changed.connect(_on_skill_state_changed)
 
-func create_hud_wallet_label() -> Label:
+func _process(delta: float) -> void:
+	_clock_elapsed += delta
+	if _clock_elapsed >= CLOCK_REFRESH_SECONDS:
+		_clock_elapsed = 0.0
+		_refresh_game_clock()
+
+func create_hud_wallet_label() -> Control:
+	var status: VBoxContainer = VBoxContainer.new()
+	status.add_theme_constant_override("separation", 2)
 	_wallet_label = Label.new()
 	_wallet_label.add_theme_color_override("font_color", UITheme.GOLD_COLOR)
+	_wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.add_child(_wallet_label)
+	_game_clock_label = Label.new()
+	_game_clock_label.add_theme_font_size_override("font_size", 15)
+	_game_clock_label.add_theme_color_override("font_color", UITheme.MUTED_TEXT_COLOR)
+	_game_clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.add_child(_game_clock_label)
 	_refresh_wallet()
-	return _wallet_label
+	_refresh_game_clock()
+	return status
+
+func _refresh_game_clock() -> void:
+	if _game_clock_label == null:
+		return
+	var world: Object = Registry.service(&"world") as Object
+	if world == null or not world.has_method("get_game_state"):
+		_game_clock_label.text = "Đang tải thời tiết..."
+		return
+	var state: Dictionary = world.call("get_game_state")
+	var weather: String = _get_weather_name(str(state.get("weather", "")))
+	_game_clock_label.text = "Ngày %d · %02d:%02d · %s" % [
+		int(state.get("day", 1)),
+		int(state.get("hour", 8)),
+		int(state.get("minute", 0)),
+		weather
+	]
+
+func _get_weather_name(weather_id: String) -> String:
+	match weather_id:
+		"sunny":
+			return "Nắng"
+		"cloudy":
+			return "Nhiều mây"
+		"rainy":
+			return "Mưa"
+		"windy":
+			return "Gió"
+		_:
+			return "—"
 
 func build_panel(panel_id: StringName) -> Control:
 	var root: VBoxContainer = VBoxContainer.new()
