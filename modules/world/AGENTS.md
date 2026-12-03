@@ -70,7 +70,7 @@
 - By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
 - Scope of this exception: improve Novice Village's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Novice Village only.
-- Visual pass 2 complete: add device-clock day/night sky and sun lighting to Làng Hồ only.
+- Visual pass 2 complete: add device-clock day/night sky and sun lighting to Novice Village only.
 - Visual work remains in progress; the map is not considered visually finished.
 
 ## Roadmap
