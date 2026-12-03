@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=28 format=3]
 
 [sub_resource type="StandardMaterial3D" id="skin"]
 albedo_color = Color(0.78, 0.49, 0.31, 1)
@@ -64,6 +64,30 @@ size = Vector3(0.53, 0.09, 0.34)
 size = Vector3(0.38, 0.48, 0.2)
 [sub_resource type="BoxMesh" id="buckle_mesh"]
 size = Vector3(0.11, 0.11, 0.035)
+[sub_resource type="CylinderMesh" id="robe_mesh"]
+top_radius = 0.22
+bottom_radius = 0.39
+height = 0.72
+radial_segments = 7
+rings = 2
+[sub_resource type="BoxMesh" id="sash_mesh"]
+size = Vector3(0.12, 0.72, 0.07)
+[sub_resource type="CylinderMesh" id="hair_tail_mesh"]
+top_radius = 0.065
+bottom_radius = 0.09
+height = 0.38
+radial_segments = 6
+rings = 2
+[sub_resource type="SphereMesh" id="shadow_mesh"]
+radius = 0.5
+height = 0.035
+radial_segments = 12
+rings = 3
+[sub_resource type="StandardMaterial3D" id="shadow_material"]
+albedo_color = Color(0.025, 0.04, 0.035, 0.28)
+transparency = 1
+shading_mode = 0
+roughness = 1.0
 
 [sub_resource type="Animation" id="idle"]
 resource_name = "Idle"
@@ -118,8 +142,23 @@ _data = {&"Idle": SubResource("idle"), &"Walk": SubResource("walk"), &"Run": Sub
 
 [node name="PlayerModel" type="MeshInstance3D"]
 
+[node name="GroundShadow" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.025, 0)
+scale = Vector3(1.15, 1.0, 0.8)
+mesh = SubResource("shadow_mesh")
+material_override = SubResource("shadow_material")
+
 [node name="Torso" type="Node3D" parent="."]
 position = Vector3(0, 1.13, 0)
+[node name="RobeSkirt" type="MeshInstance3D" parent="Torso"]
+position = Vector3(0, -0.32, 0)
+mesh = SubResource("robe_mesh")
+material_override = SubResource("cloth")
+[node name="Sash" type="MeshInstance3D" parent="Torso"]
+position = Vector3(0.17, 0.0, -0.02)
+rotation = Vector3(0, 0, -0.28)
+mesh = SubResource("sash_mesh")
+material_override = SubResource("trim")
 [node name="Tunic" type="MeshInstance3D" parent="Torso"]
 mesh = SubResource("torso_mesh")
 material_override = SubResource("cloth")
@@ -146,6 +185,11 @@ material_override = SubResource("skin")
 [node name="Hair" type="MeshInstance3D" parent="Torso/Head"]
 position = Vector3(0, 0.14, 0.015)
 mesh = SubResource("hair_mesh")
+material_override = SubResource("hair")
+[node name="HairTail" type="MeshInstance3D" parent="Torso/Head"]
+position = Vector3(0, -0.12, 0.19)
+rotation = Vector3(0.35, 0, 0)
+mesh = SubResource("hair_tail_mesh")
 material_override = SubResource("hair")
 [node name="LeftEye" type="MeshInstance3D" parent="Torso/Head"]
 position = Vector3(-0.075, 0.015, -0.215)
