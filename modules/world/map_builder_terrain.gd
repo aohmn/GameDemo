@@ -24,22 +24,15 @@ func _add_ground() -> void:
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
-    if MapBuilderTerrain._is_novice_village(_data):
-        MapBuilderTerrain._add_shader_mesh(_root, _materials,
-            MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
-            _data.id,
-            &"ground_grass_dirt_rock",
-            Vector3(0.0, -0.25, 0.0),
-            &"ground",
-            _data.ground_color,
-            {&"terrain_variation": 0.12}
-        )
-    else:
-        MapBuilderTerrain._add_mesh(_root,
-            MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
-            MapBuilderTerrain._material(_materials, &"ground", _data.ground_color),
-            Vector3(0.0, -0.25, 0.0)
-        )
+    MapBuilderTerrain._add_shader_mesh(_root, _materials,
+        MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
+        _data.id,
+        &"ground_grass_dirt_rock",
+        Vector3(0.0, -0.25, 0.0),
+        &"ground",
+        _data.ground_color,
+        {&"terrain_variation": 0.12}
+    )
 
 func _add_terrain_ridges() -> void:
     var hill_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"terrain_ridge")
@@ -68,19 +61,15 @@ func _add_terrain_ridges() -> void:
     ]
     for index: int in range(placements.size()):
         var ridge_position: Vector3 = placements[index]
-        if MapBuilderTerrain._is_novice_village(_data):
-            MapBuilderTerrain._add_shader_mesh(_root, _materials,
-                hill_mesh,
-                _data.id,
-                &"rock_stone",
-                ridge_position,
-                &"terrain_ridge",
-                _data.ground_color.darkened(0.16),
-                {&"instance_variation": float(index) * 0.035}
-            )
-        else:
-            var ridge := MapBuilderTerrain._mesh_node(hill_mesh, hill_material, ridge_position)
-            _root.add_child(ridge)
+        MapBuilderTerrain._add_shader_mesh(_root, _materials,
+            hill_mesh,
+            _data.id,
+            &"rock_stone",
+            ridge_position,
+            &"terrain_ridge",
+            _data.ground_color.darkened(0.16),
+            {&"instance_variation": float(index) * 0.035}
+        )
         var ridge_node := _root.get_child(_root.get_child_count() - 1) as MeshInstance3D
         ridge_node.scale = scales[index]
 
@@ -105,9 +94,6 @@ static func _add_shader_mesh(
     var instance := MapBuilderTerrain._mesh_node(mesh, shader_material, at)
     WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
     root.add_child(instance)
-
-static func _is_novice_village(data: MapData) -> bool:
-    return data.id == &"novice_village"
 
 static func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
