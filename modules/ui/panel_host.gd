@@ -1,9 +1,18 @@
+# gdlint: disable=max-file-lines
 extends Control
 
 const SETTINGS_PANEL_ID: StringName = &"settings"
 const CULTIVATION_PANEL_ID: StringName = &"tinh_that"
+const INVENTORY_PANEL_ID: StringName = &"inventory"
+const SHOP_PANEL_ID: StringName = &"shop"
+const SKILLS_PANEL_ID: StringName = &"skills"
 const SETTINGS_TITLE: String = "Cài đặt"
 const CULTIVATION_TITLE: String = "Tĩnh Thất"
+const PANEL_TITLES: Dictionary = {
+	INVENTORY_PANEL_ID: "Túi đồ",
+	SHOP_PANEL_ID: "Cửa hàng",
+	SKILLS_PANEL_ID: "Kỹ năng",
+}
 const CLOSE_LABEL: String = "Đóng"
 const UNKNOWN_PANEL_TEXT: String = "Sắp có"
 const PANEL_SIZE: Vector2 = Vector2(460.0, 340.0)
@@ -15,8 +24,11 @@ var _panel: PanelContainer
 var _title: Label
 var _settings_content: Control
 var _cultivation_content: Control
+var _panel_contents: Dictionary = {}
 var _title_underline: ColorRect
 var _panel_tween: Tween
+var _toolbar: HBoxContainer
+var _game_panels: GamePanels
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -32,6 +44,16 @@ func _ready() -> void:
 	_panel.visible = false
 	_panel.pivot_offset = PANEL_SIZE * 0.5
 	add_child(_panel)
+	_build_panel_contents()
+	_build_toolbar()
+	EventBus.panel_requested.connect(_on_panel_requested)
+	EventBus.interact_requested.connect(_on_interact_requested)
+	get_viewport().size_changed.connect(_layout_panel)
+	get_viewport().size_changed.connect(_layout_toolbar)
+	_layout_panel()
+	_layout_toolbar()
+
+func _build_panel_contents() -> void:
 	var layout: VBoxContainer = VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 12)
 	_panel.add_child(layout)
@@ -59,10 +81,13 @@ func _ready() -> void:
 	_cultivation_content = CULTIVATION_PANEL_SCRIPT.new()
 	_cultivation_content.visible = false
 	layout.add_child(_cultivation_content)
-	EventBus.panel_requested.connect(_on_panel_requested)
-	EventBus.interact_requested.connect(_on_interact_requested)
-	get_viewport().size_changed.connect(_layout_panel)
-	_layout_panel()
+	_game_panels = GamePanels.new()
+	add_child(_game_panels)
+	for panel_id: StringName in [INVENTORY_PANEL_ID, SHOP_PANEL_ID, SKILLS_PANEL_ID]:
+		var content: Control = _game_panels.build_panel(panel_id)
+		content.visible = false
+		layout.add_child(content)
+		_panel_contents[panel_id] = content
 
 func _build_settings_content() -> Control:
 	var content: VBoxContainer = VBoxContainer.new()
@@ -71,6 +96,31 @@ func _build_settings_content() -> Control:
 		debug_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		content.add_child(debug_panel)
 	return content
+
+func _build_toolbar() -> void:
+	_toolbar = HBoxContainer.new()
+	_toolbar.add_theme_constant_override("separation", 8)
+	_toolbar.z_index = 2
+	add_child(_toolbar)
+	var settings_button: Button = UITheme.make_gold_accent_button("⚙")
+	settings_button.custom_minimum_size = Vector2(64.0, 64.0)
+	settings_button.pressed.connect(_on_toolbar_pressed.bind(SETTINGS_PANEL_ID))
+	_toolbar.add_child(settings_button)
+	var inventory_button: Button = UITheme.make_gold_accent_button("Túi")
+	inventory_button.custom_minimum_size = Vector2(64.0, 64.0)
+	inventory_button.pressed.connect(_on_toolbar_pressed.bind(INVENTORY_PANEL_ID))
+	_toolbar.add_child(inventory_button)
+	var skills_button: Button = UITheme.make_gold_accent_button("Kỹ")
+	skills_button.custom_minimum_size = Vector2(64.0, 64.0)
+	skills_button.pressed.connect(_on_toolbar_pressed.bind(SKILLS_PANEL_ID))
+	_toolbar.add_child(skills_button)
+
+func _layout_toolbar() -> void:
+	var safe_area: Rect2 = UITheme.safe_area_rect(get_viewport_rect().size)
+	_toolbar.position = Vector2(
+		safe_area.position.x + safe_area.size.x - _toolbar.size.x - 12.0,
+		safe_area.position.y + 12.0
+	)
 
 func _layout_panel() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
@@ -90,11 +140,17 @@ func _layout_panel() -> void:
 	_panel.offset_bottom = center_shift.y + panel_size.y * 0.5
 	_panel.pivot_offset = panel_size * 0.5
 
+func _on_toolbar_pressed(panel_id: StringName) -> void:
+	EventBus.panel_requested.emit(panel_id)
+
 func _on_panel_requested(panel_id: StringName) -> void:
 	if panel_id == SETTINGS_PANEL_ID:
 		_show_content(SETTINGS_TITLE, _settings_content)
 	elif panel_id == CULTIVATION_PANEL_ID:
 		_show_content(CULTIVATION_TITLE, _cultivation_content)
+	elif PANEL_TITLES.has(panel_id):
+		_game_panels.refresh(panel_id)
+		_show_content(str(PANEL_TITLES[panel_id]), _panel_contents[panel_id])
 	else:
 		EventBus.toast_requested.emit(UNKNOWN_PANEL_TEXT)
 
@@ -108,6 +164,9 @@ func _show_content(title: String, content: Control) -> void:
 	_title.text = title
 	_settings_content.visible = content == _settings_content
 	_cultivation_content.visible = content == _cultivation_content
+	for panel_content: Control in _panel_contents.values():
+		panel_content.visible = panel_content == content
+	_toolbar.visible = false
 	_shade.visible = true
 	_panel.visible = true
 	_shade.modulate.a = 0.0
@@ -135,3 +194,4 @@ func _hide_panel() -> void:
 	_panel.visible = false
 	_shade.visible = false
 	_panel.scale = Vector2.ONE
+	_toolbar.visible = true
