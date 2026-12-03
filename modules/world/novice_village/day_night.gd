@@ -11,7 +11,7 @@ const DAWN_HORIZON := Color(0.92, 0.48, 0.31)
 var _environment: Environment
 var _sun: DirectionalLight3D
 
-func configure(environment: Environment, sun: DirectionalLight3D) -> void:
+func configure(environment: Environment, sun: DirectionalLight3D, game_hour: float) -> void:
 	_environment = environment
 	_sun = sun
 	var sky := Sky.new()
@@ -21,13 +21,12 @@ func configure(environment: Environment, sun: DirectionalLight3D) -> void:
 	_environment.sky = sky
 	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	_sun.shadow_enabled = false
-	update_time()
+	update_time(game_hour)
 
-func update_time() -> void:
+func update_time(game_hour: float) -> void:
 	if _environment == null or _sun == null:
 		return
-	var clock: Dictionary = Time.get_datetime_dict_from_system()
-	var hour: float = float(clock.get("hour", 12)) + float(clock.get("minute", 0)) / 60.0
+	var hour: float = fposmod(game_hour, 24.0)
 	var daylight: float = clampf(sin((hour - 6.0) * PI / 12.0), 0.0, 1.0)
 	var dawn_distance: float = minf(absf(hour - 6.5), absf(hour - 18.0))
 	var warm_light: float = 1.0 - clampf(dawn_distance / 1.8, 0.0, 1.0)
