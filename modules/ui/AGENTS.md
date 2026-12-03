@@ -8,7 +8,7 @@
 | Highest-priority contextual action button | `modules/ui/action_button.gd` | `_ready, _layout_button, _on_action_offered, _on_action_cleared, _refresh_button, _on_pressed` |
 | Queued top-center notifications | `modules/ui/toast.gd` | `_ready, _layout_toast, _on_toast_requested, _show_next` |
 | Modal panel host, toolbar, settings/cultivation/data panels | `modules/ui/panel_host.gd` | `_ready, _layout_panel, _on_panel_requested, close_panel` |
-| Inventory, shop, and skill data views | `modules/ui/game_panels.gd` | `build_panel, refresh, _refresh_items, _refresh_skills` |
+| Inventory, shop, skill data views, and game-clock HUD status | `modules/ui/game_panels.gd` | `create_hud_wallet_label, _refresh_game_clock, build_panel, refresh, _refresh_items, _refresh_skills` |
 | Debug map buttons and rank control | `modules/ui/debug_panel.gd` | `_ready, _refresh_maps, _on_map_pressed, _on_rank_pressed, _on_map_unlocked` |
 | Fixed bottom-left touch and mouse joystick | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
 | Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _on_fishing_tension_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
@@ -18,8 +18,8 @@
 - UITheme builds the shared dark-ink Theme with jade #3FB68B accents, gold #E8C45A highlights, layered shadows/borders, disabled states, common header/gold-button helpers, and safe-area geometry.
 - ActionButton tracks context-action offers and displays the highest-priority valid source in a 112px jade/gold round control with a gentle offer pulse; press emits EventBus.context_action_pressed(action_id, source). It is hidden when there are no offers.
 - Toast queues EventBus.toast_requested messages and displays each for two seconds with a short slide/fade entrance.
-- PanelHost opens settings, cultivation, inventory, shop, and skills panels; modal panels fade/scale over a dim overlay with a gold title underline. Top-right HUD uses one safe-area-anchored HBoxContainer: wallet label first, then settings, inventory, and skills buttons with 12px separation; buttons are at least 64x64. Unknown panel ids toast "Sắp có".
-- GamePanels renders inventory.list() counts, inventory-backed shop rows with ItemData.sell_price and "Bán 1"/"Bán hết" requests, wallet balance, and Registry skill resources with skill state/cooldown. It only reads Inventory/Economy services and emits shop_sell_requested/skill_requested.
+- PanelHost opens settings, cultivation, inventory, shop, and skills panels; modal panels fade/scale over a dim overlay with a gold title underline. Top-right HUD uses one safe-area-anchored HBoxContainer: wallet and simulated day/time/weather status stacked in one compact area, then settings, inventory, and skills buttons with 12px separation; buttons are at least 64x64. The clock reads WorldService.get_game_state() and refreshes once per second. Unknown panel ids toast "Sắp có".
+- GamePanels renders inventory.list() counts, inventory-backed shop rows with ItemData.sell_price and "Bán 1"/"Bán hết" requests, wallet balance, simulated day/time/weather from WorldService, and Registry skill resources with skill state/cooldown. It only reads World/Inventory/Economy services and emits shop_sell_requested/skill_requested.
 - DebugPanel lists unlocked maps and exposes "+1 rank" only in debug builds; it sends debug_rank_requested.
 - Emits: EventBus.map_change_requested, panel_requested, breakthrough_requested, debug_rank_requested, shop_sell_requested, skill_requested.
 - Listens: EventBus.context_action_offered/cleared, toast_requested, panel_requested, interact_requested, map_unlocked, cultivation_state_changed, fishing_state_changed, fishing_tension_changed, inventory_changed, wallet_changed, skill_state_changed.
