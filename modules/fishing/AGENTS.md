@@ -57,7 +57,7 @@
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale\n[ ] M3 bait, element, skill hooks
 [ ] M4 boss fish, auto-fish
 [x] P2 visual polish — primitive rod/line/bobber, cast and bite splashes, expanding water ripples, catch arc, rarity glow
-[x] P3 hooked-fish presentation — legacy model-based approach/shadow implementation; currently replaced by temporary rank-scaled spheres
+[x] P3 hooked-fish presentation — approach/shadow animation now instantiates rank model with sphere fallback
 [x] P4 fish-rank resource architecture — species resource + per-species rank resources; 5–8 ranks, boss final, kg/rank-driven stats and appearance
 [x] P5 FishRankData Resource schema — typed fields for rank identity, kg range, spawn weight, gameplay stats, model, skills, personality, boss, and visual scale
 [x] P6 create per-species rank directories for all six existing fish IDs
@@ -65,4 +65,4 @@
 [x] P8 add typed ordered FishRankData array to FishData
 [x] P9 create five provisional rank resources per species and connect them to all six FishData resources
 [x] P10 weighted rank selection after species selection; roll kg and apply rank stats to a runtime FishData duplicate
-[x] P11 connect rank difficulty/resistance to the reeling minigame and show kg/rank scale using temporary sphere visuals
+[x] P11 connect rank difficulty/resistance to the reeling minigame and show kg/rank scale using model hooks
