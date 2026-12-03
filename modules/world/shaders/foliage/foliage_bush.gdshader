@@ -36,8 +36,7 @@ void fragment() {
 	float band = smoothstep(0.2 - color_band, 0.8 + color_band, upward);
 	vec3 shaded_leaf = mix(leaf_shadow.rgb, leaf_color.rgb, band);
 	shaded_leaf = mix(shaded_leaf, leaf_highlight.rgb, smoothstep(0.7, 1.0, upward) * 0.35);
-	float backlight = pow(max(dot(-normalize(NORMAL), normalize(LIGHT)), 0.0), 1.5) * translucency_strength;
-	shaded_leaf = mix(shaded_leaf, backlight_color.rgb, backlight);
+	BACKLIGHT = backlight_color.rgb * translucency_strength;
 	float bottom_ao = mix(1.0 - bottom_ao_strength, 1.0, smoothstep(0.0, 0.5, foliage_height_factor));
 	float tint_shift = 1.0 + tint_variation * 0.08;
 	ALBEDO = shaded_leaf * instance_tint.rgb * tint_shift * bottom_ao;
