@@ -4,7 +4,7 @@ Procedural foliage surface variants for tree canopies, bushes, grass, and bamboo
 
 ## Implemented variants
 
-- `foliage/foliage_tree`: double-sided low-poly leaf shading with upward-facing color bands, per-instance tint, and vertex sway. The mesh origin/pivot should be at the trunk base; vertex Y should increase toward the canopy. Set per-instance `wind_phase`, `sway_strength`, and `instance_tint` through WorldShaderLibrary.
+- `foliage/foliage_tree`: double-sided leaf color bands, height-weighted vertex wind sway, light-direction backlighting, bottom-height ambient occlusion, and per-instance tint variation. Geometry pivot: trunk base; local Y increases toward canopy. Material parameters: `leaf_color`, `leaf_highlight`, `leaf_shadow`, `backlight_color`, `color_band`, `translucency_strength`, `bottom_ao_strength`, `wind_direction`, `wind_speed`, `wind_frequency`, `sway_height`. Instance parameters: `instance_tint`, `wind_phase`, `sway_strength`, `tint_variation`. Mobile cost: two sine waves per vertex and one light-direction backlight dot/power per fragment; no texture reads or noise loops.
 - `foliage/foliage_bush`: rounded shrub shading with normal-based color bands, per-instance tint, and restrained wind sway. Use a base-origin pivot and positive local Y toward the top of the shrub.
 - `foliage/foliage_grass`: blade-height color gradient, restrained dry tips, subtle blade streak variation, and height-weighted wind bending. UVs should run along each blade. Set `blade_height` to the blade's local height and use per-instance `wind_phase`, `bend_strength`, and `instance_tint`.
 
