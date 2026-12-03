@@ -114,7 +114,7 @@ func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
     instance.material_override = material
     instance.position = at
     instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    _root.add_child(instance)
+    return instance
 
 func _box_mesh(key: StringName, size: Vector3) -> BoxMesh:
     if not _meshes.has(key):
