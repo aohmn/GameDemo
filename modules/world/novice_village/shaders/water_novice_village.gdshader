@@ -1,8 +1,8 @@
 shader_type spatial;
-render_mode diffuse_lambert, specular_schlick_ggx;
+render_mode blend_mix, depth_draw_opaque, diffuse_lambert, specular_schlick_ggx;
 
-uniform vec4 shallow_color : source_color = vec4(0.28, 0.43, 0.40, 1.0);
-uniform vec4 deep_color : source_color = vec4(0.075, 0.19, 0.20, 1.0);
+uniform vec4 shallow_color : source_color = vec4(0.35, 0.62, 0.55, 1.0);
+uniform vec4 deep_color : source_color = vec4(0.08, 0.28, 0.29, 1.0);
 uniform vec4 reflection_color : source_color = vec4(0.48, 0.58, 0.52, 1.0);
 uniform vec4 foam_color : source_color = vec4(0.55, 0.61, 0.52, 1.0);
 uniform float wave_scale : hint_range(0.1, 5.0) = 1.15;
