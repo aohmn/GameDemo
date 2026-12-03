@@ -25,8 +25,22 @@ static func build_pavilion(root: Node3D, at: Vector3, meshes: Dictionary, materi
 		&"instance_tint": Color(0.94, 0.98, 1.0, 1.0),
 		&"instance_variation": 0.08
 	}
-	_add(root, _box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, -0.78), Vector3(0.42, 0.0, 0.0), roof_parameters)
-	_add(root, _box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes), roof, at + Vector3(0.0, 3.78, 0.78), Vector3(-0.42, 0.0, 0.0), roof_parameters)
+	_add(
+		root,
+		_box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes),
+		roof,
+		at + Vector3(0.0, 3.78, -0.78),
+		Vector3(0.42, 0.0, 0.0),
+		roof_parameters
+	)
+	_add(
+		root,
+		_box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes),
+		roof,
+		at + Vector3(0.0, 3.78, 0.78),
+		Vector3(-0.42, 0.0, 0.0),
+		roof_parameters
+	)
 	_add(root, _box(&"pavilion_eave_front", Vector3(5.7, 0.16, 0.2), meshes), trim, at + Vector3(0.0, 3.35, -2.02))
 	_add(root, _box(&"pavilion_eave_back", Vector3(5.7, 0.16, 0.2), meshes), trim, at + Vector3(0.0, 3.35, 2.02))
 	_add(root, _box(&"pavilion_ridge", Vector3(5.65, 0.2, 0.24), meshes), trim, at + Vector3(0.0, 4.35, 0.0))
