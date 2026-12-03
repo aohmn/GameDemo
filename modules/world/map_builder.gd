@@ -5,6 +5,7 @@ const FISHING_SPOT_SCENE: PackedScene = preload("res://modules/fishing/fishing_s
 const PORTAL_SCRIPT: Script = preload("res://modules/world/portal.gd")
 const INTERACTABLE_SCRIPT: Script = preload("res://modules/world/interactable.gd")
 const PROPS_SCRIPT: Script = preload("res://modules/world/map_builder_props.gd")
+const ARCHITECTURE_SCRIPT: Script = preload("res://modules/world/map_builder_architecture.gd")
 
 var _data: MapData
 var _root: Node3D
@@ -102,10 +103,7 @@ func _add_interactables() -> void:
         var label: String = _data.interact_labels[index] if index < _data.interact_labels.size() else String(_data.interact_ids[index])
         interactable.set("action_label", label)
         interactable.position = _data.interact_positions[index]
-        var body_mesh := _box_mesh(&"hut_body", Vector3(2.2, 1.8, 2.0))
-        var roof_mesh := _box_mesh(&"hut_roof", Vector3(2.8, 0.35, 2.6))
-        interactable.add_child(_mesh_node(body_mesh, _material(&"hut", Color(0.38, 0.25, 0.15)), Vector3(0.0, 0.9, 0.0)))
-        interactable.add_child(_mesh_node(roof_mesh, _material(&"hut_roof", Color(0.16, 0.24, 0.22)), Vector3(0.0, 1.95, 0.0)))
+        ARCHITECTURE_SCRIPT.build_pavilion(interactable, Vector3.ZERO, _meshes, _materials)
         _root.add_child(interactable)
 
 func _add_mesh(mesh: Mesh, material: Material, at: Vector3) -> void:
