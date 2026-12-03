@@ -119,7 +119,10 @@ func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
 
 func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
 	if not meshes.has(key):
-		meshes[key] = SphereMesh.new()
+		var mesh := SphereMesh.new()
+		mesh.radial_segments = 24
+		mesh.rings = 16
+		meshes[key] = mesh
 	return meshes[key] as SphereMesh
 
 func _cylinder(key: StringName, height: float, radius: float, meshes: Dictionary) -> CylinderMesh:
@@ -128,6 +131,7 @@ func _cylinder(key: StringName, height: float, radius: float, meshes: Dictionary
 		mesh.height = height
 		mesh.top_radius = radius
 		mesh.bottom_radius = radius * 1.2
+		mesh.radial_segments = 16
 		meshes[key] = mesh
 	return meshes[key] as CylinderMesh
 
