@@ -5,9 +5,9 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive map geometry, low-poly terrain ridges, seeded stone paths, pond banks/shoreline, fishing spots, portals, interactables; Map 1 shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
+| Primitive map geometry, low-poly terrain ridges, seeded stone paths, pond banks/shoreline, fishing spots, portals, interactables; Novice Village shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
-| Seeded prop placement, clustered tree canopies/bamboo, shared meshes/materials; Map 1 foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Seeded prop placement, clustered tree canopies/bamboo, shared meshes/materials; Novice Village foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Reusable procedural material shader variants | `modules/world/shaders/` | Variant files grouped by material purpose |
 | Tree, bush, and grass foliage shader variants | `modules/world/shaders/foliage/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint, procedural color, wind deformation |
@@ -18,7 +18,8 @@
 | Procedural ceramic roof shader variant | `modules/world/shaders/roof/roof_ceramic.gdshader` | spatial shader: staggered tile courses, mortar gaps, wear, per-instance tint |
 | Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: 3D value noise, slope darkening, per-instance tint |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
-| Device-clock-driven procedural sky, ambient color, fog tint, and sun direction/intensity | `modules/world/world_day_night.gd` | `configure, update_time` |
+| Novice Village device-clock sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure, update_time` |
+| Novice Village map-specific environment, terrain, structures, scene, and water shader | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/spiritual_water.gdshader` |
 | Active map replacement, environment, player spawn, and Map 1 day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -55,7 +56,7 @@
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 - Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
 - Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog tint, and directional sun angle/energy. Other maps keep their map-defined static environment.
-- The map resource is `data/maps/novice_village.tres`, its resource ID and filename stem are `novice_village`, and its display name is `Novice Village`.
+- The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
 
 ## Needs
 
@@ -67,15 +68,14 @@
 ## Owner-authorized exceptions
 
 - By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
-- Scope of this exception: improve Map 1's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
-- Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Làng Hồ only.
+- Scope of this exception: improve Novice Village's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
+- Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Novice Village only.
 - Visual pass 2 complete: add device-clock day/night sky and sun lighting to Làng Hồ only.
 - Visual work remains in progress; the map is not considered visually finished.
-- By explicit project-owner authorization, the Lang Ho map was renamed end-to-end to `novice_village` / `Novice Village`, including its data resource, world visual checks, and migration of saved `lang_ho` IDs.
 
 ## Roadmap
 
-[x] M1 Lang Ho fishing loop and map metadata
+[x] M1 Novice Village fishing loop and map metadata
 [x] P2 data-driven hub, portals, interactables, seeded props, and rank-gated maps
 [x] M2 realm progression and rank-based map unlocks
 [ ] M3 per-map modifiers and map-specific encounters
