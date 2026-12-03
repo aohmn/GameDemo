@@ -5,7 +5,6 @@ const FISHING_SPOT_SCENE: PackedScene = preload("res://modules/fishing/fishing_s
 const PORTAL_SCRIPT: Script = preload("res://modules/world/portal.gd")
 const INTERACTABLE_SCRIPT: Script = preload("res://modules/world/interactable.gd")
 const PROPS_SCRIPT: Script = preload("res://modules/world/map_builder_props.gd")
-const ARCHITECTURE_SCRIPT: Script = preload("res://modules/world/map_builder_architecture.gd")
 
 var _data: MapData
 var _root: Node3D
@@ -103,7 +102,7 @@ func _add_interactables() -> void:
         var label: String = _data.interact_labels[index] if index < _data.interact_labels.size() else String(_data.interact_ids[index])
         interactable.set("action_label", label)
         interactable.position = _data.interact_positions[index]
-        ARCHITECTURE_SCRIPT.build_pavilion(interactable, Vector3.ZERO, _meshes, _materials)
+        MapBuilderArchitecture.build_pavilion(interactable, Vector3.ZERO, _meshes, _materials)
         _root.add_child(interactable)
 
 func _add_mesh(mesh: Mesh, material: Material, at: Vector3) -> void:
@@ -115,7 +114,7 @@ func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
     instance.material_override = material
     instance.position = at
     instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    return instance
+    _root.add_child(instance)
 
 func _box_mesh(key: StringName, size: Vector3) -> BoxMesh:
     if not _meshes.has(key):
