@@ -120,8 +120,8 @@ func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
 func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
 	if not meshes.has(key):
 		var mesh := SphereMesh.new()
-		mesh.radial_segments = 24
-		mesh.rings = 16
+		mesh.radial_segments = 32
+		mesh.rings = 24
 		meshes[key] = mesh
 	return meshes[key] as SphereMesh
 
