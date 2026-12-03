@@ -1,10 +1,13 @@
 extends Area3D
 
-const AREA_RADIUS: float = 3.5
+const AREA_SIZE: Vector3 = Vector3(10.0, 3.0, 13.0)
 const FISH_ACTION_ID: StringName = &"fish"
 const FISH_ACTION_LABEL: String = "Câu cá"
 const FISH_ACTION_PRIORITY: int = 10
 const RIPPLE_PERIOD: float = 1.45
+
+static var _player_overlap_count: int = 0
+static var _active_player_spot: Area3D
 
 var _ripples: Array[MeshInstance3D] = []
 var _ripple_materials: Array[StandardMaterial3D] = []
@@ -32,8 +35,8 @@ func _process(delta: float) -> void:
 		_ripple_materials[index].albedo_color = color
 
 func _build_visuals() -> void:
-	var area_shape: SphereShape3D = SphereShape3D.new()
-	area_shape.radius = AREA_RADIUS
+	var area_shape: BoxShape3D = BoxShape3D.new()
+	area_shape.size = AREA_SIZE
 	var collision: CollisionShape3D = CollisionShape3D.new()
 	collision.shape = area_shape
 	collision.position.y = 1.0
@@ -83,14 +86,23 @@ func _build_visuals() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group(&"player"):
 		return
+	_player_overlap_count += 1
+	if _player_overlap_count > 1:
+		return
+	_active_player_spot = self
 	EventBus.fishing_spot_entered.emit(self)
 	EventBus.context_action_offered.emit(self, FISH_ACTION_ID, FISH_ACTION_LABEL, FISH_ACTION_PRIORITY)
 
 func _on_body_exited(body: Node3D) -> void:
 	if not body.is_in_group(&"player"):
 		return
-	EventBus.fishing_spot_exited.emit(self)
-	EventBus.context_action_cleared.emit(self)
+	_player_overlap_count = maxi(_player_overlap_count - 1, 0)
+	if _player_overlap_count > 0:
+		return
+	var active_spot: Area3D = _active_player_spot
+	_active_player_spot = null
+	EventBus.fishing_spot_exited.emit(active_spot)
+	EventBus.context_action_cleared.emit(active_spot)
 
 func _on_fishing_started(spot: Area3D) -> void:
 	_ripple_active = spot == self
