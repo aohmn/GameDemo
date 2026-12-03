@@ -11,7 +11,7 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value ^ 0x5A17
-	var material: Material = WorldShaderLibrary.get_material(&"foliage/foliage_grass")
+	var material: Material = WorldShaderLibrary.get_material(data.id, &"foliage_grass")
 	if material == null:
 		var fallback := StandardMaterial3D.new()
 		fallback.albedo_color = Color(0.22, 0.43, 0.14)
