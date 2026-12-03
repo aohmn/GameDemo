@@ -9,3 +9,4 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var difficulty: float = 0.0
 @export var model_3d: PackedScene
 @export var catch_offset: Vector3 = Vector3(0.0, 0.2, 0.0)
+@export var ranks: Array[FishRankData] = []
