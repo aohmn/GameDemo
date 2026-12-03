@@ -188,10 +188,10 @@ func _begin_waiting() -> void:
 
 
 func _choose_fish() -> FishData:
-	var world_service: Variant = Registry.service(&"world")
+	var world_service: Object = Registry.service(&"world") as Object
 	if world_service == null:
 		return null
-	var fish_ids: Array = world_service.get_fish_pool()
+	var fish_ids: Array = world_service.call("get_fish_pool") as Array
 	var candidates: Array[FishData] = []
 	var total_weight: float = 0.0
 	for fish_id: Variant in fish_ids:
