@@ -24,8 +24,11 @@
 
 ## Needs
 - Core: InputRouter, Registry, EventBus.camera_shook.
+- Core dependency for coordinate-based fishing: EventBus must expose `fishing_cast_requested(position: Vector3)`; this signal does not exist yet. Player must emit only the world-space Vector3, never a Node.
+- World: pond water surface raycast target on collision layer 2; Player must raycast only that layer from the camera.
 - Fishing: FishingVisual child script from modules/fishing/fishing_visual.gd.
 
 ## Roadmap
 [x] M1 basic 3D movement and third-person camera
 [x] M4 visual polish — cultivation-style low-poly model, run animation/dust, and smoother camera
+[ ] M5 touch-to-select pond surface and emit coordinate-based fishing cast (blocked by Core signal and World cast-surface API)
