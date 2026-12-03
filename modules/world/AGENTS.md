@@ -9,7 +9,8 @@
 | Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, clustered tree canopies/bamboo, and shared meshes/materials | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
-| Reusable procedural material shader variants | `modules/world/shaders/` | Shader library structure |
+| Reusable procedural material shader variants | `modules/world/shaders/` | Variant files grouped by material purpose |
+| Tree foliage shader variant | `modules/world/shaders/foliage/foliage_tree.gdshader` | spatial shader: canopy tint, color bands, wind sway |
 | Shader ID to shared ShaderMaterial lookup/cache and instance parameter application | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -36,6 +37,7 @@
 - `WorldShaderLibrary.get_material(&"water/water_pond")` loads `res://modules/world/shaders/water/water_pond.gdshader` and caches one shared ShaderMaterial per ID. Missing variants return null with a warning.
 - `WorldShaderLibrary.apply_instance_parameters(geometry_instance, parameters)` applies values declared as instance uniforms by the selected shader. The caller must use exact declared parameter names.
 - `WorldShaderLibrary.clear_cache()` clears cached material references; it does not alter source shader files.
+- Implemented variant `foliage/foliage_tree`: double-sided leaf shading, normal-based low-poly color bands, instance tint, and vertex sway. Geometry should use a base-origin pivot and positive local Y toward the canopy. Instance parameters: `instance_tint`, `wind_phase`, `sway_strength`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 
@@ -56,4 +58,5 @@
 [ ] M6 asset scene pipeline and stable asset-ID lookup API
 [x] M7a shader ID lookup, shared material cache, and per-instance parameter API
 [ ] M7b procedural shader variants for foliage, trunk, ground, water, wall, roof, and rock
+[x] M7b-1 foliage tree shader prototype
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
