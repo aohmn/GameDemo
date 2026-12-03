@@ -1,7 +1,13 @@
-[gd_resource type="Resource" script_class="FishData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="FishData" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_data.gd" id="1_fish_data"]
 [ext_resource type="PackedScene" path="res://data/fish/fish_common_model.tscn" id="2_model"]
+
+[ext_resource type="Resource" path="res://data/fish/river_carp/ranks/juvenile.tres" id="3_rank_juvenile"]
+[ext_resource type="Resource" path="res://data/fish/river_carp/ranks/young.tres" id="4_rank_young"]
+[ext_resource type="Resource" path="res://data/fish/river_carp/ranks/mature.tres" id="5_rank_mature"]
+[ext_resource type="Resource" path="res://data/fish/river_carp/ranks/elite.tres" id="6_rank_elite"]
+[ext_resource type="Resource" path="res://data/fish/river_carp/ranks/boss.tres" id="7_rank_boss"]
 
 [resource]
 script = ExtResource("1_fish_data")
@@ -13,3 +19,10 @@ rarity = &"common"
 difficulty = 0.18
 model_3d = ExtResource("2_model")
 catch_offset = Vector3(0, 0.2, 0)
+ranks = Array[ExtResource("3_rank_juvenile")](
+	ExtResource("3_rank_juvenile"),
+	ExtResource("4_rank_young"),
+	ExtResource("5_rank_mature"),
+	ExtResource("6_rank_elite"),
+	ExtResource("7_rank_boss")
+)

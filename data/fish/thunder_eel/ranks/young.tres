@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishRankData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/fish_rank_data.gd" id="1_rank_data"]
+
+[resource]
+script = ExtResource("1_rank_data")
+rank_id = &"young"
+display_name = "Thanh Niên"
+order = 1
+min_weight_kg = 1.5
+max_weight_kg = 4.5
+spawn_weight = 45
+reel_resistance = 0.465
+cultivation_yield = 6.75
+difficulty = 0.54
+catch_offset = Vector3(0, 0.32, 0)
+is_boss = false
+min_visual_scale = 0.85
+max_visual_scale = 1

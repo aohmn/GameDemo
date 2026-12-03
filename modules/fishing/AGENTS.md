@@ -39,7 +39,7 @@
 - Each species will have 5–8 rank resources. Do not hardcode eight ranks into code; rank count is defined by the resources. The final/highest rank for each species is its boss and is marked explicitly.
 - Kg and rank both affect presentation: rank chooses the model/appearance and visual scale range; rolled kg determines scale within that range. Rank also owns its combat/difficulty values, skill IDs, and personality ID.
 - Keep cultivation rank separate from the existing rarity field. Existing rarity is legacy presentation/minigame data and must not be silently reinterpreted as a cultivation rank; migrate its remaining uses deliberately in a later task.
-- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. `FishData.ranks` now exposes an ordered typed array for these resources; the six species `.tres` files have not yet populated that array. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; rank selection, kg rolls, skills, personalities, and rank-specific models remain future tasks.
+- `FishRankData` is implemented as a standalone Resource schema. Each of the six registered species now has five `.tres` ranks (`juvenile`, `young`, `mature`, `elite`, `boss`) with kg ranges, conditional spawn weights, resistance/yield/difficulty, boss flag, and visual scale ranges. Rank names and numeric balance are provisional. `FishData.ranks` now exposes an ordered typed array for these resources; all six species `.tres` files now reference their five ordered rank resources. Rank `model_3d`, `skill_ids`, and `personality_id` remain unset; rank selection, kg rolls, skills, personalities, and rank-specific models remain future tasks.
 
 ## Needs
 
@@ -62,3 +62,4 @@
 [x] P6 create per-species rank directories for all six existing fish IDs
 [x] P7 create five provisional rank `.tres` resources per species, with final rank marked as boss
 [x] P8 add typed ordered FishRankData array to FishData
+[x] P9 create five provisional rank resources per species and connect them to all six FishData resources

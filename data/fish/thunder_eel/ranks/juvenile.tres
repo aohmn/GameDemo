@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishRankData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/fish_rank_data.gd" id="1_rank_data"]
+
+[resource]
+script = ExtResource("1_rank_data")
+rank_id = &"juvenile"
+display_name = "Ấu Thể"
+order = 0
+min_weight_kg = 0.3
+max_weight_kg = 1.5
+spawn_weight = 100
+reel_resistance = 0.341
+cultivation_yield = 4.95
+difficulty = 0.396
+catch_offset = Vector3(0, 0.32, 0)
+is_boss = false
+min_visual_scale = 0.65
+max_visual_scale = 0.85

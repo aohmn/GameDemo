@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="FishRankData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/fish_rank_data.gd" id="1_rank_data"]
+
+[resource]
+script = ExtResource("1_rank_data")
+rank_id = &"boss"
+display_name = "Thủ Lĩnh"
+order = 4
+min_weight_kg = 65
+max_weight_kg = 100
+spawn_weight = 1
+reel_resistance = 1
+cultivation_yield = 24
+difficulty = 1
+catch_offset = Vector3(0, 0.4, 0)
+is_boss = true
+min_visual_scale = 1.45
+max_visual_scale = 1.8
