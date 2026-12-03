@@ -16,8 +16,6 @@ uniform float foam_strength : hint_range(0.0, 1.0) = 0.48;
 uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.22;
 uniform float spirit_glow_strength : hint_range(0.0, 2.0) = 0.42;
 
-varying float radial_depth;
-
 void vertex() {
 	float first_wave = sin(VERTEX.x * 0.34 + TIME * wave_speed);
 	float second_wave = cos(VERTEX.z * 0.41 - TIME * wave_speed * 0.73);
@@ -29,7 +27,7 @@ void vertex() {
 
 void fragment() {
 	vec2 centered_uv = UV - vec2(0.5);
-	radial_depth = length(centered_uv * vec2(1.0, 0.82));
+	float radial_depth = length(centered_uv * vec2(1.0, 0.82));
 	float edge_noise = sin(UV.x * 25.0 + UV.y * 9.0) * 0.009;
 	edge_noise += cos(UV.y * 31.0 - UV.x * 7.0) * 0.006;
 	if (radial_depth > 0.49 + edge_noise) {
