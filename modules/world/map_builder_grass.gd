@@ -41,7 +41,8 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 		&"blade_height": BLADE_HEIGHT,
 		&"wind_phase": rng.randf_range(0.0, TAU),
 		&"bend_strength": 0.2,
-		&"instance_tint": Color(0.96, 1.0, 0.88, 1.0)
+		&"instance_tint": Color(0.96, 1.0, 0.88, 1.0),
+		&"tint_variation": rng.randf_range(-0.25, 0.25)
 	})
 	root.add_child(instance)
 
