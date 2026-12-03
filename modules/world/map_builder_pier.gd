@@ -47,7 +47,11 @@ func _add_furniture(tool: SurfaceTool, x: float, shore: float) -> void:
         _box(tool, crate + Vector3(0.0, 0.0, dz), Vector3(0.78, 0.74, 0.08), Color(0.52, 0.35, 0.18))
 
 func _jar(tool: SurfaceTool, center: Vector3) -> void:
-    var profile: Array[Vector2] = [Vector2(0.13, 0.02), Vector2(0.23, 0.12), Vector2(0.31, 0.42), Vector2(0.28, 0.68), Vector2(0.17, 0.83), Vector2(0.12, 0.91), Vector2(0.17, 0.96)]
+    var profile: Array[Vector2] = [
+        Vector2(0.13, 0.02), Vector2(0.23, 0.12), Vector2(0.31, 0.42),
+        Vector2(0.28, 0.68), Vector2(0.17, 0.83), Vector2(0.12, 0.91),
+        Vector2(0.17, 0.96)
+    ]
     for ring: int in range(profile.size() - 1):
         for index: int in range(10):
             var a0: float = TAU * float(index) / 10.0
