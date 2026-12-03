@@ -7,6 +7,7 @@ var _button: Button
 var _offers: Dictionary = {}
 var _selected_source: Node
 var _selected_action_id: StringName = &""
+var _pulse_tween: Tween
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -15,21 +16,37 @@ func _ready() -> void:
 	_button.custom_minimum_size = Vector2(BUTTON_SIZE, BUTTON_SIZE)
 	_button.visible = false
 	_button.mouse_filter = Control.MOUSE_FILTER_STOP
-	var round_style: StyleBoxFlat = StyleBoxFlat.new()
-	round_style.bg_color = UITheme.JADE_COLOR.darkened(0.35)
-	round_style.border_color = UITheme.JADE_COLOR
-	round_style.set_border_width_all(3)
-	round_style.set_corner_radius_all(int(BUTTON_SIZE * 0.5))
-	round_style.set_content_margin_all(4)
-	_button.add_theme_stylebox_override("normal", round_style)
-	_button.add_theme_stylebox_override("hover", round_style)
-	_button.add_theme_stylebox_override("pressed", round_style)
+	_button.pivot_offset = Vector2(BUTTON_SIZE, BUTTON_SIZE) * 0.5
+	_button.add_theme_font_size_override("font_size", 22)
+	_button.add_theme_color_override("font_color", UITheme.TEXT_COLOR)
+	_button.add_theme_color_override("font_hover_color", UITheme.GOLD_COLOR)
+	var normal: StyleBoxFlat = _make_action_style(UITheme.JADE_COLOR.darkened(0.32), UITheme.GOLD_COLOR)
+	normal.shadow_color = Color(UITheme.JADE_COLOR, 0.28)
+	normal.shadow_size = 9
+	var hover: StyleBoxFlat = _make_action_style(UITheme.JADE_COLOR.darkened(0.16), UITheme.GOLD_COLOR)
+	hover.shadow_color = Color(UITheme.GOLD_COLOR, 0.42)
+	hover.shadow_size = 13
+	var pressed: StyleBoxFlat = _make_action_style(UITheme.JADE_COLOR.darkened(0.48), UITheme.TEXT_COLOR)
+	var disabled: StyleBoxFlat = _make_action_style(UITheme.DISABLED_COLOR.darkened(0.35), UITheme.DISABLED_COLOR)
+	_button.add_theme_stylebox_override("normal", normal)
+	_button.add_theme_stylebox_override("hover", hover)
+	_button.add_theme_stylebox_override("pressed", pressed)
+	_button.add_theme_stylebox_override("disabled", disabled)
 	_button.pressed.connect(_on_pressed)
 	add_child(_button)
 	EventBus.context_action_offered.connect(_on_action_offered)
 	EventBus.context_action_cleared.connect(_on_action_cleared)
 	get_viewport().size_changed.connect(_layout_button)
 	_layout_button()
+
+func _make_action_style(background_color: Color, ring_color: Color) -> StyleBoxFlat:
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = background_color
+	style.border_color = ring_color
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(int(BUTTON_SIZE * 0.5))
+	style.set_content_margin_all(5)
+	return style
 
 func _layout_button() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
@@ -73,7 +90,25 @@ func _refresh_button() -> void:
 			_selected_action_id = StringName(offer["action_id"])
 			selected_label = String(offer["label"])
 	_button.visible = _selected_source != null
-	_button.text = selected_label
+	_button.text = "✦ " + selected_label
+	if _button.visible:
+		_start_pulse()
+	else:
+		_stop_pulse()
+
+func _start_pulse() -> void:
+	if _pulse_tween != null and _pulse_tween.is_running():
+		return
+	_button.scale = Vector2.ONE
+	_pulse_tween = create_tween()
+	_pulse_tween.set_loops()
+	_pulse_tween.tween_property(_button, "scale", Vector2(1.045, 1.045), 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_pulse_tween.tween_property(_button, "scale", Vector2.ONE, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+func _stop_pulse() -> void:
+	if _pulse_tween != null:
+		_pulse_tween.kill()
+	_button.scale = Vector2.ONE
 
 func _on_pressed() -> void:
 	if is_instance_valid(_selected_source) and _selected_action_id != &"":
