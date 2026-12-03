@@ -20,7 +20,7 @@ func _add_water() -> void:
 	lake.size = Vector2(38.0, 29.0)
 	lake.subdivide_width = 96
 	lake.subdivide_depth = 72
-	var water: ShaderMaterial = WorldShaderLibrary.get_material(&"water/spiritual_water")
+	var water: ShaderMaterial = WorldShaderLibrary.get_material(&"novice_village", &"spiritual_water")
 	if water == null:
 		push_warning("NoviceVillage: spiritual water shader is unavailable")
 		return
