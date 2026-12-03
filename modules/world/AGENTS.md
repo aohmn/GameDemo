@@ -7,8 +7,8 @@
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
 | Per-map pond and fishing-zone placement, fish pools, portals, and spawn data | `data/maps/*.tres` | `MapData` resources; hub pond has a center fishing spot; Novice Village zones sit at the near and far pond ends within 3.5-unit reach |
 | Public MapBuilder entry point, map build orchestration, fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
-| Ground and ridge geometry, shared mesh/material/shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
-| Seeded stone paths, ponds, pond banks, and shared water/shore geometry | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds` |
+| Ground and ridge geometry, shared mesh/material and map-owned shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_terrain_ridges, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
+| Seeded stone paths, ponds, pond banks, and water/shore geometry with optional map-owned water shader | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds` |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
@@ -23,7 +23,7 @@
 | Novice Village rock shader | `modules/world/novice_village/shaders/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
 | Shader ID to shared ShaderMaterial lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
-| Novice Village map-specific environment, terrain, structures, scene, and water shaders | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/spiritual_water.gdshader`, `shaders/water_novice_village.gdshader` |
+| Novice Village map-specific environment, terrain, structures, scene, and shader set | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/*.gdshader` |
 | Active map replacement, environment, player spawn, shared game clock tick, and Novice Village day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
 | World map registry, progression, persistent simulated clock/weather state | `modules/world/world_service.gd` | `initialize, list_maps, get_map, get_game_state, advance_game_time, get_weather_id, save_data, load_data` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
@@ -62,10 +62,10 @@
 - Novice Village's `roof_ceramic` shader uses staggered ceramic tiles with per-tile irregularity, edge wear, bottom grime, and per-instance tint/variation. Use normalized roof UVs; the shader does not displace geometry or create raised tile silhouettes. Pavilion roof panels request this variant through `WorldShaderLibrary`.
 - Novice Village's `rock_stone` shader uses 3D value noise for broad stone regions, fine grain, strata, mineral seams, moss, wet ground contact, and slope darkening. The shader colors the existing silhouette and does not displace geometry.
 - Compatibility renderer shader fix: converted per-instance shader declarations to regular uniforms and duplicate the shared ShaderMaterial per configured mesh before applying variation, avoiding unsupported or inconsistent per-instance uniform behavior on Android GL Compatibility.
-- Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
+- Map composition selects asset IDs, transforms, and configuration. Each map selects shader files by placing them in its own `shaders/` directory; missing files use StandardMaterial fallbacks.
 - Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Shared asset categories remain documented under `assets/`; every map documents its own shader set in its local `shaders/README.md`.
-- Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
+- Map builders look for optional map-owned ground, rock, water, bark, foliage, and roof shader files for every map. Novice Village currently supplies the complete procedural set; maps without a matching file retain StandardMaterial3D fallbacks. Water shader lookup uses the required `water_<mapname>.gdshader` filename and subdivides the pond plane only when that map shader exists.
 - Novice Village uses simulated game time for its sky/ambient/fog/sun presentation. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable; dynamic shadows are disabled for mobile stability.
 - The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
 
