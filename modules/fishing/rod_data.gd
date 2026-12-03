@@ -1,0 +1,6 @@
+class_name RodData
+extends Resource
+
+@export var display_name: String = ""
+@export_range(0.0, 0.25, 0.01) var zone_width_bonus: float = 0.0
+@export_range(0.5, 1.5, 0.01) var bite_time_mult: float = 1.0
