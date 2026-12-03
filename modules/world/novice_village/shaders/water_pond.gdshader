@@ -28,7 +28,7 @@ float fish_silhouette(vec2 uv, vec2 center, float angle, vec2 size) {
     vec2 local = (uv - center) / size;
     float c = cos(angle);
     float s = sin(angle);
-    local = mat2(c, -s, s, c) * local;
+    local = vec2(c * local.x - s * local.y, s * local.x + c * local.y);
     float body = 1.0 - smoothstep(0.58, 0.88, length(local * vec2(1.0, 1.65)));
     float tail = 1.0 - smoothstep(0.10, 0.27, length((local + vec2(0.72, 0.0)) * vec2(1.7, 2.2)));
     float fin = 1.0 - smoothstep(0.10, 0.22, length((local - vec2(0.0, 0.48)) * vec2(1.4, 2.0)));
