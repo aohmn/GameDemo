@@ -27,7 +27,8 @@ func _add_ground() -> void:
     if MapBuilderTerrain._is_novice_village(_data):
         MapBuilderTerrain._add_shader_mesh(_root, _materials,
             MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
-            &"ground/ground_grass_dirt_rock",
+            _data.id,
+            &"ground_grass_dirt_rock",
             Vector3(0.0, -0.25, 0.0),
             &"ground",
             _data.ground_color,
@@ -70,7 +71,8 @@ func _add_terrain_ridges() -> void:
         if MapBuilderTerrain._is_novice_village(_data):
             MapBuilderTerrain._add_shader_mesh(_root, _materials,
                 hill_mesh,
-                &"rock/rock_stone",
+                _data.id,
+                &"rock_stone",
                 ridge_position,
                 &"terrain_ridge",
                 _data.ground_color.darkened(0.16),
@@ -89,13 +91,14 @@ static func _add_shader_mesh(
     root: Node3D,
     materials: Dictionary,
     mesh: Mesh,
-    shader_id: StringName,
+    map_id: StringName,
+    shader_name: StringName,
     at: Vector3,
     fallback_key: StringName,
     fallback_color: Color,
     instance_parameters: Dictionary
 ) -> void:
-    var shader_material := WorldShaderLibrary.get_material(shader_id)
+    var shader_material := WorldShaderLibrary.get_material(map_id, shader_name)
     if shader_material == null:
         MapBuilderTerrain._add_mesh(root, mesh, MapBuilderTerrain._material(materials, fallback_key, fallback_color), at)
         return
