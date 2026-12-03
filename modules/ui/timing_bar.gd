@@ -96,13 +96,7 @@ func _on_fishing_state_changed(state_name: StringName) -> void:
 		if was_reeling and _hits_required > 0 and _last_hits < _hits_required:
 			_flash_result(false)
 		_hide_bar()
-func _on_minigame_updated(
-	marker_position: float,
-	zone_start: float,
-	zone_width: float,
-	hits: int,
-	hits_required: int
-) -> void:
+func _on_minigame_updated(marker_position: float, zone_start: float, zone_width: float, hits: int, hits_required: int) -> void:
 	if not _is_reeling:
 		return
 	if _has_minigame_update:
