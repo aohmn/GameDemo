@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/inventory/item_data.gd" id="1_item_data"]
+
+[resource]
+script = ExtResource("1_item_data")
+display_name = "Cá Chép Sông"
+category = &"fish"
+stackable = true
+max_stack = 99
+sell_price = 0
