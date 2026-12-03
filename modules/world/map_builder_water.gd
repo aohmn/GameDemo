@@ -124,6 +124,12 @@ func _add_pier_water_barrier(pond: Rect2, center: Vector3) -> void:
     var pier_x: float = center.x - 4.0
     var shore_z: float = pond.position.y + pond.size.y + 0.12
     var end_z: float = shore_z - 7.0
+    var deck_shape := BoxShape3D.new()
+    deck_shape.size = Vector3(2.75, 0.15, 7.4)
+    var deck_collision := CollisionShape3D.new()
+    deck_collision.shape = deck_shape
+    deck_collision.position = Vector3(pier_x, 0.62, (shore_z + end_z) * 0.5)
+    body.add_child(deck_collision)
     for side: float in [-1.0, 1.0]:
         var side_shape := BoxShape3D.new()
         side_shape.size = Vector3(0.18, 1.9, 7.4)
