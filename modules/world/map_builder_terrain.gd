@@ -25,7 +25,7 @@ func _add_ground() -> void:
     body.add_child(collision)
     _root.add_child(body)
     if MapBuilderTerrain._is_novice_village(_data):
-        MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
+        MapBuilderTerrain._add_shader_mesh(_root, _materials,
             MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
             &"ground/ground_grass_dirt_rock",
             Vector3(0.0, -0.25, 0.0),
@@ -34,7 +34,7 @@ func _add_ground() -> void:
             {&"terrain_variation": 0.12}
         )
     else:
-        MapBuilderTerrain._add_mesh(_root, 
+        MapBuilderTerrain._add_mesh(_root,
             MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
             MapBuilderTerrain._material(_materials, &"ground", _data.ground_color),
             Vector3(0.0, -0.25, 0.0)
@@ -68,7 +68,7 @@ func _add_terrain_ridges() -> void:
     for index: int in range(placements.size()):
         var ridge_position: Vector3 = placements[index]
         if MapBuilderTerrain._is_novice_village(_data):
-            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
+            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials,
                 hill_mesh,
                 &"rock/rock_stone",
                 ridge_position,
@@ -87,7 +87,6 @@ static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3)
 
 static func _add_shader_mesh(
     root: Node3D,
-    meshes: Dictionary,
     materials: Dictionary,
     mesh: Mesh,
     shader_id: StringName,
