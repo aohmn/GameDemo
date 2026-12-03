@@ -1,6 +1,8 @@
 class_name FishingModule
 extends Node
 
+# gdlint: disable=max-file-lines
+
 signal state_changed(state_name: StringName)
 signal minigame_updated(
 	marker_position: float,
@@ -40,6 +42,7 @@ var _zone_start: float = 0.0
 var _zone_width: float = ZONE_WIDTH_EASY
 var _hits: int = 0
 var _hits_required: int = 1
+var equipped_rod_id: StringName = &"rod_bamboo"
 
 
 func _ready() -> void:
@@ -47,6 +50,25 @@ func _ready() -> void:
 	_machine.state_changed.connect(_on_state_changed)
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.context_action_pressed.connect(_on_context_action_pressed)
+	var saved_data: Dictionary = Save.load_module(&"fishing")
+	var saved_rod_id: StringName = StringName(str(saved_data.get("equipped_rod_id", "rod_bamboo")))
+	if not set_rod(saved_rod_id):
+		set_rod(&"rod_bamboo")
+
+
+func set_rod(rod_id: StringName) -> bool:
+	var rod_data: RodData = Registry.get_data(&"rods", rod_id) as RodData
+	if rod_data == null:
+		return false
+	equipped_rod_id = rod_id
+	Stats.set_modifier(&"fishing_rod", &"fishing.zone_width", rod_data.zone_width_bonus)
+	Stats.set_modifier(
+		&"fishing_rod",
+		&"fishing.bite_time_mult",
+		rod_data.bite_time_mult - 1.0
+	)
+	Save.save_module(&"fishing", {"equipped_rod_id": String(equipped_rod_id)})
+	return true
 
 
 func _process(delta: float) -> void:
@@ -183,7 +205,8 @@ func _on_fishing_started(_spot: Area3D) -> void:
 
 
 func _begin_waiting() -> void:
-	_wait_duration = _rng.randf_range(2.0, 5.0)
+	var bite_time_scale: float = maxf(0.1, 1.0 + Stats.get_value(&"fishing.bite_time_mult"))
+	_wait_duration = _rng.randf_range(2.0, 5.0) * bite_time_scale
 	_machine.transition_to(FishingStateMachine.State.WAITING)
 
 
