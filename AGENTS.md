@@ -42,3 +42,17 @@ screen, button, HUD -> ui | player, movement, camera -> player | event, id, stat
 - Roadmap: build ONLY the first unchecked milestone, tick [x], never build ahead. Global milestones: M1 vertical slice · M2 linh khi + first realm · M3 skills, bait, element, sell/shop · M4 many maps, boss, weather. Current: M1.
 - If Godot available: `godot --headless --path . --quit` must show no errors.
 - Commit small: `<module>: <what>`.
+
+## Conventions
+- Touch-first, landscape. Touch targets >= 64px. No hardcoded screen positions: anchors/containers + safe area.
+- User-visible strings: Vietnamese with diacritics, as consts at top of the emitting file. Code/ids: English ascii.
+- Perf (Android, GL Compatibility): no shadows/glow, share meshes+materials, <= 80 MeshInstance3D and <= 3 lights per map, no per-frame allocations.
+- Context actions: providers emit EventBus.context_action_offered(source, action_id, label, priority) / context_action_cleared(source). Only ui ActionButton shows them; owners listen to context_action_pressed(action_id, source).
+- ui displays data only; game logic never lives in ui.
+- A task may list "Allowed modules": edit only those. Do only the phase given, no extra features.
+
+## Routing additions
+- hub, portal, interact, spawn -> world
+- toast, panel, action button, theme -> ui
+- realm, breakthrough -> cultivation
+- fish pool, minigame, reel -> fishing
