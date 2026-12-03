@@ -5,9 +5,9 @@
 | Logic | File/Directory | Entry (func/signal) |
 |---|---|---|
 | Flat map resource schema | `modules/world/map_data.gd` | exported fields |
-| Primitive map geometry, low-poly terrain ridges, seeded stone paths, pond banks/shoreline, fishing spots, portals, interactables; Novice Village shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
-| Detailed pavilion platforms, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
-| Seeded prop placement, clustered tree canopies/bamboo, shared meshes/materials; Novice Village foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Primitive map geometry, 32×24 shared sphere meshes for terrain ridges and shoreline stones, seeded stone paths, pond banks, fishing spots, portals, interactables; Novice Village shader-material hookup | `modules/world/map_builder.gd` | `build, _add_*` |
+| Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, and pitched layered roofs | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
+| Seeded prop placement, 32×24 shared sphere canopies/rocks, 16-segment trunks and bamboo, shared meshes/materials; Novice Village foliage, bark, and rock shader hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Reusable procedural material shader variants | `modules/world/shaders/` | Variant files grouped by material purpose |
 | Tree, bush, and grass foliage shader variants | `modules/world/shaders/foliage/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: instance tint, procedural color, wind deformation |
@@ -53,6 +53,7 @@
 - Implemented `roof/roof_ceramic`: procedural staggered ceramic tile pattern, mortar gaps, edge shading, wear variation, and instance tint. Use normalized roof UVs; the shader does not displace geometry or create raised tile silhouettes. Parameters are documented in `shaders/roof/README.md`.
 - Implemented `rock/rock_stone`: texture-free broad and fine 3D value noise, slope-based darkening, and instance tint/variation. Noise uses mesh-local vertex coordinates; keep mesh scale consistent or tune noise scales. The shader colors the existing silhouette and does not displace geometry. Parameters are documented in `shaders/rock/README.md`.
 - Map composition selects asset IDs, transforms, and configuration only. Asset scenes and shader implementations remain independently reusable and replaceable.
+- Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 - Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
 - Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog tint, and directional sun angle/energy. Other maps keep their map-defined static environment.
@@ -71,6 +72,7 @@
 - Scope of this exception: improve Novice Village's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Novice Village only.
 - Visual pass 2 complete: add device-clock day/night sky and sun lighting to Novice Village only.
+- Visual pass 3 complete: increase shared terrain, shoreline, foliage, rock, bamboo, and pavilion-column mesh resolution while retaining mesh reuse for Android.
 - Visual work remains in progress; the map is not considered visually finished.
 
 ## Roadmap
