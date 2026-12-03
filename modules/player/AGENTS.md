@@ -7,7 +7,7 @@
 | CharacterBody3D movement, gravity, and service registration | `modules/player/player_controller.gd` | `_ready, _physics_process` |
 | Low-poly visual mesh and owned Idle/Walk/Run AnimationLibrary | `modules/player/player_model.tscn` | `PlayerModel` scene |
 | Player collision, model, camera, and FishingVisual attachment | `modules/player/player.tscn` | `Player` scene |
-| Smooth camera follow, touch/mouse orbit, and camera shake | `modules/player/player_camera.gd` | `_ready, _process, _unhandled_input, _orbit, _on_camera_shook` |
+| Smooth camera follow, touch/mouse orbit, and camera shake | `modules/player/player_camera.gd` | `_ready, _process, _input, _orbit, _on_camera_shook` |
 | Standalone movement test floor | `modules/player/test_player.tscn` | `TestPlayer` scene |
 
 ## Contract
