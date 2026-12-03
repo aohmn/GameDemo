@@ -102,7 +102,7 @@ func _build_toolbar() -> void:
 	_toolbar.add_theme_constant_override("separation", 12)
 	_toolbar.z_index = 2
 	add_child(_toolbar)
-	var wallet_label: Label = _game_panels.create_hud_wallet_label()
+	var wallet_label: Control = _game_panels.create_hud_wallet_label()
 	wallet_label.custom_minimum_size = Vector2(190.0, 64.0)
 	wallet_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	wallet_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
