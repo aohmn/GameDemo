@@ -14,10 +14,10 @@
 
 ## Contract
 - UI renders data and sends requests through EventBus; gameplay systems own state and behavior.
-- UITheme builds the shared dark-ink Theme with jade #3FB68B accents, gold #E8C45A highlights, 22px default text, and safe-area geometry.
-- ActionButton tracks context-action offers and displays the highest-priority valid source; press emits EventBus.context_action_pressed(action_id, source). It is hidden when there are no offers.
-- Toast queues EventBus.toast_requested messages and displays each for two seconds.
-- PanelHost opens settings on panel_requested(&"settings") and cultivation on interact_requested(&"tinh_that"); unknown panel ids toast "Sắp có". DebugPanel is embedded only in debug builds.
+- UITheme builds the shared dark-ink Theme with jade #3FB68B accents, gold #E8C45A highlights, layered shadows/borders, disabled states, common header/gold-button helpers, and safe-area geometry.
+- ActionButton tracks context-action offers and displays the highest-priority valid source in a 112px jade/gold round control with a gentle offer pulse; press emits EventBus.context_action_pressed(action_id, source). It is hidden when there are no offers.
+- Toast queues EventBus.toast_requested messages and displays each for two seconds with a short slide/fade entrance.
+- PanelHost opens settings on panel_requested(&"settings") and cultivation on interact_requested(&"tinh_that"); modal panels fade/scale over a dim overlay with a gold title underline; unknown panel ids toast "Sắp có". DebugPanel is embedded only in debug builds.
 - Layout: cultivation HUD top-left; settings button top-right; safe-area anchored joystick bottom-left; ActionButton bottom-right; TimingBar centered. Anchors/containers and DisplayServer safe area are used for UI placement. Touch controls are at least 64px.
 - DebugPanel lists unlocked maps and exposes "+1 rank" only in debug builds; it sends debug_rank_requested.
 - Emits: EventBus.map_change_requested, EventBus.panel_requested, EventBus.breakthrough_requested, EventBus.debug_rank_requested.
@@ -35,4 +35,4 @@
 [x] P1 touch-first theme, context action, toast, modal host, and safe-area HUD layout
 [x] M2 cultivation panel
 [ ] M3 inventory/shop/skills panels
-[ ] M4 settings polish
+[x] M4 visual polish
