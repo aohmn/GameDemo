@@ -22,19 +22,23 @@
 | Procedural ceramic roof shader variant | `modules/world/shaders/roof/roof_ceramic.gdshader` | spatial shader: irregular ceramic tiles, edge wear, bottom grime, instance variation |
 | Procedural rock surface shader variant | `modules/world/shaders/rock/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
 | Shader ID to shared ShaderMaterial lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
-| Novice Village device-clock sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure, update_time` |
+| Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
 | Novice Village map-specific environment, terrain, structures, scene, and water shader | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/spiritual_water.gdshader` |
-| Active map replacement, environment, player spawn, and Map 1 day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
+| Active map replacement, environment, player spawn, shared game clock tick, and Novice Village day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
+| World map registry, progression, persistent simulated clock/weather state | `modules/world/world_service.gd` | `initialize, list_maps, get_map, get_game_state, advance_game_time, get_weather_id, save_data, load_data` |
 | Portal proximity action and locked-map event | `modules/world/portal.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
 | Interactable proximity action and request | `modules/world/interactable.gd` | `_ready, _on_body_entered, _on_body_exited, _on_context_action_pressed` |
-| Map listing, rank unlocks, save restore, lock feedback, and spirit-density modifier | `modules/world/world_service.gd` | `initialize, list_maps, get_map, is_unlocked, _on_realm_changed, _on_map_locked, save_data, load_data` |
 | Shared 3D gameplay composition | `scenes/world_3d.tscn` | `MapRoot, Player, UILayer, environment, light` |
 | Initial map-change dispatch and persistent modules | `scenes/main_3d.gd` | `_ready` |
 
 ## Contract
 
 - Service: WorldService is registered as Registry service `world`; map resources are loaded from `data/maps/*.tres`.
-- Public API: `list_maps, get_map, get_current_map_id, get_current_map, is_unlocked, request_map_change, get_fish_pool, save_data, load_data`.
+- Public API: `list_maps, get_map, get_current_map_id, get_current_map, is_unlocked, request_map_change, get_fish_pool, get_game_state, advance_game_time, get_weather_id, save_data, load_data`.
+- The world clock is simulated independently of device wall-clock time. A fresh save starts at game day 1, 08:00; time advances at 60 in-game seconds per real second, continues across map changes, and is saved when the in-game hour changes.
+- Weather is a deterministic game-world cycle, shared across maps and stable for each in-game day: sunny, cloudy, rainy, windy, repeating every four days. It does not query real-world weather.
+- MapHost advances the shared clock regardless of the active map. Novice Village's existing sky/ambient/fog/sun presentation reads the simulated game hour rather than the phone clock.
+- WorldService preserves the `unlocked` and `current` save keys and adds `game_day` and `game_time_seconds`.
 - MapBuilder creates the map's base ground and ridges through MapBuilderTerrain, then builds stone paths and pond banks/water through MapBuilderWater before adding gameplay placements; the public MapBuilder.build(MapData) entry point and creation order remain unchanged.
 - MapData is flat and typed. A map's geometry and gameplay placements come entirely from one `.tres`; MapBuilder creates primitives and FishingSpot instances without per-map scripts/scenes.
 - MapBuilderArchitecture creates shared-mesh pavilion structures for interactable locations; it does not own interaction logic.
@@ -62,7 +66,7 @@
 - Novice Village high-detail geometry pass uses shared cached 32×24 sphere meshes for terrain ridges, shoreline stones, tree canopies, and rocks, plus 16/24-segment cylinders for vegetation and pavilion columns. Geometry remains shared across instances to control mobile draw and memory cost.
 - Asset and shader categories are documented in their respective directory README files. README files are architecture placeholders, not implemented assets or shader variants.
 - Map `novice_village` (Novice Village) alone currently opts into procedural ground, rock ridge, pond water, tree bark, foliage, and scattered rock materials. Other maps retain their existing StandardMaterial3D appearance. The pond plane is subdivided for the water shader's vertex waves.
-- Novice Village's sky reads the device's local clock, refreshes every 10 seconds, and changes procedural sky/ground colors, ambient light, fog color/density/height, and directional sun/moon tint. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable; its directional light uses two shadow splits, bounded shadow distance, and subtle blur/opacity for mobile; other maps keep their map-defined environment.
+- Novice Village uses simulated game time for its sky/ambient/fog/sun presentation. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable; dynamic shadows are disabled for mobile stability.
 - The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
 
 ## Needs
@@ -77,7 +81,7 @@
 - By explicit project-owner instruction, Map 1 visual polish may be prioritized ahead of the first unchecked roadmap milestone. This is a scoped exception, not a roadmap reorder: M3, M4, and other unchecked milestones remain pending and are resumed after the owner-directed Map 1 visual task is complete.
 - Scope of this exception: improve Novice Village's visual quality and presentation only; do not silently add gameplay systems or mark unrelated milestones complete.
 - Visual pass 1 complete: connect existing procedural ground, water, rock, bark, and foliage shader variants to Novice Village only.
-- Visual pass 2 complete: add device-clock day/night sky and sun lighting to Novice Village only.
+- Visual pass 2 complete: add simulated-time day/night sky and sun lighting to Novice Village only.
 - Visual pass 3 complete: increase shared terrain, shoreline, foliage, rock, bamboo, and pavilion-column mesh resolution while retaining mesh reuse for Android.
 - Visual pass 4 complete: improve ground material layering, natural stone surface variation, and grass blade color detail using texture-free procedural shader changes only.
 - Visual pass 5 complete: procedural ground patch/path/fake-normal detail; foliage wind/backlighting/AO/tint; bark and rock strata/moss/wet edges; brick/roof irregularity, wear and grime; depth-free pond/spiritual water foam, Fresnel and sparkles; and Novice Village fog tuning with dynamic shadows disabled for mobile stability. Visual work remains in progress;
