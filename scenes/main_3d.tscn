@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scenes/main_3d.gd" id="1_main_3d"]
 [ext_resource type="PackedScene" path="res://modules/ui/virtual_joystick.tscn" id="2_virtual_joystick"]
+[ext_resource type="Script" path="res://modules/inventory/inventory_module.gd" id="3_inventory_module"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
 size = Vector2(24, 24)
@@ -32,3 +33,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ground")
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="VirtualJoystick" parent="UILayer" instance=ExtResource("2_virtual_joystick")]
+
+[node name="InventoryModule" type="Node" parent="."]
+script = ExtResource("3_inventory_module")
