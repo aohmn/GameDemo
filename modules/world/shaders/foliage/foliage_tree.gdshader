@@ -14,10 +14,10 @@ uniform float wind_speed : hint_range(0.0, 5.0) = 1.2;
 uniform float wind_frequency : hint_range(0.0, 8.0) = 2.0;
 uniform float sway_height : hint_range(0.1, 8.0) = 2.5;
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float wind_phase = 0.0;
-instance uniform float sway_strength : hint_range(0.0, 0.5) = 0.08;
-instance uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float wind_phase = 0.0;
+uniform float sway_strength : hint_range(0.0, 0.5) = 0.08;
+uniform float tint_variation : hint_range(-1.0, 1.0) = 0.0;
 
 varying vec3 foliage_local_normal;
 varying float foliage_height_factor;
