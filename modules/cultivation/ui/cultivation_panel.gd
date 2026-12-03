@@ -138,7 +138,9 @@ func _refresh_realm_states(current_rank: int) -> void:
 			row_color = Color(TEXT_COLOR, 0.42)
 		realm_label.add_theme_color_override("font_color", row_color)
 		rank_label.add_theme_color_override("font_color", GOLD if is_current else Color(TEXT_COLOR, 0.5))
-		realm_label.text = ("✦  " if is_current else ("✓  " if realm_rank < current_rank else "🔒  ")) + realm_label.text.trim_prefix("✦  ").trim_prefix("✓  ").trim_prefix("🔒  ")
+		var state_icon: String = "✦  " if is_current else ("✓  " if realm_rank < current_rank else "🔒  ")
+		var realm_name: String = realm_label.text.trim_prefix("✦  ").trim_prefix("✓  ").trim_prefix("🔒  ")
+		realm_label.text = state_icon + realm_name
 func _play_breakthrough_flash() -> void:
 	modulate = Color(1.0, 0.88, 0.55)
 	var flash: Tween = create_tween()
