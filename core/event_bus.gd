@@ -16,6 +16,7 @@ signal fishing_state_changed(state_name: StringName)
 signal fishing_tension_changed(tension: float)
 signal fish_hooked(fish_data: FishData)
 signal fish_caught(fish_data: FishData)
+signal inventory_changed(item_id: StringName, count: int)
 signal fishing_failed(reason: String)
 
 signal context_action_offered(source: Node, action_id: StringName, label: String, priority: int)
