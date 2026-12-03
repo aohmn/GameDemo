@@ -15,13 +15,15 @@ func _ready() -> void:
 	EventBus.wallet_changed.connect(_on_wallet_changed)
 	EventBus.skill_state_changed.connect(_on_skill_state_changed)
 
+func create_hud_wallet_label() -> Label:
+	_wallet_label = Label.new()
+	_wallet_label.add_theme_color_override("font_color", UITheme.GOLD_COLOR)
+	_refresh_wallet()
+	return _wallet_label
+
 func build_panel(panel_id: StringName) -> Control:
 	var root: VBoxContainer = VBoxContainer.new()
 	root.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	if panel_id == SHOP_ID:
-		_wallet_label = Label.new()
-		_wallet_label.add_theme_color_override("font_color", UITheme.GOLD_COLOR)
-		root.add_child(_wallet_label)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var list: VBoxContainer = VBoxContainer.new()
