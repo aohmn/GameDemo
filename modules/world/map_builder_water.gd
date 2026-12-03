@@ -52,7 +52,7 @@ func _add_ponds() -> void:
         if MapBuilderTerrain._is_novice_village(_data):
             water_mesh.subdivide_width = 24
             water_mesh.subdivide_depth = 24
-            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials,
+            MapBuilderTerrain._add_shader_mesh(_root, _materials,
                 water_mesh,
                 &"water/water_pond",
                 center,
