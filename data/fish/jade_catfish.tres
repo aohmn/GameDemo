@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="FishData" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="FishData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_data.gd" id="1_fish_data"]
-[ext_resource type="PackedScene" path="res://data/fish/fish_common_model.tscn" id="2_model"]
 
 [ext_resource type="Resource" path="res://data/fish/jade_catfish/ranks/juvenile.tres" id="3_rank_juvenile"]
 [ext_resource type="Resource" path="res://data/fish/jade_catfish/ranks/young.tres" id="4_rank_young"]
@@ -17,7 +16,6 @@ reel_resistance = 0.38
 cultivation_yield = 4.0
 rarity = &"common"
 difficulty = 0.35
-model_3d = ExtResource("2_model")
 catch_offset = Vector3(0, 0.24, 0)
 ranks = Array[ExtResource("3_rank_juvenile")](
 	ExtResource("3_rank_juvenile"),
