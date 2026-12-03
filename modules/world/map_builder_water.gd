@@ -47,7 +47,7 @@ func _add_ponds() -> void:
         var basin_material := MapBuilderTerrain._material(_materials, &"pond_bed", Color(0.31, 0.34, 0.25))
         MapBuilderTerrain._add_mesh(_root, basin, basin_material, center)
         var water := _make_oval_mesh(pond, false)
-        var water_name := StringName("water_%s" % _data.id)
+        var water_name := &"water_pond" if _data.id == &"novice_village" else StringName("water_%s" % _data.id)
         var water_material := WorldShaderLibrary.get_material(_data.id, water_name)
         if water_material != null:
             MapBuilderTerrain._add_shader_mesh(_root, _materials, water, _data.id, water_name, center, &"water", _data.water_color, {&"wave_phase": 0.0})
