@@ -16,8 +16,8 @@ uniform float moss_upward_threshold : hint_range(0.0, 1.0) = 0.55;
 uniform float wet_edge_level : hint_range(-1.5, 0.5) = -0.65;
 uniform float wet_edge_height : hint_range(0.05, 1.0) = 0.28;
 uniform float wet_edge_strength : hint_range(0.0, 1.0) = 0.3;
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float instance_variation = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float instance_variation = 0.0;
 
 varying vec3 rock_position;
 varying vec3 rock_local_normal;
