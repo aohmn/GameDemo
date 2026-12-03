@@ -15,8 +15,8 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _add_ponds()
 
 func _add_stone_paths() -> void:
-    var path_material := MapBuilder._material(_materials, &"stone_path", Color(0.39, 0.37, 0.32))
-    var path_mesh := MapBuilder._box_mesh(_meshes, &"stone_path_tile", Vector3(1.15, 0.12, 0.82))
+    var path_material := MapBuilderTerrain._material(_materials, &"stone_path", Color(0.39, 0.37, 0.32))
+    var path_mesh := MapBuilderTerrain._box_mesh(_meshes, &"stone_path_tile", Vector3(1.15, 0.12, 0.82))
     _add_path_segment(Vector3(0.0, 0.0, 8.0), Vector3(0.0, 0.0, 17.0), 1.9, 12, path_mesh, path_material, 11)
     _add_path_segment(Vector3(0.0, 0.0, 17.0), Vector3(-14.0, 0.0, 18.0), 1.65, 14, path_mesh, path_material, 23)
     _add_path_segment(Vector3(0.0, 0.0, 17.0), Vector3(14.0, 0.0, 18.0), 1.65, 14, path_mesh, path_material, 37)
@@ -34,7 +34,7 @@ func _add_path_segment(start: Vector3, finish: Vector3, width: float, steps: int
         var point := start.lerp(finish, ratio)
         point.x += rng.randf_range(-0.16, 0.16)
         point.z += rng.randf_range(-0.16, 0.16)
-        var tile := MapBuilder._mesh_node(mesh, material, Vector3(point.x, 0.06, point.z))
+        var tile := MapBuilderTerrain._mesh_node(mesh, material, Vector3(point.x, 0.06, point.z))
         tile.scale = Vector3(width * rng.randf_range(0.82, 1.08), 1.0, rng.randf_range(0.78, 1.12))
         tile.rotation = tile_rotation
         _root.add_child(tile)
@@ -49,10 +49,10 @@ func _add_ponds() -> void:
         _add_pond_bank(pond, center)
         var water_mesh := PlaneMesh.new()
         water_mesh.size = pond.size
-        if MapBuilder._is_novice_village(_data):
+        if MapBuilderTerrain._is_novice_village(_data):
             water_mesh.subdivide_width = 24
             water_mesh.subdivide_depth = 24
-            MapBuilder._add_shader_mesh(_root, _meshes, _materials, 
+            MapBuilderTerrain._add_shader_mesh(_root, _meshes, _materials, 
                 water_mesh,
                 &"water/water_pond",
                 center,
@@ -61,7 +61,7 @@ func _add_ponds() -> void:
                 {&"wave_phase": 0.0}
             )
         else:
-            MapBuilder._add_mesh(_root, water_mesh, MapBuilder._material(_materials, &"water", _data.water_color), center)
+            MapBuilderTerrain._add_mesh(_root, water_mesh, MapBuilderTerrain._material(_materials, &"water", _data.water_color), center)
         var body := StaticBody3D.new()
         body.position = Vector3(center.x, 0.75, center.z)
         var shape := BoxShape3D.new()
@@ -74,13 +74,13 @@ func _add_ponds() -> void:
 func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
     var bank_mesh := PlaneMesh.new()
     bank_mesh.size = pond.size + Vector2(2.2, 2.2)
-    MapBuilder._add_mesh(_root, 
+    MapBuilderTerrain._add_mesh(_root, 
         bank_mesh,
-        MapBuilder._material(_materials, &"pond_bank", Color(0.34, 0.3, 0.22)),
+        MapBuilderTerrain._material(_materials, &"pond_bank", Color(0.34, 0.3, 0.22)),
         Vector3(center.x, 0.005, center.z)
     )
-    var stone_mesh := MapBuilder._sphere_mesh(_meshes, &"shore_stone")
-    var stone_material := MapBuilder._material(_materials, &"shore_stone", Color(0.43, 0.42, 0.36))
+    var stone_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"shore_stone")
+    var stone_material := MapBuilderTerrain._material(_materials, &"shore_stone", Color(0.43, 0.42, 0.36))
     var rng := RandomNumberGenerator.new()
     rng.seed = int(round(pond.position.x * 31.0 + pond.position.y * 17.0 + pond.size.x * 7.0))
     for side: int in range(4):
@@ -98,6 +98,6 @@ func _add_pond_bank(pond: Rect2, center: Vector3) -> void:
             point.x += rng.randf_range(-0.22, 0.22)
             point.z += rng.randf_range(-0.22, 0.22)
             var scale := rng.randf_range(0.22, 0.48)
-            var stone := MapBuilder._mesh_node(stone_mesh, stone_material, point)
+            var stone := MapBuilderTerrain._mesh_node(stone_mesh, stone_material, point)
             stone.scale = Vector3(scale * 1.5, scale * 0.42, scale)
             _root.add_child(stone)
