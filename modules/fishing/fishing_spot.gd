@@ -57,7 +57,6 @@ func _build_visuals() -> void:
 		var ripple: MeshInstance3D = MeshInstance3D.new()
 		ripple.name = "FishingRipple%d" % index
 		ripple.mesh = ripple_mesh
-		ripple.rotation.x = PI * 0.5
 		ripple.position.y = 0.035 + float(index) * 0.004
 		var ripple_material: StandardMaterial3D = StandardMaterial3D.new()
 		ripple_material.albedo_color = Color(0.45, 0.9, 0.95, 0.0)
