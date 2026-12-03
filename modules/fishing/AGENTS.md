@@ -4,33 +4,37 @@
 
 | Logic | File | Entry (func/signal) |
 |---|---|---|
-| Fish resource schema and normalized encounter/fighting balance | `modules/fishing/fish_data.gd` | `FishData, reel_resistance` |
+| Fish resource schema, rarity, and minigame difficulty | `modules/fishing/fish_data.gd` | `FishData, rarity, difficulty` |
 | Fishing state transitions and transition validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
-| Context action routing, cast/wait/bite timers, weighted fish selection, reeling, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, _process, _input, submit_tap, _handle_reel_input, _start_reeling, _update_reeling, _set_tension, _on_context_action_pressed, _on_fishing_started, _begin_waiting, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
+| Context action routing, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, _process, _input, submit_tap, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _finish, _reset_session, _current_duration, _on_state_changed` |
 | Player fishing animation, bite shake request, and caught-fish visual instantiation | `modules/fishing/fishing_visual.gd` | `_ready, _on_fishing_state_changed, _play_cast, _on_fish_caught, _spawn_fish, _build_placeholder_fish` |
 | Fishing test UI and event logging | `modules/fishing/test_fishing_3d.gd` | `_ready, _start_test, _tap_test` |
 | Fishing area detection, visuals, and context-action offer/clear | `modules/fishing/fishing_spot.gd` | `_ready, _build_visuals, _on_body_entered, _on_body_exited, _on_fishing_started` |
-| Fishing spot collision and script attachment | `modules/fishing/fishing_spot.tscn` | `FishingSpot` scene |
+| Fishing spot collision and script attachment | `modules/fishing/fishing_spot.tscn` | `FishingSpot` |
 
 ## Contract
-- API: FishingModule listens to EventBus.context_action_pressed and EventBus.fishing_started; fish action from a spot emits fishing_started(spot). submit_tap starts reeling from BITE.
+
+- API: FishingModule listens to EventBus.context_action_pressed and EventBus.fishing_started; a fishing spot starts the session. `submit_tap()` starts reeling from BITE and scores a tap during REELING.
 - FishingSpot offers action id &"fish", label "Câu cá", priority 10 when the player enters; it clears the offer when the player exits.
-- FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, model_3d, and catch_offset.
-- Fish balance: reel_resistance is normalized 0.0–1.0 and independent of spawn_weight. Registry.list_ids/get_data(&"fish") loads data/fish/*.tres; weighted selection ignores missing or non-positive spawn_weight.
-- Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; fishing_tension_changed carries normalized tension (0.0–1.0). FishingModule.state_changed remains a local notification.
-- Reeling: holding increases tension and catch progress scaled by remaining tension; release lowers tension at 1.0 per second and preserves progress. Reaching 1.0 tension before progress reaches 1.0 causes escape.
-- Timing: CASTING 0.5s; WAITING random 2–5s; BITE 1.5s; RESULT 0.8s before IDLE.
-- State timing uses constant Dictionary values; only WAITING reads its per-session random duration.
-- Visuals: CASTING and caught-fish motion use Tween; BITE requests camera shake at intensity 0.3. Player scene attaches FishingVisual. A caught fish instantiates FishData.model_3d at spot.global_position + catch_offset, with primitive fallback.
-- Stats keys: None.
+- FishData exports display_name, spawn_weight, reel_resistance, cultivation_yield, rarity (`common|rare|legendary`), difficulty (0.0–1.0), model_3d, and catch_offset.
+- Fish selection reads ONLY the current map ids from `Registry.service(&"world").get_fish_pool()`, resolves them through `Registry.get_data(&"fish", id)`, and performs weighted selection using positive spawn_weight. An empty or invalid pool emits toast "Không có cá ở đây" and aborts.
+- Map fish pools: Làng Hồ has river_carp/silver_minnow; Suối Linh has jade_catfish/spirit_koi; Biển Đông has thunder_eel/golden_dragonfish. Models are shared by rarity: common, rare, legendary.
+- Emits: EventBus.fishing_state_changed carries the current state name; fish_hooked/fish_caught carry FishData; fishing_failed carries a reason; toast_requested carries user-facing toast text. FishingModule.state_changed remains a local state notification.
+- Timing: CASTING 0.5s; WAITING random 2–5s; BITE 1.5s; RESULT 0.8s before IDLE. BITE tap timeout displays "Cá chạy mất!".
+- Minigame: REELING moves a marker between 0 and 1 at lerp(0.8, 1.6, difficulty). The sweet-spot width is clamp(lerp(0.35, 0.12, difficulty) + Stats.get_value(&"fishing.zone_width"), 0.05, 0.95). A tap inside scores a hit and rerolls the zone; a miss displays "Cá thoát!". Common/rare/legendary require 1/2/3 hits.
+- Success displays "Câu được <name>!" and emits fish_caught. BITE still requests camera shake at intensity 0.3. Caught-fish visuals instantiate FishData.model_3d at spot.global_position + catch_offset, with primitive fallback.
+- UI TimingBar only draws the marker, sweet spot, and hit progress from FishingModule.minigame_updated; it does not own fishing logic.
 
 ## Needs
-- Core: EventBus.context_action_offered/cleared/pressed, fishing_started, fishing_state_changed, fish_hooked, fish_caught, fishing_failed, fishing_tension_changed.
+
+- Core: EventBus.context_action_offered/cleared/pressed, fishing_started, fishing_state_changed, fish_hooked, fish_caught, fishing_failed, toast_requested.
 - Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook.
-- UI: ActionButton renders offered context actions; TimingBar listens to fishing_state_changed and fishing_tension_changed.
+- World: Registry.service(&"world").get_fish_pool() returns the current map's fish ids.
+- UI: ActionButton renders offered context actions; TimingBar subscribes to FishingModule.minigame_updated and only draws the minigame.
 
 ## Roadmap
-[x] M1 cast>bite>hold/release tension>catch or escape>result>idle, 5 fish, emit fish_caught/fishing_failed
+
+[x] M1 cast>bite>tap timing minigame>catch or escape>result>idle, 6 map-specific fish, emit fish_caught/fishing_failed
 [x] P1 route fish context action through ActionButton
 [ ] M2 rod tiers via Stats
 [ ] M3 bait, element, skill hooks
