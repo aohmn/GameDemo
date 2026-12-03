@@ -22,8 +22,8 @@ uniform float sparkle_scale : hint_range(4.0, 120.0) = 48.0;
 uniform float sparkle_speed : hint_range(0.0, 8.0) = 2.0;
 uniform float sparkle_strength : hint_range(0.0, 1.0) = 0.16;
 
-instance uniform vec4 instance_tint : source_color = vec4(1.0);
-instance uniform float wave_phase = 0.0;
+uniform vec4 instance_tint : source_color = vec4(1.0);
+uniform float wave_phase = 0.0;
 
 void vertex() {
 	vec2 position = VERTEX.xz * wave_scale;
