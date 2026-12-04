@@ -13,6 +13,7 @@
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
 | Seeded prop placement and batching for Novice Village; other maps retain the existing prop path | `modules/world/map_builder_props.gd`, `map_builder_props_batch.gd` | `scatter, _is_blocked, _add_prop`; batched MultiMesh assembly |
 | Novice Village distant tree/bamboo horizon ring and low-poly rolling hill ring | `modules/world/map_builder_horizon.gd` | `scatter`; collision-free horizon MultiMeshes |
+| Novice Village batched prop mesh/material and flower-palette resources | `modules/world/map_builder_props_resources.gd` | shared low-poly meshes, shader materials, procedural flower patch |
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Map-owned procedural shader variants | `modules/world/<mapname>/shaders/` | Each map selects and maintains its own shader files |
