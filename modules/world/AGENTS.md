@@ -24,6 +24,7 @@
 | Novice Village rock shader | `modules/world/novice_village/shaders/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
 | Shader ID to shared ShaderMaterial lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
 | Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
+| Novice Village procedural atmospheric sky shader | `modules/world/novice_village/sky_atmosphere.gdshader` | gradient, sun disc/halo, animated multi-octave clouds |
 | Novice Village map-specific environment, terrain, structures, scene, and shader set | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/*.gdshader` |
 | Active map replacement, environment, player spawn, shared game clock tick, and Novice Village day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
 | World map registry, progression, persistent simulated clock/weather state | `modules/world/world_service.gd` | `initialize, list_maps, get_map, get_game_state, advance_game_time, get_weather_id, save_data, load_data` |
@@ -115,3 +116,5 @@
 [x] V1 Novice Village pond and fishing pier procedural rebuild
 [x] M7b-9 Novice Village procedural realism shader pass
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
+
+- Visual pass 9: replace the flat sky with a time-driven procedural gradient, sun disc and soft drifting clouds; apply filmic tone mapping, restrained glow, subtle color adjustment, and distant horizon haze. All effects remain atmosphere-only and use no new textures.
