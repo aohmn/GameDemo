@@ -1,6 +1,8 @@
 class_name MapBuilderTerrain
 extends RefCounted
 
+const HILLS_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_hills.gd")
+
 var _data: MapData
 var _root: Node3D
 var _meshes: Dictionary
@@ -36,42 +38,9 @@ func _add_ground() -> void:
     )
 
 func _add_terrain_ridges() -> void:
-    var hill_mesh := MapBuilderTerrain._sphere_mesh(_meshes, &"terrain_ridge")
-    var half_width: float = _data.ground_size.x * 0.5
-    var half_depth: float = _data.ground_size.y * 0.5
-    var placements: Array[Vector3] = [
-        Vector3(-half_width * 0.78, 1.15, -half_depth * 0.82),
-        Vector3(-half_width * 0.34, 0.75, -half_depth * 0.91),
-        Vector3(half_width * 0.28, 0.9, -half_depth * 0.88),
-        Vector3(half_width * 0.8, 1.35, -half_depth * 0.72),
-        Vector3(-half_width * 0.88, 1.0, half_depth * 0.38),
-        Vector3(half_width * 0.9, 1.1, half_depth * 0.3),
-        Vector3(-half_width * 0.72, 0.85, half_depth * 0.86),
-        Vector3(half_width * 0.68, 1.0, half_depth * 0.88)
-    ]
-    var scales: Array[Vector3] = [
-        Vector3(8.0, 2.8, 5.5),
-        Vector3(7.0, 2.1, 4.2),
-        Vector3(8.5, 2.5, 4.8),
-        Vector3(9.0, 3.2, 5.6),
-        Vector3(5.5, 2.4, 7.0),
-        Vector3(5.8, 2.6, 7.5),
-        Vector3(8.0, 2.3, 5.0),
-        Vector3(8.5, 2.7, 5.2)
-    ]
-    for index: int in range(placements.size()):
-        var ridge_position: Vector3 = placements[index]
-        MapBuilderTerrain._add_shader_mesh(_root, _materials,
-            hill_mesh,
-            _data.id,
-            &"rock_stone",
-            ridge_position,
-            &"terrain_ridge",
-            _data.ground_color.darkened(0.16),
-            {&"instance_variation": float(index) * 0.035}
-        )
-        var ridge_node := _root.get_child(_root.get_child_count() - 1) as MeshInstance3D
-        ridge_node.scale = scales[index]
+    var hills: MapBuilderTerrainHills = HILLS_SCRIPT.new()
+    hills.build(_data, _root, _meshes)
+
 func _add_boundary_collisions() -> void:
     var half_width: float = _data.ground_size.x * 0.5
     var half_depth: float = _data.ground_size.y * 0.5
