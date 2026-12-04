@@ -34,7 +34,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		var scale := Vector3(rng.randf_range(5.5, 8.5), rng.randf_range(2.8, 4.2), rng.randf_range(5.0, 8.0))
 		var point := Vector3(cos(angle) * radius, -2.0, sin(angle) * radius)
 		hills.append(Transform3D(Basis.IDENTITY.rotated(Vector3.UP, angle).scaled(scale), point))
-	_add_multi(root, _sphere(&"horizon_tree_mesh", meshes), _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
+	_add_multi(root, _cylinder(&"horizon_tree_trunk", meshes), _sphere(&"horizon_tree_mesh", meshes), _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
 	_add_multi(root, _cylinder(&"horizon_bamboo_mesh", meshes), _standard(Color(0.28, 0.48, 0.22)), bamboo)
 	var hill_material := WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock") as ShaderMaterial
 	if hill_material != null:
@@ -45,9 +45,9 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		hill_material = _standard(data.fog_color)
 	_add_hills(root, _sphere(&"horizon_hill_mesh", meshes), hill_material, hills)
 
-func _add_multi(root: Node3D, tree_mesh: Mesh, material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
-	_add(root, tree_mesh, _standard(Color(0.3, 0.19, 0.1)), trunks)
-	_add(root, tree_mesh, material, crowns)
+func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
+	_add(root, trunk_mesh, _standard(Color(0.3, 0.19, 0.1)), trunks)
+	_add(root, crown_mesh, material, crowns)
 
 func _add_hills(root: Node3D, mesh: Mesh, material: Material, transforms: Array[Transform3D]) -> void:
 	_add(root, mesh, material, transforms)
