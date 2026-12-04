@@ -5,7 +5,10 @@ const HILL_COUNT: int = 8
 const HILL_RADIAL_SEGMENTS: int = 16
 const HILL_RINGS: int = 10
 
-func build(data: MapData, root: Node3D, meshes: Dictionary) -> void:
+func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+	if data.id != &"novice_village":
+		_build_legacy_ridges(data, root, meshes, materials)
+		return
 	var half_width: float = data.ground_size.x * 0.5
 	var half_depth: float = data.ground_size.y * 0.5
 	var positions: Array[Vector3] = [
@@ -57,3 +60,28 @@ func _hill_mesh(meshes: Dictionary) -> SphereMesh:
 		mesh.rings = HILL_RINGS
 		meshes[&"terrain_rolling_hills"] = mesh
 	return meshes[&"terrain_rolling_hills"] as SphereMesh
+
+func _build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+	var hill_mesh := MapBuilderTerrain._sphere_mesh(meshes, &"terrain_ridge")
+	var half_width: float = data.ground_size.x * 0.5
+	var half_depth: float = data.ground_size.y * 0.5
+	var positions: Array[Vector3] = [
+		Vector3(-half_width * 0.78, 1.15, -half_depth * 0.82),
+		Vector3(-half_width * 0.34, 0.75, -half_depth * 0.91),
+		Vector3(half_width * 0.28, 0.9, -half_depth * 0.88),
+		Vector3(half_width * 0.8, 1.35, -half_depth * 0.72),
+		Vector3(-half_width * 0.88, 1.0, half_depth * 0.38),
+		Vector3(half_width * 0.9, 1.1, half_depth * 0.3),
+		Vector3(-half_width * 0.72, 0.85, half_depth * 0.86),
+		Vector3(half_width * 0.68, 1.0, half_depth * 0.88)
+	]
+	var scales: Array[Vector3] = [
+		Vector3(8.0, 2.8, 5.5), Vector3(7.0, 2.1, 4.2),
+		Vector3(8.5, 2.5, 4.8), Vector3(9.0, 3.2, 5.6),
+		Vector3(5.5, 2.4, 7.0), Vector3(5.8, 2.6, 7.5),
+		Vector3(8.0, 2.3, 5.0), Vector3(8.5, 2.7, 5.2)
+	]
+	for index: int in range(positions.size()):
+		MapBuilderTerrain._add_shader_mesh(root, materials, hill_mesh, data.id, &"rock_stone", positions[index], &"terrain_ridge", data.ground_color.darkened(0.16), {&"instance_variation": float(index) * 0.035})
+		var ridge_node := root.get_child(root.get_child_count() - 1) as MeshInstance3D
+		ridge_node.scale = scales[index]
