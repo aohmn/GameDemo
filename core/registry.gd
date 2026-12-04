@@ -30,6 +30,8 @@ func _scan_category_directory(
 ) -> void:
     for entry: String in ResourceLoader.list_directory(directory):
         if entry.ends_with("/"):
+            if entry.trim_suffix("/") == "ranks":
+                continue
             _scan_category_directory(
                 "%s/%s" % [directory, entry.trim_suffix("/")],
                 kind,
