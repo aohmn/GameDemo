@@ -91,6 +91,7 @@ void fragment() {
 	float normal_y = cos(position.y * detail_scale * 1.6) * normal_detail_strength * detail_fade;
 	NORMAL = normalize(NORMAL + tangent_x * normal_x + tangent_y * normal_y);
 
-	ALBEDO = mix(terrain_color, horizon_fade_color.rgb, horizon_fade_strength) * instance_tint.rgb;
+	float horizon_blend = horizon_fade_strength * smoothstep(-0.25, 0.85, ground_local_position.y);
+	ALBEDO = mix(terrain_color, horizon_fade_color.rgb, horizon_blend) * instance_tint.rgb;
 	ROUGHNESS = mix(0.96, 0.84, pebble_mask * (1.0 - slope_rock));
 }
