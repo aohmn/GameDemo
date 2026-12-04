@@ -6,6 +6,8 @@ uniform vec4 dirt_color : source_color = vec4(0.36, 0.25, 0.14, 1.0);
 uniform vec4 path_color : source_color = vec4(0.30, 0.22, 0.14, 1.0);
 uniform vec4 rock_color : source_color = vec4(0.39, 0.39, 0.36, 1.0);
 uniform vec4 dry_grass_color : source_color = vec4(0.43, 0.39, 0.20, 1.0);
+uniform vec4 horizon_fade_color : source_color = vec4(0.55, 0.69, 0.72, 1.0);
+uniform float horizon_fade_strength : hint_range(0.0, 1.0) = 0.0;
 
 uniform float grass_dirt_noise_scale : hint_range(0.02, 2.0) = 0.16;
 uniform float rock_slope_start : hint_range(0.0, 1.0) = 0.58;
@@ -89,6 +91,6 @@ void fragment() {
 	float normal_y = cos(position.y * detail_scale * 1.6) * normal_detail_strength * detail_fade;
 	NORMAL = normalize(NORMAL + tangent_x * normal_x + tangent_y * normal_y);
 
-	ALBEDO = terrain_color * instance_tint.rgb;
+	ALBEDO = mix(terrain_color, horizon_fade_color.rgb, horizon_fade_strength) * instance_tint.rgb;
 	ROUGHNESS = mix(0.96, 0.84, pebble_mask * (1.0 - slope_rock));
 }
