@@ -18,4 +18,4 @@ GameDemo là game 3D mobile câu cá và tu tiên, đang phát triển theo vert
 - **Điện thoại:** joystick ảo bên trái để di chuyển; kéo bên phải để xoay camera; chạm màn hình khi cá cắn câu.
 - **PC:** WASD để di chuyển; kéo chuột ở nửa phải màn hình để xoay camera; nhấn chuột trái khi cá cắn câu.
 
-M1 dùng model cá placeholder 3D; các scene model có thể được thay bằng asset hoàn chỉnh sau.
+Hiện có 3 loài cá đã có model low-poly riêng: River Carp, Silver Minnow và Jade Catfish. Spirit Koi, Thunder Eel và Golden Dragonfish hiện vẫn dùng model sphere placeholder.
