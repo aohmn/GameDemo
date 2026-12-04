@@ -2,24 +2,29 @@ class_name MapBuilderPropsBatch
 extends RefCounted
 
 const HORIZON_SCRIPT: Script = preload("res://modules/world/map_builder_horizon.gd")
+const RESOURCES_SCRIPT: Script = preload("res://modules/world/map_builder_props_resources.gd")
+const NOVICE_PROP_COUNT: int = 70
+
+var _resources: MapBuilderPropsResources
 const FLOWER_PALETTES: Array[Color] = [
 	Color(1.0, 0.94, 0.88), Color(1.0, 0.55, 0.72),
 	Color(1.0, 0.82, 0.30), Color(0.76, 0.66, 1.0)
 ]
 
 func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+	_resources = RESOURCES_SCRIPT.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
 	var groups: Dictionary = {}
 	for key: StringName in [&"trunk", &"crown", &"bamboo", &"lantern", &"rock", &"bush", &"flower", &"small_rock", &"stump"]:
 		groups[key] = []
-	var sphere := _sphere(&"novice_low_sphere", meshes)
-	var trunk_mesh := _cylinder(&"novice_tree_trunk", 2.0, 0.14, meshes)
-	var bamboo_mesh := _cylinder(&"novice_bamboo", 2.8, 0.055, meshes)
-	var lantern_mesh := _box(&"novice_lantern", Vector3(0.36, 0.58, 0.36), meshes)
-	var stump_mesh := _cylinder(&"novice_stump", 0.7, 0.28, meshes)
-	var flower_mesh := _flower_mesh(meshes)
-	for index: int in range(data.prop_count):
+	var sphere := _resources.sphere(&"novice_low_sphere", meshes)
+	var trunk_mesh := _resources.cylinder(&"novice_tree_trunk", 2.0, 0.14, meshes)
+	var bamboo_mesh := _resources.cylinder(&"novice_bamboo", 2.8, 0.055, meshes)
+	var lantern_mesh := _resources.box(&"novice_lantern", Vector3(0.36, 0.58, 0.36), meshes)
+	var stump_mesh := _resources.cylinder(&"novice_stump", 0.7, 0.28, meshes)
+	var flower_mesh := _resources.flower_mesh(meshes)
+	for index: int in range(mini(data.prop_count, NOVICE_PROP_COUNT)):
 		var point := Vector3(rng.randf_range(-37.0, 37.0), 0.0, rng.randf_range(-37.0, 37.0))
 		if _is_blocked(data, point):
 			continue
@@ -47,17 +52,17 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			_add(groups, &"stump", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 0.35 * scale))
 		else:
 			_add(groups, &"rock", Transform3D(Basis.IDENTITY.scaled(Vector3(0.85, 0.55, 0.78) * scale), point + Vector3.UP * 0.32 * scale))
-	var foliage := _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16))
-	var bark := _shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
-	var rock := _shader(data.id, &"rock_stone", Color(0.38, 0.4, 0.38))
-	var bush := _shader(data.id, &"foliage_bush", Color(0.2, 0.4, 0.16))
+	var foliage := _resources.shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16))
+	var bark := _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
+	var rock := _resources.shader(data.id, &"rock_stone", Color(0.38, 0.4, 0.38))
+	var bush := _resources.shader(data.id, &"foliage_bush", Color(0.2, 0.4, 0.16))
 	_add_group(root, trunk_mesh, bark, groups[&"trunk"])
 	_add_group(root, sphere, foliage, groups[&"crown"])
-	_add_group(root, bamboo_mesh, _standard(Color(0.28, 0.48, 0.22)), groups[&"bamboo"])
+	_add_group(root, bamboo_mesh, _resources.standard(Color(0.28, 0.48, 0.22)), groups[&"bamboo"])
 	_add_group(root, lantern_mesh, _standard(Color(0.85, 0.58, 0.2)), groups[&"lantern"])
 	_add_group(root, sphere, rock, groups[&"rock"])
 	_add_group(root, sphere, bush, groups[&"bush"])
-	_add_group(root, flower_mesh, _flower_material(), groups[&"flower"])
+	_add_group(root, flower_mesh, _resources.flower_material(), groups[&"flower"])
 	_add_group(root, sphere, rock, groups[&"small_rock"])
 	_add_group(root, stump_mesh, bark, groups[&"stump"])
 	var horizon: MapBuilderHorizon = HORIZON_SCRIPT.new()
@@ -105,70 +110,3 @@ func _add_group(root: Node3D, mesh: Mesh, material: Material, entries: Array) ->
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(instance)
 
-func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
-	if not meshes.has(key):
-		var mesh := SphereMesh.new()
-		mesh.radial_segments = 12
-		mesh.rings = 8
-		meshes[key] = mesh
-	return meshes[key] as SphereMesh
-
-func _cylinder(key: StringName, height: float, radius: float, meshes: Dictionary) -> CylinderMesh:
-	if not meshes.has(key):
-		var mesh := CylinderMesh.new()
-		mesh.height = height
-		mesh.top_radius = radius
-		mesh.bottom_radius = radius * 1.15
-		mesh.radial_segments = 12
-		meshes[key] = mesh
-	return meshes[key] as CylinderMesh
-
-func _box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
-	if not meshes.has(key):
-		var mesh := BoxMesh.new()
-		mesh.size = size
-		meshes[key] = mesh
-	return meshes[key] as BoxMesh
-
-func _flower_mesh(meshes: Dictionary) -> ArrayMesh:
-	if meshes.has(&"novice_flower_patch"):
-		return meshes[&"novice_flower_patch"] as ArrayMesh
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for flower: int in range(3):
-		var base := Vector3(float(flower - 1) * 0.22, 0.0, 0.0)
-		var top := base + Vector3(0.0, 0.48 + float(flower % 2) * 0.1, 0.0)
-		var side := Vector3(0.025, 0.0, 0.0)
-		for vertex: Vector3 in [base - side, base + side, top, base - side, top, base + side]:
-			surface.set_color(Color.WHITE)
-			surface.add_vertex(vertex)
-		for petal: int in range(5):
-			var a := TAU * float(petal) / 5.0
-			var b := TAU * float(petal + 1) / 5.0
-			var center := top
-			var p1 := top + Vector3(cos(a) * 0.13, 0.0, sin(a) * 0.13)
-			var p2 := top + Vector3(cos(b) * 0.13, 0.0, sin(b) * 0.13)
-			for vertex: Vector3 in [center, p1, p2]:
-				surface.set_color(Color.WHITE)
-				surface.add_vertex(vertex)
-	surface.generate_normals()
-	var mesh := surface.commit() as ArrayMesh
-	meshes[&"novice_flower_patch"] = mesh
-	return mesh
-
-func _flower_material() -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
-	material.roughness = 0.9
-	return material
-
-func _shader(map_id: StringName, shader_id: StringName, fallback_color: Color) -> Material:
-	var material: Material = WorldShaderLibrary.get_material(map_id, shader_id)
-	return material if material != null else _standard(fallback_color)
-
-func _standard(color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.roughness = 0.9
-	return material
