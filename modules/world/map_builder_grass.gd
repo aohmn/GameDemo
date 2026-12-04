@@ -5,6 +5,8 @@ const CLUSTER_COUNT: int = 360
 const BLADES_PER_CLUSTER: int = 12
 const BLADE_HEIGHT: float = 1.15
 const NEAR_SPAWN_COUNT: int = 300
+const PATH_CLEARANCE: float = 2.0
+const PAVILION_CLEARANCE: float = 7.5
 
 func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 	if data.id != &"novice_village":
@@ -68,7 +70,7 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 		if pond.grow(1.5).has_point(Vector2(point.x, point.z)):
 			return true
 	for portal: Vector3 in data.portal_positions:
-		if Vector2(point.x - portal.x, point.z - portal.z).length() < 4.0:
+		if Vector2(point.x - portal.x, point.z - portal.z).length() < PAVILION_CLEARANCE:
 			return true
 	for interact_position: Vector3 in data.interact_positions:
 		if Vector2(point.x - interact_position.x, point.z - interact_position.z).length() < 3.5:
@@ -76,7 +78,21 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 	for spot: Vector3 in data.fishing_spots:
 		if Vector2(point.x - spot.x, point.z - spot.z).length() < 2.5:
 			return true
+	if _path_distance(Vector2(point.x, point.z)) < PATH_CLEARANCE:
+		return true
 	return false
+
+func _path_distance(point: Vector2) -> float:
+	var starts: Array[Vector2] = [Vector2(0.0, 8.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 8.0), Vector2(0.0, 3.0)]
+	var ends: Array[Vector2] = [Vector2(0.0, 17.0), Vector2(-14.0, 18.0), Vector2(14.0, 18.0), Vector2(0.0, 3.0), Vector2(0.0, 3.0), Vector2(-8.0, 2.2)]
+	var minimum: float = INF
+	for index: int in range(starts.size()):
+		var segment: Vector2 = ends[index] - starts[index]
+		var along: float = clampf((point - starts[index]).dot(segment) / maxf(segment.length_squared(), 0.001), 0.0, 1.0)
+		minimum = minf(minimum, point.distance_to(starts[index] + segment * along))
+	var final_segment := Vector2(8.0, 2.2) - Vector2(0.0, 3.0)
+	var final_along: float = clampf((point - Vector2(0.0, 3.0)).dot(final_segment) / maxf(final_segment.length_squared(), 0.001), 0.0, 1.0)
+	return minf(minimum, point.distance_to(Vector2(0.0, 3.0) + final_segment * final_along))
 
 func _add_cluster(surface: SurfaceTool, point: Vector3, rng: RandomNumberGenerator) -> void:
 	for index: int in range(BLADES_PER_CLUSTER):
