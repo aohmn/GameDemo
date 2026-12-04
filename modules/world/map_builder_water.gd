@@ -101,13 +101,14 @@ func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
     var body := StaticBody3D.new()
     body.position = center
     var radii: Vector2 = pond.size * 0.5
-    for index: int in range(32):
-        var angle: float = TAU * float(index) / 32.0
-        if absf(wrapf(angle - 2.03, -PI, PI)) < 0.20:
+    var segment_count := 32
+    for index: int in range(segment_count):
+        var angle: float = TAU * float(index) / float(segment_count)
+        if _data.id == &"novice_village" and absf(wrapf(angle - 2.03, -PI, PI)) < 0.20:
             continue
         var tangent := Vector3(-sin(angle) * radii.x, 0.0, cos(angle) * radii.y)
         var shape := BoxShape3D.new()
-        shape.size = Vector3(1.1, 0.8, 0.7)
+        shape.size = Vector3(1.1, 0.8, tangent.length() * TAU / float(segment_count) + 0.3)
         var collision := CollisionShape3D.new()
         collision.shape = shape
         var edge := _geometry.edge_wobble(angle)
