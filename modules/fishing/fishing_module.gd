@@ -50,6 +50,8 @@ var _zone_width: float = ZONE_WIDTH_EASY
 var _hits: int = 0
 var _hits_required: int = 1
 var _player_position: Vector3 = Vector3.ZERO
+var _player_facing: Vector3 = Vector3.FORWARD
+var _has_player_position: bool = false
 var _charge_power: float = 0.0
 var _charge_direction: float = 1.0
 
@@ -258,6 +260,13 @@ func _lock_cast() -> void:
 
 
 func _on_player_moved(player_position: Vector3) -> void:
+	if _has_player_position:
+		var movement: Vector3 = player_position - _player_position
+		movement.y = 0.0
+		if movement.length_squared() > 0.001:
+			_player_facing = movement.normalized()
+	else:
+		_has_player_position = true
 	_player_position = player_position
 
 
@@ -268,8 +277,7 @@ func _get_cast_direction() -> Vector3:
 		direction = -active_camera.global_basis.z
 	direction.y = 0.0
 	if direction.length_squared() < 0.001:
-		direction = -global_basis.z
-		direction.y = 0.0
+		direction = _player_facing
 	if direction.length_squared() < 0.001:
 		direction = Vector3.FORWARD
 	return direction.normalized()
