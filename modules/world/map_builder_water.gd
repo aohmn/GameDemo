@@ -84,6 +84,7 @@ func _add_ponds() -> void:
 
 func _add_pond_cast_surface(water_mesh: ArrayMesh, center: Vector3) -> void:
     var shape := ConcavePolygonShape3D.new()
+    shape.backface_collision = true
     shape.set_faces(water_mesh.get_faces())
     var collision := CollisionShape3D.new()
     collision.shape = shape
