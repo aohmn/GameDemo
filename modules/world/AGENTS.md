@@ -11,7 +11,8 @@
 | Seeded paths, irregular pond bowls, radial water, shoreline MultiMeshes, lotus pads/flowers, timber pier, pond collision, and raycast-only water surface collision | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds, _add_pond_cast_surface, _add_pond_collision` |
 | Pond geometry, bank/plant MultiMeshes, and combined pier mesh helpers | `modules/world/map_builder_pond_geometry.gd`, `map_builder_pond_bank.gd`, `map_builder_pond_meshes.gd`, `map_builder_pond_plants.gd`, `map_builder_pier.gd` | procedural geometry and repeated-instance builders |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
-| Seeded prop placement, shared meshes/materials, and procedural grass-scatter hookup | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Seeded prop placement and batching for Novice Village; other maps retain the existing prop path | `modules/world/map_builder_props.gd`, `map_builder_props_batch.gd` | `scatter, _is_blocked, _add_prop`; batched MultiMesh assembly |
+| Novice Village distant tree/bamboo horizon ring and low-poly rolling hill ring | `modules/world/map_builder_horizon.gd` | `scatter`; collision-free horizon MultiMeshes |
 | Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Map-owned procedural shader variants | `modules/world/<mapname>/shaders/` | Each map selects and maintains its own shader files |
@@ -118,3 +119,4 @@
 [ ] M8 migrate map composition from inline primitives/props to reusable asset IDs
 
 - Visual pass 9: replace the flat sky with a time-driven procedural gradient, sun disc and soft drifting clouds; apply filmic tone mapping, restrained glow, subtle color adjustment, and distant horizon haze. All effects remain atmosphere-only and use no new textures.
+- Visual pass 10: raise Novice Village prop density to 70 with batched MultiMesh trees, bamboo, bushes, flower palettes, small rocks, and stumps; add collision-free distant vegetation and rounded, partly buried low-poly hills using the ground shader with fog-color fade. Prop and horizon geometry share low-resolution meshes and materials; path, pond, pavilion, pier, and spawn clearances remain reserved.
