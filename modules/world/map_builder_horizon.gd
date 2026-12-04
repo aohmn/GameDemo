@@ -3,9 +3,9 @@ extends RefCounted
 
 const HORIZON_TREE_COUNT: int = 20
 const HORIZON_BAMBOO_COUNT: int = 12
-const HORIZON_HILL_COUNT: int = 16
-const HORIZON_RADIUS_MIN: float = 44.0
-const HORIZON_RADIUS_MAX: float = 51.0
+const HORIZON_HILL_COUNT: int = 20
+const HORIZON_EDGE_OFFSET_MIN: float = 2.5
+const HORIZON_EDGE_OFFSET_MAX: float = 5.0
 
 func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -15,24 +15,25 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	var bamboo: Array[Transform3D] = []
 	var hills: Array[Transform3D] = []
 	for index: int in range(HORIZON_TREE_COUNT):
-		var angle: float = TAU * float(index) / float(HORIZON_TREE_COUNT) + rng.randf_range(-0.08, 0.08)
-		var radius: float = rng.randf_range(HORIZON_RADIUS_MIN, HORIZON_RADIUS_MAX)
-		var point := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+		var edge_offset: float = rng.randf_range(HORIZON_EDGE_OFFSET_MIN, HORIZON_EDGE_OFFSET_MAX)
+		var edge_point := _perimeter_point(index, HORIZON_TREE_COUNT, edge_offset, data.ground_size * 0.5)
+		var point := Vector3(edge_point.x, -0.35, edge_point.y)
 		var height: float = rng.randf_range(1.8, 2.5)
 		trunks.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * height), point + Vector3.UP * height))
 		crowns.append(Transform3D(Basis.IDENTITY.scaled(Vector3(1.2, 1.45, 1.2) * height), point + Vector3.UP * height * 2.25))
 	for index: int in range(HORIZON_BAMBOO_COUNT):
-		var angle: float = TAU * (float(index) + 0.5) / float(HORIZON_BAMBOO_COUNT)
-		var radius: float = rng.randf_range(45.0, 49.0)
-		var point := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+		var edge_offset: float = rng.randf_range(3.0, 5.5)
+		var edge_point := _perimeter_point(index, HORIZON_BAMBOO_COUNT, edge_offset, data.ground_size * 0.5)
+		var point := Vector3(edge_point.x, -0.25, edge_point.y)
 		for stalk: int in range(3):
 			var offset := Vector3(float(stalk - 1) * 0.24, 1.3 + rng.randf_range(-0.1, 0.2), float(stalk % 2) * 0.18)
 			bamboo.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * rng.randf_range(0.85, 1.15)), point + offset))
 	for index: int in range(HORIZON_HILL_COUNT):
-		var angle: float = TAU * (float(index) + 0.25) / float(HORIZON_HILL_COUNT)
-		var radius: float = rng.randf_range(49.0, 56.0)
-		var scale := Vector3(rng.randf_range(5.5, 8.5), rng.randf_range(2.8, 4.2), rng.randf_range(5.0, 8.0))
-		var point := Vector3(cos(angle) * radius, -2.0, sin(angle) * radius)
+		var edge_offset: float = rng.randf_range(2.0, 4.0)
+		var edge_point := _perimeter_point(index, HORIZON_HILL_COUNT, edge_offset, data.ground_size * 0.5)
+		var angle: float = float(index) * TAU / float(HORIZON_HILL_COUNT)
+		var scale := Vector3(rng.randf_range(7.0, 10.0), rng.randf_range(2.8, 4.2), rng.randf_range(6.0, 9.0))
+		var point := Vector3(edge_point.x, -2.0, edge_point.y)
 		hills.append(Transform3D(Basis.IDENTITY.rotated(Vector3.UP, angle).scaled(scale), point))
 	var bark := _shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
 	_add_multi(root, _tree_trunk(&"horizon_tree_trunk", meshes), _sphere(&"horizon_tree_mesh", meshes), bark, _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
@@ -46,6 +47,16 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	else:
 		hill_material = _standard(data.fog_color)
 	_add_hills(root, _sphere(&"horizon_hill_mesh", meshes), hill_material, hills)
+
+func _perimeter_point(index: int, count: int, offset: float, half_extents: Vector2) -> Vector2:
+	var progress: float = float(index) / float(count) * 4.0
+	var side: int = mini(int(floor(progress)), 3)
+	var along: float = progress - float(side)
+	match side:
+		0: return Vector2(lerpf(-half_extents.x, half_extents.x, along), -half_extents.y - offset)
+		1: return Vector2(half_extents.x + offset, lerpf(-half_extents.y, half_extents.y, along))
+		2: return Vector2(lerpf(half_extents.x, -half_extents.x, along), half_extents.y + offset)
+		_: return Vector2(-half_extents.x - offset, lerpf(half_extents.y, -half_extents.y, along))
 
 func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, trunk_material: Material, crown_material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
 	_add(root, trunk_mesh, trunk_material, trunks)
