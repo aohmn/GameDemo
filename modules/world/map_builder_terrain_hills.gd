@@ -1,0 +1,59 @@
+class_name MapBuilderTerrainHills
+extends RefCounted
+
+const HILL_COUNT: int = 8
+const HILL_RADIAL_SEGMENTS: int = 16
+const HILL_RINGS: int = 10
+
+func build(data: MapData, root: Node3D, meshes: Dictionary) -> void:
+	var half_width: float = data.ground_size.x * 0.5
+	var half_depth: float = data.ground_size.y * 0.5
+	var positions: Array[Vector3] = [
+		Vector3(-half_width * 0.78, 1.15, -half_depth * 0.82),
+		Vector3(-half_width * 0.34, 0.75, -half_depth * 0.91),
+		Vector3(half_width * 0.28, 0.9, -half_depth * 0.88),
+		Vector3(half_width * 0.8, 1.35, -half_depth * 0.72),
+		Vector3(-half_width * 0.88, 1.0, half_depth * 0.38),
+		Vector3(half_width * 0.9, 1.1, half_depth * 0.3),
+		Vector3(-half_width * 0.72, 0.85, half_depth * 0.86),
+		Vector3(half_width * 0.68, 1.0, half_depth * 0.88)
+	]
+	var scales: Array[Vector3] = [
+		Vector3(8.0, 2.8, 5.5), Vector3(7.0, 2.1, 4.2),
+		Vector3(8.5, 2.5, 4.8), Vector3(9.0, 3.2, 5.6),
+		Vector3(5.5, 2.4, 7.0), Vector3(5.8, 2.6, 7.5),
+		Vector3(8.0, 2.3, 5.0), Vector3(8.5, 2.7, 5.2)
+	]
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.mesh = _hill_mesh(meshes)
+	multi.instance_count = HILL_COUNT
+	for index: int in range(HILL_COUNT):
+		var rotation: float = float(index) * 0.31
+		var basis := Basis.IDENTITY.rotated(Vector3.UP, rotation).scaled(scales[index])
+		multi.set_instance_transform(index, Transform3D(basis, positions[index]))
+	var material: Material = WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock")
+	if material is ShaderMaterial:
+		var faded := (material as ShaderMaterial).duplicate() as ShaderMaterial
+		faded.set_shader_parameter("horizon_fade_color", data.fog_color)
+		faded.set_shader_parameter("horizon_fade_strength", 0.58)
+		material = faded
+	else:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_color = data.ground_color.lerp(data.fog_color, 0.45)
+		fallback.roughness = 1.0
+		material = fallback
+	var instance := MultiMeshInstance3D.new()
+	instance.name = "RollingTerrainHills"
+	instance.multimesh = multi
+	instance.material_override = material
+	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(instance)
+
+func _hill_mesh(meshes: Dictionary) -> SphereMesh:
+	if not meshes.has(&"terrain_rolling_hills"):
+		var mesh := SphereMesh.new()
+		mesh.radial_segments = HILL_RADIAL_SEGMENTS
+		mesh.rings = HILL_RINGS
+		meshes[&"terrain_rolling_hills"] = mesh
+	return meshes[&"terrain_rolling_hills"] as SphereMesh
