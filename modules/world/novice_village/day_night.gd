@@ -68,7 +68,7 @@ func update_time(game_hour: float) -> void:
 	_environment.fog_enabled = true
 	_environment.fog_light_color = horizon_color
 	_environment.fog_light_energy = lerpf(0.9, 1.0, daylight)
-	_environment.fog_density = 0.0
+	_environment.fog_density = lerpf(0.0014, 0.0018, daylight)
 	_environment.fog_depth_begin = 38.0
 	_environment.fog_depth_end = 125.0
 	_environment.fog_depth_curve = 1.25
