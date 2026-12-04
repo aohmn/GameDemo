@@ -280,7 +280,7 @@ func _lock_cast() -> void:
 		ray_origin, ray_end, 1 << 1
 	)
 	query.collide_with_areas = true
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	var hit: Dictionary = get_viewport().world_3d.direct_space_state.intersect_ray(query)
 	if hit.is_empty():
 		_fish_data = null
 		EventBus.toast_requested.emit(TOAST_MISSED_WATER)
