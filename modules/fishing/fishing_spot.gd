@@ -13,6 +13,8 @@ var _ripples: Array[MeshInstance3D] = []
 var _ripple_materials: Array[StandardMaterial3D] = []
 var _ripple_time: float = 0.0
 var _ripple_active: bool = false
+var _cast_target_position: Vector3 = Vector3.ZERO
+var _has_cast_target: bool = false
 
 func _ready() -> void:
 	collision_layer = 0
@@ -20,6 +22,8 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	EventBus.fishing_started.connect(_on_fishing_started)
+	EventBus.fishing_cast_requested.connect(_on_fishing_cast_requested)
+	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	_build_visuals()
 
 func _process(delta: float) -> void:
@@ -27,6 +31,8 @@ func _process(delta: float) -> void:
 		return
 	_ripple_time += delta
 	for index: int in range(_ripples.size()):
+		if _has_cast_target:
+			_ripples[index].global_position = _cast_target_position + Vector3.UP * (0.035 + float(index) * 0.004)
 		var progress: float = fposmod(_ripple_time + float(index) * RIPPLE_PERIOD * 0.5, RIPPLE_PERIOD) / RIPPLE_PERIOD
 		var scale_value: float = lerp(0.18, 1.55, progress)
 		_ripples[index].scale = Vector3(scale_value, 1.0, scale_value)
@@ -106,5 +112,19 @@ func _on_body_exited(body: Node3D) -> void:
 
 func _on_fishing_started(spot: Area3D) -> void:
 	_ripple_active = spot == self
+	_has_cast_target = false
 	if _ripple_active:
 		_ripple_time = 0.0
+
+
+func _on_fishing_cast_requested(target_position: Vector3) -> void:
+	if not _ripple_active:
+		return
+	_cast_target_position = target_position
+	_has_cast_target = true
+
+
+func _on_fishing_state_changed(state_name: StringName) -> void:
+	if state_name == &"IDLE":
+		_ripple_active = false
+		_has_cast_target = false
