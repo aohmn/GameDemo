@@ -2,6 +2,7 @@ extends Control
 const BAR_WIDTH: float = 300.0
 const BAR_HEIGHT: float = 18.0
 const BAR_TITLE: String = "CANH ĐÚNG NHỊP"
+const CAST_POWER_BAR_SCRIPT: Script = preload("res://modules/ui/cast_power_bar.gd")
 var _panel: PanelContainer
 var _track: Panel
 var _zone: Panel
@@ -18,6 +19,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_ui()
+	var cast_power_bar: Control = CAST_POWER_BAR_SCRIPT.new() as Control
+	add_child(cast_power_bar)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	call_deferred("_connect_fishing_service")
 	get_viewport().size_changed.connect(_layout_panel)
