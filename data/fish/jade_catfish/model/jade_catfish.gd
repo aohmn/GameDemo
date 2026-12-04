@@ -92,8 +92,8 @@ func _add_barbel(surface: SurfaceTool, start: Vector3, finish: Vector3, radius: 
 			var p1: Vector3 = _tube_point(center_a, axis_a, axis_b, radius_a, next_side)
 			var p2: Vector3 = _tube_point(center_b, axis_a, axis_b, radius_b, next_side)
 			var p3: Vector3 = _tube_point(center_b, axis_a, axis_b, radius_b, side)
-			_triangle(surface, p0, p2, p1, 0.55)
-			_triangle(surface, p0, p3, p2, 0.55)
+			_triangle(surface, p0, p1, p2, 0.55)
+			_triangle(surface, p0, p2, p3, 0.55)
 
 
 func _tube_point(center: Vector3, axis_a: Vector3, axis_b: Vector3, radius: float, side: int) -> Vector3:
@@ -106,7 +106,7 @@ func _add_ellipsoid(surface: SurfaceTool, center: Vector3, radii: Vector3, part:
 	var top: Vector3 = center + Vector3.UP * radii.y
 	for segment: int in range(segments):
 		var next_segment: int = (segment + 1) % segments
-		_triangle(surface, bottom, _ellipsoid_point(center, radii, 0, next_segment, rings, segments), _ellipsoid_point(center, radii, 0, segment, rings, segments), part)
+		_triangle(surface, bottom, _ellipsoid_point(center, radii, 0, segment, rings, segments), _ellipsoid_point(center, radii, 0, next_segment, rings, segments), part)
 	for ring: int in range(rings - 1):
 		for segment: int in range(segments):
 			var next_segment: int = (segment + 1) % segments
@@ -118,7 +118,7 @@ func _add_ellipsoid(surface: SurfaceTool, center: Vector3, radii: Vector3, part:
 			_triangle(surface, p00, p11, p01, part)
 	for segment: int in range(segments):
 		var next_segment: int = (segment + 1) % segments
-		_triangle(surface, top, _ellipsoid_point(center, radii, rings - 1, segment, rings, segments), _ellipsoid_point(center, radii, rings - 1, next_segment, rings, segments), part)
+		_triangle(surface, top, _ellipsoid_point(center, radii, rings - 1, next_segment, rings, segments), _ellipsoid_point(center, radii, rings - 1, segment, rings, segments), part)
 
 
 func _ellipsoid_point(center: Vector3, radii: Vector3, ring: int, segment: int, rings: int, segments: int) -> Vector3:
