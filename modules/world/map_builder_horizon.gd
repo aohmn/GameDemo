@@ -1,8 +1,8 @@
 class_name MapBuilderHorizon
 extends RefCounted
 
-const HORIZON_TREE_COUNT: int = 20
-const HORIZON_BAMBOO_COUNT: int = 12
+const HORIZON_TREE_COUNT: int = 18
+const HORIZON_BAMBOO_COUNT: int = 8
 const HORIZON_HILL_COUNT: int = 16
 const HORIZON_EDGE_OFFSET_MIN: float = 2.5
 const HORIZON_EDGE_OFFSET_MAX: float = 5.0
