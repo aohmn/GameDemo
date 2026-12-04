@@ -4,6 +4,7 @@ extends Node
 # gdlint: disable=max-file-lines
 
 signal state_changed(state_name: StringName)
+signal cast_power_updated(power: float, is_charging: bool)
 signal minigame_updated(
 	marker_position: float,
 	zone_start: float,
@@ -12,6 +13,10 @@ signal minigame_updated(
 	hits_required: int
 )
 
+const MIN_CAST_DISTANCE: float = 3.0
+const MAX_CAST_DISTANCE: float = 14.0
+const CHARGE_TRAVEL_TIME: float = 1.2
+const CAST_RAY_HEIGHT: float = 100.0
 const CAST_DURATION: float = 0.5
 const BITE_DURATION: float = 1.5
 const RESULT_DURATION: float = 0.8
@@ -20,6 +25,7 @@ const ZONE_WIDTH_HARD: float = 0.12
 const MARKER_SPEED_MIN: float = 0.8
 const MARKER_SPEED_MAX: float = 1.6
 const TOAST_NO_FISH: String = "Không có cá ở đây"
+const TOAST_MISSED_WATER: String = "Chưa trúng nước, thử lại"
 const TOAST_BITE_MISSED: String = "Cá chạy mất!"
 const TOAST_FISH_ESCAPED: String = "Cá thoát!"
 const TOAST_CAUGHT_FORMAT: String = "Câu được %s!"
@@ -43,6 +49,8 @@ var _zone_start: float = 0.0
 var _zone_width: float = ZONE_WIDTH_EASY
 var _hits: int = 0
 var _hits_required: int = 1
+var _charge_power: float = 0.0
+var _charge_direction: float = 1.0
 
 
 func _ready() -> void:
@@ -72,6 +80,9 @@ func set_rod(rod_id: StringName) -> bool:
 
 
 func _process(delta: float) -> void:
+	if _machine.current_state == FishingStateMachine.State.CHARGING:
+		_update_charging(delta)
+		return
 	if _machine.current_state == FishingStateMachine.State.REELING:
 		_update_reeling(delta)
 		return
@@ -95,6 +106,8 @@ func _process(delta: float) -> void:
 
 func submit_tap() -> void:
 	match _machine.current_state:
+		FishingStateMachine.State.CHARGING:
+			_lock_cast()
 		FishingStateMachine.State.BITE:
 			_start_reeling()
 		FishingStateMachine.State.REELING:
@@ -203,7 +216,57 @@ func _on_fishing_started(_spot: Area3D) -> void:
 		return
 	_elapsed = 0.0
 	_wait_duration = 0.0
+	_charge_power = 0.0
+	_charge_direction = 1.0
+	_machine.transition_to(FishingStateMachine.State.CHARGING)
+
+
+func _update_charging(delta: float) -> void:
+	_charge_power += _charge_direction * delta / CHARGE_TRAVEL_TIME
+	if _charge_power >= 1.0:
+		_charge_power = 1.0
+		_charge_direction = -1.0
+	elif _charge_power <= 0.0:
+		_charge_power = 0.0
+		_charge_direction = 1.0
+	cast_power_updated.emit(_charge_power, true)
+
+
+func _lock_cast() -> void:
+	cast_power_updated.emit(_charge_power, false)
+	var cast_direction: Vector3 = _get_cast_direction()
+	var cast_distance: float = lerpf(MIN_CAST_DISTANCE, MAX_CAST_DISTANCE, _charge_power)
+	var cast_point: Vector3 = global_position + cast_direction * cast_distance
+	var ray_origin: Vector3 = cast_point + Vector3.UP * CAST_RAY_HEIGHT
+	var ray_end: Vector3 = cast_point - Vector3.UP * CAST_RAY_HEIGHT
+	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		ray_origin, ray_end, 1 << 1
+	)
+	query.collide_with_areas = true
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		_fish_data = null
+		EventBus.toast_requested.emit(TOAST_MISSED_WATER)
+		_machine.transition_to(FishingStateMachine.State.IDLE)
+		return
+	var hit_position: Vector3 = hit.get("position", cast_point)
+	EventBus.fishing_cast_requested.emit(hit_position)
+	_elapsed = 0.0
 	_machine.transition_to(FishingStateMachine.State.CASTING)
+
+
+func _get_cast_direction() -> Vector3:
+	var direction: Vector3 = Vector3.ZERO
+	var active_camera: Camera3D = get_viewport().get_camera_3d()
+	if active_camera != null:
+		direction = -active_camera.global_basis.z
+	direction.y = 0.0
+	if direction.length_squared() < 0.001:
+		direction = -global_basis.z
+		direction.y = 0.0
+	if direction.length_squared() < 0.001:
+		direction = Vector3.FORWARD
+	return direction.normalized()
 
 
 func _begin_waiting() -> void:
