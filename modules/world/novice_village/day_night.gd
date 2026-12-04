@@ -7,6 +7,11 @@ const DAY_TOP := Color(0.19, 0.48, 0.82)
 const DAY_HORIZON := Color(0.62, 0.78, 0.88)
 const DAWN_TOP := Color(0.36, 0.22, 0.36)
 const DAWN_HORIZON := Color(0.92, 0.48, 0.31)
+const ENABLE_CLOUDS := true
+const ENABLE_GLOW := true
+const ENABLE_ADJUSTMENT := true
+const SKY_SUN_DAY := Color(1.0, 0.78, 0.52)
+const SKY_SUN_NIGHT := Color(0.38, 0.48, 0.72)
 
 var _environment: Environment
 var _sun: DirectionalLight3D
@@ -15,11 +20,22 @@ func configure(environment: Environment, sun: DirectionalLight3D, game_hour: flo
 	_environment = environment
 	_sun = sun
 	var sky := Sky.new()
-	var sky_material := ProceduralSkyMaterial.new()
+	var sky_material := ShaderMaterial.new()
+	sky_material.shader = load("res://modules/world/novice_village/sky_atmosphere.gdshader") as Shader
 	sky.sky_material = sky_material
 	_environment.background_mode = Environment.BG_SKY
 	_environment.sky = sky
 	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_environment.tonemap_exposure = 1.12
+	_environment.glow_enabled = ENABLE_GLOW
+	_environment.glow_intensity = 0.28
+	_environment.glow_strength = 0.55
+	_environment.glow_bloom = 0.08
+	_environment.glow_hdr_threshold = 1.35
+	_environment.adjustment_enabled = ENABLE_ADJUSTMENT
+	_environment.adjustment_saturation = 1.1
+	_environment.adjustment_contrast = 1.05
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	_sun.directional_shadow_max_distance = 48.0
@@ -38,19 +54,27 @@ func update_time(game_hour: float) -> void:
 	var horizon_color: Color = NIGHT_HORIZON.lerp(DAY_HORIZON, daylight)
 	top_color = top_color.lerp(DAWN_TOP, warm_light * 0.55)
 	horizon_color = horizon_color.lerp(DAWN_HORIZON, warm_light)
-	var sky_material := _environment.sky.sky_material as ProceduralSkyMaterial
-	sky_material.sky_top_color = top_color
-	sky_material.sky_horizon_color = horizon_color
-	sky_material.ground_bottom_color = NIGHT_TOP.lerp(Color(0.16, 0.2, 0.24), daylight)
-	sky_material.ground_horizon_color = horizon_color
+	var sky_material := _environment.sky.sky_material as ShaderMaterial
+	sky_material.set_shader_parameter("sky_top", top_color)
+	sky_material.set_shader_parameter("sky_horizon", horizon_color)
+	sky_material.set_shader_parameter("sun_tint", SKY_SUN_NIGHT.lerp(SKY_SUN_DAY, daylight).lerp(DAWN_HORIZON, warm_light * 0.35))
+	sky_material.set_shader_parameter("cloud_tint", NIGHT_HORIZON.lerp(Color(0.88, 0.91, 0.94), daylight))
+	sky_material.set_shader_parameter("cloud_amount", 0.0 if not ENABLE_CLOUDS else lerpf(0.24, 0.42, daylight))
+	sky_material.set_shader_parameter("cloud_brightness", lerpf(0.16, 0.78, daylight))
+	sky_material.set_shader_parameter("cloud_speed", 0.0035)
+
 	_environment.ambient_light_color = Color(0.30, 0.35, 0.46).lerp(Color(0.82, 0.86, 0.9), daylight)
 	_environment.ambient_light_energy = lerpf(0.48, 0.95, daylight)
 	_environment.fog_enabled = true
 	_environment.fog_light_color = horizon_color
 	_environment.fog_light_energy = lerpf(0.9, 1.0, daylight)
-	_environment.fog_density = lerpf(0.0024, 0.0018, daylight)
+	_environment.fog_density = 0.0
+	_environment.fog_depth_begin = 38.0
+	_environment.fog_depth_end = 125.0
+	_environment.fog_depth_curve = 1.25
+	_environment.fog_sky_affect = 0.82
 	_environment.fog_height = 1.0
-	_environment.fog_height_density = 0.018
+	_environment.fog_height_density = 0.006
 	_environment.fog_aerial_perspective = 0.05
 	var sun_progress: float = clampf((hour - 6.0) / 12.0, 0.0, 1.0)
 	_sun.rotation_degrees = Vector3(lerpf(0.0, -180.0, sun_progress), lerpf(-90.0, 90.0, sun_progress), 0.0)
