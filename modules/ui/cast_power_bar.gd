@@ -30,17 +30,20 @@ func _connect_fishing_service() -> void:
 
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
-	_panel.custom_minimum_size = Vector2(PANEL_WIDTH, PANEL_HEIGHT)
+	_panel.custom_minimum_size = Vector2(0.0, PANEL_HEIGHT)
 	_panel.visible = false
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
 
 	var layout: VBoxContainer = VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 4)
+	layout.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel.add_child(layout)
 
 	var title: Label = UITheme.make_header_label(BAR_TITLE)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	title.add_theme_font_size_override("font_size", 16)
 	layout.add_child(title)
 
@@ -49,6 +52,7 @@ func _build_ui() -> void:
 	_power_bar.min_value = 0.0
 	_power_bar.max_value = 100.0
 	_power_bar.show_percentage = false
+	_power_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var track_style: StyleBoxFlat = StyleBoxFlat.new()
 	track_style.bg_color = UITheme.INK_COLOR.darkened(0.08)
 	track_style.border_color = UITheme.JADE_COLOR.darkened(0.25)
