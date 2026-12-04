@@ -68,7 +68,7 @@ func _build_geometry(surface: SurfaceTool) -> void:
 	_add_fin(surface, Vector3(0.09, -0.02, -0.08), Vector3(0.28, -0.12, 0.18), Vector3(0.12, -0.09, 0.12), 0.25)
 	_add_fin(surface, Vector3(0.0, -0.12, 0.28), Vector3(0.0, -0.22, 0.52), Vector3(0.0, -0.13, 0.42), 0.25)
 	_add_fin(surface, Vector3(-0.125, 0.015, -0.28), Vector3(-0.12, 0.035, 0.34), Vector3(-0.135, 0.045, 0.34), 0.55)
-	_add_fin(surface, Vector3(-0.12, 0.035, 0.34), Vector3(-0.125, 0.015, -0.28), Vector3(-0.135, 0.045, 0.34), 0.55)
+	_add_fin(surface, Vector3(-0.125, 0.015, -0.28), Vector3(-0.135, 0.045, 0.34), Vector3(-0.14, 0.025, -0.28), 0.55)
 
 
 func _add_ellipsoid(surface: SurfaceTool, center: Vector3, radii: Vector3, part: float, segments: int, rings: int) -> void:
