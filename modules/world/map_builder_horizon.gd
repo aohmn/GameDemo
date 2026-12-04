@@ -19,7 +19,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		var radius: float = rng.randf_range(HORIZON_RADIUS_MIN, HORIZON_RADIUS_MAX)
 		var point := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
 		var height: float = rng.randf_range(1.8, 2.5)
-		trunks.append(Transform3D(Basis.IDENTITY.scaled(Vector3(0.8, height, 0.8)), point + Vector3.UP * height))
+		trunks.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * height), point + Vector3.UP * height))
 		crowns.append(Transform3D(Basis.IDENTITY.scaled(Vector3(1.2, 1.45, 1.2) * height), point + Vector3.UP * height * 2.25))
 	for index: int in range(HORIZON_BAMBOO_COUNT):
 		var angle: float = TAU * (float(index) + 0.5) / float(HORIZON_BAMBOO_COUNT)
@@ -34,20 +34,22 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		var scale := Vector3(rng.randf_range(5.5, 8.5), rng.randf_range(2.8, 4.2), rng.randf_range(5.0, 8.0))
 		var point := Vector3(cos(angle) * radius, -2.0, sin(angle) * radius)
 		hills.append(Transform3D(Basis.IDENTITY.rotated(Vector3.UP, angle).scaled(scale), point))
-	_add_multi(root, _cylinder(&"horizon_tree_trunk", meshes), _sphere(&"horizon_tree_mesh", meshes), _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
-	_add_multi(root, _cylinder(&"horizon_bamboo_mesh", meshes), _standard(Color(0.28, 0.48, 0.22)), bamboo)
-	var hill_material := WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock") as ShaderMaterial
-	if hill_material != null:
-		hill_material = hill_material.duplicate() as ShaderMaterial
-		hill_material.set_shader_parameter("horizon_fade_color", data.fog_color)
-		hill_material.set_shader_parameter("horizon_fade_strength", 0.72)
+	var bark := _shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
+	_add_multi(root, _tree_trunk(&"horizon_tree_trunk", meshes), _sphere(&"horizon_tree_mesh", meshes), bark, _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
+	_add(root, _cylinder(&"horizon_bamboo_mesh", meshes), _standard(Color(0.28, 0.48, 0.22)), bamboo)
+	var hill_material: Material = WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock")
+	if hill_material is ShaderMaterial:
+		var faded_material := (hill_material as ShaderMaterial).duplicate() as ShaderMaterial
+		faded_material.set_shader_parameter("horizon_fade_color", data.fog_color)
+		faded_material.set_shader_parameter("horizon_fade_strength", 0.72)
+		hill_material = faded_material
 	else:
 		hill_material = _standard(data.fog_color)
 	_add_hills(root, _sphere(&"horizon_hill_mesh", meshes), hill_material, hills)
 
-func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
-	_add(root, trunk_mesh, _standard(Color(0.3, 0.19, 0.1)), trunks)
-	_add(root, crown_mesh, material, crowns)
+func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, trunk_material: Material, crown_material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
+	_add(root, trunk_mesh, trunk_material, trunks)
+	_add(root, crown_mesh, crown_material, crowns)
 
 func _add_hills(root: Node3D, mesh: Mesh, material: Material, transforms: Array[Transform3D]) -> void:
 	_add(root, mesh, material, transforms)
@@ -74,6 +76,16 @@ func _sphere(key: StringName, meshes: Dictionary) -> SphereMesh:
 		mesh.rings = 8
 		meshes[key] = mesh
 	return meshes[key] as SphereMesh
+
+func _tree_trunk(key: StringName, meshes: Dictionary) -> CylinderMesh:
+	if not meshes.has(key):
+		var mesh := CylinderMesh.new()
+		mesh.height = 2.0
+		mesh.top_radius = 0.14
+		mesh.bottom_radius = 0.17
+		mesh.radial_segments = 12
+		meshes[key] = mesh
+	return meshes[key] as CylinderMesh
 
 func _cylinder(key: StringName, meshes: Dictionary) -> CylinderMesh:
 	if not meshes.has(key):
