@@ -61,8 +61,8 @@ func _hill_mesh(meshes: Dictionary) -> SphereMesh:
 		meshes[&"terrain_rolling_hills"] = mesh
 	return meshes[&"terrain_rolling_hills"] as SphereMesh
 
-func _build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
-	var hill_mesh := MapBuilderTerrain._sphere_mesh(meshes, &"terrain_ridge")
+func _build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, _materials: Dictionary) -> void:
+	var hill_mesh := _legacy_sphere_mesh(meshes)
 	var half_width: float = data.ground_size.x * 0.5
 	var half_depth: float = data.ground_size.y * 0.5
 	var positions: Array[Vector3] = [
@@ -81,7 +81,28 @@ func _build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, mater
 		Vector3(5.5, 2.4, 7.0), Vector3(5.8, 2.6, 7.5),
 		Vector3(8.0, 2.3, 5.0), Vector3(8.5, 2.7, 5.2)
 	]
+	var shader_material: Material = WorldShaderLibrary.get_material(data.id, &"rock_stone")
+	var material: Material = shader_material
+	if material == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.albedo_color = data.ground_color.darkened(0.16)
+		fallback.roughness = 0.88
+		material = fallback
 	for index: int in range(positions.size()):
-		MapBuilderTerrain._add_shader_mesh(root, materials, hill_mesh, data.id, &"rock_stone", positions[index], &"terrain_ridge", data.ground_color.darkened(0.16), {&"instance_variation": float(index) * 0.035})
-		var ridge_node := root.get_child(root.get_child_count() - 1) as MeshInstance3D
-		ridge_node.scale = scales[index]
+		var instance := MeshInstance3D.new()
+		instance.mesh = hill_mesh
+		instance.material_override = material
+		instance.position = positions[index]
+		instance.scale = scales[index]
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if shader_material != null:
+			WorldShaderLibrary.apply_instance_parameters(instance, {&"instance_variation": float(index) * 0.035})
+		root.add_child(instance)
+
+func _legacy_sphere_mesh(meshes: Dictionary) -> SphereMesh:
+	if not meshes.has(&"terrain_ridge"):
+		var mesh := SphereMesh.new()
+		mesh.radial_segments = 48
+		mesh.rings = 32
+		meshes[&"terrain_ridge"] = mesh
+	return meshes[&"terrain_ridge"] as SphereMesh
