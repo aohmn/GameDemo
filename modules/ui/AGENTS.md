@@ -13,6 +13,7 @@
 | Fixed bottom-left touch and mouse joystick script | `modules/ui/virtual_joystick.gd` | `_ready, _update_origin, _gui_input, _begin, _update_stick, _finish` |
 | Fixed bottom-left touch and mouse joystick scene | `modules/ui/virtual_joystick.tscn` | `VirtualJoystick` scene |
 | Center-screen fishing timing bar | `modules/ui/timing_bar.gd` | `_ready, _build_ui, _layout_panel, _on_fishing_state_changed, _show_bar, _hide_bar, _reset_marker, _hide_panel` |
+| Center-screen cast power bar, subscribed to FishingModule display updates | `modules/ui/cast_power_bar.gd` | `_ready, _connect_fishing_service, _build_ui, _layout_panel, _on_cast_power_updated` |
 
 ## Contract
 - UI renders data and sends requests through EventBus; gameplay systems own state and behavior.
@@ -24,6 +25,7 @@
 - DebugPanel lists unlocked maps and exposes "+1 rank" only in debug builds; it sends debug_rank_requested.
 - Emits: EventBus.map_change_requested, panel_requested, breakthrough_requested, debug_rank_requested, shop_sell_requested, skill_requested.
 - Listens: EventBus.context_action_offered/cleared, toast_requested, panel_requested, interact_requested, map_unlocked, cultivation_state_changed, fishing_state_changed, inventory_changed, wallet_changed, skill_state_changed.
+- TimingBar mounts CastPowerBar as a sibling HUD child; CastPowerBar only renders `FishingModule.cast_power_updated(power, is_charging)`, fills a horizontal ProgressBar from 0–100%, shows "QUĂNG CÂU" while charging, and hides when charging ends. It uses safe-area-aware layout above the TimingBar and ignores pointer input.
 - Data: Map list via Registry and WorldService; items and skills via Registry; inventory/economy via read-only service APIs.
 - Stats keys: None.
 
@@ -34,7 +36,7 @@
 - Economy: Registry service `economy` read-only `balance()`.
 - Skills: Registry `skills` data and skill_state_changed/skill_requested events.
 - Cultivation: EventBus.cultivation_state_changed.
-- Fishing: EventBus.fishing_state_changed.
+- Fishing: EventBus.fishing_state_changed; Registry.service(&"fishing") exposes `cast_power_updated(power: float, is_charging: bool)` for cast HUD display.
 
 ## Roadmap
 [x] M1 debug map buttons, fishing HUD
@@ -42,3 +44,4 @@
 [x] M2 cultivation panel
 [x] M3 inventory/shop/skills panels
 [x] M4 visual polish
+[x] P5 center-screen cast power bar using FishingModule display signal
