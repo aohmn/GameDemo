@@ -3,10 +3,11 @@ extends RefCounted
 
 signal state_changed(state: State)
 
-enum State { IDLE, CASTING, WAITING, BITE, REELING, RESULT }
+enum State { IDLE, CHARGING, CASTING, WAITING, BITE, REELING, RESULT }
 
 const STATE_NAMES: Dictionary = {
 	State.IDLE: &"IDLE",
+	State.CHARGING: &"CHARGING",
 	State.CASTING: &"CASTING",
 	State.WAITING: &"WAITING",
 	State.BITE: &"BITE",
@@ -15,7 +16,8 @@ const STATE_NAMES: Dictionary = {
 }
 
 const VALID_TRANSITIONS: Dictionary = {
-	State.IDLE: [State.CASTING],
+	State.IDLE: [State.CHARGING],
+	State.CHARGING: [State.CASTING, State.IDLE],
 	State.CASTING: [State.WAITING, State.RESULT],
 	State.WAITING: [State.BITE, State.RESULT],
 	State.BITE: [State.REELING, State.RESULT],
