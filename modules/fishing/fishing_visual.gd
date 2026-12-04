@@ -15,6 +15,8 @@ const BITE_FISH_APPROACH_TIME: float = 0.95
 
 var _body_mesh: MeshInstance3D
 var _active_spot: Area3D
+var _cast_target_position: Vector3 = Vector3.ZERO
+var _has_cast_target: bool = false
 var _rod_tip: Node3D
 var _bobber: MeshInstance3D
 var _fishing_line: MeshInstance3D
@@ -30,17 +32,18 @@ func _ready() -> void:
 	_body_mesh = player.get_node_or_null("Mesh") as MeshInstance3D
 	_build_rod_visuals()
 	EventBus.fishing_started.connect(_on_fishing_started)
+	EventBus.fishing_cast_requested.connect(_on_fishing_cast_requested)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
 	EventBus.fish_hooked.connect(_on_fish_hooked)
 	EventBus.fish_caught.connect(_on_fish_caught)
 
 func _process(delta: float) -> void:
-	if _bobber == null or not is_instance_valid(_active_spot):
+	if _bobber == null or not _has_cast_target or not is_instance_valid(_active_spot):
 		return
 	_bobber_time += delta
 	var dip: float = BITE_DIP * absf(sin(_bobber_time * BITE_DIP_SPEED)) if _bite_active else 0.0
 	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
-	_bobber.global_position = _active_spot.global_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
+	_bobber.global_position = _cast_target_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
 	_update_fishing_line()
 
 func _build_rod_visuals() -> void:
@@ -117,16 +120,25 @@ func _on_fishing_started(spot: Area3D) -> void:
 	_active_spot = spot
 	_bobber_time = 0.0
 	_bite_active = false
+	_has_cast_target = false
+	if _bobber != null:
+		_bobber.visible = false
+		_fishing_line.visible = false
+
+
+func _on_fishing_cast_requested(target_position: Vector3) -> void:
+	_cast_target_position = target_position
+	_has_cast_target = true
 	if _bobber == null:
 		return
-	_bobber.visible = true
-	_fishing_line.visible = true
-	_bobber.global_position = spot.global_position + Vector3.UP * BOBBER_HEIGHT
-	_update_fishing_line()
+	_bobber.global_position = _cast_target_position + Vector3.UP * BOBBER_HEIGHT
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	match state_name:
 		&"CASTING":
+			if _bobber != null:
+				_bobber.visible = true
+				_fishing_line.visible = true
 			_play_cast()
 			_schedule_cast_splash()
 		&"WAITING":
@@ -151,12 +163,12 @@ func _on_fish_hooked(fish_data: FishData) -> void:
 	var scene_root: Node = get_tree().current_scene
 	if scene_root == null:
 		scene_root = get_tree().root
-	var away_direction: Vector3 = global_position.direction_to(_active_spot.global_position)
+	var away_direction: Vector3 = global_position.direction_to(_cast_target_position)
 	away_direction.y = 0.0
 	if away_direction.length_squared() < 0.001:
 		away_direction = Vector3.FORWARD
 	away_direction = away_direction.normalized()
-	var bobber_position: Vector3 = _active_spot.global_position + Vector3.UP * BOBBER_HEIGHT
+	var bobber_position: Vector3 = _cast_target_position + Vector3.UP * BOBBER_HEIGHT
 	var approach_start: Vector3 = bobber_position + away_direction * BITE_FISH_APPROACH_DISTANCE
 	var fish_instance: Node3D = _build_rank_ball(fish_data)
 	_bite_fish = fish_instance
@@ -252,7 +264,7 @@ func _play_cast() -> void:
 func _on_fish_caught(fish_data: FishData) -> void:
 	if not is_instance_valid(_active_spot) or fish_data == null:
 		return
-	var spawn_position: Vector3 = _active_spot.global_position + fish_data.catch_offset
+	var spawn_position: Vector3 = _cast_target_position + fish_data.catch_offset
 	_spawn_fish(fish_data, spawn_position)
 
 func _spawn_fish(fish_data: FishData, catch_position: Vector3) -> void:
@@ -262,7 +274,7 @@ func _spawn_fish(fish_data: FishData, catch_position: Vector3) -> void:
 	if scene_root == null:
 		scene_root = get_tree().root
 	scene_root.add_child(fish)
-	var start_position: Vector3 = _active_spot.global_position + Vector3.UP * 0.15
+	var start_position: Vector3 = _cast_target_position + Vector3.UP * 0.15
 	var arc_position: Vector3 = (start_position + catch_position) * 0.5 + Vector3.UP * FISH_RISE
 	fish.global_position = start_position
 	_apply_rarity_glow(fish, fish_data.rarity)
