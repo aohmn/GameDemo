@@ -5,11 +5,12 @@ const HORIZON_SCRIPT: Script = preload("res://modules/world/map_builder_horizon.
 const RESOURCES_SCRIPT: Script = preload("res://modules/world/map_builder_props_resources.gd")
 const NOVICE_PROP_COUNT: int = 70
 
-var _resources: MapBuilderPropsResources
 const FLOWER_PALETTES: Array[Color] = [
 	Color(1.0, 0.94, 0.88), Color(1.0, 0.55, 0.72),
 	Color(1.0, 0.82, 0.30), Color(0.76, 0.66, 1.0)
 ]
+
+var _resources: MapBuilderPropsResources
 
 func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	_resources = RESOURCES_SCRIPT.new()
@@ -34,7 +35,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 			continue
 		var kind: StringName = data.prop_kinds[rng.randi_range(0, data.prop_kinds.size() - 1)]
 		var scale: float = rng.randf_range(0.8, 1.25)
-			if kind == &"tree":
+		if kind == &"tree":
 			_add(groups, &"trunk", Transform3D(Basis.IDENTITY.scaled(Vector3(scale, scale, scale)), point + Vector3.UP * scale))
 			_add(groups, &"crown", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 2.1 * scale), Color.WHITE)
 		elif kind == &"bamboo":
