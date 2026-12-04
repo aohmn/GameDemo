@@ -52,6 +52,10 @@ var _hits_required: int = 1
 var _player_position: Vector3 = Vector3.ZERO
 var _player_facing: Vector3 = Vector3.FORWARD
 var _has_player_position: bool = false
+var _charge_touch_pressed: bool = false
+var _charge_touch_dragged: bool = false
+var _charge_mouse_pressed: bool = false
+var _charge_mouse_dragged: bool = false
 var _charge_power: float = 0.0
 var _charge_direction: float = 1.0
 
@@ -120,13 +124,42 @@ func submit_tap() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
-		if (event as InputEventScreenTouch).pressed:
+		var touch_event: InputEventScreenTouch = event as InputEventScreenTouch
+		if _machine.current_state == FishingStateMachine.State.CHARGING:
+			if touch_event.pressed:
+				_charge_touch_pressed = true
+				_charge_touch_dragged = false
+			elif _charge_touch_pressed:
+				if not _charge_touch_dragged:
+					submit_tap()
+				_charge_touch_pressed = false
+				_charge_touch_dragged = false
+		elif touch_event.pressed:
 			submit_tap()
+	elif event is InputEventScreenDrag:
+		if _charge_touch_pressed:
+			_charge_touch_dragged = true
 	elif event is InputEventMouseButton:
 		var mouse_event: InputEventMouseButton = event as InputEventMouseButton
-		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
+		if mouse_event.button_index != MOUSE_BUTTON_LEFT:
+			return
+		if _machine.current_state == FishingStateMachine.State.CHARGING:
+			if mouse_event.pressed:
+				_charge_mouse_pressed = true
+				_charge_mouse_dragged = false
+			elif _charge_mouse_pressed:
+				if not _charge_mouse_dragged:
+					submit_tap()
+				_charge_mouse_pressed = false
+				_charge_mouse_dragged = false
+		elif mouse_event.pressed:
 			submit_tap()
-
+	elif event is InputEventMouseMotion:
+		var motion_event: InputEventMouseMotion = event as InputEventMouseMotion
+		if _charge_mouse_pressed and (
+			motion_event.button_mask & MOUSE_BUTTON_MASK_LEFT
+		) != 0:
+			_charge_mouse_dragged = true
 
 func _start_reeling() -> void:
 	if _machine.current_state != FishingStateMachine.State.BITE or _fish_data == null:
