@@ -35,7 +35,7 @@ func _apply_rank_style() -> void:
 		material.set_shader_parameter("base_color", body_color)
 		material.set_shader_parameter("accent_color", accent_color)
 		material.set_shader_parameter("glow_color", glow_color)
-		material.set_shader_parameter("glow_strength", 0.75 if is_boss else 0.0)
+		material.set_shader_parameter("glow_strength", 0.75 if _is_boss else 0.0)
 
 func _build_model() -> void:
 	var body_mesh: SphereMesh = SphereMesh.new()
