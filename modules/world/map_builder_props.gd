@@ -1,7 +1,14 @@
 class_name MapBuilderProps
 extends RefCounted
 const GRASS_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
+const NOVICE_BATCH_SCRIPT: Script = preload("res://modules/world/map_builder_props_batch.gd")
 func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+	if data.id == &"novice_village":
+		var batch: MapBuilderPropsBatch = NOVICE_BATCH_SCRIPT.new()
+		batch.scatter(data, root, meshes, materials)
+		var novice_grass: MapBuilderGrass = GRASS_SCRIPT.new()
+		novice_grass.scatter(data, root, data.prop_seed)
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
 	var placed: int = 0
