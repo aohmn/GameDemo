@@ -106,7 +106,9 @@ func _add_ellipsoid(surface: SurfaceTool, center: Vector3, radii: Vector3, part:
 	var top: Vector3 = center + Vector3.UP * radii.y
 	for segment: int in range(segments):
 		var next_segment: int = (segment + 1) % segments
-		_triangle(surface, bottom, _ellipsoid_point(center, radii, 0, segment, rings, segments), _ellipsoid_point(center, radii, 0, next_segment, rings, segments), part)
+		var lower_a: Vector3 = _ellipsoid_point(center, radii, 0, segment, rings, segments)
+		var lower_b: Vector3 = _ellipsoid_point(center, radii, 0, next_segment, rings, segments)
+		_triangle(surface, bottom, lower_a, lower_b, part)
 	for ring: int in range(rings - 1):
 		for segment: int in range(segments):
 			var next_segment: int = (segment + 1) % segments
@@ -118,7 +120,9 @@ func _add_ellipsoid(surface: SurfaceTool, center: Vector3, radii: Vector3, part:
 			_triangle(surface, p00, p11, p01, part)
 	for segment: int in range(segments):
 		var next_segment: int = (segment + 1) % segments
-		_triangle(surface, top, _ellipsoid_point(center, radii, rings - 1, next_segment, rings, segments), _ellipsoid_point(center, radii, rings - 1, segment, rings, segments), part)
+		var upper_a: Vector3 = _ellipsoid_point(center, radii, rings - 1, next_segment, rings, segments)
+		var upper_b: Vector3 = _ellipsoid_point(center, radii, rings - 1, segment, rings, segments)
+		_triangle(surface, top, upper_a, upper_b, part)
 
 
 func _ellipsoid_point(center: Vector3, radii: Vector3, ring: int, segment: int, rings: int, segments: int) -> Vector3:
