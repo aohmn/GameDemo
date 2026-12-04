@@ -49,6 +49,7 @@ var _zone_start: float = 0.0
 var _zone_width: float = ZONE_WIDTH_EASY
 var _hits: int = 0
 var _hits_required: int = 1
+var _player_position: Vector3 = Vector3.ZERO
 var _charge_power: float = 0.0
 var _charge_direction: float = 1.0
 
@@ -58,6 +59,7 @@ func _ready() -> void:
 	_machine.state_changed.connect(_on_state_changed)
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.context_action_pressed.connect(_on_context_action_pressed)
+	EventBus.player_moved.connect(_on_player_moved)
 	var saved_data: Dictionary = Save.load_module(&"fishing")
 	var saved_rod_id: StringName = StringName(str(saved_data.get("equipped_rod_id", "rod_bamboo")))
 	if not set_rod(saved_rod_id):
@@ -236,7 +238,7 @@ func _lock_cast() -> void:
 	cast_power_updated.emit(_charge_power, false)
 	var cast_direction: Vector3 = _get_cast_direction()
 	var cast_distance: float = lerpf(MIN_CAST_DISTANCE, MAX_CAST_DISTANCE, _charge_power)
-	var cast_point: Vector3 = global_position + cast_direction * cast_distance
+	var cast_point: Vector3 = _player_position + cast_direction * cast_distance
 	var ray_origin: Vector3 = cast_point + Vector3.UP * CAST_RAY_HEIGHT
 	var ray_end: Vector3 = cast_point - Vector3.UP * CAST_RAY_HEIGHT
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
@@ -253,6 +255,10 @@ func _lock_cast() -> void:
 	EventBus.fishing_cast_requested.emit(hit_position)
 	_elapsed = 0.0
 	_machine.transition_to(FishingStateMachine.State.CASTING)
+
+
+func _on_player_moved(player_position: Vector3) -> void:
+	_player_position = player_position
 
 
 func _get_cast_direction() -> Vector3:
