@@ -11,7 +11,7 @@ const FLOWER_PALETTES: Array[Color] = [
 	Color(1.0, 0.82, 0.30), Color(0.76, 0.66, 1.0)
 ]
 
-func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
+func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	_resources = RESOURCES_SCRIPT.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
@@ -24,14 +24,17 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 	var lantern_mesh := _resources.box(&"novice_lantern", Vector3(0.36, 0.58, 0.36), meshes)
 	var stump_mesh := _resources.cylinder(&"novice_stump", 0.7, 0.28, meshes)
 	var flower_mesh := _resources.flower_mesh(meshes)
-	for index: int in range(mini(data.prop_count, NOVICE_PROP_COUNT)):
+	var target_count: int = mini(data.prop_count, NOVICE_PROP_COUNT)
+	var placed: int = 0
+	var attempts: int = 0
+	while placed < target_count and attempts < target_count * 16:
+		attempts += 1
 		var point := Vector3(rng.randf_range(-37.0, 37.0), 0.0, rng.randf_range(-37.0, 37.0))
 		if _is_blocked(data, point):
 			continue
 		var kind: StringName = data.prop_kinds[rng.randi_range(0, data.prop_kinds.size() - 1)]
 		var scale: float = rng.randf_range(0.8, 1.25)
-		var rotation: float = rng.randf_range(0.0, TAU)
-		if kind == &"tree":
+			if kind == &"tree":
 			_add(groups, &"trunk", Transform3D(Basis.IDENTITY.scaled(Vector3(scale, scale, scale)), point + Vector3.UP * scale))
 			_add(groups, &"crown", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 2.1 * scale), Color.WHITE)
 		elif kind == &"bamboo":
@@ -52,6 +55,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			_add(groups, &"stump", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 0.35 * scale))
 		else:
 			_add(groups, &"rock", Transform3D(Basis.IDENTITY.scaled(Vector3(0.85, 0.55, 0.78) * scale), point + Vector3.UP * 0.32 * scale))
+		placed += 1
 	var foliage := _resources.shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16))
 	var bark := _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
 	var rock := _resources.shader(data.id, &"rock_stone", Color(0.38, 0.4, 0.38))
@@ -59,7 +63,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 	_add_group(root, trunk_mesh, bark, groups[&"trunk"])
 	_add_group(root, sphere, foliage, groups[&"crown"])
 	_add_group(root, bamboo_mesh, _resources.standard(Color(0.28, 0.48, 0.22)), groups[&"bamboo"])
-	_add_group(root, lantern_mesh, _standard(Color(0.85, 0.58, 0.2)), groups[&"lantern"])
+	_add_group(root, lantern_mesh, _resources.standard(Color(0.85, 0.58, 0.2)), groups[&"lantern"])
 	_add_group(root, sphere, rock, groups[&"rock"])
 	_add_group(root, sphere, bush, groups[&"bush"])
 	_add_group(root, flower_mesh, _resources.flower_material(), groups[&"flower"])
@@ -90,7 +94,8 @@ func _path_distance(point: Vector2) -> float:
 	return minimum
 
 func _add(groups: Dictionary, key: StringName, transform: Transform3D, tint: Color = Color.WHITE) -> void:
-	(groups[key] as Array).append({"transform": transform, "color": tint})
+	var group: Array = groups[key]
+	group.append({"transform": transform, "color": tint})
 
 func _add_group(root: Node3D, mesh: Mesh, material: Material, entries: Array) -> void:
 	if entries.is_empty():
@@ -102,8 +107,10 @@ func _add_group(root: Node3D, mesh: Mesh, material: Material, entries: Array) ->
 	multi.instance_count = entries.size()
 	for index: int in range(entries.size()):
 		var entry: Dictionary = entries[index]
-		multi.set_instance_transform(index, entry["transform"] as Transform3D)
-		multi.set_instance_color(index, entry["color"] as Color)
+		var transform: Transform3D = entry["transform"]
+		var tint: Color = entry["color"]
+		multi.set_instance_transform(index, transform)
+		multi.set_instance_color(index, tint)
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multi
 	instance.material_override = material
