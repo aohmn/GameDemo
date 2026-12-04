@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="FishRankData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FishRankData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://modules/fishing/fish_rank_data.gd" id="1_rank_data"]
+[ext_resource type="PackedScene" path="res://data/fish/silver_minnow/model/silver_minnow.tscn" id="2_model"]
 
 [resource]
 script = ExtResource("1_rank_data")
+model_3d = ExtResource("2_model")
 rank_id = &"mature"
 display_name = "Trưởng Thành"
 order = 2
