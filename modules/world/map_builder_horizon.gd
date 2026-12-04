@@ -52,11 +52,13 @@ func _perimeter_point(index: int, count: int, offset: float, half_extents: Vecto
 	var progress: float = float(index) / float(count) * 4.0
 	var side: int = mini(int(floor(progress)), 3)
 	var along: float = progress - float(side)
-	match side:
-		0: return Vector2(lerpf(-half_extents.x, half_extents.x, along), -half_extents.y - offset)
-		1: return Vector2(half_extents.x + offset, lerpf(-half_extents.y, half_extents.y, along))
-		2: return Vector2(lerpf(half_extents.x, -half_extents.x, along), half_extents.y + offset)
-		_: return Vector2(-half_extents.x - offset, lerpf(half_extents.y, -half_extents.y, along))
+	if side == 0:
+		return Vector2(lerpf(-half_extents.x, half_extents.x, along), -half_extents.y - offset)
+	if side == 1:
+		return Vector2(half_extents.x + offset, lerpf(-half_extents.y, half_extents.y, along))
+	if side == 2:
+		return Vector2(lerpf(half_extents.x, -half_extents.x, along), half_extents.y + offset)
+	return Vector2(-half_extents.x - offset, lerpf(half_extents.y, -half_extents.y, along))
 
 func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, trunk_material: Material, crown_material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
 	_add(root, trunk_mesh, trunk_material, trunks)
