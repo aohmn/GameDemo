@@ -39,7 +39,7 @@ func _add_ground() -> void:
 
 func _add_terrain_ridges() -> void:
     var hills: MapBuilderTerrainHills = HILLS_SCRIPT.new()
-    hills.build(_data, _root, _meshes)
+    hills.build(_data, _root, _meshes, _materials)
 
 func _add_boundary_collisions() -> void:
     var half_width: float = _data.ground_size.x * 0.5
