@@ -3,6 +3,7 @@ extends Node3D
 
 const FISHING_LINE_SCENE: PackedScene = preload("res://modules/fishing/lines/fishing_line.tscn")
 const FISHING_HOOK_SCENE: PackedScene = preload("res://modules/fishing/hooks/fishing_hook.tscn")
+const FISHING_BOBBER_SCENE: PackedScene = preload("res://modules/fishing/bobbers/fishing_bobber.tscn")
 
 const BOBBER_HEIGHT: float = 0.04
 const BOBBER_AMPLITUDE: float = 0.025
@@ -17,7 +18,8 @@ var _line_node: FishingLine
 var _equipped_line_id: StringName = &"line_hemp"
 var _hook_node: FishingHook
 var _equipped_hook_id: StringName = &"hook_iron"
-var _bobber: MeshInstance3D
+var _bobber_node: FishingBobber
+var _equipped_bobber_id: StringName = &"bobber_cork"
 var _anim_player: AnimationPlayer
 var _target_position: Vector3 = Vector3.ZERO
 var _is_cast: bool = false
@@ -44,6 +46,8 @@ func configure(_rod_id: StringName, rod_data: RodData) -> void:
 		equip_line(rod_data.default_line_id, Registry.get_data(&"lines", rod_data.default_line_id) as LineData)
 	if rod_data.default_hook_id != &"":
 		equip_hook(rod_data.default_hook_id, Registry.get_data(&"hooks", rod_data.default_hook_id) as HookData)
+	if rod_data.default_bobber_id != &"":
+		equip_bobber(rod_data.default_bobber_id, Registry.get_data(&"bobbers", rod_data.default_bobber_id) as BobberData)
 
 
 func equip_line(line_id: StringName, data: LineData = null) -> bool:
@@ -78,6 +82,22 @@ func get_equipped_hook_id() -> StringName:
 	return _equipped_hook_id
 
 
+func equip_bobber(bobber_id: StringName, data: BobberData = null) -> bool:
+	if _bobber_node == null:
+		return false
+	_equipped_bobber_id = bobber_id
+	_bobber_node.configure(bobber_id, data)
+	return true
+
+
+func get_bobber() -> FishingBobber:
+	return _bobber_node
+
+
+func get_equipped_bobber_id() -> StringName:
+	return _equipped_bobber_id
+
+
 func cast_to(target_position: Vector3) -> void:
 	if _line_node != null and not _line_node.is_usable():
 		return
@@ -87,9 +107,8 @@ func cast_to(target_position: Vector3) -> void:
 	_is_cast = true
 	_bite_active = false
 	_bobber_time = 0.0
-	if _bobber != null:
-		_bobber.visible = true
-		_bobber.global_position = _target_position + Vector3.UP * BOBBER_HEIGHT
+	if _bobber_node != null:
+		_bobber_node.set_active(true, _target_position)
 	if _hook_node != null:
 		_hook_node.set_active(true)
 		_hook_node.set_world_position(_target_position - Vector3.UP * HOOK_DEPTH)
@@ -101,6 +120,8 @@ func cast_to(target_position: Vector3) -> void:
 
 func set_bite_active(active: bool) -> void:
 	_bite_active = active
+	if _bobber_node != null:
+		_bobber_node.set_bite_active(active)
 	if active:
 		play_animation(&"bite")
 
@@ -109,8 +130,8 @@ func retract() -> void:
 	_is_cast = false
 	_bite_active = false
 	_bobber_time = 0.0
-	if _bobber != null:
-		_bobber.visible = false
+	if _bobber_node != null:
+		_bobber_node.set_active(false)
 	if _hook_node != null:
 		_hook_node.set_active(false)
 	if _line_node != null:
@@ -119,8 +140,8 @@ func retract() -> void:
 
 
 func get_bobber_position() -> Vector3:
-	if _bobber != null and _bobber.visible:
-		return _bobber.global_position
+	if _bobber_node != null:
+		return _bobber_node.get_world_position()
 	return _target_position + Vector3.UP * BOBBER_HEIGHT
 
 
@@ -135,14 +156,10 @@ func play_animation(anim_name: StringName) -> void:
 		_anim_player.play(anim_name)
 
 
-func _process(delta: float) -> void:
-	if not _is_cast or _bobber == null:
+func _process(_delta: float) -> void:
+	if not _is_cast or _bobber_node == null:
 		return
-	_bobber_time += delta
-	var dip: float = BITE_DIP * absf(sin(_bobber_time * BITE_DIP_SPEED)) if _bite_active else 0.0
-	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
-	var bobber_pos: Vector3 = _target_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
-	_bobber.global_position = bobber_pos
+	var bobber_pos: Vector3 = _bobber_node.get_world_position()
 	if _hook_node != null:
 		_hook_node.set_world_position(bobber_pos - Vector3.UP * (BOBBER_HEIGHT + HOOK_DEPTH))
 	_update_line()
@@ -175,18 +192,8 @@ func _build_line() -> void:
 
 
 func _build_bobber() -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.075
-	mesh.height = 0.15
-	_bobber = MeshInstance3D.new()
-	_bobber.name = "FishingBobber"
-	_bobber.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.94, 0.27, 0.12, 1.0)
-	mat.roughness = 0.3
-	_bobber.material_override = mat
-	_bobber.top_level = true
-	add_child(_bobber)
+	_bobber_node = FISHING_BOBBER_SCENE.instantiate() as FishingBobber
+	add_child(_bobber_node)
 
 
 func _build_hook() -> void:
@@ -201,6 +208,6 @@ func _build_animations() -> void:
 
 
 func _update_line() -> void:
-	if _rod_tip == null or _bobber == null or _line_node == null:
+	if _rod_tip == null or _bobber_node == null or _line_node == null:
 		return
-	_line_node.update_endpoints(_rod_tip.global_position, _bobber.global_position)
+	_line_node.update_endpoints(_rod_tip.global_position, _bobber_node.get_world_position())
