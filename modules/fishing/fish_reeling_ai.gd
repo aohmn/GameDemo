@@ -70,6 +70,5 @@ func _execute_skill() -> void:
 	_skill_preparing = false
 	_current_mp = 0.0
 	if _physics.is_holding_reel:
-		_physics.current_tension = maxf(_physics.line_capacity, _physics.rod_limit) + 1.0
-	else:
-		skill_cleared.emit()
+		_physics.trigger_skill_tension_spike()
+	skill_cleared.emit()
