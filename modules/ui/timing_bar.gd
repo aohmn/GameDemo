@@ -1,17 +1,14 @@
 extends Control
 
 const PANEL_WIDTH: float = 340.0
-const PANEL_HEIGHT: float = 184.0
+const PANEL_HEIGHT: float = 112.0
 const PANEL_BOTTOM_MARGIN: float = 16.0
-const HOLD_BUTTON_TEXT: String = "GIỮ ĐỂ KÉO"
 const PANEL_TITLE: String = "CÂU CÁ"
 
 var _panel: PanelContainer
 var _tension_bar: ProgressBar
 var _skill_label: Label
-var _hold_button: Button
 var _fishing_service: FishingModule
-var _is_reeling: bool = false
 
 
 func _ready() -> void:
@@ -72,15 +69,6 @@ func _build_ui() -> void:
 	_skill_label.add_theme_color_override("font_color", UITheme.GOLD_COLOR)
 	layout.add_child(_skill_label)
 
-	_hold_button = Button.new()
-	_hold_button.text = HOLD_BUTTON_TEXT
-	_hold_button.custom_minimum_size = Vector2(260.0, 72.0)
-	_hold_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_hold_button.disabled = true
-	_hold_button.button_down.connect(_on_reel_pressed)
-	_hold_button.button_up.connect(_on_reel_released)
-	layout.add_child(_hold_button)
-
 
 func _layout_panel() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
@@ -102,23 +90,10 @@ func _layout_panel() -> void:
 
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
-	_is_reeling = state_name == &"REELING"
-	_panel.visible = _is_reeling
-	_hold_button.disabled = not _is_reeling
-	if not _is_reeling:
-		_on_reel_released()
+	_panel.visible = state_name == &"REELING"
+	if not _panel.visible:
 		_tension_bar.value = 0.0
 		_skill_label.text = ""
-
-
-func _on_reel_pressed() -> void:
-	if _is_reeling and _fishing_service != null:
-		_fishing_service.set_reel_held(true)
-
-
-func _on_reel_released() -> void:
-	if _fishing_service != null:
-		_fishing_service.set_reel_held(false)
 
 
 func _on_reeling_tension_updated(ratio: float) -> void:
