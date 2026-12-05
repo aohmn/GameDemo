@@ -30,7 +30,15 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 			var stalk_scale: float = rng.randf_range(0.85, 1.15)
 			bamboo.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * stalk_scale), base))
 	var bark := _shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
-	_add_multi(root, _offset_mesh(_tree_trunk(&"horizon_tree_trunk", meshes), Vector3.UP), _offset_mesh(_sphere(&"horizon_tree_mesh", meshes), Vector3.UP * 1.55), bark, _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
+	_add_multi(
+		root,
+		_offset_mesh(_tree_trunk(&"horizon_tree_trunk", meshes), Vector3.UP),
+		_offset_mesh(_sphere(&"horizon_tree_mesh", meshes), Vector3.UP * 1.55),
+		bark,
+		_shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)),
+		trunks,
+		crowns
+	)
 	_add(root, _offset_mesh(_cylinder(&"horizon_bamboo_mesh", meshes), Vector3.UP * 1.4), _standard(Color(0.28, 0.48, 0.22)), bamboo)
 
 func _perimeter_point(index: int, count: int, offset: float, half_extents: Vector2) -> Vector2:
@@ -45,7 +53,15 @@ func _perimeter_point(index: int, count: int, offset: float, half_extents: Vecto
 		return Vector2(lerpf(half_extents.x, -half_extents.x, along), half_extents.y + offset)
 	return Vector2(-half_extents.x - offset, lerpf(half_extents.y, -half_extents.y, along))
 
-func _add_multi(root: Node3D, trunk_mesh: Mesh, crown_mesh: Mesh, trunk_material: Material, crown_material: Material, trunks: Array[Transform3D], crowns: Array[Transform3D]) -> void:
+func _add_multi(
+	root: Node3D,
+	trunk_mesh: Mesh,
+	crown_mesh: Mesh,
+	trunk_material: Material,
+	crown_material: Material,
+	trunks: Array[Transform3D],
+	crowns: Array[Transform3D]
+) -> void:
 	_add(root, trunk_mesh, trunk_material, trunks)
 	_add(root, crown_mesh, crown_material, crowns)
 
