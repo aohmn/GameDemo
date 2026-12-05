@@ -6,8 +6,6 @@ const TRIANGLES_PER_INSTANCE: int = 15
 const GRASS_RULES_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
 
 func scatter(data: MapData, root: Node3D) -> void:
-	if data.id != &"novice_village":
-		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed ^ 0x4D21
 	var rules: MapBuilderGrass = GRASS_RULES_SCRIPT.new()
