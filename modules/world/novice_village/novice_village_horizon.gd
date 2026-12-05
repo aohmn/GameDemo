@@ -19,7 +19,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		var tree_scale: float = rng.randf_range(1.8, 2.5)
 		var transform := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * tree_scale), point)
 		trunks.append(transform)
-		crowns.append(transform.scaled_local(Basis.IDENTITY.scaled(Vector3(1.2, 1.45, 1.2))))
+		crowns.append(Transform3D(Basis.IDENTITY.scaled(Vector3(1.2, 1.45, 1.2) * tree_scale), point))
 	for index: int in range(HORIZON_BAMBOO_COUNT):
 		var edge_offset: float = rng.randf_range(3.0, 5.5)
 		var edge_point := _perimeter_point(index, HORIZON_BAMBOO_COUNT, edge_offset, data.ground_size * 0.5)
@@ -30,7 +30,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 			var stalk_scale: float = rng.randf_range(0.85, 1.15)
 			bamboo.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * stalk_scale), base))
 	var bark := _shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
-	_add_multi(root, _tree_trunk(&"horizon_tree_trunk", meshes), _offset_mesh(_sphere(&"horizon_tree_mesh", meshes), Vector3.UP * 1.55), bark, _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
+	_add_multi(root, _offset_mesh(_tree_trunk(&"horizon_tree_trunk", meshes), Vector3.UP), _offset_mesh(_sphere(&"horizon_tree_mesh", meshes), Vector3.UP * 1.55), bark, _shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16)), trunks, crowns)
 	_add(root, _offset_mesh(_cylinder(&"horizon_bamboo_mesh", meshes), Vector3.UP * 1.4), _standard(Color(0.28, 0.48, 0.22)), bamboo)
 
 func _perimeter_point(index: int, count: int, offset: float, half_extents: Vector2) -> Vector2:
