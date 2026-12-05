@@ -98,8 +98,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 func _tree_variant(data: MapData, point: Vector3, rng: RandomNumberGenerator) -> int:
     for pond: Rect2 in data.ponds:
         if pond.grow(8.0).has_point(Vector2(point.x, point.z)):
-            return 1
-    var choices: Array[int] = [0, 2, TREE_VARIANT_COUNT - 1]
+            return NoviceVillageTrees.VARIANT_WILLOW
+    var choices: Array[int] = [NoviceVillageTrees.VARIANT_BROADLEAF, NoviceVillageTrees.VARIANT_CYPRESS, NoviceVillageTrees.VARIANT_BLOSSOM]
     return choices[rng.randi_range(0, choices.size() - 1)]
 func _is_blocked(data: MapData, point: Vector3) -> bool:
     if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
