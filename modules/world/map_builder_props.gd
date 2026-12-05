@@ -33,8 +33,6 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Diction
 			data.id
 		)
 		placed += 1
-	var grass: MapBuilderGrass = GRASS_SCRIPT.new()
-	grass.scatter(data, root, data.prop_seed)
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
 		return true
