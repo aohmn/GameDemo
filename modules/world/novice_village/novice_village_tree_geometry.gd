@@ -16,7 +16,7 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var height: float = TREE_HEIGHTS[variant]
 	var trunk_rng := RandomNumberGenerator.new()
-	trunk_rng.seed = BRANCH_SEEDS[variant][0]
+	trunk_rng.seed = int(BRANCH_SEEDS[variant][0])
 	var bend := Vector3(trunk_rng.randf_range(-0.18, 0.18), 0.0, trunk_rng.randf_range(-0.18, 0.18))
 	var points: Array[Vector3] = []
 	var radii: Array[float] = []
@@ -30,7 +30,7 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 		radii.append(radius)
 	_append_tube(surface, points, radii, RADIAL_SEGMENTS)
 	var branch_rng := RandomNumberGenerator.new()
-	branch_rng.seed = BRANCH_SEEDS[variant][1]
+	branch_rng.seed = int(BRANCH_SEEDS[variant][1])
 	var leaf_tips: Array[Vector3] = []
 	var branch_count: int = 3 if variant == 2 else 4
 	var levels: int = 1 if far else 3
@@ -106,9 +106,9 @@ func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[flo
 			var c: int = base_index + (ring + 1) * sides + side
 			var d: int = base_index + (ring + 1) * sides + (side + 1) % sides
 			surface.add_index(a)
-			surface.add_index(c)
-			surface.add_index(b)
 			surface.add_index(b)
 			surface.add_index(c)
+			surface.add_index(b)
 			surface.add_index(d)
+			surface.add_index(c)
 
