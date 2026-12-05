@@ -8,68 +8,69 @@ const ANGULAR_STEPS: int = 96
 const RADIAL_STEPS: int = 24
 
 func build_rolling_hills(data: MapData, root: Node3D, _meshes: Dictionary, _materials: Dictionary) -> void:
-	var mesh := _build_heightfield()
-	var material: Material = WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock")
-	if material is ShaderMaterial:
-		var faded := (material as ShaderMaterial).duplicate() as ShaderMaterial
-		faded.set_shader_parameter("horizon_fade_color", data.fog_color)
-		faded.set_shader_parameter("horizon_fade_strength", 0.7)
-		faded.set_shader_parameter("horizon_fade_start", 70.0)
-		faded.set_shader_parameter("horizon_fade_end", 135.0)
-		material = faded
-	else:
-		var fallback := StandardMaterial3D.new()
-		fallback.albedo_color = data.ground_color.lerp(data.fog_color, 0.55)
-		fallback.roughness = 1.0
-		material = fallback
-	var instance := MeshInstance3D.new()
-	instance.name = "RollingTerrainHeightfield"
-	instance.mesh = mesh
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	root.add_child(instance)
+    var mesh := _build_heightfield()
+    var material: Material = WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock")
+    if material is ShaderMaterial:
+        var faded := (material as ShaderMaterial).duplicate() as ShaderMaterial
+        faded.set_shader_parameter("horizon_fade_color", data.fog_color)
+        faded.set_shader_parameter("horizon_fade_strength", 0.7)
+        faded.set_shader_parameter("horizon_fade_start", 70.0)
+        faded.set_shader_parameter("horizon_fade_end", 135.0)
+        material = faded
+    else:
+        var fallback := StandardMaterial3D.new()
+        fallback.albedo_color = data.ground_color.lerp(data.fog_color, 0.55)
+        fallback.roughness = 1.0
+        material = fallback
+    var instance := MeshInstance3D.new()
+    instance.name = "RollingTerrainHeightfield"
+    instance.mesh = mesh
+    instance.material_override = material
+    instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    root.add_child(instance)
 
 static func height_at(x: float, z: float) -> float:
-	var radius: float = Vector2(x, z).length()
-	var inner_blend: float = smoothstep(INNER_RADIUS, 47.0, radius)
-	var outer_blend: float = 1.0 - smoothstep(FADE_START_RADIUS, OUTER_RADIUS, radius)
-	var broad_noise: float = sin(x * 0.052 + cos(z * 0.031) * 1.7) * 0.52
-	broad_noise += cos(z * 0.047 - x * 0.021) * 0.31
-	broad_noise += sin((x + z) * 0.028) * 0.17
-	var peak_height: float = clampf(11.0 + broad_noise * 5.0, 6.0, 16.0)
-	return peak_height * inner_blend * outer_blend
+    var radius: float = Vector2(x, z).length()
+    var inner_blend: float = smoothstep(INNER_RADIUS, 47.0, radius)
+    var outer_blend: float = 1.0 - smoothstep(FADE_START_RADIUS, OUTER_RADIUS, radius)
+    var broad_noise: float = sin(x * 0.052 + cos(z * 0.031) * 1.7) * 0.52
+    broad_noise += cos(z * 0.047 - x * 0.021) * 0.31
+    broad_noise += sin((x + z) * 0.028) * 0.17
+    var peak_height: float = clampf(11.0 + broad_noise * 5.0, 6.0, 16.0)
+    return peak_height * inner_blend * outer_blend
 
 func _build_heightfield() -> ArrayMesh:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var vertices: Array[Vector3] = []
-	for radial_index: int in range(RADIAL_STEPS + 1):
-		var radial_ratio: float = float(radial_index) / float(RADIAL_STEPS)
-		var radius: float = lerpf(INNER_RADIUS, OUTER_RADIUS, radial_ratio)
-		for angular_index: int in range(ANGULAR_STEPS + 1):
-			var angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
-			var x: float = cos(angle) * radius
-			var z: float = sin(angle) * radius
-			var vertex := Vector3(x, height_at(x, z), z)
-			vertices.append(vertex)
-			surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
-			surface.add_vertex(vertex)
-	var row_width: int = ANGULAR_STEPS + 1
-	for radial_index: int in range(RADIAL_STEPS):
-		for angular_index: int in range(ANGULAR_STEPS):
-			var inner_index: int = radial_index * row_width + angular_index
-			var outer_index: int = inner_index + row_width
-			_add_upward_triangle(surface, inner_index, inner_index + 1, outer_index, vertices)
-			_add_upward_triangle(surface, inner_index + 1, outer_index + 1, outer_index, vertices)
-	surface.generate_normals()
-	return surface.commit()
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var vertices: Array[Vector3] = []
+    for radial_index: int in range(RADIAL_STEPS + 1):
+        var radial_ratio: float = float(radial_index) / float(RADIAL_STEPS)
+        var radius: float = lerpf(INNER_RADIUS, OUTER_RADIUS, radial_ratio)
+        for angular_index: int in range(ANGULAR_STEPS + 1):
+            var angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
+            var x: float = cos(angle) * radius
+            var z: float = sin(angle) * radius
+            var vertex := Vector3(x, height_at(x, z), z)
+            vertices.append(vertex)
+            surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
+            surface.add_vertex(vertex)
+    var row_width: int = ANGULAR_STEPS + 1
+    for radial_index: int in range(RADIAL_STEPS):
+        for angular_index: int in range(ANGULAR_STEPS):
+            var inner_index: int = radial_index * row_width + angular_index
+            var outer_index: int = inner_index + row_width
+            _add_upward_triangle(surface, inner_index, inner_index + 1, outer_index, vertices)
+            _add_upward_triangle(surface, inner_index + 1, outer_index + 1, outer_index, vertices)
+    surface.generate_normals()
+    return surface.commit()
 
 func _add_upward_triangle(surface: SurfaceTool, a: int, b: int, c: int, vertices: Array[Vector3]) -> void:
-	var normal: Vector3 = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
-	if normal.y > 0.0:
-		var swap: int = b
-		b = c
-		c = swap
-	surface.add_index(a)
-	surface.add_index(b)
-	surface.add_index(c)
+    var normal: Vector3 = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
+    # Godot uses clockwise front-face winding for generated surface normals.
+    if normal.y > 0.0:
+        var swap: int = b
+        b = c
+        c = swap
+    surface.add_index(a)
+    surface.add_index(b)
+    surface.add_index(c)
