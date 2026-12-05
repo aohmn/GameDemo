@@ -1,6 +1,8 @@
 class_name FishingRod
 extends Node3D
 
+const FISHING_LINE_SCENE: PackedScene = preload("res://modules/fishing/lines/fishing_line.tscn")
+
 const BOBBER_HEIGHT: float = 0.04
 const BOBBER_AMPLITUDE: float = 0.025
 const BOBBER_SPEED: float = 3.2
@@ -10,7 +12,8 @@ const HOOK_DEPTH: float = 0.14
 
 var _rod_mesh: MeshInstance3D
 var _rod_tip: Node3D
-var _line: MeshInstance3D
+var _line_node: FishingLine
+var _equipped_line_id: StringName = &"line_hemp"
 var _hook: MeshInstance3D
 var _bobber: MeshInstance3D
 var _anim_player: AnimationPlayer
@@ -31,11 +34,33 @@ func _ready() -> void:
 
 
 func configure(_rod_id: StringName, rod_data: RodData) -> void:
-	if _rod_material != null and rod_data != null:
+	if rod_data == null:
+		return
+	if _rod_material != null:
 		_rod_material.albedo_color = rod_data.rod_color
+	if rod_data.default_line_id != &"":
+		equip_line(rod_data.default_line_id, Registry.get_data(&"lines", rod_data.default_line_id) as LineData)
+
+
+func equip_line(line_id: StringName, data: LineData = null) -> bool:
+	if _line_node == null:
+		return false
+	_equipped_line_id = line_id
+	_line_node.configure(line_id, data)
+	return true
+
+
+func get_line() -> FishingLine:
+	return _line_node
+
+
+func get_equipped_line_id() -> StringName:
+	return _equipped_line_id
 
 
 func cast_to(target_position: Vector3) -> void:
+	if _line_node != null and not _line_node.is_usable():
+		return
 	_target_position = target_position
 	_is_cast = true
 	_bite_active = false
@@ -46,8 +71,8 @@ func cast_to(target_position: Vector3) -> void:
 	if _hook != null:
 		_hook.visible = true
 		_hook.global_position = _target_position - Vector3.UP * HOOK_DEPTH
-	if _line != null:
-		_line.visible = true
+	if _line_node != null:
+		_line_node.set_active(true)
 	_update_line()
 	play_animation(&"cast")
 
@@ -66,8 +91,8 @@ func retract() -> void:
 		_bobber.visible = false
 	if _hook != null:
 		_hook.visible = false
-	if _line != null:
-		_line.visible = false
+	if _line_node != null:
+		_line_node.set_active(false)
 	play_animation(&"idle")
 
 
@@ -123,19 +148,8 @@ func _build_rod_mesh() -> void:
 
 
 func _build_line() -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.004
-	mesh.bottom_radius = 0.004
-	mesh.height = 1.0
-	_line = MeshInstance3D.new()
-	_line.name = "FishingLine"
-	_line.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.88, 0.91, 0.86, 0.9)
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_line.material_override = mat
-	_line.top_level = true
-	add_child(_line)
+	_line_node = FISHING_LINE_SCENE.instantiate() as FishingLine
+	add_child(_line_node)
 
 
 func _build_bobber() -> void:
@@ -177,14 +191,6 @@ func _build_animations() -> void:
 
 
 func _update_line() -> void:
-	if _rod_tip == null or _bobber == null or _line == null or not _line.visible:
+	if _rod_tip == null or _bobber == null or _line_node == null:
 		return
-	var start: Vector3 = _rod_tip.global_position
-	var finish: Vector3 = _bobber.global_position
-	var difference: Vector3 = finish - start
-	var distance: float = difference.length()
-	if distance < 0.001:
-		return
-	_line.global_position = (start + finish) * 0.5
-	_line.global_basis = Basis(Quaternion(Vector3.UP, difference / distance))
-	_line.scale = Vector3(1.0, distance, 1.0)
+	_line_node.update_endpoints(_rod_tip.global_position, _bobber.global_position)
