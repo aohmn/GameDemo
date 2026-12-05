@@ -16,7 +16,6 @@ const FLOWER_PALETTES: Array[Color] = [
     Color(1.0, 0.94, 0.88), Color(1.0, 0.55, 0.72),
     Color(1.0, 0.82, 0.30), Color(0.76, 0.66, 1.0)
 ]
-
 var _resources: MapBuilderPropsResources
 var _flowers: NoviceVillageFlowerPatch
 func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
@@ -96,7 +95,6 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
     _add_group(root, sphere, bush, groups[&"bush"])
     _add_group(root, flower_mesh, _flowers.flower_material(), groups[&"flower"])
     _add_group(root, stump_mesh, _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1)), groups[&"stump"])
-
 func _tree_variant(data: MapData, point: Vector3, rng: RandomNumberGenerator) -> int:
     for pond: Rect2 in data.ponds:
         if pond.grow(8.0).has_point(Vector2(point.x, point.z)):
