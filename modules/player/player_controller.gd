@@ -47,6 +47,34 @@ func _physics_process(delta: float) -> void:
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	_movement_locked = state_name != IDLE_STATE
+	_sync_rod_animation(state_name)
+
+
+func equip_rod(rod_id: StringName) -> bool:
+	var fishing_service: Object = Registry.service(&"fishing") as Object
+	if fishing_service == null or not fishing_service.has_method("set_rod"):
+		return false
+	return bool(fishing_service.call("set_rod", rod_id))
+
+
+func _sync_rod_animation(state_name: StringName) -> void:
+	var fishing_service: Object = Registry.service(&"fishing") as Object
+	if fishing_service == null or not fishing_service.has_method("get_rod"):
+		return
+	var rod: Object = fishing_service.call("get_rod") as Object
+	if rod == null or not rod.has_method("play_animation"):
+		return
+	match state_name:
+		&"IDLE":
+			rod.call("play_animation", &"idle")
+		&"CASTING":
+			rod.call("play_animation", &"cast")
+		&"BITE":
+			rod.call("play_animation", &"bite")
+		&"REELING":
+			rod.call("play_animation", &"pull")
+		&"RESULT":
+			rod.call("play_animation", &"catch")
 
 func _update_model_animation(input_strength: float, is_moving: bool) -> void:
 	var animation_name: StringName = &"Idle"
