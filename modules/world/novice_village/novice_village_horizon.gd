@@ -18,8 +18,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		point.y = HILLS_SCRIPT.height_at(point.x, point.z)
 		var scale: float = rng.randf_range(1.8, 2.5)
 		var yaw: float = rng.randf_range(0.0, TAU)
-		var tint := Color(1.0, rng.randf_range(0.88, 1.0), rng.randf_range(0.86, 1.0), rng.randf_range(0.84, 1.0))
-		var custom := Color(rng.randf(), tint.g, tint.b, tint.a)
+		var tint := Color(rng.randf_range(0.88, 1.0), rng.randf_range(0.88, 1.0), rng.randf_range(0.86, 1.0))
+		var custom := Color(rng.randf(), tint.r, tint.g, tint.b)
 		var transform := Transform3D(Basis.IDENTITY.rotated(Vector3.UP, yaw).scaled(Vector3.ONE * scale), point)
 		tree_entries.append({"variant": index % 4, "transform": transform, "custom": custom})
 	for index: int in range(HORIZON_BAMBOO_COUNT):
