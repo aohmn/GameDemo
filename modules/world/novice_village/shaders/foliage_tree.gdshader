@@ -96,8 +96,11 @@ void fragment() {
 		shaded_leaf = mix(shaded_leaf, leaf_highlight.rgb, smoothstep(0.72, 1.0, upward) * 0.45);
 		BACKLIGHT = backlight_color.rgb * translucency_strength;
 		float bottom_ao = mix(1.0 - bottom_ao_strength, 1.0, smoothstep(0.0, 0.48, foliage_height_factor));
+		float default_vertex_color = step(0.95, dot(COLOR.rgb, vec3(0.3333)));
+		vec3 canopy_vertex_color = mix(COLOR.rgb, leaf_color.rgb, default_vertex_color);
+		vec3 leaf_modulation = shaded_leaf / max(leaf_color.rgb, vec3(0.001));
 		float tint_shift = 1.0 + tint_variation * 0.08;
-		ALBEDO = shaded_leaf * COLOR.rgb * instance_tint_rgb * tint_shift * bottom_ao;
+		ALBEDO = canopy_vertex_color * leaf_modulation * instance_tint_rgb * tint_shift * bottom_ao;
 		ROUGHNESS = 1.0;
 	}
 	METALLIC = 0.0;
