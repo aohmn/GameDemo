@@ -101,7 +101,6 @@ func _tree_variant(data: MapData, point: Vector3, rng: RandomNumberGenerator) ->
 			return 1
 	var choices: Array[int] = [0, 2, TREE_VARIANT_COUNT - 1]
 	return choices[rng.randi_range(0, choices.size() - 1)]
-
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
 		return true
@@ -112,7 +111,6 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 		if Vector2(point.x - portal.x, point.z - portal.z).length() < 7.5:
 			return true
 	return _path_distance(Vector2(point.x, point.z)) < 2.0
-
 func _path_distance(point: Vector2) -> float:
 	var starts: Array[Vector2] = [Vector2(0, 8), Vector2(0, 17), Vector2(0, 17), Vector2(0, 8), Vector2(0, 3), Vector2(0, 3)]
 	var ends: Array[Vector2] = [Vector2(0, 17), Vector2(-14, 18), Vector2(14, 18), Vector2(0, 3), Vector2(-8, 2.2), Vector2(8, 2.2)]
@@ -122,7 +120,6 @@ func _path_distance(point: Vector2) -> float:
 		var along: float = clampf((point - starts[index]).dot(segment) / maxf(segment.length_squared(), 0.001), 0.0, 1.0)
 		minimum = minf(minimum, point.distance_to(starts[index] + segment * along))
 	return minimum
-
 func _add(groups: Dictionary, key: StringName, transform: Transform3D, tint: Color = Color.WHITE, custom: Color = Color(0.0, 0.0, 0.0, 0.0)) -> void:
 	var group: Array = groups[key]
 	group.append({"transform": transform, "color": tint, "custom": custom})
