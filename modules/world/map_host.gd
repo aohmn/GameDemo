@@ -39,7 +39,8 @@ func _on_map_changed(map_id: StringName) -> void:
 	_active_map = builder.build(map_data)
 	add_child(_active_map)
 	_apply_environment(map_data)
-	_day_night_active = map_id == &"novice_village"
+	var profile: MapProfile = WorldMapProfileLibrary.get_profile(map_id)
+	_day_night_active = profile.is_day_night_enabled()
 	_day_night_elapsed = 0.0
 	if _day_night_active:
 		var game_state: Dictionary = world.get_game_state()
