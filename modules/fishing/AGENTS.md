@@ -72,6 +72,7 @@
 [x] P22 touch-friendly fishing equipment UI (`modules/fishing/ui/fishing_equipment_panel.gd`) showing rod/line/hook/bobber, durability, and part replacement
 [x] P23 fishing equipment save/load (`save_equipment`, `_load_equipment_state` in `FishingModule`) persisting rod/line/hook/bobber IDs and individual durabilities via `Save`
 [x] P24 expanded fishing equipment catalog (`jade_rod`, `spirit_rod`, `line_silk`, `line_spirit`, `hook_bronze`, `hook_jade`, `bobber_jade`, `bobber_spirit`) with rod compatibility lists
+[x] P25 final static audit of fishing equipment system (contracts, compatibility, UI variants, save/load, and cross-module boundaries)
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission

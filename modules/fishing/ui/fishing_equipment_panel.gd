@@ -5,9 +5,9 @@ const TITLE_TEXT: String = "Trang Bị Câu Cá"
 const BROKEN_TEXT: String = "HỎNG"
 const TOUCH_MIN_HEIGHT: float = 64.0
 const ROD_IDS: Array[StringName] = [&"rod_bamboo", &"rod_jade", &"rod_spirit"]
-const LINE_IDS: Array[StringName] = [&"line_hemp"]
-const HOOK_IDS: Array[StringName] = [&"hook_iron"]
-const BOBBER_IDS: Array[StringName] = [&"bobber_cork"]
+const LINE_IDS: Array[StringName] = [&"line_hemp", &"line_silk", &"line_spirit"]
+const HOOK_IDS: Array[StringName] = [&"hook_iron", &"hook_bronze", &"hook_jade"]
+const BOBBER_IDS: Array[StringName] = [&"bobber_cork", &"bobber_jade", &"bobber_spirit"]
 
 var _rod_label: Label
 var _rod_bar: ProgressBar
