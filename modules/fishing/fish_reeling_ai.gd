@@ -59,7 +59,13 @@ func _update_skill(delta: float) -> void:
 	_current_mp = minf(_max_mp, _current_mp + MP_REGEN_PER_SEC * delta)
 	if _current_mp < _max_mp:
 		return
-	if _intellect >= 0.6 and _physics.get_tension_ratio() < 0.5:
+	if (
+		_intellect >= 0.6
+		and (
+			not _physics.is_holding_reel
+			or _physics.get_tension_ratio() < 0.8
+		)
+	):
 		return
 	_skill_preparing = true
 	_skill_timer = SKILL_DELAY
