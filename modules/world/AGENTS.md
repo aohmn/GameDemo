@@ -27,9 +27,12 @@
 | Novice Village brick wall shader | `modules/world/novice_village/shaders/wall_brick.gdshader` | spatial shader: irregular staggered bricks, edge wear, bottom grime, instance variation |
 | Novice Village ceramic roof shader | `modules/world/novice_village/shaders/roof_ceramic.gdshader` | spatial shader: irregular ceramic tiles, edge wear, bottom grime, instance variation |
 | Novice Village rock shader | `modules/world/novice_village/shaders/rock_stone.gdshader` | spatial shader: noise strata, moss, wet base edge, slope shading, instance variation |
-| Shader ID to shared ShaderMaterial lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, apply_instance_parameters, clear_cache` |
+| Shader ID to shared ShaderMaterial/Shader lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, get_shader, apply_instance_parameters, clear_cache` |
+| Default no-op map behavior hooks | `modules/world/map_profile.gd` | `MapProfile` virtual-style hooks |
+| Per-map profile loading, validation, and cache | `modules/world/world_map_profile_library.gd` | `get_profile, clear_cache` |
+| Novice Village-owned feature selection and builder delegation | `modules/world/novice_village/novice_village_profile.gd` | `MapProfile` overrides for day/night, ground size, pond water, pier, and extra builders |
 | Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
-| Novice Village procedural atmospheric sky shader | `modules/world/novice_village/sky_atmosphere.gdshader` | gradient, sun disc/halo, animated multi-octave clouds |
+| Novice Village procedural atmospheric sky shader | `modules/world/novice_village/shaders/sky_atmosphere.gdshader` | gradient, sun disc/halo, animated multi-octave clouds |
 | Novice Village map-specific environment, terrain, structures, scene, and shader set | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/*.gdshader` |
 | Active map replacement, environment, player spawn, shared game clock tick, and Novice Village day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
 | World map registry, progression, persistent simulated clock/weather state | `modules/world/world_service.gd` | `initialize, list_maps, get_map, get_game_state, advance_game_time, get_weather_id, save_data, load_data` |
@@ -60,7 +63,7 @@
 - Asset library owns reusable visual scenes grouped by category. Each asset has a stable ID and owns only its geometry, local hierarchy, pivot, and asset-specific collision where gameplay requires it.
 - Each map owns its shader implementations and variants under `modules/world/<mapname>/shaders/`; maps may choose different shader files or omit shaders and use StandardMaterial fallbacks. `WorldShaderLibrary` is only a map-aware loader/cache and per-instance parameter helper.
 - Shader filenames are map-local, not global IDs. Water shaders follow `water_<mapname>.gdshader`; other shaders use descriptive filenames such as `foliage_tree.gdshader`. A map loads only its own `modules/world/<mapname>/shaders/` files.
-- `WorldShaderLibrary.get_material(map_id, shader_name)` loads `res://modules/world/<map_id>/shaders/<shader_name>.gdshader` and caches one shared ShaderMaterial per map/file pair. Missing map shaders return null so builders can use StandardMaterial fallbacks.
+- `WorldShaderLibrary.get_material(map_id, shader_name)` loads `res://modules/world/<map_id>/shaders/<shader_name>.gdshader` and caches one shared ShaderMaterial per map/file pair. `get_shader(map_id, shader_name)` loads and caches the Shader resource for Sky and other direct shader consumers. Missing map shaders return null so builders can use StandardMaterial fallbacks.
 - `WorldShaderLibrary.apply_instance_parameters(geometry_instance, parameters)` duplicates the cached ShaderMaterial for that mesh and applies values to regular shader uniforms. Parameter names must match the selected shader; this keeps per-mesh variation isolated without relying on renderer-specific instance uniforms.
 - `WorldShaderLibrary.clear_cache()` clears cached material references; it does not alter source shader files.
 - Novice Village owns `foliage_tree`, `foliage_bush`, and `foliage_grass` shaders: double-sided foliage with height-weighted vertex wind, light-direction backlighting, darker bottom ambient occlusion, and per-instance tint variation. Tree/bush expose wind phase, sway strength, tint variation, and instance tint; grass also uses blade UVs and `blade_height`. Novice Village creates 360 seeded grass clusters (twelve UV-mapped blades each) in one mesh instance, with 300 clusters distributed around spawn and gameplay clearances preserved. Tree crowns receive deterministic per-instance tint/wind parameters; the grass field receives a seeded tint variation.
@@ -79,6 +82,15 @@
 - Map builders look for optional map-owned ground, rock, water, bark, foliage, and roof shader files for every map. Novice Village currently supplies the complete procedural set; maps without a matching file retain StandardMaterial3D fallbacks. Water shader lookup uses `water_pond.gdshader` for Novice Village and `water_<mapname>.gdshader` for other maps.
 - Novice Village uses simulated game time for its sky/ambient/fog/sun presentation. The directional sun follows a daily elevation and azimuth arc; two-split directional shadows are enabled during daylight, fade with daylight intensity, and turn off at night. Night ambient energy and moonlight retain a minimum visibility floor so the ground and gameplay area remain readable. The pond spatial shader keeps default shadow reception enabled so moving world shadows can shade the water surface.
 - The map registry resource remains `data/maps/novice_village.tres` because Registry indexes map definitions from `data/maps/*.tres`. Map-specific implementation files are grouped under `modules/world/novice_village/`; its stable ID and display name are `novice_village` and `Novice Village`.
+
+## Map ownership
+
+- Every map owns its implementation profile and shader sources under `modules/world/<map_id>/`; shader files live under that map's `shaders/` directory.
+- `WorldMapProfileLibrary.get_profile(map_id)` loads the optional `res://modules/world/<map_id>/<map_id>_profile.gd`, caches one profile per ID, and returns a default `MapProfile` when no profile exists. IDs containing `/`, `..`, or backslashes are rejected.
+- `MapProfile` supplies default no-op hooks and default behavior for day/night, ground visual size, water shader naming, extra builders, pier features, and pond-ring gaps. A map overrides only the hooks it owns.
+- Shared files directly under `modules/world/` must obtain behavior through the profile API; they must never compare or branch on a map ID or contain map-specific feature identifiers.
+- A map profile may delegate to existing builder scripts during migration. Builder selection and map-specific feature decisions remain in that map's profile.
+- A map must never load another map's shaders or code. `WorldShaderLibrary` accepts an explicit map ID and resolves shader resources only beneath that map's own `shaders/` directory.
 
 ## Needs
 
