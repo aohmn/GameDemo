@@ -4,7 +4,7 @@ extends RefCounted
 const HORIZON_TREE_COUNT: int = 28
 const HORIZON_BAMBOO_COUNT: int = 8
 const HILL_RING_RADIUS: float = 64.0
-const HILL_RING_VARIATION: float = 12.0
+const HILL_RING_VARIATION: float = 8.0
 const HORIZON_EDGE_OFFSET_MIN: float = 2.5
 const HORIZON_EDGE_OFFSET_MAX: float = 5.0
 
