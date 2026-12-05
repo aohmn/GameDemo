@@ -1,7 +1,7 @@
 class_name NoviceVillageTreeGeometry
 extends RefCounted
 
-const VARIANT_COUNT: int = 4
+const LEAVES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_tree_leaves.gd")
 const RADIAL_SEGMENTS: int = 8
 const BRANCH_SEEDS: Array[Array] = [
 	[143, 811, 2901, 61], [277, 941, 3023, 79],
@@ -36,10 +36,6 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	_append_tube(surface, points, radii, RADIAL_SEGMENTS)
 	var branch_rng := RandomNumberGenerator.new()
 	branch_rng.seed = BRANCH_SEEDS[variant][1]
-	var leaf_rng := RandomNumberGenerator.new()
-	leaf_rng.seed = BRANCH_SEEDS[variant][2]
-	var color_rng := RandomNumberGenerator.new()
-	color_rng.seed = BRANCH_SEEDS[variant][3]
 	var leaf_tips: Array[Vector3] = []
 	var branch_count: int = 3 if variant == 2 else 4
 	var levels: int = 1 if far else 3
@@ -50,8 +46,7 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 		var spread: float = 0.45 if variant == 2 else 0.78
 		var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
 		_grow_branch(surface, start, direction, height * 0.34, 0.105, 1, levels, variant, branch_rng, leaf_tips, far)
-	for tip: Vector3 in leaf_tips:
-		_add_leaf_cluster(surface, tip, variant, leaf_rng, color_rng, 4 if far else 10)
+	cache[StringName("%s_tips" % key)] = leaf_tips
 	surface.generate_normals()
 	var mesh := surface.commit() as ArrayMesh
 	cache[key] = mesh
@@ -61,28 +56,12 @@ func leaf_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	var key := StringName("tree_leaves_%d_%s" % [variant, str(far)])
 	if cache.has(key):
 		return cache[key] as ArrayMesh
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var branch_rng := RandomNumberGenerator.new()
-	branch_rng.seed = BRANCH_SEEDS[variant][1]
-	var leaf_rng := RandomNumberGenerator.new()
-	leaf_rng.seed = BRANCH_SEEDS[variant][2]
-	var color_rng := RandomNumberGenerator.new()
-	color_rng.seed = BRANCH_SEEDS[variant][3]
-	var tips: Array[Vector3] = []
-	var dummy := SurfaceTool.new()
-	dummy.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var height: float = TREE_HEIGHTS[variant]
-	var count: int = 3 if variant == 2 else 4
-	for index: int in range(count):
-		var angle: float = TAU * float(index) / float(count)
-		var t: float = 0.42 + float(index) * 0.1
-		var start := Vector3(cos(angle) * 0.18, height * t, sin(angle) * 0.18)
-		var direction := Vector3(cos(angle) * 0.65, 0.8, sin(angle) * 0.65).normalized()
-		_collect_tips(start, direction, height * 0.34, 1, 1 if far else 3, variant, branch_rng, tips)
-	for tip: Vector3 in tips:
-		_add_leaf_cluster(surface, tip, variant, leaf_rng, color_rng, 4 if far else 10)
-	var mesh := surface.commit() as ArrayMesh
+	var bark_key := StringName("tree_bark_%d_%s" % [variant, str(far)])
+	if not cache.has(bark_key):
+		trunk_mesh(variant, far, cache)
+	var tips: Array[Vector3] = cache[StringName("%s_tips" % bark_key)]
+	var leaf_builder = LEAVES_SCRIPT.new()
+	var mesh: ArrayMesh = leaf_builder.build(tips, variant, far, BRANCH_SEEDS[variant])
 	cache[key] = mesh
 	return mesh
 
@@ -152,33 +131,3 @@ func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[flo
 			surface.add_index(c)
 			surface.add_index(d)
 
-func _add_leaf_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng: RandomNumberGenerator, color_rng: RandomNumberGenerator, count: int) -> void:
-	for index: int in range(count):
-		var direction := Vector3(leaf_rng.randf_range(-1.0, 1.0), leaf_rng.randf_range(-0.5, 0.9), leaf_rng.randf_range(-1.0, 1.0)).normalized()
-		var length: float = leaf_rng.randf_range(0.25, 0.4)
-		var width: float = length * 0.34
-		var side := direction.cross(Vector3.UP).normalized()
-		if side.length_squared() < 0.01:
-			side = Vector3.RIGHT
-		var mid := center + direction * length * 0.5 + Vector3.UP * 0.035
-		var tip := center + direction * length
-		var base := center - direction * length * 0.5
-		var tint: Color = LEAF_COLORS[variant].lerp(Color.WHITE, color_rng.randf_range(0.0, 0.18))
-		var normal := (center - Vector3(0.0, 2.5, 0.0)).normalized()
-		_add_leaf_vertex(surface, base, Vector2(0.5, 0.0), normal, tint)
-		_add_leaf_vertex(surface, mid - side * width, Vector2(0.0, 0.5), normal, tint)
-		_add_leaf_vertex(surface, tip, Vector2(0.5, 1.0), normal, tint)
-		_add_leaf_vertex(surface, mid + side * width, Vector2(1.0, 0.5), normal, tint)
-		var base_index: int = surface.get_vertex_count() - 4
-		surface.add_index(base_index)
-		surface.add_index(base_index + 1)
-		surface.add_index(base_index + 2)
-		surface.add_index(base_index)
-		surface.add_index(base_index + 2)
-		surface.add_index(base_index + 3)
-
-func _add_leaf_vertex(surface: SurfaceTool, point: Vector3, uv: Vector2, normal: Vector3, tint: Color) -> void:
-	surface.set_uv(uv)
-	surface.set_normal(normal)
-	surface.set_color(tint)
-	surface.add_vertex(point)
