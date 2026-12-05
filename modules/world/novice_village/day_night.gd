@@ -12,6 +12,8 @@ const ENABLE_GLOW := true
 const ENABLE_ADJUSTMENT := true
 const SKY_SUN_DAY := Color(1.0, 0.78, 0.52)
 const SKY_SUN_NIGHT := Color(0.38, 0.48, 0.72)
+const DAY_FOG_COLOR := Color(0.62, 0.74, 0.86)
+const DAY_AMBIENT_COLOR := Color(0.62, 0.70, 0.80)
 
 var _environment: Environment
 var _sun: DirectionalLight3D
@@ -27,14 +29,14 @@ func configure(environment: Environment, sun: DirectionalLight3D, game_hour: flo
 	_environment.sky = sky
 	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	_environment.tonemap_exposure = 1.12
+	_environment.tonemap_exposure = 1.0
 	_environment.glow_enabled = ENABLE_GLOW
-	_environment.glow_intensity = 0.28
+	_environment.glow_intensity = 0.2
 	_environment.glow_strength = 0.55
 	_environment.glow_bloom = 0.08
-	_environment.glow_hdr_threshold = 1.35
+	_environment.glow_hdr_threshold = 1.6
 	_environment.adjustment_enabled = ENABLE_ADJUSTMENT
-	_environment.adjustment_saturation = 1.1
+	_environment.adjustment_saturation = 1.05
 	_environment.adjustment_contrast = 1.05
 	_sun.shadow_enabled = true
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -63,16 +65,16 @@ func update_time(game_hour: float) -> void:
 	sky_material.set_shader_parameter("cloud_brightness", lerpf(0.16, 0.78, daylight))
 	sky_material.set_shader_parameter("cloud_speed", 0.0035)
 
-	_environment.ambient_light_color = Color(0.30, 0.35, 0.46).lerp(Color(0.82, 0.86, 0.9), daylight)
-	_environment.ambient_light_energy = lerpf(0.48, 0.95, daylight)
+	_environment.ambient_light_color = Color(0.30, 0.35, 0.46).lerp(DAY_AMBIENT_COLOR, daylight)
+	_environment.ambient_light_energy = lerpf(0.48, 0.62, daylight)
 	_environment.fog_enabled = true
-	_environment.fog_light_color = horizon_color
+	_environment.fog_light_color = NIGHT_HORIZON.lerp(DAY_FOG_COLOR, daylight).lerp(DAWN_HORIZON, warm_light)
 	_environment.fog_light_energy = lerpf(0.9, 1.0, daylight)
 	_environment.fog_density = lerpf(0.0014, 0.0018, daylight)
 	_environment.fog_depth_begin = 38.0
 	_environment.fog_depth_end = 125.0
 	_environment.fog_depth_curve = 1.25
-	_environment.fog_sky_affect = 0.82
+	_environment.fog_sky_affect = 0.35
 	_environment.fog_height = 1.0
 	_environment.fog_height_density = 0.006
 	_environment.fog_aerial_perspective = 0.05
