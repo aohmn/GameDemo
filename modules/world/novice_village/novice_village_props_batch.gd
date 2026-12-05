@@ -18,7 +18,6 @@ const FLOWER_PALETTES: Array[Color] = [
 
 var _resources: MapBuilderPropsResources
 var _flowers: NoviceVillageFlowerPatch
-
 func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
     _resources = RESOURCES_SCRIPT.new()
     _flowers = FLOWER_SCRIPT.new()
