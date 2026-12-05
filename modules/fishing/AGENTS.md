@@ -17,6 +17,7 @@
 | Independent fishing line data, scene, model, durability, strength, and tension API | `modules/fishing/lines/line_data.gd`, `fishing_line.gd`, `fishing_line.tscn`, `data/lines/line_hemp.tres` | `LineData`, `FishingLine`: `configure, is_broken, is_usable, apply_tension, consume_durability, repair, get_durability_ratio, set_active, update_endpoints` |
 | Independent fishing hook data, scene, model, durability, and hooking strength API | `modules/fishing/hooks/hook_data.gd`, `fishing_hook.gd`, `fishing_hook.tscn`, `data/hooks/hook_iron.tres` | `HookData`, `FishingHook`: `configure, is_broken, is_usable, consume_durability, repair, get_durability_ratio, get_hooking_strength, set_active, set_world_position` |
 | Independent fishing bobber data, scene, low-poly model, idle/bite/dip/splash animations, and public API (no durability) | `modules/fishing/bobbers/bobber_data.gd`, `fishing_bobber.gd`, `fishing_bobber.tscn`, `data/bobbers/bobber_cork.tres` | `BobberData`, `FishingBobber`: `configure, set_active, set_bite_active, trigger_dip, trigger_splash, play_animation, get_world_position` |
+| Touch-friendly fishing equipment UI (displays rod/line/hook/bobber, durability bars, broken status, part switching) | `modules/fishing/ui/fishing_equipment_panel.gd` | `FishingEquipmentPanel`: `refresh` |
 | Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
 | Fishing state transitions including charge, cast, bite, reeling, and result validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Context action routing, power-bar water casting, persistent rod selection, Stats modifiers, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, set_rod, _process, _input, submit_tap, _update_charging, _lock_cast, _on_player_moved, _get_cast_direction, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _choose_rank, _finish, _reset_session, _current_duration, _on_state_changed` |
@@ -68,6 +69,7 @@
 [x] P19 independent fishing hook system (`modules/fishing/hooks/hook_data.gd`, `fishing_hook.gd`, `fishing_hook.tscn`, `data/hooks/hook_iron.tres`) with durability, hooking strength, and rod equip API
 [x] P20 independent fishing bobber system (`modules/fishing/bobbers/bobber_data.gd`, `fishing_bobber.gd`, `fishing_bobber.tscn`, `data/bobbers/bobber_cork.tres`) with idle/bite/dip/splash animations and rod equip API
 [x] P21 integrate independent rod/line/hook/bobber public APIs into `FishingModule` (usability checks, cast, tension, catch durability)
+[x] P22 touch-friendly fishing equipment UI (`modules/fishing/ui/fishing_equipment_panel.gd`) showing rod/line/hook/bobber, durability, and part replacement
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission
