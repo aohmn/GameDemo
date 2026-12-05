@@ -5,7 +5,7 @@ const HILL_COUNT: int = 28
 const HILL_RADIAL_SEGMENTS: int = 16
 const HILL_RINGS: int = 10
 const HILL_RING_RADIUS: float = 64.0
-const HILL_RING_VARIATION: float = 12.0
+const HILL_RING_VARIATION: float = 8.0
 const HILL_MIN_HEIGHT: float = 6.0
 const HILL_MAX_HEIGHT: float = 16.0
 
@@ -23,8 +23,8 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
 		var angle: float = TAU * float(index) / float(HILL_COUNT)
 		var radius: float = HILL_RING_RADIUS + sin(float(index) * 2.399963) * HILL_RING_VARIATION
 		var height: float = _hill_height(index)
-		var width: float = rng.randf_range(15.0, 21.0)
-		var depth: float = rng.randf_range(14.0, 22.0)
+		var width: float = rng.randf_range(14.0, 18.0)
+		var depth: float = rng.randf_range(14.0, 18.0)
 		var position := Vector3(cos(angle) * radius, height * 0.5 - 0.6, sin(angle) * radius)
 		var basis := Basis.IDENTITY.rotated(Vector3.UP, angle + rng.randf_range(-0.22, 0.22))
 		basis = basis.scaled(Vector3(width, height * 0.5, depth))
