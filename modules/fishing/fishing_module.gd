@@ -48,6 +48,7 @@ const STATE_DURATIONS: Dictionary = {
 
 var equipped_rod_id: StringName = &"rod_bamboo"
 var _active_rod: FishingRod
+var _reeling_physics: ReelingPhysics = ReelingPhysics.new()
 var _machine: FishingStateMachine = FishingStateMachine.new()
 var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
@@ -279,15 +280,28 @@ func _start_reeling() -> void:
 	_emit_minigame_updated()
 
 
+func set_reel_held(is_held: bool) -> void:
+	_reeling_physics.is_holding_reel = is_held
+
+
+func get_reeling_physics() -> ReelingPhysics:
+	return _reeling_physics
+
+
 func _update_reeling(delta: float) -> void:
 	if _fish_data == null:
 		_finish(false, "fish_data_lost")
 		return
-	if _active_rod != null:
-		var tension: float = _fish_data.reel_resistance * 10.0
-		if not _active_rod.apply_reel_tension(tension, delta):
-			_finish(false, "line_broken")
-			return
+	var outcome: StringName = _reeling_physics.step(delta)
+	if outcome == &"line_break":
+		_finish(false, "line_break")
+		return
+	if outcome == &"rod_break":
+		_finish(false, "rod_break")
+		return
+	if outcome == &"caught":
+		_finish(true, "")
+		return
 	_marker_position += _marker_direction * _marker_speed * delta
 	if _marker_position >= 1.0:
 		_marker_position = 1.0
