@@ -29,6 +29,7 @@ const TOAST_MISSED_WATER: String = "Chưa trúng nước, thử lại"
 const TOAST_BITE_MISSED: String = "Cá chạy mất!"
 const TOAST_FISH_ESCAPED: String = "Cá thoát!"
 const TOAST_CAUGHT_FORMAT: String = "Câu được %s!"
+const TOAST_ROD_BROKEN: String = "Cần, dây hoặc lưỡi đã hỏng!"
 
 const STATE_DURATIONS: Dictionary = {
 	FishingStateMachine.State.CASTING: CAST_DURATION,
@@ -37,6 +38,7 @@ const STATE_DURATIONS: Dictionary = {
 }
 
 var equipped_rod_id: StringName = &"rod_bamboo"
+var _active_rod: FishingRod
 var _machine: FishingStateMachine = FishingStateMachine.new()
 var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
@@ -72,11 +74,24 @@ func _ready() -> void:
 		set_rod(&"rod_bamboo")
 
 
+func register_rod(rod: FishingRod) -> void:
+	_active_rod = rod
+	if _active_rod != null:
+		var rod_data: RodData = Registry.get_data(&"rods", equipped_rod_id) as RodData
+		_active_rod.configure(equipped_rod_id, rod_data)
+
+
+func get_rod() -> FishingRod:
+	return _active_rod
+
+
 func set_rod(rod_id: StringName) -> bool:
 	var rod_data: RodData = Registry.get_data(&"rods", rod_id) as RodData
 	if rod_data == null:
 		return false
 	equipped_rod_id = rod_id
+	if _active_rod != null:
+		_active_rod.configure(rod_id, rod_data)
 	Stats.set_modifier(&"fishing_rod", &"fishing.zone_width", rod_data.zone_width_bonus)
 	Stats.set_modifier(
 		&"fishing_rod",
@@ -188,6 +203,11 @@ func _update_reeling(delta: float) -> void:
 	if _fish_data == null:
 		_finish(false, "fish_data_lost")
 		return
+	if _active_rod != null:
+		var tension: float = _fish_data.reel_resistance * 10.0
+		if not _active_rod.apply_reel_tension(tension, delta):
+			_finish(false, "line_broken")
+			return
 	_marker_position += _marker_direction * _marker_speed * delta
 	if _marker_position >= 1.0:
 		_marker_position = 1.0
@@ -246,6 +266,10 @@ func _on_context_action_pressed(action_id: StringName, source: Node) -> void:
 func _on_fishing_started(_spot: Area3D) -> void:
 	if _machine.current_state != FishingStateMachine.State.IDLE:
 		return
+	if _active_rod != null and not _active_rod.is_equipment_usable():
+		EventBus.toast_requested.emit(TOAST_ROD_BROKEN)
+		EventBus.fishing_failed.emit("equipment_broken")
+		return
 	_fish_data = _choose_fish()
 	if _fish_data == null:
 		EventBus.toast_requested.emit(TOAST_NO_FISH)
@@ -295,6 +319,8 @@ func _lock_cast() -> void:
 		return
 	var hit_position: Vector3 = hit.get("position", _player_position + cast_direction * probe_distance)
 	hit_position -= cast_direction * 0.4
+	if _active_rod != null:
+		_active_rod.cast_to(hit_position)
 	EventBus.fishing_cast_requested.emit(hit_position)
 	_elapsed = 0.0
 	_machine.transition_to(FishingStateMachine.State.CASTING)

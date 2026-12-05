@@ -98,6 +98,29 @@ func get_equipped_bobber_id() -> StringName:
 	return _equipped_bobber_id
 
 
+func is_equipment_usable() -> bool:
+	if has_method("is_usable") and not bool(call("is_usable")):
+		return false
+	if _line_node != null and not _line_node.is_usable():
+		return false
+	if _hook_node != null and not _hook_node.is_usable():
+		return false
+	return true
+
+
+func apply_reel_tension(tension: float, delta: float) -> bool:
+	if _line_node != null:
+		return _line_node.apply_tension(tension, delta)
+	return true
+
+
+func consume_catch_durability(rod_wear: float = 1.0, hook_wear: float = 1.0) -> void:
+	if has_method("consume_durability"):
+		call("consume_durability", rod_wear)
+	if _hook_node != null:
+		_hook_node.consume_durability(hook_wear)
+
+
 func cast_to(target_position: Vector3) -> void:
 	if _line_node != null and not _line_node.is_usable():
 		return

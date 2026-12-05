@@ -67,6 +67,7 @@
 [x] P18 independent fishing line system (`modules/fishing/lines/line_data.gd`, `fishing_line.gd`, `fishing_line.tscn`, `data/lines/line_hemp.tres`) with durability, strength, tension handling, and rod equip API
 [x] P19 independent fishing hook system (`modules/fishing/hooks/hook_data.gd`, `fishing_hook.gd`, `fishing_hook.tscn`, `data/hooks/hook_iron.tres`) with durability, hooking strength, and rod equip API
 [x] P20 independent fishing bobber system (`modules/fishing/bobbers/bobber_data.gd`, `fishing_bobber.gd`, `fishing_bobber.tscn`, `data/bobbers/bobber_cork.tres`) with idle/bite/dip/splash animations and rod equip API
+[x] P21 integrate independent rod/line/hook/bobber public APIs into `FishingModule` (usability checks, cast, tension, catch durability)
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission
