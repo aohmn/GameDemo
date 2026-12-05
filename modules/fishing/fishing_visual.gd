@@ -40,53 +40,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func _build_rod_visuals() -> void:
-	if _body_mesh != null:
-		var rod_material: StandardMaterial3D = StandardMaterial3D.new()
-		rod_material.albedo_color = Color(0.34, 0.19, 0.09, 1.0)
-		rod_material.roughness = 0.78
-		var rod_mesh: CylinderMesh = CylinderMesh.new()
-		rod_mesh.top_radius = 0.012
-		rod_mesh.bottom_radius = 0.025
-		rod_mesh.height = 1.0
-		var rod: MeshInstance3D = MeshInstance3D.new()
-		rod.name = "FishingRod"
-		rod.mesh = rod_mesh
-		rod.material_override = rod_material
-		rod.position = Vector3(0.34, 0.9, 0.16)
-		rod.rotation.z = -0.58
-		_body_mesh.add_child(rod)
-		_rod_tip = Node3D.new()
-		_rod_tip.name = "RodTip"
-		_rod_tip.position = Vector3(0.0, 0.53, 0.0)
-		rod.add_child(_rod_tip)
-
-	var line_mesh: CylinderMesh = CylinderMesh.new()
-	line_mesh.top_radius = 0.004
-	line_mesh.bottom_radius = 0.004
-	line_mesh.height = 1.0
-	_fishing_line = MeshInstance3D.new()
-	_fishing_line.name = "FishingLine"
-	_fishing_line.mesh = line_mesh
-	var line_material: StandardMaterial3D = StandardMaterial3D.new()
-	line_material.albedo_color = Color(0.88, 0.91, 0.86, 0.9)
-	line_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_fishing_line.material_override = line_material
-	add_child(_fishing_line)
-	_fishing_line.visible = false
-
-	var bobber_mesh: SphereMesh = SphereMesh.new()
-	bobber_mesh.radius = 0.075
-	bobber_mesh.height = 0.15
-	_bobber = MeshInstance3D.new()
-	_bobber.name = "FishingBobber"
-	_bobber.mesh = bobber_mesh
-	var bobber_material: StandardMaterial3D = StandardMaterial3D.new()
-	bobber_material.albedo_color = Color(0.94, 0.27, 0.12, 1.0)
-	bobber_material.roughness = 0.3
-	_bobber.material_override = bobber_material
-	add_child(_bobber)
-	_bobber.visible = false
+func _build_splash() -> void:
 
 	_splash = CPUParticles3D.new()
 	_splash.name = "FishingSplash"
@@ -228,24 +182,11 @@ func _schedule_cast_splash() -> void:
 	)
 
 func _play_splash() -> void:
-	if _splash == null or _bobber == null:
+	if _splash == null or _rod == null:
 		return
-	_splash.global_position = _bobber.global_position
+	_splash.global_position = _rod.get_bobber_position()
 	_splash.restart()
 	_splash.emitting = true
-
-func _update_fishing_line() -> void:
-	if _rod_tip == null or _bobber == null or not _fishing_line.visible:
-		return
-	var start: Vector3 = _rod_tip.global_position
-	var finish: Vector3 = _bobber.global_position
-	var difference: Vector3 = finish - start
-	var distance: float = difference.length()
-	if distance <= 0.001:
-		return
-	_fishing_line.global_position = (start + finish) * 0.5
-	_fishing_line.global_basis = Basis(Quaternion(Vector3.UP, difference / distance))
-	_fishing_line.scale = Vector3(1.0, distance, 1.0)
 
 func _play_cast() -> void:
 	if _body_mesh == null:
