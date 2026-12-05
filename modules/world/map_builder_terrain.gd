@@ -55,6 +55,10 @@ func _add_terrain_ridges() -> void:
         ridges.build_legacy_ridges(_data, _root, _meshes, _materials)
 
 func _add_boundary_collisions() -> void:
+    var boundary_radius: float = _profile.get_boundary_collision_radius(_data)
+    if boundary_radius > 0.0:
+        _add_circular_boundary_collisions(boundary_radius)
+        return
     var half_width: float = _data.ground_size.x * 0.5
     var half_depth: float = _data.ground_size.y * 0.5
     var wall_height := 12.0
@@ -73,12 +77,31 @@ func _add_boundary_collisions() -> void:
     for index: int in range(wall_sizes.size()):
         var body := StaticBody3D.new()
         body.position = wall_positions[index]
+        body.collision_layer = 1
         var shape := BoxShape3D.new()
         shape.size = wall_sizes[index]
         var collision := CollisionShape3D.new()
         collision.shape = shape
         body.add_child(collision)
         _root.add_child(body)
+
+func _add_circular_boundary_collisions(inner_radius: float) -> void:
+    var center_radius: float = inner_radius + CIRCULAR_BOUNDARY_WALL_THICKNESS * 0.5
+    var segment_length: float = TAU * center_radius / float(CIRCULAR_BOUNDARY_SEGMENT_COUNT) + CIRCULAR_BOUNDARY_OVERLAP
+    for index: int in range(CIRCULAR_BOUNDARY_SEGMENT_COUNT):
+        var angle: float = TAU * float(index) / float(CIRCULAR_BOUNDARY_SEGMENT_COUNT)
+        var body := StaticBody3D.new()
+        body.position = Vector3(cos(angle) * center_radius, CIRCULAR_BOUNDARY_WALL_HEIGHT * 0.5, sin(angle) * center_radius)
+        body.collision_layer = 1
+        body.collision_mask = 1
+        body.rotation.y = -angle
+        var shape := BoxShape3D.new()
+        shape.size = Vector3(CIRCULAR_BOUNDARY_WALL_THICKNESS, CIRCULAR_BOUNDARY_WALL_HEIGHT, segment_length)
+        var collision := CollisionShape3D.new()
+        collision.shape = shape
+        body.add_child(collision)
+        _root.add_child(body)
+
 static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3) -> void:
     root.add_child(MapBuilderTerrain._mesh_node(mesh, material, at))
 static func _add_shader_mesh(

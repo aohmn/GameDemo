@@ -43,7 +43,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
     while placed < target_count and attempts < target_count * 16:
         attempts += 1
         var point := Vector3(rng.randf_range(-37.0, 37.0), 0.0, rng.randf_range(-37.0, 37.0))
-        if _is_blocked(data, point):
+        if Vector2(point.x, point.z).length() > MAX_PLAYABLE_RADIUS or HILLS_SCRIPT.is_beyond_crest(point.x, point.z) or _is_blocked(data, point):
             continue
         var kind: StringName = data.prop_kinds[rng.randi_range(0, data.prop_kinds.size() - 1)]
         if kind == &"tree" and tree_count >= TREE_INSTANCE_CAP:
