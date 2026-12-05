@@ -18,7 +18,11 @@ const MAX_CAST_DISTANCE: float = 14.0
 const CHARGE_TRAVEL_TIME: float = 1.2
 const CAST_RAY_HEIGHT: float = 100.0
 const CAST_DURATION: float = 0.5
-const BITE_DURATION: float = 1.5
+const AIMING_DURATION: float = 10.0
+const NIBBLE_DURATION: float = 0.8
+const BITE_DURATION: float = 0.5
+const HOOKSET_DURATION: float = 0.35
+const REELING_TIMEOUT: float = 25.0
 const RESULT_DURATION: float = 0.8
 const ZONE_WIDTH_EASY: float = 0.35
 const ZONE_WIDTH_HARD: float = 0.12
@@ -32,9 +36,14 @@ const TOAST_CAUGHT_FORMAT: String = "Câu được %s!"
 const TOAST_ROD_BROKEN: String = "Cần, dây hoặc lưỡi đã hỏng!"
 
 const STATE_DURATIONS: Dictionary = {
+	FishingStateMachine.State.AIMING: AIMING_DURATION,
 	FishingStateMachine.State.CASTING: CAST_DURATION,
+	FishingStateMachine.State.NIBBLE: NIBBLE_DURATION,
 	FishingStateMachine.State.BITE: BITE_DURATION,
-	FishingStateMachine.State.RESULT: RESULT_DURATION,
+	FishingStateMachine.State.HOOKSET: HOOKSET_DURATION,
+	FishingStateMachine.State.REELING: REELING_TIMEOUT,
+	FishingStateMachine.State.CAUGHT: RESULT_DURATION,
+	FishingStateMachine.State.ESCAPED: RESULT_DURATION,
 }
 
 var equipped_rod_id: StringName = &"rod_bamboo"
@@ -153,35 +162,59 @@ func _process(delta: float) -> void:
 	if _machine.current_state == FishingStateMachine.State.CHARGING:
 		_update_charging(delta)
 		return
-	if _machine.current_state == FishingStateMachine.State.REELING:
-		_update_reeling(delta)
-		return
 	if _machine.current_state == FishingStateMachine.State.IDLE:
 		return
 	_elapsed += delta
+	if _machine.current_state == FishingStateMachine.State.REELING:
+		_update_reeling(delta)
+		if _elapsed >= REELING_TIMEOUT:
+			_elapsed = 0.0
+			_finish(false, "reeling_timeout")
+		return
 	if _elapsed < _current_duration():
 		return
 	_elapsed = 0.0
 	match _machine.current_state:
+		FishingStateMachine.State.AIMING:
+			_finish(false, "aiming_timeout")
 		FishingStateMachine.State.CASTING:
 			_begin_waiting()
 		FishingStateMachine.State.WAITING:
+			_machine.transition_to(FishingStateMachine.State.NIBBLE)
+		FishingStateMachine.State.NIBBLE:
 			_machine.transition_to(FishingStateMachine.State.BITE)
 			EventBus.fish_hooked.emit(_fish_data)
 		FishingStateMachine.State.BITE:
 			_finish(false, "bite_missed")
-		FishingStateMachine.State.RESULT:
+		FishingStateMachine.State.HOOKSET:
+			_finish(false, "hookset_late")
+		FishingStateMachine.State.CAUGHT, FishingStateMachine.State.ESCAPED:
 			_reset_session()
 
 
 func submit_tap() -> void:
 	match _machine.current_state:
+		FishingStateMachine.State.AIMING:
+			_elapsed = 0.0
+			_machine.transition_to(FishingStateMachine.State.CHARGING)
 		FishingStateMachine.State.CHARGING:
 			_lock_cast()
+		FishingStateMachine.State.NIBBLE:
+			_evaluate_hookset("Early")
 		FishingStateMachine.State.BITE:
-			_start_reeling()
+			var timing: String = "Perfect" if _elapsed <= BITE_DURATION * 0.5 else "Good"
+			_evaluate_hookset(timing)
 		FishingStateMachine.State.REELING:
 			_evaluate_minigame_hit()
+
+
+func _evaluate_hookset(quality: String) -> void:
+	_elapsed = 0.0
+	_machine.transition_to(FishingStateMachine.State.HOOKSET)
+	if quality == "Perfect" or quality == "Good":
+		_start_reeling()
+	else:
+		_finish(false, "hookset_" + quality.to_lower())
 
 
 func _input(event: InputEvent) -> void:
@@ -326,7 +359,7 @@ func _on_fishing_started(_spot: Area3D) -> void:
 	_wait_duration = 0.0
 	_charge_power = 0.0
 	_charge_direction = 1.0
-	_machine.transition_to(FishingStateMachine.State.CHARGING)
+	_machine.transition_to(FishingStateMachine.State.AIMING)
 
 
 func _update_charging(delta: float) -> void:
@@ -463,7 +496,7 @@ func _choose_rank(fish: FishData) -> FishRankData:
 	return candidates.back()
 
 func _finish(caught: bool, reason: String) -> void:
-	_machine.transition_to(FishingStateMachine.State.RESULT)
+	_machine.transition_to(FishingStateMachine.State.CAUGHT if success else FishingStateMachine.State.ESCAPED)
 	if caught and _fish_data != null:
 		if _active_rod != null:
 			_active_rod.consume_catch_durability()

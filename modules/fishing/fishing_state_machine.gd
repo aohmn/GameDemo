@@ -3,26 +3,34 @@ extends RefCounted
 
 signal state_changed(state: State)
 
-enum State { IDLE, CHARGING, CASTING, WAITING, BITE, REELING, RESULT }
+enum State { IDLE, AIMING, CHARGING, CASTING, WAITING, NIBBLE, BITE, HOOKSET, REELING, CAUGHT, ESCAPED }
 
 const STATE_NAMES: Dictionary = {
 	State.IDLE: &"IDLE",
+	State.AIMING: &"AIMING",
 	State.CHARGING: &"CHARGING",
 	State.CASTING: &"CASTING",
 	State.WAITING: &"WAITING",
+	State.NIBBLE: &"NIBBLE",
 	State.BITE: &"BITE",
+	State.HOOKSET: &"HOOKSET",
 	State.REELING: &"REELING",
-	State.RESULT: &"RESULT",
+	State.CAUGHT: &"CAUGHT",
+	State.ESCAPED: &"ESCAPED",
 }
 
 const VALID_TRANSITIONS: Dictionary = {
-	State.IDLE: [State.CHARGING],
-	State.CHARGING: [State.CASTING, State.IDLE],
-	State.CASTING: [State.WAITING, State.RESULT],
-	State.WAITING: [State.BITE, State.RESULT],
-	State.BITE: [State.REELING, State.RESULT],
-	State.REELING: [State.RESULT],
-	State.RESULT: [State.IDLE],
+	State.IDLE: [State.AIMING, State.CHARGING],
+	State.AIMING: [State.CHARGING, State.CASTING, State.IDLE, State.ESCAPED],
+	State.CHARGING: [State.CASTING, State.IDLE, State.ESCAPED],
+	State.CASTING: [State.WAITING, State.ESCAPED],
+	State.WAITING: [State.NIBBLE, State.BITE, State.ESCAPED],
+	State.NIBBLE: [State.WAITING, State.BITE, State.HOOKSET, State.ESCAPED],
+	State.BITE: [State.HOOKSET, State.REELING, State.ESCAPED],
+	State.HOOKSET: [State.REELING, State.ESCAPED],
+	State.REELING: [State.CAUGHT, State.ESCAPED],
+	State.CAUGHT: [State.IDLE],
+	State.ESCAPED: [State.IDLE],
 }
 
 var current_state: State = State.IDLE
