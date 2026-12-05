@@ -1,6 +1,7 @@
 # gdlint: disable=max-file-lines
 extends Node3D
 
+const FISHING_ROD_SCENE: PackedScene = preload("res://modules/fishing/rods/fishing_rod.tscn")
 const CAST_POSE: Vector3 = Vector3(-0.45, 0.0, 0.28)
 const FISH_RISE: float = 1.2
 const FISH_DURATION: float = 0.9
@@ -17,8 +18,6 @@ var _body_mesh: MeshInstance3D
 var _active_spot: Area3D
 var _cast_target_position: Vector3 = Vector3.ZERO
 var _has_cast_target: bool = false
-const FISHING_ROD_SCENE: PackedScene = preload("res://modules/fishing/rods/fishing_rod.tscn")
-
 var _rod: FishingRod
 var _splash: CPUParticles3D
 var _bobber_time: float = 0.0

@@ -76,6 +76,7 @@
 [x] P24 expanded fishing equipment catalog (`jade_rod`, `spirit_rod`, `line_silk`, `line_spirit`, `hook_bronze`, `hook_jade`, `bobber_jade`, `bobber_spirit`) with rod compatibility lists
 [x] P25 final static audit of fishing equipment system (contracts, compatibility, UI variants, save/load, and cross-module boundaries)
 [x] P26 shared rod durability, catch wear for rod and hook, preservation of line/hook wear during same-part configuration, and lint exemptions for long controllers
+[x] P27 fishing lint fixes for global constant ordering and the rod controller's cohesive public API
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission
