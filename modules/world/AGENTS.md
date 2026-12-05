@@ -31,6 +31,9 @@
 | Shader ID to shared ShaderMaterial/Shader lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, get_shader, apply_instance_parameters, clear_cache` |
 | Default no-op map behavior hooks | `modules/world/map_profile.gd` | `MapProfile` virtual-style hooks |
 | Per-map profile loading, validation, and cache | `modules/world/world_map_profile_library.gd` | `get_profile, clear_cache` |
+| Tong Mon map profile skeleton | `modules/world/tong_mon/tong_mon_profile.gd` | extends `MapProfile`; no overrides |
+| Bien Dong map profile skeleton | `modules/world/bien_dong/bien_dong_profile.gd` | extends `MapProfile`; no overrides |
+| Suoi Linh map profile skeleton | `modules/world/suoi_linh/suoi_linh_profile.gd` | extends `MapProfile`; no overrides |
 | Novice Village-owned feature selection and builder references | `modules/world/novice_village/novice_village_profile.gd` | `MapProfile` overrides for day/night, ground size, pond water, pier, and map-local builders |
 | Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
 | Novice Village pier geometry and flower-patch mesh/material | `modules/world/novice_village/novice_village_pier.gd`, `novice_village_flower_patch.gd` | `NoviceVillagePier.build`; `NoviceVillageFlowerPatch.flower_mesh, flower_material` |
