@@ -1,3 +1,4 @@
+# gdlint: disable=max-file-lines
 class_name FishingRod
 extends Node3D
 
@@ -12,6 +13,9 @@ const BITE_DIP: float = 0.08
 const BITE_DIP_SPEED: float = 11.0
 const HOOK_DEPTH: float = 0.14
 
+var max_durability: float = 100.0
+var durability: float = 100.0
+var _configured_rod_id: StringName = &""
 var _rod_mesh: MeshInstance3D
 var _rod_tip: Node3D
 var _line_node: FishingLine
@@ -37,17 +41,20 @@ func _ready() -> void:
 	retract()
 
 
-func configure(_rod_id: StringName, rod_data: RodData) -> void:
+func configure(rod_id: StringName, rod_data: RodData) -> void:
 	if rod_data == null:
 		return
+	var rod_changed: bool = _configured_rod_id != rod_id
+	_configured_rod_id = rod_id
 	if _rod_material != null:
 		_rod_material.albedo_color = rod_data.rod_color
-	if rod_data.default_line_id != &"":
-		equip_line(rod_data.default_line_id, Registry.get_data(&"lines", rod_data.default_line_id) as LineData)
-	if rod_data.default_hook_id != &"":
-		equip_hook(rod_data.default_hook_id, Registry.get_data(&"hooks", rod_data.default_hook_id) as HookData)
-	if rod_data.default_bobber_id != &"":
-		equip_bobber(rod_data.default_bobber_id, Registry.get_data(&"bobbers", rod_data.default_bobber_id) as BobberData)
+	if rod_changed:
+		if rod_data.default_line_id != &"":
+			equip_line(rod_data.default_line_id, Registry.get_data(&"lines", rod_data.default_line_id) as LineData)
+		if rod_data.default_hook_id != &"":
+			equip_hook(rod_data.default_hook_id, Registry.get_data(&"hooks", rod_data.default_hook_id) as HookData)
+		if rod_data.default_bobber_id != &"":
+			equip_bobber(rod_data.default_bobber_id, Registry.get_data(&"bobbers", rod_data.default_bobber_id) as BobberData)
 
 
 func equip_line(line_id: StringName, data: LineData = null) -> bool:
@@ -98,8 +105,30 @@ func get_equipped_bobber_id() -> StringName:
 	return _equipped_bobber_id
 
 
+func is_usable() -> bool:
+	return durability > 0.0
+
+
+func consume_durability(amount: float) -> bool:
+	durability = maxf(0.0, durability - maxf(0.0, amount))
+	return is_usable()
+
+
+func repair(amount: float = -1.0) -> void:
+	if amount < 0.0:
+		durability = max_durability
+	else:
+		durability = minf(max_durability, durability + amount)
+
+
+func get_durability_ratio() -> float:
+	if max_durability <= 0.0:
+		return 0.0
+	return clampf(durability / max_durability, 0.0, 1.0)
+
+
 func is_equipment_usable() -> bool:
-	if has_method("is_usable") and not bool(call("is_usable")):
+	if not is_usable():
 		return false
 	if _line_node != null and not _line_node.is_usable():
 		return false
@@ -115,8 +144,7 @@ func apply_reel_tension(tension: float, delta: float) -> bool:
 
 
 func consume_catch_durability(rod_wear: float = 1.0, hook_wear: float = 1.0) -> void:
-	if has_method("consume_durability"):
-		call("consume_durability", rod_wear)
+	consume_durability(rod_wear)
 	if _hook_node != null:
 		_hook_node.consume_durability(hook_wear)
 

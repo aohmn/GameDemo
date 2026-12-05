@@ -1,38 +1,6 @@
 class_name BambooRod
 extends FishingRod
 
-@export var max_durability: float = 100.0
-
-var durability: float = 100.0
-
-
-func _ready() -> void:
-	durability = max_durability
-	super._ready()
-
-
-func is_usable() -> bool:
-	return durability > 0.0
-
-
-func consume_durability(amount: float) -> bool:
-	durability = maxf(0.0, durability - maxf(0.0, amount))
-	return is_usable()
-
-
-func repair(amount: float = -1.0) -> void:
-	if amount < 0.0:
-		durability = max_durability
-	else:
-		durability = minf(max_durability, durability + amount)
-
-
-func get_durability_ratio() -> float:
-	if max_durability <= 0.0:
-		return 0.0
-	return clampf(durability / max_durability, 0.0, 1.0)
-
-
 func cast_to(target_position: Vector3) -> void:
 	if not is_usable():
 		return

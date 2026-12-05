@@ -16,11 +16,15 @@ func _ready() -> void:
 
 
 func configure(id: StringName, data: HookData) -> void:
+	var part_changed: bool = hook_id != id
 	hook_id = id
 	if data == null:
 		return
 	max_durability = data.max_durability
-	durability = max_durability
+	if part_changed:
+		durability = max_durability
+	else:
+		durability = clampf(durability, 0.0, max_durability)
 	hooking_strength = data.hooking_strength
 	if _material != null:
 		_material.albedo_color = data.hook_color

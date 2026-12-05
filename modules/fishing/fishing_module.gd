@@ -465,6 +465,9 @@ func _choose_rank(fish: FishData) -> FishRankData:
 func _finish(caught: bool, reason: String) -> void:
 	_machine.transition_to(FishingStateMachine.State.RESULT)
 	if caught and _fish_data != null:
+		if _active_rod != null:
+			_active_rod.consume_catch_durability()
+			save_equipment()
 		EventBus.toast_requested.emit(TOAST_CAUGHT_FORMAT % _fish_data.display_name)
 		EventBus.fish_caught.emit(_fish_data)
 	else:

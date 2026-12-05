@@ -12,7 +12,7 @@
 | Jade Catfish low-poly model, four barbels, jade veins, rim light, and tail-sway shader | `data/fish/jade_catfish/model/jade_catfish.tscn`, `jade_catfish.gd`, `jade_catfish.gdshader` | `set_rank_style`; shared by all five Jade Catfish ranks |
 | Registered fish species resources | `data/fish/<fish_id>.tres` | Six map-pool species only; obsolete `fish_common.tres`, `fish_rare.tres`, and `fish_legendary.tres` resources were removed because they referenced deleted legacy model scenes |
 | Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult, rod_scene, rod_color` |
-| Independent fishing rod scene & controller (owns model, line, hook, bobber, animations, and public API) | `modules/fishing/rods/fishing_rod.gd`, `fishing_rod.tscn` | `FishingRod`: `configure, cast_to, set_bite_active, retract, get_bobber_position, get_tip_position, play_animation` |
+| Independent fishing rod scene & controller (owns model, line, hook, bobber, animations, durability, and public API) | `modules/fishing/rods/fishing_rod.gd`, `fishing_rod.tscn` | `FishingRod`: `configure, is_usable, consume_durability, repair, get_durability_ratio, consume_catch_durability, cast_to, set_bite_active, retract, get_bobber_position, get_tip_position, play_animation` |
 | Bamboo rod package (low-poly segmented bamboo model, idle/cast/pull/catch animations, durability API) | `modules/fishing/rods/bamboo_rod/bamboo_rod.gd`, `bamboo_rod.tscn` | `BambooRod`: `is_usable, consume_durability, repair, get_durability_ratio` |
 | Independent fishing line data, scene, model, durability, strength, and tension API | `modules/fishing/lines/line_data.gd`, `fishing_line.gd`, `fishing_line.tscn`, `data/lines/line_hemp.tres` | `LineData`, `FishingLine`: `configure, is_broken, is_usable, apply_tension, consume_durability, repair, get_durability_ratio, set_active, update_endpoints` |
 | Independent fishing hook data, scene, model, durability, and hooking strength API | `modules/fishing/hooks/hook_data.gd`, `fishing_hook.gd`, `fishing_hook.tscn`, `data/hooks/hook_iron.tres` | `HookData`, `FishingHook`: `configure, is_broken, is_usable, consume_durability, repair, get_durability_ratio, get_hooking_strength, set_active, set_world_position` |
@@ -73,6 +73,7 @@
 [x] P23 fishing equipment save/load (`save_equipment`, `_load_equipment_state` in `FishingModule`) persisting rod/line/hook/bobber IDs and individual durabilities via `Save`
 [x] P24 expanded fishing equipment catalog (`jade_rod`, `spirit_rod`, `line_silk`, `line_spirit`, `hook_bronze`, `hook_jade`, `bobber_jade`, `bobber_spirit`) with rod compatibility lists
 [x] P25 final static audit of fishing equipment system (contracts, compatibility, UI variants, save/load, and cross-module boundaries)
+[x] P26 shared rod durability, catch wear for rod and hook, preservation of line/hook wear during same-part configuration, and lint exemptions for long controllers
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission
