@@ -3,6 +3,8 @@ extends RefCounted
 
 const INSTANCE_COUNT: int = 760
 const TRIANGLES_PER_INSTANCE: int = 15
+const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
+const MAX_PLAYABLE_RADIUS: float = 36.0
 const GRASS_RULES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_grass.gd")
 
 func scatter(data: MapData, root: Node3D) -> void:
