@@ -1,0 +1,49 @@
+class_name NoviceVillageTreeLeaves
+extends RefCounted
+
+const LEAF_COLORS: Array[Color] = [
+	Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
+	Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
+]
+
+func build(tips: Array[Vector3], variant: int, far: bool, seeds: Array) -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var leaf_rng := RandomNumberGenerator.new()
+	leaf_rng.seed = int(seeds[2])
+	var color_rng := RandomNumberGenerator.new()
+	color_rng.seed = int(seeds[3])
+	for tip: Vector3 in tips:
+		_add_cluster(surface, tip, variant, leaf_rng, color_rng, 4 if far else 10)
+	return surface.commit() as ArrayMesh
+
+func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng: RandomNumberGenerator, color_rng: RandomNumberGenerator, count: int) -> void:
+	for index: int in range(count):
+		var direction := Vector3(leaf_rng.randf_range(-1.0, 1.0), leaf_rng.randf_range(-0.5, 0.9), leaf_rng.randf_range(-1.0, 1.0)).normalized()
+		var length: float = leaf_rng.randf_range(0.25, 0.4)
+		var width: float = length * 0.34
+		var side := direction.cross(Vector3.UP).normalized()
+		if side.length_squared() < 0.01:
+			side = Vector3.RIGHT
+		var mid := center + direction * length * 0.5 + Vector3.UP * 0.035
+		var tip := center + direction * length
+		var base := center - direction * length * 0.5
+		var tint: Color = LEAF_COLORS[variant].lerp(Color.WHITE, color_rng.randf_range(0.0, 0.18))
+		var normal := (center - Vector3(0.0, 2.5, 0.0)).normalized()
+		_add_vertex(surface, base, Vector2(0.5, 0.0), normal, tint)
+		_add_vertex(surface, mid - side * width, Vector2(0.0, 0.5), normal, tint)
+		_add_vertex(surface, tip, Vector2(0.5, 1.0), normal, tint)
+		_add_vertex(surface, mid + side * width, Vector2(1.0, 0.5), normal, tint)
+		var first: int = surface.get_vertex_count() - 4
+		surface.add_index(first)
+		surface.add_index(first + 1)
+		surface.add_index(first + 2)
+		surface.add_index(first)
+		surface.add_index(first + 2)
+		surface.add_index(first + 3)
+
+func _add_vertex(surface: SurfaceTool, point: Vector3, uv: Vector2, normal: Vector3, tint: Color) -> void:
+	surface.set_uv(uv)
+	surface.set_normal(normal)
+	surface.set_color(tint)
+	surface.add_vertex(point)
