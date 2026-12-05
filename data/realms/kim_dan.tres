@@ -8,3 +8,4 @@ id = &"kim_dan"
 display_name = "Kim Đan"
 rank = 2
 threshold = 800.0
+qi_force = 4.0

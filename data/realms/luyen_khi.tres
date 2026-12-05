@@ -8,3 +8,4 @@ id = &"luyen_khi"
 display_name = "Luyện Khí"
 rank = 0
 threshold = 100.0
+qi_force = 1.0

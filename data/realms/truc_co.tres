@@ -8,3 +8,4 @@ id = &"truc_co"
 display_name = "Trúc Cơ"
 rank = 1
 threshold = 300.0
+qi_force = 2.0
