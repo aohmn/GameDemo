@@ -81,7 +81,7 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
 		var side := Vector3(cos(around), 0.0, sin(around))
 		var child_direction := (direction * cos(angle) + side * sin(angle)).normalized()
 		if variant == 1:
-			child_direction.y -= 0.24 * float(level)
+			child_direction.y -= 0.45 * float(level)
 		elif variant == 2:
 			child_direction.y = maxf(child_direction.y, 0.82)
 		_grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
