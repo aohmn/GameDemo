@@ -1,7 +1,6 @@
 class_name MapBuilderPropsBatch
 extends RefCounted
 
-const HORIZON_SCRIPT: Script = preload("res://modules/world/map_builder_horizon.gd")
 const RESOURCES_SCRIPT: Script = preload("res://modules/world/map_builder_props_resources.gd")
 const GEOMETRY_SCRIPT: Script = preload("res://modules/world/map_builder_props_geometry.gd")
 const NOVICE_PROP_COUNT: int = 70
@@ -95,8 +94,6 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	_add_group(root, sphere, bush, groups[&"bush"])
 	_add_group(root, flower_mesh, _resources.flower_material(), groups[&"flower"])
 	_add_group(root, stump_mesh, bark, groups[&"stump"])
-	var horizon: MapBuilderHorizon = HORIZON_SCRIPT.new()
-	horizon.scatter(data, root, meshes)
 
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
@@ -146,4 +143,3 @@ func _add_group(root: Node3D, mesh: Mesh, material: Material, entries: Array, us
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(instance)
-
