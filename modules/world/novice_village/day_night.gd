@@ -21,7 +21,7 @@ func configure(environment: Environment, sun: DirectionalLight3D, game_hour: flo
 	_sun = sun
 	var sky := Sky.new()
 	var sky_material := ShaderMaterial.new()
-	sky_material.shader = load("res://modules/world/novice_village/sky_atmosphere.gdshader") as Shader
+	sky_material.shader = WorldShaderLibrary.get_shader(&"novice_village", &"sky_atmosphere")
 	sky.sky_material = sky_material
 	_environment.background_mode = Environment.BG_SKY
 	_environment.sky = sky
