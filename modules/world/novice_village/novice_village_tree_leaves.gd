@@ -1,6 +1,8 @@
 class_name NoviceVillageTreeLeaves
 extends RefCounted
 
+const NEAR_LEAF_CARDS_PER_TIP: int = 10
+const FAR_LEAF_CARDS_PER_TIP: int = 4
 const LEAF_LENGTH_MIN: float = 0.25
 const LEAF_LENGTH_MAX: float = 0.4
 const LEAF_WIDTH_RATIO: float = 0.34
@@ -17,7 +19,7 @@ func build(tips: Array[Vector3], variant: int, far: bool, seeds: Array) -> Array
 	var color_rng := RandomNumberGenerator.new()
 	color_rng.seed = int(seeds[3])
 	for tip: Vector3 in tips:
-		_add_cluster(surface, tip, variant, leaf_rng, color_rng, 4 if far else 10)
+		_add_cluster(surface, tip, variant, leaf_rng, color_rng, FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP)
 	return surface.commit() as ArrayMesh
 
 func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng: RandomNumberGenerator, color_rng: RandomNumberGenerator, count: int) -> void:
