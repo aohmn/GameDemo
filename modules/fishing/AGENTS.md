@@ -21,6 +21,9 @@
 | Independent fishing bobber data, scene, low-poly model, idle/bite/dip/splash animations, and public API (no durability) | `modules/fishing/bobbers/bobber_data.gd`, `fishing_bobber.gd`, `fishing_bobber.tscn`, `data/bobbers/bobber_cork.tres` | `BobberData`, `FishingBobber`: `configure, set_active, set_bite_active, trigger_dip, trigger_splash, play_animation, get_world_position` |
 | Touch-friendly fishing equipment UI (displays rod/line/hook/bobber, durability bars, broken status, part switching) | `modules/fishing/ui/fishing_equipment_panel.gd` | `FishingEquipmentPanel`: `refresh` |
 | Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
+| Fish combat/reeling physics (force, tension, line/rod break, fish HP, held-reel damage) | `modules/fishing/reeling_physics.gd` | `setup, step, get_tension_ratio` |
+| Fish combat AI (personality force changes, MP regeneration, skill warning and execution) | `modules/fishing/fish_reeling_ai.gd` | `setup, step, skill_warning, skill_cleared` |
+| Reeling cross-section presentation (underwater viewport, tension display, rod bend, hold control) | `modules/fishing/ui/reeling_cross_section_view.gd`, `reeling_cross_section_view.tscn` | `set_active, set_tension, show_skill_warning, get_underwater_fish_anchor, update_line_to_fish, reel_held` |
 | Fishing state transitions including charge, cast, bite, reeling, and result validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Context action routing, power-bar water casting, persistent rod selection, Stats modifiers, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, set_rod, _process, _input, submit_tap, _update_charging, _lock_cast, _on_player_moved, _get_cast_direction, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _choose_rank, _finish, _reset_session, _current_duration, _on_state_changed` |
 | Player fishing animation, rod/line/bobber and splash at the stored cast target, hooked-fish approach/shadow, and caught-fish arc | `modules/fishing/fishing_visual.gd` | `_ready, _process, _on_fishing_started, _on_fishing_cast_requested, _on_fishing_state_changed, _on_fish_hooked, _build_fish_shadow, _clear_bite_fish, _on_fish_caught, _spawn_fish, _build_rank_ball` |
@@ -58,7 +61,7 @@
 - Core: EventBus.context_action_offered/cleared/pressed, fishing_started, fishing_state_changed, fishing_cast_requested(position: Vector3), fish_hooked, fish_caught, fishing_failed, toast_requested. The cast-position signal already exists; FishingModule emits only the world-space Vector3, never a Node.
 - Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook. FishingModule caches the player position/facing from EventBus.player_moved and reads the active viewport camera; no Player-module node access or edits are required.
 - World: Registry.service(&"world").get_fish_pool() returns the current map's fish ids. Water-target casting requires a queryable pond surface/collision target, while shoreline/deep-water collision prevents the Player entering the pond.
-- UI: ActionButton renders offered context actions; TimingBar subscribes to FishingModule.minigame_updated and only draws the minigame.
+- UI: ActionButton renders offered context actions; TimingBar subscribes to FishingModule.minigame_updated and only draws the legacy tap minigame. The new reeling view still needs UI-module hosting and signal wiring (`reel_held`, tension, skill warnings, underwater fish anchor); do not preload UI files from FishingModule.
 
 ## Roadmap
 
