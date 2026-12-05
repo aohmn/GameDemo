@@ -5,7 +5,7 @@ uniform vec2 wind_direction = vec2(1.0, 0.25);
 uniform float wind_speed : hint_range(0.0, 5.0) = 1.2;
 uniform float wind_frequency : hint_range(0.0, 8.0) = 2.0;
 uniform float sway_strength : hint_range(0.0, 0.5) = 0.075;
-uniform vec4 backlight_color : source_color = vec4(0.72, 0.86, 0.48, 1.0);
+uniform vec4 backlight_color : source_color = vec4(0.82, 0.94, 0.62, 1.0);
 uniform float translucency_strength : hint_range(0.0, 1.0) = 0.32;
 
 varying vec3 leaf_volume_normal;
@@ -13,7 +13,7 @@ varying float leaf_height;
 varying vec3 leaf_instance_tint;
 
 void vertex() {
-	leaf_volume_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	leaf_volume_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	leaf_height = clamp(VERTEX.y / 6.0, 0.0, 1.0);
 	leaf_instance_tint = INSTANCE_CUSTOM.yzw;
 	float phase = INSTANCE_CUSTOM.x * TAU;

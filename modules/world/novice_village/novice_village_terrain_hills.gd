@@ -6,6 +6,7 @@ const OUTER_RADIUS: float = 112.0
 const FADE_START_RADIUS: float = 96.0
 const ANGULAR_STEPS: int = 96
 const RADIAL_STEPS: int = 24
+const NORMAL_SAMPLE_DISTANCE: float = 0.25
 
 func build_rolling_hills(data: MapData, root: Node3D, _meshes: Dictionary, _materials: Dictionary) -> void:
     var mesh := _build_heightfield()
@@ -53,6 +54,7 @@ func _build_heightfield() -> ArrayMesh:
             var vertex := Vector3(x, height_at(x, z), z)
             vertices.append(vertex)
             surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
+            surface.set_normal(_surface_normal(x, z))
             surface.add_vertex(vertex)
     var row_width: int = ANGULAR_STEPS + 1
     for radial_index: int in range(RADIAL_STEPS):
@@ -61,8 +63,16 @@ func _build_heightfield() -> ArrayMesh:
             var outer_index: int = inner_index + row_width
             _add_upward_triangle(surface, inner_index, inner_index + 1, outer_index, vertices)
             _add_upward_triangle(surface, inner_index + 1, outer_index + 1, outer_index, vertices)
-    surface.generate_normals()
     return surface.commit()
+
+func _surface_normal(x: float, z: float) -> Vector3:
+    var sample: float = NORMAL_SAMPLE_DISTANCE
+    var normal := Vector3(
+        height_at(x - sample, z) - height_at(x + sample, z),
+        sample * 2.0,
+        height_at(x, z - sample) - height_at(x, z + sample)
+    )
+    return normal.normalized()
 
 func _add_upward_triangle(surface: SurfaceTool, a: int, b: int, c: int, vertices: Array[Vector3]) -> void:
     var normal: Vector3 = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])

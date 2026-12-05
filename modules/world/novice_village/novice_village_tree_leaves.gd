@@ -1,7 +1,7 @@
 class_name NoviceVillageTreeLeaves
 extends RefCounted
 
-const NEAR_LEAF_CARDS_PER_TIP: int = 10
+const NEAR_LEAF_CARDS_PER_TIP: int = 40
 const FAR_LEAF_CARDS_PER_TIP: int = 4
 const LEAF_LENGTH_MIN: float = 0.25
 const LEAF_LENGTH_MAX: float = 0.4
@@ -22,11 +22,24 @@ func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Arra
     leaf_rng.seed = int(seeds[2])
     var color_rng := RandomNumberGenerator.new()
     color_rng.seed = int(seeds[3])
+    var crown_center := Vector3.ZERO
     for tip: Vector3 in tips:
-        _add_cluster(surface, tip, variant, leaf_rng, color_rng, FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP)
+        crown_center += tip
+    if not tips.is_empty():
+        crown_center /= float(tips.size())
+    for tip: Vector3 in tips:
+        _add_cluster(surface, tip, crown_center, variant, leaf_rng, color_rng, FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP)
     return surface.commit() as ArrayMesh
 
-func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng: RandomNumberGenerator, color_rng: RandomNumberGenerator, count: int) -> void:
+func _add_cluster(
+    surface: SurfaceTool,
+    center: Vector3,
+    crown_center: Vector3,
+    variant: int,
+    leaf_rng: RandomNumberGenerator,
+    color_rng: RandomNumberGenerator,
+    count: int
+) -> void:
     for index: int in range(count):
         var direction := Vector3(leaf_rng.randf_range(-1.0, 1.0), leaf_rng.randf_range(-0.5, 0.9), leaf_rng.randf_range(-1.0, 1.0)).normalized()
         var length: float = leaf_rng.randf_range(LEAF_LENGTH_MIN, LEAF_LENGTH_MAX)
@@ -38,19 +51,22 @@ func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng:
         var tip := center + direction * length
         var base := center - direction * length * 0.5
         var tint: Color = LEAF_COLORS[variant].lerp(Color.WHITE, color_rng.randf_range(0.0, 0.18))
-        var normal := (center - Vector3(0.0, 2.5, 0.0)).normalized()
+        var normal := (mid - crown_center).normalized()
+        if normal.length_squared() < 0.001:
+            normal = direction
+        var first: int = _vertex_count
         _add_vertex(surface, base, Vector2(0.5, 0.0), normal, tint)
         _add_vertex(surface, mid - side * width, Vector2(0.0, 0.5), normal, tint)
         _add_vertex(surface, tip, Vector2(0.5, 1.0), normal, tint)
         _add_vertex(surface, mid + side * width, Vector2(1.0, 0.5), normal, tint)
-        var first: int = _vertex_count - 4
+        _vertex_count += 4
+        assert(first >= 0 and first + 3 < _vertex_count)
         surface.add_index(first)
         surface.add_index(first + 1)
         surface.add_index(first + 2)
         surface.add_index(first)
         surface.add_index(first + 2)
         surface.add_index(first + 3)
-        _vertex_count += 4
 
 func _add_vertex(surface: SurfaceTool, point: Vector3, uv: Vector2, normal: Vector3, tint: Color) -> void:
     surface.set_uv(uv)

@@ -8,7 +8,7 @@ const RADIAL_SEGMENTS: int = 8
 const VARIANT_BRANCH_COUNTS: Array[int] = [4, 4, 3, 4]
 const NEAR_BRANCH_LEVELS: int = 3
 const FAR_BRANCH_LEVELS: int = 1
-const NEAR_BRANCH_SEGMENTS: int = 4
+const NEAR_BRANCH_SEGMENTS: int = 3
 const FAR_BRANCH_SEGMENTS: int = 2
 const BRANCH_CHILD_COUNT: int = 2
 const ROOT_FLARE_HEIGHT: float = 0.4
@@ -119,6 +119,8 @@ func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[flo
             surface.set_uv(Vector2(float(side) / float(sides), float(ring) / float(points.size() - 1)))
             surface.add_vertex(points[ring] + radial * radii[ring])
     _vertex_count += points.size() * sides
+    var vertex_end: int = base_index + points.size() * sides
+    assert(base_index >= 0 and vertex_end == _vertex_count)
     for ring: int in range(points.size() - 1):
         for side: int in range(sides):
             var a: int = base_index + ring * sides + side

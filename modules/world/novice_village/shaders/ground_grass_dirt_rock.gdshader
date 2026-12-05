@@ -27,8 +27,7 @@ uniform float distance_fade_end : hint_range(10.0, 180.0) = 72.0;
 uniform vec4 instance_tint : source_color = vec4(1.0);
 uniform float terrain_variation = 0.0;
 
-varying vec3 ground_local_position;
-varying vec3 ground_local_normal;
+varying vec3 ground_world_normal;
 varying vec3 ground_world_position;
 
 float hash_2d(vec2 point) {
@@ -52,14 +51,13 @@ float segment_distance(vec2 point, vec2 start_point, vec2 end_point) {
 }
 
 void vertex() {
-	ground_local_position = VERTEX;
-	ground_local_normal = NORMAL;
+	ground_world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 	ground_world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
 	vec2 position = ground_world_position.xz;
-	float upward = clamp(abs(normalize(ground_local_normal).y), 0.0, 1.0);
+	float upward = clamp(normalize(ground_world_normal).y, 0.0, 1.0);
 	float slope_rock = 1.0 - smoothstep(rock_slope_start, rock_slope_end, upward);
 
 	float octave_large = value_noise(position * grass_dirt_noise_scale * 0.34);
@@ -105,7 +103,8 @@ void fragment() {
 	float relief_height = (octave_small - 0.5) * 0.08 + (fine_noise - 0.5) * 0.018;
 	vec3 tangent_x = normalize(dFdx(VERTEX));
 	vec3 tangent_y = normalize(dFdy(VERTEX));
-	NORMAL = normalize(NORMAL - tangent_x * dFdx(relief_height) * normal_detail_strength * 18.0 - tangent_y * dFdy(relief_height) * normal_detail_strength * 18.0);
+	float detail_normal_weight = smoothstep(0.48, 0.9, upward);
+	NORMAL = normalize(NORMAL - tangent_x * dFdx(relief_height) * normal_detail_strength * detail_normal_weight * 18.0 - tangent_y * dFdy(relief_height) * normal_detail_weight * 18.0);
 
 	float horizon_distance = length(ground_world_position.xz);
 	float horizon_blend = horizon_fade_strength * smoothstep(horizon_fade_start, horizon_fade_end, horizon_distance);

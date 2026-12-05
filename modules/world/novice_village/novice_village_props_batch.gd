@@ -5,6 +5,7 @@ const RESOURCES_SCRIPT: Script = preload("res://modules/world/map_builder_props_
 const FLOWER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_flower_patch.gd")
 const GEOMETRY_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_props_geometry.gd")
 const TREES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_trees.gd")
+const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
 const NOVICE_PROP_COUNT: int = 70
 const TREE_VARIANT_COUNT: int = 4
 const ROCK_VARIANT_COUNT: int = 3
@@ -54,6 +55,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
             var yaw: float = rng.randf_range(0.0, TAU)
             var tint := Vector3(rng.randf_range(0.88, 1.0), rng.randf_range(0.9, 1.0), rng.randf_range(0.86, 1.0))
             var custom := Color(rng.randf(), tint.x, tint.y, tint.z)
+            point.y = HILLS_SCRIPT.height_at(point.x, point.z)
             var tree_transform := Transform3D(Basis.IDENTITY.rotated(Vector3.UP, yaw).scaled(Vector3.ONE * scale), point)
             tree_entries.append({"variant": variant, "transform": tree_transform, "custom": custom})
         elif kind == &"bamboo":
