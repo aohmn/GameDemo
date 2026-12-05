@@ -50,8 +50,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 			tree_count += 1
 			var variant: int = rng.randi_range(0, TREE_VARIANT_COUNT - 1)
 			var yaw: float = rng.randf_range(0.0, TAU)
-			var tint := Vector3(rng.randf_range(0.9, 1.08), rng.randf_range(0.92, 1.1), rng.randf_range(0.88, 1.05))
-			var custom := Vector4(rng.randf_range(0.0, TAU), tint.x, tint.y, tint.z)
+			var tint := Vector3(rng.randf_range(0.88, 1.0), rng.randf_range(0.9, 1.0), rng.randf_range(0.86, 1.0))
+			var custom := Color(rng.randf(), tint.x, tint.y, tint.z)
 			var tree_transform := Transform3D(Basis.IDENTITY.rotated(Vector3.UP, yaw).scaled(Vector3.ONE * scale), point)
 			_add(groups, StringName("tree_%d" % variant), tree_transform, Color.WHITE, custom)
 		elif kind == &"bamboo":
@@ -119,7 +119,7 @@ func _path_distance(point: Vector2) -> float:
 		minimum = minf(minimum, point.distance_to(starts[index] + segment * along))
 	return minimum
 
-func _add(groups: Dictionary, key: StringName, transform: Transform3D, tint: Color = Color.WHITE, custom: Vector4 = Vector4.ZERO) -> void:
+func _add(groups: Dictionary, key: StringName, transform: Transform3D, tint: Color = Color.WHITE, custom: Color = Color(0.0, 0.0, 0.0, 0.0)) -> void:
 	var group: Array = groups[key]
 	group.append({"transform": transform, "color": tint, "custom": custom})
 
@@ -139,7 +139,7 @@ func _add_group(root: Node3D, mesh: Mesh, material: Material, entries: Array, us
 		multi.set_instance_transform(index, transform)
 		multi.set_instance_color(index, tint)
 		if use_custom_data:
-			var custom: Vector4 = entry["custom"]
+			var custom: Color = entry["custom"]
 			multi.set_instance_custom_data(index, custom)
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multi
