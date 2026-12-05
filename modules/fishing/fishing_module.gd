@@ -517,7 +517,7 @@ func _choose_rank(fish: FishData) -> FishRankData:
 	return candidates.back()
 
 func _finish(caught: bool, reason: String) -> void:
-	_machine.transition_to(FishingStateMachine.State.CAUGHT if success else FishingStateMachine.State.ESCAPED)
+	_machine.transition_to(FishingStateMachine.State.CAUGHT if caught else FishingStateMachine.State.ESCAPED)
 	if caught and _fish_data != null:
 		if _active_rod != null:
 			_active_rod.consume_catch_durability()
