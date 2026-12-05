@@ -30,7 +30,15 @@ var _bite_shadow: Node3D
 func _ready() -> void:
 	var player: Node = get_parent()
 	_body_mesh = player.get_node_or_null("Mesh") as MeshInstance3D
-	_build_rod_visuals()
+	_rod = FISHING_ROD_SCENE.instantiate() as FishingRod
+	if _body_mesh != null:
+		_body_mesh.add_child(_rod)
+	else:
+		add_child(_rod)
+	var fishing_service: Object = Registry.service(&"fishing") as Object
+	if fishing_service != null and fishing_service.has_method("register_rod"):
+		fishing_service.call("register_rod", _rod)
+	_build_splash()
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.fishing_cast_requested.connect(_on_fishing_cast_requested)
 	EventBus.fishing_state_changed.connect(_on_fishing_state_changed)
