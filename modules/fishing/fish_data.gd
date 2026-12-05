@@ -12,3 +12,8 @@ extends Resource
 @export var ranks: Array[FishRankData] = []
 @export var selected_rank: FishRankData
 @export_range(0.0, 100000.0, 0.01) var weight_kg: float = 0.0
+@export var fish_hp: float = 40.0
+@export var fish_mp: float = 100.0
+@export_range(0.0, 1.0, 0.01) var intellect: float = 0.5
+@export var personality: StringName = &"normal"
+@export var tier: StringName = &"common"
