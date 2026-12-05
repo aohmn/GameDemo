@@ -13,6 +13,8 @@ const LEAF_COLORS: Array[Color] = [
     Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
 ]
 
+var _vertex_count: int = 0
+
 func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Array) -> ArrayMesh:
     _vertex_count = 0
     var surface := SurfaceTool.new()
