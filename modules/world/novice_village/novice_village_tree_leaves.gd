@@ -6,7 +6,6 @@ const FAR_LEAF_CARDS_PER_TIP: int = 4
 const LEAF_LENGTH_MIN: float = 0.25
 const LEAF_LENGTH_MAX: float = 0.4
 const LEAF_WIDTH_RATIO: float = 0.34
-var _vertex_count: int = 0
 
 const LEAF_COLORS: Array[Color] = [
     Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
