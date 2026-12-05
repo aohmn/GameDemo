@@ -36,6 +36,7 @@ uniform float bark_variation = 0.0;
 varying vec3 tree_local_position;
 varying vec3 tree_local_normal;
 varying float foliage_height_factor;
+varying vec3 instance_tree_tint;
 
 float hash_2d(vec2 point) {
 	return fract(sin(dot(point, vec2(127.1, 311.7))) * 43758.5453);
@@ -53,6 +54,10 @@ float value_noise(vec2 point) {
 void vertex() {
 	tree_local_position = VERTEX;
 	tree_local_normal = NORMAL;
+	instance_tree_tint = INSTANCE_CUSTOM.yzw;
+	if (dot(instance_tree_tint, instance_tree_tint) < 0.0001) {
+		instance_tree_tint = vec3(1.0);
+	}
 	float foliage_mask = step(0.5, COLOR.a);
 	foliage_height_factor = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0) * foliage_mask;
 	float phase = wind_phase + INSTANCE_CUSTOM.x;
@@ -63,11 +68,7 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 custom_tint = INSTANCE_CUSTOM.yzw;
-	if (dot(custom_tint, custom_tint) < 0.0001) {
-		custom_tint = vec3(1.0);
-	}
-	vec3 instance_tint_rgb = instance_tint.rgb * custom_tint;
+	vec3 instance_tint_rgb = instance_tint.rgb * instance_tree_tint;
 	if (COLOR.a < 0.5) {
 		float height_factor = clamp(tree_local_position.y / max(trunk_height, 0.001), 0.0, 1.0);
 		float vertical_noise = value_noise(vec2(tree_local_position.y * grain_scale, bark_variation + 4.0));
