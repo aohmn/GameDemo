@@ -63,11 +63,10 @@ void fragment() {
 	float slope_rock = 1.0 - smoothstep(rock_slope_start, rock_slope_end, upward);
 
 	float octave_large = value_noise(position * grass_dirt_noise_scale * 0.34);
-	float octave_medium = value_noise(position * grass_dirt_noise_scale);
-	float octave_small = value_noise(position * grass_dirt_noise_scale * 3.4);
-	vec2 warp = (vec2(octave_large, octave_medium) - vec2(0.5)) * 2.2;
-	float warped_patch = value_noise(position * grass_dirt_noise_scale + warp);
-	float patch_noise = octave_large * 0.42 + octave_medium * 0.25 + octave_small * 0.13 + warped_patch * 0.20;
+	vec2 warp = (vec2(octave_large, 1.0 - octave_large) - vec2(0.5)) * 2.2;
+	float octave_medium = value_noise(position * grass_dirt_noise_scale + warp);
+	float octave_small = value_noise(position * grass_dirt_noise_scale * 3.4 + warp * 2.8);
+	float patch_noise = octave_large * 0.42 + octave_medium * 0.41 + octave_small * 0.17;
 	float boundary_warp = (octave_large - octave_small) * 0.10;
 	float grass_mask = smoothstep(0.34 + boundary_warp, 0.68 + boundary_warp, patch_noise);
 	float dry_mask = smoothstep(0.64, 0.86, patch_noise + (octave_small - 0.5) * 0.24);
