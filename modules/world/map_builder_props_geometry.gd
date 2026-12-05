@@ -86,10 +86,10 @@ func _add_blob(surface: SurfaceTool, center: Vector3, radius: Vector3) -> void:
 		lower.append(center + Vector3(x * radius.x, -radius.y * 0.38, z * radius.z))
 	for side: int in range(CANOPY_RADIAL_SEGMENTS):
 		var next: int = (side + 1) % CANOPY_RADIAL_SEGMENTS
-		_add_leaf_triangle(surface, top, upper[side], upper[next])
-		_add_leaf_triangle(surface, upper[side], lower[side], lower[next])
-		_add_leaf_triangle(surface, upper[side], lower[next], upper[next])
-		_add_leaf_triangle(surface, bottom, lower[next], lower[side])
+		_add_leaf_triangle(surface, top, upper[next], upper[side])
+		_add_leaf_triangle(surface, upper[side], lower[next], lower[side])
+		_add_leaf_triangle(surface, upper[side], upper[next], lower[next])
+		_add_leaf_triangle(surface, bottom, lower[side], lower[next])
 
 func _add_segment(surface: SurfaceTool, start: Vector3, finish: Vector3, start_radius: float, end_radius: float, sides: int, color: Color) -> void:
 	var axis := (finish - start).normalized()
@@ -102,8 +102,8 @@ func _add_segment(surface: SurfaceTool, start: Vector3, finish: Vector3, start_r
 		var a1: float = TAU * float(side + 1) / float(sides)
 		var radial0 := tangent * cos(a0) + bitangent * sin(a0)
 		var radial1 := tangent * cos(a1) + bitangent * sin(a1)
-		_add_triangle(surface, start + radial0 * start_radius, finish + radial0 * end_radius, finish + radial1 * end_radius, color)
-		_add_triangle(surface, start + radial0 * start_radius, finish + radial1 * end_radius, start + radial1 * start_radius, color)
+		_add_triangle(surface, start + radial0 * start_radius, finish + radial1 * end_radius, finish + radial0 * end_radius, color)
+		_add_triangle(surface, start + radial0 * start_radius, start + radial1 * start_radius, finish + radial1 * end_radius, color)
 
 func _add_leaf_triangle(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
 	_add_colored_triangle(surface, a, b, c, _leaf_color(a.y), _leaf_color(b.y), _leaf_color(c.y))
