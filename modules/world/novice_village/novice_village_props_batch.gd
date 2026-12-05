@@ -4,8 +4,9 @@ extends RefCounted
 const RESOURCES_SCRIPT: Script = preload("res://modules/world/map_builder_props_resources.gd")
 const FLOWER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_flower_patch.gd")
 const GEOMETRY_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_props_geometry.gd")
+const TREES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_trees.gd")
 const NOVICE_PROP_COUNT: int = 70
-const TREE_VARIANT_COUNT: int = 3
+const TREE_VARIANT_COUNT: int = 4
 const ROCK_VARIANT_COUNT: int = 3
 const TREE_INSTANCE_CAP: int = 60
 
@@ -26,8 +27,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	var groups: Dictionary = {}
 	for key: StringName in [&"bamboo", &"lantern", &"bush", &"flower", &"stump"]:
 		groups[key] = []
-	for variant: int in range(TREE_VARIANT_COUNT):
-		groups[StringName("tree_%d" % variant)] = []
+	var tree_entries: Array[Dictionary] = []
 	for variant: int in range(ROCK_VARIANT_COUNT):
 		groups[StringName("rock_%d" % variant)] = []
 	var sphere := _resources.sphere(&"map_prop_low_sphere", meshes)
@@ -50,12 +50,12 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		var scale: float = rng.randf_range(0.8, 1.25)
 		if kind == &"tree":
 			tree_count += 1
-			var variant: int = rng.randi_range(0, TREE_VARIANT_COUNT - 1)
+			var variant: int = _tree_variant(data, point, rng)
 			var yaw: float = rng.randf_range(0.0, TAU)
 			var tint := Vector3(rng.randf_range(0.88, 1.0), rng.randf_range(0.9, 1.0), rng.randf_range(0.86, 1.0))
 			var custom := Color(rng.randf(), tint.x, tint.y, tint.z)
 			var tree_transform := Transform3D(Basis.IDENTITY.rotated(Vector3.UP, yaw).scaled(Vector3.ONE * scale), point)
-			_add(groups, StringName("tree_%d" % variant), tree_transform, Color.WHITE, custom)
+			tree_entries.append({"variant": variant, "transform": tree_transform, "custom": custom})
 		elif kind == &"bamboo":
 			for stalk: int in range(3):
 				var offset := Vector3(float(stalk - 1) * 0.22 * scale, 1.4 * scale, float(stalk % 2) * 0.16 * scale)
@@ -82,13 +82,10 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		else:
 			_add(groups, &"stump", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 0.35 * scale))
 		placed += 1
-	var foliage := _resources.shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16))
-	var bark := _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
 	var rock := _resources.shader(data.id, &"rock_stone", Color(0.38, 0.4, 0.38))
 	var bush := _resources.shader(data.id, &"foliage_bush", Color(0.2, 0.4, 0.16))
-	for variant: int in range(TREE_VARIANT_COUNT):
-		var tree_key := StringName("tree_%d" % variant)
-		_add_group(root, geometry.tree_mesh(variant, meshes), foliage, groups[tree_key], true)
+	var tree_builder: NoviceVillageTrees = TREES_SCRIPT.new()
+	tree_builder.add_near_far(root, tree_entries, meshes)
 	for variant: int in range(ROCK_VARIANT_COUNT):
 		var rock_key := StringName("rock_%d" % variant)
 		_add_group(root, geometry.rock_mesh(variant, meshes), rock, groups[rock_key])
@@ -96,7 +93,14 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	_add_group(root, lantern_mesh, _resources.standard(Color(0.85, 0.58, 0.2)), groups[&"lantern"])
 	_add_group(root, sphere, bush, groups[&"bush"])
 	_add_group(root, flower_mesh, _flowers.flower_material(), groups[&"flower"])
-	_add_group(root, stump_mesh, bark, groups[&"stump"])
+	_add_group(root, stump_mesh, _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1)), groups[&"stump"])
+
+func _tree_variant(data: MapData, point: Vector3, rng: RandomNumberGenerator) -> int:
+	for pond: Rect2 in data.ponds:
+		if pond.grow(8.0).has_point(Vector2(point.x, point.z)):
+			return 1
+	var choices: Array[int] = [0, 2, 3]
+	return choices[rng.randi_range(0, choices.size() - 1)]
 
 func _is_blocked(data: MapData, point: Vector3) -> bool:
 	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 5.0:
