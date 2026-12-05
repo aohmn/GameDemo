@@ -2,6 +2,7 @@ class_name FishingRod
 extends Node3D
 
 const FISHING_LINE_SCENE: PackedScene = preload("res://modules/fishing/lines/fishing_line.tscn")
+const FISHING_HOOK_SCENE: PackedScene = preload("res://modules/fishing/hooks/fishing_hook.tscn")
 
 const BOBBER_HEIGHT: float = 0.04
 const BOBBER_AMPLITUDE: float = 0.025
@@ -14,7 +15,8 @@ var _rod_mesh: MeshInstance3D
 var _rod_tip: Node3D
 var _line_node: FishingLine
 var _equipped_line_id: StringName = &"line_hemp"
-var _hook: MeshInstance3D
+var _hook_node: FishingHook
+var _equipped_hook_id: StringName = &"hook_iron"
 var _bobber: MeshInstance3D
 var _anim_player: AnimationPlayer
 var _target_position: Vector3 = Vector3.ZERO
@@ -40,6 +42,8 @@ func configure(_rod_id: StringName, rod_data: RodData) -> void:
 		_rod_material.albedo_color = rod_data.rod_color
 	if rod_data.default_line_id != &"":
 		equip_line(rod_data.default_line_id, Registry.get_data(&"lines", rod_data.default_line_id) as LineData)
+	if rod_data.default_hook_id != &"":
+		equip_hook(rod_data.default_hook_id, Registry.get_data(&"hooks", rod_data.default_hook_id) as HookData)
 
 
 func equip_line(line_id: StringName, data: LineData = null) -> bool:
@@ -58,8 +62,26 @@ func get_equipped_line_id() -> StringName:
 	return _equipped_line_id
 
 
+func equip_hook(hook_id: StringName, data: HookData = null) -> bool:
+	if _hook_node == null:
+		return false
+	_equipped_hook_id = hook_id
+	_hook_node.configure(hook_id, data)
+	return true
+
+
+func get_hook() -> FishingHook:
+	return _hook_node
+
+
+func get_equipped_hook_id() -> StringName:
+	return _equipped_hook_id
+
+
 func cast_to(target_position: Vector3) -> void:
 	if _line_node != null and not _line_node.is_usable():
+		return
+	if _hook_node != null and not _hook_node.is_usable():
 		return
 	_target_position = target_position
 	_is_cast = true
@@ -68,9 +90,9 @@ func cast_to(target_position: Vector3) -> void:
 	if _bobber != null:
 		_bobber.visible = true
 		_bobber.global_position = _target_position + Vector3.UP * BOBBER_HEIGHT
-	if _hook != null:
-		_hook.visible = true
-		_hook.global_position = _target_position - Vector3.UP * HOOK_DEPTH
+	if _hook_node != null:
+		_hook_node.set_active(true)
+		_hook_node.set_world_position(_target_position - Vector3.UP * HOOK_DEPTH)
 	if _line_node != null:
 		_line_node.set_active(true)
 	_update_line()
@@ -89,8 +111,8 @@ func retract() -> void:
 	_bobber_time = 0.0
 	if _bobber != null:
 		_bobber.visible = false
-	if _hook != null:
-		_hook.visible = false
+	if _hook_node != null:
+		_hook_node.set_active(false)
 	if _line_node != null:
 		_line_node.set_active(false)
 	play_animation(&"idle")
@@ -121,8 +143,8 @@ func _process(delta: float) -> void:
 	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
 	var bobber_pos: Vector3 = _target_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
 	_bobber.global_position = bobber_pos
-	if _hook != null:
-		_hook.global_position = bobber_pos - Vector3.UP * (BOBBER_HEIGHT + HOOK_DEPTH)
+	if _hook_node != null:
+		_hook_node.set_world_position(bobber_pos - Vector3.UP * (BOBBER_HEIGHT + HOOK_DEPTH))
 	_update_line()
 
 
@@ -168,20 +190,8 @@ func _build_bobber() -> void:
 
 
 func _build_hook() -> void:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.008
-	mesh.bottom_radius = 0.002
-	mesh.height = 0.06
-	_hook = MeshInstance3D.new()
-	_hook.name = "FishingHook"
-	_hook.mesh = mesh
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.75, 0.78, 0.82, 1.0)
-	mat.metallic = 0.6
-	mat.roughness = 0.3
-	_hook.material_override = mat
-	_hook.top_level = true
-	add_child(_hook)
+	_hook_node = FISHING_HOOK_SCENE.instantiate() as FishingHook
+	add_child(_hook_node)
 
 
 func _build_animations() -> void:

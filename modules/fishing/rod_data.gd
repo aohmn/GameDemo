@@ -7,3 +7,4 @@ extends Resource
 @export var rod_scene: PackedScene
 @export var rod_color: Color = Color(0.34, 0.19, 0.09, 1.0)
 @export var default_line_id: StringName = &"line_hemp"
+@export var default_hook_id: StringName = &"hook_iron"

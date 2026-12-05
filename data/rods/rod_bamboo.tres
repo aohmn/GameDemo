@@ -8,3 +8,4 @@ display_name = "Cần Tre"
 zone_width_bonus = 0.0
 bite_time_mult = 1.0
 default_line_id = &"line_hemp"
+default_hook_id = &"hook_iron"

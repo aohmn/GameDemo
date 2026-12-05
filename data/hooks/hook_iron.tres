@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HookData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/hooks/hook_data.gd" id="1_hook_data"]
+
+[resource]
+script = ExtResource("1_hook_data")
+display_name = "Lưỡi Sắt"
+max_durability = 100.0
+hooking_strength = 1.0
+hook_color = Color(0.75, 0.78, 0.82, 1.0)
+hook_scale = 1.0
