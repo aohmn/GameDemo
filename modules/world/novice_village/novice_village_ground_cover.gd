@@ -84,8 +84,22 @@ func _add_cover_cluster(surface: SurfaceTool) -> void:
 	_triangle(surface, bottom, north, west, stone.darkened(0.12))
 	_triangle(surface, bottom, west, south, stone.darkened(0.16))
 	_triangle(surface, bottom, south, east, stone.darkened(0.12))
-	_quad(surface, Vector3(-0.24, 0.025, -0.12), Vector3(-0.08, 0.025, -0.18), Vector3(-0.03, 0.025, -0.03), Vector3(-0.19, 0.025, 0.01), Color(0.38, 0.25, 0.13))
-	_quad(surface, Vector3(0.10, 0.026, 0.08), Vector3(0.25, 0.026, 0.02), Vector3(0.28, 0.026, 0.16), Vector3(0.13, 0.026, 0.21), Color(0.48, 0.34, 0.17))
+	_quad(
+		surface,
+		Vector3(-0.24, 0.025, -0.12),
+		Vector3(-0.08, 0.025, -0.18),
+		Vector3(-0.03, 0.025, -0.03),
+		Vector3(-0.19, 0.025, 0.01),
+		Color(0.38, 0.25, 0.13)
+	)
+	_quad(
+		surface,
+		Vector3(0.10, 0.026, 0.08),
+		Vector3(0.25, 0.026, 0.02),
+		Vector3(0.28, 0.026, 0.16),
+		Vector3(0.13, 0.026, 0.21),
+		Color(0.48, 0.34, 0.17)
+	)
 	_blade(surface, Vector3(-0.12, 0.025, 0.13), Vector3(-0.20, 0.22, 0.17), Color(0.24, 0.39, 0.14))
 	_blade(surface, Vector3(0.12, 0.025, -0.12), Vector3(0.18, 0.19, -0.19), Color(0.31, 0.43, 0.16))
 	_blade(surface, Vector3(0.03, 0.025, 0.04), Vector3(0.02, 0.24, 0.13), Color(0.36, 0.48, 0.18))
