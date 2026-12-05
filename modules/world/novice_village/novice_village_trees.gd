@@ -3,6 +3,10 @@ extends RefCounted
 
 const GEOMETRY_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_tree_geometry.gd")
 const VARIANT_COUNT: int = 4
+const VARIANT_BROADLEAF: int = 0
+const VARIANT_WILLOW: int = 1
+const VARIANT_CYPRESS: int = 2
+const VARIANT_BLOSSOM: int = 3
 const NEAR_END: float = 40.0
 const FAR_BEGIN: float = 36.0
 const FADE_MARGIN: float = 4.0
