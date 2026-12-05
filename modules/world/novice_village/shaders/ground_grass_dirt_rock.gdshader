@@ -54,7 +54,7 @@ float segment_distance(vec2 point, vec2 start_point, vec2 end_point) {
 void vertex() {
 	ground_local_position = VERTEX;
 	ground_local_normal = NORMAL;
-	ground_world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	ground_world_position = (MODEL_MATRIX * INSTANCE_TRANSFORM * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
@@ -65,8 +65,8 @@ void fragment() {
 	float octave_large = value_noise(position * grass_dirt_noise_scale * 0.34);
 	float octave_medium = value_noise(position * grass_dirt_noise_scale);
 	float octave_small = value_noise(position * grass_dirt_noise_scale * 3.4);
-	vec2 warp = vec2(octave_large, octave_medium) - vec2(0.5);
-	float warped_patch = value_noise(position * grass_dirt_noise_scale + warp * 2.2);
+	vec2 warp = (vec2(octave_large, octave_medium) - vec2(0.5)) * 2.2;
+	float warped_patch = value_noise(position * grass_dirt_noise_scale + warp);
 	float patch_noise = octave_large * 0.42 + octave_medium * 0.25 + octave_small * 0.13 + warped_patch * 0.20;
 	float boundary_warp = (octave_large - octave_small) * 0.10;
 	float grass_mask = smoothstep(0.34 + boundary_warp, 0.68 + boundary_warp, patch_noise);
@@ -85,8 +85,7 @@ void fragment() {
 	path_distance = min(path_distance, segment_distance(position, vec2(0.0, 3.0), vec2(-8.0, 2.2)));
 	path_distance = min(path_distance, segment_distance(position, vec2(0.0, 3.0), vec2(8.0, 2.2)));
 	float path_mask = 1.0 - smoothstep(path_width, path_width + path_softness, path_distance);
-	float path_wear = 0.92 + octave_small * 0.12;
-	flat_ground = mix(flat_ground, path_color.rgb * path_wear, path_mask * (1.0 - slope_rock));
+	flat_ground = mix(flat_ground, path_color.rgb * (0.92 + octave_small * 0.12), path_mask * (1.0 - slope_rock));
 
 	vec2 pond_delta = abs(position - pond_center) - pond_half_size;
 	float pond_edge_distance = length(max(pond_delta, vec2(0.0))) + min(max(pond_delta.x, pond_delta.y), 0.0);
@@ -107,9 +106,7 @@ void fragment() {
 	float relief_height = (octave_small - 0.5) * 0.08 + (fine_noise - 0.5) * 0.018;
 	vec3 tangent_x = normalize(dFdx(VERTEX));
 	vec3 tangent_y = normalize(dFdy(VERTEX));
-	float relief_x = dFdx(relief_height) * normal_detail_strength * 18.0;
-	float relief_y = dFdy(relief_height) * normal_detail_strength * 18.0;
-	NORMAL = normalize(NORMAL - tangent_x * relief_x - tangent_y * relief_y);
+	NORMAL = normalize(NORMAL - tangent_x * dFdx(relief_height) * normal_detail_strength * 18.0 - tangent_y * dFdy(relief_height) * normal_detail_strength * 18.0);
 
 	float horizon_distance = length(ground_world_position.xz);
 	float horizon_blend = horizon_fade_strength * smoothstep(horizon_fade_start, horizon_fade_end, horizon_distance);
