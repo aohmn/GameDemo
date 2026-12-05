@@ -23,7 +23,6 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _geometry = POND_GEOMETRY_SCRIPT.new()
     _bank = POND_BANK_SCRIPT.new()
     _plants = POND_PLANTS_SCRIPT.new()
-    _pier = PIER_SCRIPT.new()
     _add_stone_paths()
     _add_ponds()
 
