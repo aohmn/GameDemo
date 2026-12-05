@@ -5,13 +5,6 @@ extends Node
 
 signal state_changed(state_name: StringName)
 signal cast_power_updated(power: float, is_charging: bool)
-signal minigame_updated(
-	marker_position: float,
-	zone_start: float,
-	zone_width: float,
-	hits: int,
-	hits_required: int
-)
 signal reeling_tension_updated(ratio: float)
 signal reeling_skill_warning_shown(text: String)
 signal reeling_skill_warning_cleared()
@@ -27,10 +20,6 @@ const BITE_DURATION: float = 0.5
 const HOOKSET_DURATION: float = 0.35
 const REELING_TIMEOUT: float = 25.0
 const RESULT_DURATION: float = 0.8
-const ZONE_WIDTH_EASY: float = 0.35
-const ZONE_WIDTH_HARD: float = 0.12
-const MARKER_SPEED_MIN: float = 0.8
-const MARKER_SPEED_MAX: float = 1.6
 const TOAST_NO_FISH: String = "Không có cá ở đây"
 const TOAST_MISSED_WATER: String = "Chưa trúng nước, thử lại"
 const TOAST_BITE_MISSED: String = "Cá chạy mất!"
@@ -58,13 +47,6 @@ var _elapsed: float = 0.0
 var _wait_duration: float = 0.0
 var _fish_data: FishData
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-var _marker_position: float = 0.0
-var _marker_direction: float = 1.0
-var _marker_speed: float = MARKER_SPEED_MIN
-var _zone_start: float = 0.0
-var _zone_width: float = ZONE_WIDTH_EASY
-var _hits: int = 0
-var _hits_required: int = 1
 var _player_position: Vector3 = Vector3.ZERO
 var _player_facing: Vector3 = Vector3.FORWARD
 var _has_player_position: bool = false
@@ -211,8 +193,6 @@ func submit_tap() -> void:
 		FishingStateMachine.State.BITE:
 			var timing: String = "Perfect" if _elapsed <= BITE_DURATION * 0.5 else "Good"
 			_evaluate_hookset(timing)
-		FishingStateMachine.State.REELING:
-			_evaluate_minigame_hit()
 
 
 func _evaluate_hookset(quality: String) -> void:
@@ -268,23 +248,7 @@ func _start_reeling() -> void:
 		return
 	_setup_reeling_combat()
 	_elapsed = 0.0
-	var difficulty: float = clampf(_fish_data.difficulty, 0.0, 1.0)
-	_zone_width = clampf(
-		lerpf(ZONE_WIDTH_EASY, ZONE_WIDTH_HARD, difficulty)
-		+ Stats.get_value(&"fishing.zone_width"),
-		0.05,
-		0.95
-	)
-	var resistance_bonus: float = clampf(_fish_data.reel_resistance, 0.0, 1.0) * 0.35
-	_marker_speed = lerpf(MARKER_SPEED_MIN, MARKER_SPEED_MAX, difficulty)
-	_marker_speed *= 1.0 + resistance_bonus
-	_hits_required = _hits_for_rarity(_fish_data.rarity)
-	_hits = 0
-	_marker_position = 0.0
-	_marker_direction = 1.0
-	_roll_zone()
 	_machine.transition_to(FishingStateMachine.State.REELING)
-	_emit_minigame_updated()
 
 
 func set_reel_held(is_held: bool) -> void:
@@ -345,50 +309,6 @@ func _update_reeling(delta: float) -> void:
 		save_equipment()
 		_finish(true, "")
 		return
-	_marker_position += _marker_direction * _marker_speed * delta
-	if _marker_position >= 1.0:
-		_marker_position = 1.0
-		_marker_direction = -1.0
-	elif _marker_position <= 0.0:
-		_marker_position = 0.0
-		_marker_direction = 1.0
-	_emit_minigame_updated()
-
-
-func _evaluate_minigame_hit() -> void:
-	if _marker_position < _zone_start or _marker_position > _zone_start + _zone_width:
-		_finish(false, "fish_escaped")
-		return
-	_hits += 1
-	if _hits >= _hits_required:
-		_finish(true, "")
-		return
-	_roll_zone()
-	_emit_minigame_updated()
-
-
-func _hits_for_rarity(rarity: StringName) -> int:
-	match rarity:
-		&"rare":
-			return 2
-		&"legendary":
-			return 3
-		_:
-			return 1
-
-
-func _roll_zone() -> void:
-	_zone_start = _rng.randf_range(0.0, 1.0 - _zone_width)
-
-
-func _emit_minigame_updated() -> void:
-	minigame_updated.emit(
-		_marker_position,
-		_zone_start,
-		_zone_width,
-		_hits,
-		_hits_required
-	)
 
 
 func _on_context_action_pressed(action_id: StringName, source: Node) -> void:
@@ -578,10 +498,6 @@ func _reset_session() -> void:
 	_fish_data = null
 	_wait_duration = 0.0
 	_elapsed = 0.0
-	_marker_position = 0.0
-	_zone_start = 0.0
-	_hits = 0
-	_hits_required = 1
 
 
 func _current_duration() -> float:
