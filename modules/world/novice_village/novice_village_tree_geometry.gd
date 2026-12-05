@@ -53,13 +53,15 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
     var leaf_tips: Array[Vector3] = []
     var branch_count: int = VARIANT_BRANCH_COUNTS[variant]
     var levels: int = FAR_BRANCH_LEVELS if far else NEAR_BRANCH_LEVELS
+    var branch_state: Dictionary = {"surface": surface, "max_levels": levels, "variant": variant,
+        "rng": branch_rng, "tips": leaf_tips, "far": far}
     for index: int in range(branch_count):
         var angle: float = TAU * float(index) / float(branch_count) + branch_rng.randf_range(-0.3, 0.3)
         var t: float = lerpf(0.36, 0.78, float(index) / float(maxi(branch_count - 1, 1)))
         var start := Vector3(bend.x * t * t, height * t, bend.z * t * t)
         var spread: float = 0.45 if variant == VARIANT_CYPRESS else 0.78
         var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
-        _grow_branch(surface, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1, levels, variant, branch_rng, leaf_tips, far)
+        _grow_branch(branch_state, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1)
     cache[StringName("%s_tips" % key)] = leaf_tips
     surface.generate_normals()
     var mesh := surface.commit() as ArrayMesh
@@ -79,7 +81,13 @@ func leaf_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
     cache[key] = mesh
     return mesh
 
-func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, length: float, radius: float, level: int, max_levels: int, variant: int, rng: RandomNumberGenerator, tips: Array[Vector3], far: bool) -> void:
+func _grow_branch(state: Dictionary, start: Vector3, direction: Vector3, length: float, radius: float, level: int) -> void:
+    var surface: SurfaceTool = state["surface"]
+    var max_levels: int = state["max_levels"]
+    var variant: int = state["variant"]
+    var rng: RandomNumberGenerator = state["rng"]
+    var tips: Array[Vector3] = state["tips"]
+    var far: bool = state["far"]
     var points: Array[Vector3] = []
     var radii: Array[float] = []
     var bend := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(-0.025, 0.08), rng.randf_range(-0.12, 0.12)) * length
@@ -103,7 +111,7 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
             child_direction.y -= 0.45 * float(level)
         elif variant == 2:
             child_direction.y = maxf(child_direction.y, 0.82)
-        _grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
+        _grow_branch(state, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1)
 
 func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[float], sides: int) -> void:
     var base_index: int = _vertex_count
