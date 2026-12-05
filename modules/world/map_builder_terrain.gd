@@ -2,6 +2,8 @@ class_name MapBuilderTerrain
 extends RefCounted
 
 const HILLS_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_hills.gd")
+const GROUND_COVER_SCRIPT: Script = preload("res://modules/world/map_builder_ground_cover.gd")
+const NOVICE_GROUND_VISUAL_SIZE: float = 500.0
 
 var _data: MapData
 var _root: Node3D
@@ -14,21 +16,25 @@ func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionar
     _meshes = meshes
     _materials = materials
     _add_ground()
+    _add_ground_cover()
     _add_terrain_ridges()
     _add_boundary_collisions()
 
 func _add_ground() -> void:
-    var size := Vector3(_data.ground_size.x, 0.5, _data.ground_size.y)
+    var collision_size := Vector3(_data.ground_size.x, 0.5, _data.ground_size.y)
     var body := StaticBody3D.new()
     body.position.y = -0.25
     var shape := BoxShape3D.new()
-    shape.size = size
+    shape.size = collision_size
     var collision := CollisionShape3D.new()
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
+    var visual_extent: float = NOVICE_GROUND_VISUAL_SIZE if _data.id == &"novice_village" else _data.ground_size.x
+    var visual_depth: float = NOVICE_GROUND_VISUAL_SIZE if _data.id == &"novice_village" else _data.ground_size.y
+    var visual_size := Vector3(visual_extent, 0.5, visual_depth)
     MapBuilderTerrain._add_shader_mesh(_root, _materials,
-        MapBuilderTerrain._box_mesh(_meshes, &"ground", size),
+        MapBuilderTerrain._box_mesh(_meshes, &"ground", visual_size),
         _data.id,
         &"ground_grass_dirt_rock",
         Vector3(0.0, -0.25, 0.0),
@@ -36,6 +42,10 @@ func _add_ground() -> void:
         _data.ground_color,
         {&"terrain_variation": 0.12}
     )
+
+func _add_ground_cover() -> void:
+    var cover: MapBuilderGroundCover = GROUND_COVER_SCRIPT.new()
+    cover.scatter(_data, _root)
 
 func _add_terrain_ridges() -> void:
     var hills: MapBuilderTerrainHills = HILLS_SCRIPT.new()
