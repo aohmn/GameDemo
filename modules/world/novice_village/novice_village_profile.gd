@@ -1,12 +1,12 @@
 extends MapProfile
 ## Novice Village map-owned presentation and builder selection.
 
-const PROPS_BATCH_SCRIPT: Script = preload("res://modules/world/map_builder_props_batch.gd")
-const HORIZON_SCRIPT: Script = preload("res://modules/world/map_builder_horizon.gd")
-const GRASS_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
-const GROUND_COVER_SCRIPT: Script = preload("res://modules/world/map_builder_ground_cover.gd")
-const HILLS_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_hills.gd")
-const PIER_SCRIPT: Script = preload("res://modules/world/map_builder_pier.gd")
+const PROPS_BATCH_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_props_batch.gd")
+const HORIZON_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_horizon.gd")
+const GRASS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_grass.gd")
+const GROUND_COVER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_ground_cover.gd")
+const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
+const PIER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_pier.gd")
 
 const NOVICE_GROUND_VISUAL_SIZE: float = 500.0
 const PIER_GAP_ANGLE: float = 2.03
@@ -25,23 +25,23 @@ func uses_batched_props() -> bool:
 	return true
 
 func build_batched_props(data: MapData, root: Node3D, meshes: Dictionary) -> void:
-	var builder: MapBuilderPropsBatch = PROPS_BATCH_SCRIPT.new()
+	var builder: NoviceVillagePropsBatch = PROPS_BATCH_SCRIPT.new()
 	builder.scatter(data, root, meshes)
 
 func build_horizon(data: MapData, root: Node3D, meshes: Dictionary) -> void:
-	var builder: MapBuilderHorizon = HORIZON_SCRIPT.new()
+	var builder: NoviceVillageHorizon = HORIZON_SCRIPT.new()
 	builder.scatter(data, root, meshes)
 
 func build_grass(data: MapData, root: Node3D, seed_value: int) -> void:
-	var builder: MapBuilderGrass = GRASS_SCRIPT.new()
+	var builder: NoviceVillageGrass = GRASS_SCRIPT.new()
 	builder.scatter(data, root, seed_value)
 
 func build_ground_cover(data: MapData, root: Node3D) -> void:
-	var builder: MapBuilderGroundCover = GROUND_COVER_SCRIPT.new()
+	var builder: NoviceVillageGroundCover = GROUND_COVER_SCRIPT.new()
 	builder.scatter(data, root)
 
 func build_rolling_hills(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> bool:
-	var builder: MapBuilderTerrainHills = HILLS_SCRIPT.new()
+	var builder: NoviceVillageTerrainHills = HILLS_SCRIPT.new()
 	builder.build_rolling_hills(data, root, meshes, materials)
 	return true
 
@@ -49,7 +49,7 @@ func has_pier() -> bool:
 	return true
 
 func build_pier(pond: Rect2, center: Vector3, root: Node3D) -> void:
-	var builder: MapBuilderPondPier = PIER_SCRIPT.new()
+	var builder: NoviceVillagePier = PIER_SCRIPT.new()
 	builder.build(pond, center, root)
 
 func has_pier_water_barrier() -> bool:
