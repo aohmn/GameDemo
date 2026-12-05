@@ -9,7 +9,7 @@ const CANOPY_RADIAL_SEGMENTS: int = 8
 const CANOPY_RINGS: int = 4
 
 func tree_mesh(variant: int, meshes: Dictionary) -> ArrayMesh:
-	var key := StringName("tree_variant_%d" % variant)
+	var key := StringName("map_tree_variant_%d" % variant)
 	if meshes.has(key):
 		return meshes[key] as ArrayMesh
 	var surface := SurfaceTool.new()
@@ -29,7 +29,7 @@ func tree_mesh(variant: int, meshes: Dictionary) -> ArrayMesh:
 	return mesh
 
 func rock_mesh(variant: int, meshes: Dictionary) -> ArrayMesh:
-	var key := StringName("rock_variant_%d" % variant)
+	var key := StringName("map_rock_variant_%d" % variant)
 	if meshes.has(key):
 		return meshes[key] as ArrayMesh
 	var vertices: Array[Vector3] = _icosahedron_vertices()
