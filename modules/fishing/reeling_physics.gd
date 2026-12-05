@@ -10,6 +10,7 @@ var fish_max_hp: float = 40.0
 var fish_hp: float = 40.0
 var current_tension: float = 0.0
 var is_holding_reel: bool = false
+var _skill_tension_spike_pending: bool = false
 
 
 func setup(p_fish_force: float, p_player_pull: float, p_rod_elasticity: float, p_line_capacity: float, p_rod_limit: float, p_fish_hp: float) -> void:
@@ -22,11 +23,19 @@ func setup(p_fish_force: float, p_player_pull: float, p_rod_elasticity: float, p
 	fish_hp = fish_max_hp
 	current_tension = 0.0
 	is_holding_reel = false
+	_skill_tension_spike_pending = false
+
+
+func trigger_skill_tension_spike() -> void:
+	_skill_tension_spike_pending = true
 
 
 func step(delta: float) -> StringName:
 	var active_pull: float = player_pull_force if is_holding_reel else 0.0
 	current_tension = (fish_force + active_pull) - rod_elasticity
+	if _skill_tension_spike_pending:
+		current_tension = maxf(line_capacity, rod_limit) + 1.0
+		_skill_tension_spike_pending = false
 	if current_tension > line_capacity:
 		return &"line_break"
 	if current_tension > rod_limit:
