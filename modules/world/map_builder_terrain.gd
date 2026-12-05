@@ -2,19 +2,19 @@ class_name MapBuilderTerrain
 extends RefCounted
 
 const HILLS_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_hills.gd")
-const GROUND_COVER_SCRIPT: Script = preload("res://modules/world/map_builder_ground_cover.gd")
-const NOVICE_GROUND_VISUAL_SIZE: float = 500.0
 
 var _data: MapData
 var _root: Node3D
 var _meshes: Dictionary
 var _materials: Dictionary
+var _profile: MapProfile
 
 func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
     _data = data
     _root = root
     _meshes = meshes
     _materials = materials
+    _profile = WorldMapProfileLibrary.get_profile(data.id)
     _add_ground()
     _add_ground_cover()
     _add_terrain_ridges()
@@ -30,9 +30,8 @@ func _add_ground() -> void:
     collision.shape = shape
     body.add_child(collision)
     _root.add_child(body)
-    var visual_extent: float = NOVICE_GROUND_VISUAL_SIZE if _data.id == &"novice_village" else _data.ground_size.x
-    var visual_depth: float = NOVICE_GROUND_VISUAL_SIZE if _data.id == &"novice_village" else _data.ground_size.y
-    var visual_size := Vector3(visual_extent, 0.5, visual_depth)
+    var visual_size_2d: Vector2 = _profile.get_ground_visual_size(_data)
+    var visual_size := Vector3(visual_size_2d.x, 0.5, visual_size_2d.y)
     MapBuilderTerrain._add_shader_mesh(_root, _materials,
         MapBuilderTerrain._box_mesh(_meshes, &"ground", visual_size),
         _data.id,
@@ -44,12 +43,12 @@ func _add_ground() -> void:
     )
 
 func _add_ground_cover() -> void:
-    var cover: MapBuilderGroundCover = GROUND_COVER_SCRIPT.new()
-    cover.scatter(_data, _root)
+    _profile.build_ground_cover(_data, _root)
 
 func _add_terrain_ridges() -> void:
     var hills: MapBuilderTerrainHills = HILLS_SCRIPT.new()
-    hills.build(_data, _root, _meshes, _materials)
+    if not _profile.build_rolling_hills(_data, _root, _meshes, _materials):
+        hills.build_legacy_ridges(_data, _root, _meshes, _materials)
 
 func _add_boundary_collisions() -> void:
     var half_width: float = _data.ground_size.x * 0.5
