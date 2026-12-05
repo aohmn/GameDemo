@@ -39,7 +39,7 @@ func _add_ground() -> void:
         Vector3(0.0, -0.25, 0.0),
         &"ground",
         _data.ground_color,
-        {&"terrain_variation": 0.12, &"horizon_fade_color": _data.fog_color, &"horizon_fade_strength": 1.0, &"horizon_fade_start": 120.0, &"horizon_fade_end": 220.0}
+        {&"terrain_variation": 0.12, &"horizon_fade_color": _data.fog_color, &"horizon_fade_strength": 0.7, &"horizon_fade_start": 70.0, &"horizon_fade_end": 135.0}
     )
 
 func _add_ground_cover() -> void:
