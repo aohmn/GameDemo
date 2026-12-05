@@ -109,32 +109,32 @@ func _add_circular_boundary_collisions(inner_radius: float) -> void:
         _root.add_child(body)
 
 static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3) -> void:
-	MapBuilderTerrainMeshes._add_mesh(root, mesh, material, at)
+    MapBuilderTerrainMeshes._add_mesh(root, mesh, material, at)
 
 static func _add_shader_mesh(
-	root: Node3D,
-	materials: Dictionary,
-	mesh: Mesh,
-	map_id: StringName,
-	shader_name: StringName,
-	at: Vector3,
-	fallback_key: StringName,
-	fallback_color: Color,
-	instance_parameters: Dictionary
+    root: Node3D,
+    materials: Dictionary,
+    mesh: Mesh,
+    map_id: StringName,
+    shader_name: StringName,
+    at: Vector3,
+    fallback_key: StringName,
+    fallback_color: Color,
+    instance_parameters: Dictionary
 ) -> void:
-	MapBuilderTerrainMeshes._add_shader_mesh(
-		root, materials, mesh, map_id, shader_name, at,
-		fallback_key, fallback_color, instance_parameters
-	)
+    MapBuilderTerrainMeshes._add_shader_mesh(
+        root, materials, mesh, map_id, shader_name, at,
+        fallback_key, fallback_color, instance_parameters
+    )
 
 static func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
-	return MapBuilderTerrainMeshes._mesh_node(mesh, material, at)
+    return MapBuilderTerrainMeshes._mesh_node(mesh, material, at)
 
 static func _box_mesh(meshes: Dictionary, key: StringName, size: Vector3) -> BoxMesh:
-	return MapBuilderTerrainMeshes._box_mesh(meshes, key, size)
+    return MapBuilderTerrainMeshes._box_mesh(meshes, key, size)
 
 static func _sphere_mesh(meshes: Dictionary, key: StringName) -> SphereMesh:
-	return MapBuilderTerrainMeshes._sphere_mesh(meshes, key)
+    return MapBuilderTerrainMeshes._sphere_mesh(meshes, key)
 
 static func _material(materials: Dictionary, key: StringName, color: Color) -> StandardMaterial3D:
-	return MapBuilderTerrainMeshes._material(materials, key, color)
+    return MapBuilderTerrainMeshes._material(materials, key, color)
