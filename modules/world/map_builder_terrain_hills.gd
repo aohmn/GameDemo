@@ -9,10 +9,7 @@ const HILL_RING_VARIATION: float = 8.0
 const HILL_MIN_HEIGHT: float = 6.0
 const HILL_MAX_HEIGHT: float = 16.0
 
-func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
-	if data.id != &"novice_village":
-		_build_legacy_ridges(data, root, meshes, materials)
-		return
+func build_rolling_hills(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed ^ 0x71B3
 	var multi := MultiMesh.new()
@@ -60,7 +57,7 @@ func _hill_mesh(meshes: Dictionary) -> SphereMesh:
 		meshes[&"terrain_rolling_hills"] = mesh
 	return meshes[&"terrain_rolling_hills"] as SphereMesh
 
-func _build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, _materials: Dictionary) -> void:
+func build_legacy_ridges(data: MapData, root: Node3D, meshes: Dictionary, _materials: Dictionary) -> void:
 	var hill_mesh := _legacy_sphere_mesh(meshes)
 	var half_width: float = data.ground_size.x * 0.5
 	var half_depth: float = data.ground_size.y * 0.5
