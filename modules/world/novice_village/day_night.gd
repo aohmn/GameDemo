@@ -14,6 +14,8 @@ const SKY_SUN_DAY := Color(1.0, 0.78, 0.52)
 const SKY_SUN_NIGHT := Color(0.38, 0.48, 0.72)
 const DAY_FOG_COLOR := Color(0.62, 0.74, 0.86)
 const DAY_AMBIENT_COLOR := Color(0.62, 0.70, 0.80)
+const SUN_SHADOW_MODE := DirectionalLight3D.SHADOW_ORTHOGONAL
+const SUN_SHADOW_MAX_DISTANCE: float = 32.0
 
 var _environment: Environment
 var _sun: DirectionalLight3D
@@ -39,8 +41,8 @@ func configure(environment: Environment, sun: DirectionalLight3D, game_hour: flo
 	_environment.adjustment_saturation = 1.05
 	_environment.adjustment_contrast = 1.05
 	_sun.shadow_enabled = true
-	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_sun.directional_shadow_max_distance = 48.0
+	_sun.directional_shadow_mode = SUN_SHADOW_MODE
+	_sun.directional_shadow_max_distance = SUN_SHADOW_MAX_DISTANCE
 	_sun.shadow_bias = 0.035
 	_sun.shadow_normal_bias = 1.0
 	update_time(game_hour)

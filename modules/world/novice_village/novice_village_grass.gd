@@ -10,6 +10,9 @@ const BLADE_HEIGHT: float = 1.15
 const NEAR_SPAWN_COUNT: int = 300
 const PATH_CLEARANCE: float = 2.0
 const PAVILION_CLEARANCE: float = 7.5
+const TILE_SIZE: float = 20.0
+const VISIBILITY_END: float = 45.0
+const VISIBILITY_MARGIN: float = 6.0
 
 func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -20,8 +23,7 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 		fallback.albedo_color = Color(0.22, 0.43, 0.14)
 		fallback.roughness = 1.0
 		material = fallback
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var tiles: Dictionary = {}
 	var placed: int = 0
 	var attempts: int = 0
 	while placed < CLUSTER_COUNT and attempts < CLUSTER_COUNT * 16:
@@ -29,25 +31,41 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 		var point := _random_point(data, rng, placed < NEAR_SPAWN_COUNT)
 		if Vector2(point.x, point.z).length() > MAX_PLAYABLE_RADIUS or HILLS_SCRIPT.is_beyond_crest(point.x, point.z) or _is_blocked(data, point):
 			continue
-		_add_cluster(surface, point, rng)
+		var tile_key := Vector2i(floori(point.x / TILE_SIZE), floori(point.z / TILE_SIZE))
+		if not tiles.has(tile_key):
+			tiles[tile_key] = []
+		(tiles[tile_key] as Array).append(point)
 		placed += 1
 	if placed == 0:
 		return
-	surface.generate_normals()
-	var grass_mesh := surface.commit()
-	var instance := MeshInstance3D.new()
-	instance.name = "GrassField"
-	instance.mesh = grass_mesh
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	WorldShaderLibrary.apply_instance_parameters(instance, {
-		&"blade_height": BLADE_HEIGHT,
-		&"wind_phase": rng.randf_range(0.0, TAU),
-		&"bend_strength": 0.2,
-		&"instance_tint": Color(0.96, 1.0, 0.88, 1.0),
-		&"tint_variation": rng.randf_range(-0.25, 0.25)
-	})
-	root.add_child(instance)
+	for tile_key: Vector2i in tiles.keys():
+		var points: Array = tiles[tile_key] as Array
+		var surface := SurfaceTool.new()
+		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var bounds := AABB()
+		for index: int in range(points.size()):
+			var point: Vector3 = points[index]
+			_add_cluster(surface, point, rng)
+			var cluster_box := AABB(point - Vector3(0.8, 0.1, 0.8), Vector3(1.6, BLADE_HEIGHT + 0.3, 1.6))
+			bounds = cluster_box if index == 0 else bounds.merge(cluster_box)
+		surface.generate_normals()
+		var instance := MeshInstance3D.new()
+		instance.name = "GrassField_%d_%d" % [tile_key.x, tile_key.y]
+		instance.mesh = surface.commit()
+		instance.custom_aabb = bounds
+		instance.material_override = material
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		instance.visibility_range_end = VISIBILITY_END
+		instance.visibility_range_end_margin = VISIBILITY_MARGIN
+		instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		WorldShaderLibrary.apply_instance_parameters(instance, {
+			&"blade_height": BLADE_HEIGHT,
+			&"wind_phase": rng.randf_range(0.0, TAU),
+			&"bend_strength": 0.2,
+			&"instance_tint": Color(0.96, 1.0, 0.88, 1.0),
+			&"tint_variation": rng.randf_range(-0.25, 0.25)
+		})
+		root.add_child(instance)
 
 func _random_point(data: MapData, rng: RandomNumberGenerator, near_spawn: bool) -> Vector3:
 	if near_spawn:

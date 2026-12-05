@@ -6,6 +6,9 @@ const TRIANGLES_PER_INSTANCE: int = 15
 const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
 const MAX_PLAYABLE_RADIUS: float = 36.0
 const GRASS_RULES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_grass.gd")
+const TILE_SIZE: float = 20.0
+const VISIBILITY_END: float = 45.0
+const VISIBILITY_MARGIN: float = 6.0
 
 func scatter(data: MapData, root: Node3D) -> void:
 	var rng := RandomNumberGenerator.new()
@@ -20,10 +23,7 @@ func scatter(data: MapData, root: Node3D) -> void:
 	material.vertex_color_use_as_albedo = true
 	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	material.roughness = 1.0
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = mesh
-	multi.instance_count = INSTANCE_COUNT
+	var tiles: Dictionary = {}
 	var placed: int = 0
 	var attempts: int = 0
 	while placed < INSTANCE_COUNT and attempts < INSTANCE_COUNT * 12:
@@ -38,17 +38,35 @@ func scatter(data: MapData, root: Node3D) -> void:
 		var scale_value: float = rng.randf_range(0.72, 1.28)
 		var basis := Basis.IDENTITY.rotated(Vector3.UP, rng.randf_range(0.0, TAU))
 		basis = basis.scaled(Vector3.ONE * scale_value)
-		multi.set_instance_transform(placed, Transform3D(basis, point))
+		var tile_key := Vector2i(floori(point.x / TILE_SIZE), floori(point.z / TILE_SIZE))
+		if not tiles.has(tile_key):
+			tiles[tile_key] = []
+		(tiles[tile_key] as Array).append(Transform3D(basis, point))
 		placed += 1
 	if placed == 0:
 		return
-	multi.instance_count = placed
-	var instance := MultiMeshInstance3D.new()
-	instance.name = "SoilGroundCover"
-	instance.multimesh = multi
-	instance.material_override = material
-	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	root.add_child(instance)
+	for tile_key: Vector2i in tiles.keys():
+		var transforms: Array = tiles[tile_key] as Array
+		var multi := MultiMesh.new()
+		multi.transform_format = MultiMesh.TRANSFORM_3D
+		multi.mesh = mesh
+		multi.instance_count = transforms.size()
+		var bounds := AABB()
+		for index: int in range(transforms.size()):
+			var xform: Transform3D = transforms[index]
+			multi.set_instance_transform(index, xform)
+			var box := AABB(xform.origin - Vector3(0.4, 0.1, 0.4), Vector3(0.8, 0.4, 0.8))
+			bounds = box if index == 0 else bounds.merge(box)
+		multi.custom_aabb = bounds
+		var instance := MultiMeshInstance3D.new()
+		instance.name = "SoilGroundCover_%d_%d" % [tile_key.x, tile_key.y]
+		instance.multimesh = multi
+		instance.material_override = material
+		instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		instance.visibility_range_end = VISIBILITY_END
+		instance.visibility_range_end_margin = VISIBILITY_MARGIN
+		instance.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+		root.add_child(instance)
 
 func _add_cover_cluster(surface: SurfaceTool) -> void:
 	var top := Vector3(0.0, 0.11, 0.0)

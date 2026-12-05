@@ -67,6 +67,7 @@ func _build_visuals() -> void:
 		ripple.name = "FishingRipple%d" % index
 		ripple.mesh = ripple_mesh
 		ripple.position.y = 0.035 + float(index) * 0.004
+		ripple.visible = false
 		var ripple_material: StandardMaterial3D = StandardMaterial3D.new()
 		ripple_material.albedo_color = Color(0.45, 0.9, 0.95, 0.0)
 		ripple_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -122,9 +123,13 @@ func _on_fishing_cast_requested(target_position: Vector3) -> void:
 		return
 	_cast_target_position = target_position
 	_has_cast_target = true
+	for ripple: MeshInstance3D in _ripples:
+		ripple.visible = true
 
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	if state_name == &"IDLE":
 		_ripple_active = false
 		_has_cast_target = false
+		for ripple: MeshInstance3D in _ripples:
+			ripple.visible = false
