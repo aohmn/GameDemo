@@ -30,8 +30,10 @@ static func build_pavilion(map_id: StringName, root: Node3D, at: Vector3, meshes
 	_append_mesh(st_wood, _box(&"pavilion_beam_z", Vector3(0.28, 0.24, 3.0), meshes), Transform3D(Basis.IDENTITY, Vector3(-1.65, 3.22, 0.0)))
 	_append_mesh(st_wood, _box(&"pavilion_beam_z_right", Vector3(0.28, 0.24, 3.0), meshes), Transform3D(Basis.IDENTITY, Vector3(1.65, 3.22, 0.0)))
 
-	_append_mesh(st_roof, _box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes), Transform3D(Basis.from_euler(Vector3(0.42, 0.0, 0.0)), Vector3(0.0, 3.78, -0.78)))
-	_append_mesh(st_roof, _box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes), Transform3D(Basis.from_euler(Vector3(-0.42, 0.0, 0.0)), Vector3(0.0, 3.78, 0.78)))
+	var left_roof_transform := Transform3D(Basis.from_euler(Vector3(0.42, 0.0, 0.0)), Vector3(0.0, 3.78, -0.78))
+	_append_mesh(st_roof, _box(&"pavilion_roof_left", Vector3(5.5, 0.18, 2.75), meshes), left_roof_transform)
+	var right_roof_transform := Transform3D(Basis.from_euler(Vector3(-0.42, 0.0, 0.0)), Vector3(0.0, 3.78, 0.78))
+	_append_mesh(st_roof, _box(&"pavilion_roof_right", Vector3(5.5, 0.18, 2.75), meshes), right_roof_transform)
 	_append_mesh(st_trim, _box(&"pavilion_eave_front", Vector3(5.7, 0.16, 0.2), meshes), Transform3D(Basis.IDENTITY, Vector3(0.0, 3.35, -2.02)))
 	_append_mesh(st_trim, _box(&"pavilion_eave_back", Vector3(5.7, 0.16, 0.2), meshes), Transform3D(Basis.IDENTITY, Vector3(0.0, 3.35, 2.02)))
 	_append_mesh(st_trim, _box(&"pavilion_ridge", Vector3(5.65, 0.2, 0.24), meshes), Transform3D(Basis.IDENTITY, Vector3(0.0, 4.35, 0.0)))
