@@ -8,11 +8,6 @@ const BRANCH_SEEDS: Array[Array] = [
 	[389, 1061, 3187, 97], [503, 1187, 3301, 113]
 ]
 const TREE_HEIGHTS: Array[float] = [5.2, 5.0, 5.8, 5.1]
-const LEAF_COLORS: Array[Color] = [
-	Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
-	Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
-]
-
 func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	var key := StringName("tree_bark_%d_%s" % [variant, str(far)])
 	if cache.has(key):
@@ -60,7 +55,7 @@ func leaf_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	if not cache.has(bark_key):
 		trunk_mesh(variant, far, cache)
 	var tips: Array[Vector3] = cache[StringName("%s_tips" % bark_key)]
-	var leaf_builder = LEAVES_SCRIPT.new()
+	var leaf_builder: NoviceVillageTreeLeaves = LEAVES_SCRIPT.new()
 	var mesh: ArrayMesh = leaf_builder.build(tips, variant, far, BRANCH_SEEDS[variant])
 	cache[key] = mesh
 	return mesh
@@ -90,20 +85,6 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
 		elif variant == 2:
 			child_direction.y = maxf(child_direction.y, 0.82)
 		_grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
-
-func _collect_tips(start: Vector3, direction: Vector3, length: float, level: int, max_levels: int, variant: int, rng: RandomNumberGenerator, tips: Array[Vector3]) -> void:
-	var bend := Vector3(rng.randf_range(-0.1, 0.1), 0.0, rng.randf_range(-0.1, 0.1)) * length
-	var finish: Vector3 = start + direction * length + bend
-	if level >= max_levels:
-		tips.append(finish)
-		return
-	for child: int in range(2):
-		var angle: float = TAU * float(child) * 0.5 + rng.randf_range(-0.5, 0.5)
-		var side := Vector3(cos(angle), 0.0, sin(angle))
-		var next_direction := (direction * 0.78 + side * 0.62).normalized()
-		if variant == 1:
-			next_direction.y -= 0.18
-		_collect_tips(finish, next_direction.normalized(), length * 0.67, level + 1, max_levels, variant, rng, tips)
 
 func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[float], sides: int) -> void:
 	var base_index: int = surface.get_vertex_count()
