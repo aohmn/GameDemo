@@ -8,7 +8,7 @@ const GRASS_RULES_SCRIPT: Script = preload("res://modules/world/novice_village/n
 func scatter(data: MapData, root: Node3D) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed ^ 0x4D21
-	var rules: MapBuilderGrass = GRASS_RULES_SCRIPT.new()
+	var rules: NoviceVillageGrass = GRASS_RULES_SCRIPT.new()
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_add_cover_cluster(surface)
