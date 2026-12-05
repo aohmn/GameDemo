@@ -1,7 +1,7 @@
 class_name MapBuilderTerrain
 extends RefCounted
 
-const HILLS_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_hills.gd")
+const RIDGES_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_ridges.gd")
 
 var _data: MapData
 var _root: Node3D
@@ -46,9 +46,9 @@ func _add_ground_cover() -> void:
     _profile.build_ground_cover(_data, _root)
 
 func _add_terrain_ridges() -> void:
-    var hills: MapBuilderTerrainHills = HILLS_SCRIPT.new()
     if not _profile.build_rolling_hills(_data, _root, _meshes, _materials):
-        hills.build_legacy_ridges(_data, _root, _meshes, _materials)
+        var ridges: MapBuilderTerrainRidges = RIDGES_SCRIPT.new()
+        ridges.build_legacy_ridges(_data, _root, _meshes, _materials)
 
 func _add_boundary_collisions() -> void:
     var half_width: float = _data.ground_size.x * 0.5
