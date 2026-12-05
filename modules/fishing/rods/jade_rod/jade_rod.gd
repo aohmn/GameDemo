@@ -1,31 +1,9 @@
 class_name JadeRod
 extends FishingRod
 
-@export var max_durability: float = 150.0
-
-var durability: float = 150.0
-
-
-func _ready() -> void:
+func _init() -> void:
+	max_durability = 150.0
 	durability = max_durability
-	super._ready()
-
-
-func is_usable() -> bool:
-	return durability > 0.0
-
-
-func consume_durability(amount: float) -> bool:
-	durability = maxf(0.0, durability - maxf(0.0, amount))
-	return is_usable()
-
-
-func repair(amount: float = -1.0) -> void:
-	durability = max_durability if amount < 0.0 else minf(max_durability, durability + amount)
-
-
-func get_durability_ratio() -> float:
-	return clampf(durability / max_durability, 0.0, 1.0) if max_durability > 0.0 else 0.0
 
 
 func cast_to(target_position: Vector3) -> void:
