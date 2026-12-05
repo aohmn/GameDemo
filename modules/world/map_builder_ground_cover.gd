@@ -2,7 +2,7 @@ class_name MapBuilderGroundCover
 extends RefCounted
 
 const INSTANCE_COUNT: int = 760
-const TRIANGLES_PER_INSTANCE: int = 18
+const TRIANGLES_PER_INSTANCE: int = 15
 const GRASS_RULES_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
 
 func scatter(data: MapData, root: Node3D) -> void:
