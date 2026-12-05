@@ -14,6 +14,7 @@ func _ready() -> void:
 	var fishing_module: Node = FISHING_MODULE_SCRIPT.new()
 	fishing_module.name = "FishingModule"
 	add_child(fishing_module)
+	Registry.register_service(&"fishing", fishing_module)
 	_world_service = WorldService.new()
 	Registry.register_service(&"world", _world_service)
 	_world_service.initialize()

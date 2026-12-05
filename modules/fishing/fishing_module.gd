@@ -273,20 +273,28 @@ func _lock_cast() -> void:
 	cast_power_updated.emit(_charge_power, false)
 	var cast_direction: Vector3 = _get_cast_direction()
 	var cast_distance: float = lerpf(MIN_CAST_DISTANCE, MAX_CAST_DISTANCE, _charge_power)
-	var cast_point: Vector3 = _player_position + cast_direction * cast_distance
-	var ray_origin: Vector3 = cast_point + Vector3.UP * CAST_RAY_HEIGHT
-	var ray_end: Vector3 = cast_point - Vector3.UP * CAST_RAY_HEIGHT
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		ray_origin, ray_end, 1 << 1
-	)
-	query.collide_with_areas = true
-	var hit: Dictionary = get_viewport().world_3d.direct_space_state.intersect_ray(query)
+	var space_state: PhysicsDirectSpaceState3D = get_viewport().world_3d.direct_space_state
+	var hit: Dictionary = {}
+	var probe_distance: float = cast_distance
+	while probe_distance >= MIN_CAST_DISTANCE:
+		var cast_point: Vector3 = _player_position + cast_direction * probe_distance
+		var ray_origin: Vector3 = cast_point + Vector3.UP * CAST_RAY_HEIGHT
+		var ray_end: Vector3 = cast_point - Vector3.UP * CAST_RAY_HEIGHT
+		var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+			ray_origin, ray_end, 1 << 1
+		)
+		query.collide_with_areas = true
+		hit = space_state.intersect_ray(query)
+		if not hit.is_empty():
+			break
+		probe_distance -= 0.5
 	if hit.is_empty():
 		_fish_data = null
 		EventBus.toast_requested.emit(TOAST_MISSED_WATER)
 		_machine.transition_to(FishingStateMachine.State.IDLE)
 		return
-	var hit_position: Vector3 = hit.get("position", cast_point)
+	var hit_position: Vector3 = hit.get("position", _player_position + cast_direction * probe_distance)
+	hit_position -= cast_direction * 0.4
 	EventBus.fishing_cast_requested.emit(hit_position)
 	_elapsed = 0.0
 	_machine.transition_to(FishingStateMachine.State.CASTING)
