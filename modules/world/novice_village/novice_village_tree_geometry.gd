@@ -2,6 +2,8 @@ class_name NoviceVillageTreeGeometry
 extends RefCounted
 
 const LEAVES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_tree_leaves.gd")
+const VARIANT_WILLOW: int = 1
+const VARIANT_CYPRESS: int = 2
 const RADIAL_SEGMENTS: int = 8
 const VARIANT_BRANCH_COUNTS: Array[int] = [4, 4, 3, 4]
 const NEAR_BRANCH_LEVELS: int = 3
@@ -52,7 +54,7 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
         var angle: float = TAU * float(index) / float(branch_count) + branch_rng.randf_range(-0.3, 0.3)
         var t: float = lerpf(0.36, 0.78, float(index) / float(maxi(branch_count - 1, 1)))
         var start := Vector3(bend.x * t * t, height * t, bend.z * t * t)
-        var spread: float = 0.45 if variant == 2 else 0.78
+        var spread: float = 0.45 if variant == VARIANT_CYPRESS else 0.78
         var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
         _grow_branch(surface, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1, levels, variant, branch_rng, leaf_tips, far)
     cache[StringName("%s_tips" % key)] = leaf_tips
@@ -94,7 +96,7 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
         var around: float = TAU * float(child) / float(child_count) + rng.randf_range(-0.5, 0.5)
         var side := Vector3(cos(around), 0.0, sin(around))
         var child_direction := (direction * cos(angle) + side * sin(angle)).normalized()
-        if variant == 1:
+        if variant == VARIANT_WILLOW:
             child_direction.y -= 0.45 * float(level)
         elif variant == 2:
             child_direction.y = maxf(child_direction.y, 0.82)
