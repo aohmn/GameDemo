@@ -10,10 +10,12 @@ uniform float translucency_strength : hint_range(0.0, 1.0) = 0.32;
 
 varying vec3 leaf_volume_normal;
 varying float leaf_height;
+varying vec3 leaf_instance_tint;
 
 void vertex() {
 	leaf_volume_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	leaf_height = clamp(VERTEX.y / 6.0, 0.0, 1.0);
+	leaf_instance_tint = INSTANCE_CUSTOM.yzw;
 	float phase = INSTANCE_CUSTOM.x * TAU;
 	float wave = sin(TIME * wind_speed + VERTEX.x * wind_frequency + phase);
 	float secondary = sin(TIME * wind_speed * 0.63 + VERTEX.z * wind_frequency * 0.7 + phase);
@@ -29,7 +31,10 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	float vein = 1.0 - smoothstep(0.012, 0.032, distance_from_mid);
 	float fine_vein = 1.0 - smoothstep(0.004, 0.012, abs(UV.x - 0.5));
-	vec3 leaf_color = COLOR.rgb * (0.82 + leaf_height * 0.18);
+	float edge_shade = smoothstep(width - 0.07, width, distance_from_mid);
+	vec3 leaf_color = COLOR.rgb * leaf_instance_tint * (0.82 + leaf_height * 0.18);
+	leaf_color *= 0.86 + max(leaf_volume_normal.y, 0.0) * 0.14;
+	leaf_color *= 1.0 - edge_shade * 0.16;
 	leaf_color *= mix(0.82, 1.0, vein);
 	leaf_color = mix(leaf_color, leaf_color * 1.22, fine_vein * 0.42);
 	ALBEDO = leaf_color;
