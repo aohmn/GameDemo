@@ -13,9 +13,9 @@ func build_rolling_hills(data: MapData, root: Node3D, _meshes: Dictionary, _mate
 	if material is ShaderMaterial:
 		var faded := (material as ShaderMaterial).duplicate() as ShaderMaterial
 		faded.set_shader_parameter("horizon_fade_color", data.fog_color)
-		faded.set_shader_parameter("horizon_fade_strength", 0.92)
-		faded.set_shader_parameter("horizon_fade_start", 38.0)
-		faded.set_shader_parameter("horizon_fade_end", 102.0)
+		faded.set_shader_parameter("horizon_fade_strength", 0.7)
+		faded.set_shader_parameter("horizon_fade_start", 70.0)
+		faded.set_shader_parameter("horizon_fade_end", 135.0)
 		material = faded
 	else:
 		var fallback := StandardMaterial3D.new()
@@ -42,6 +42,7 @@ static func height_at(x: float, z: float) -> float:
 func _build_heightfield() -> ArrayMesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var vertices: Array[Vector3] = []
 	for radial_index: int in range(RADIAL_STEPS + 1):
 		var radial_ratio: float = float(radial_index) / float(RADIAL_STEPS)
 		var radius: float = lerpf(INNER_RADIUS, OUTER_RADIUS, radial_ratio)
@@ -49,18 +50,26 @@ func _build_heightfield() -> ArrayMesh:
 			var angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
 			var x: float = cos(angle) * radius
 			var z: float = sin(angle) * radius
+			var vertex := Vector3(x, height_at(x, z), z)
+			vertices.append(vertex)
 			surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
-			surface.add_vertex(Vector3(x, height_at(x, z), z))
+			surface.add_vertex(vertex)
 	var row_width: int = ANGULAR_STEPS + 1
 	for radial_index: int in range(RADIAL_STEPS):
 		for angular_index: int in range(ANGULAR_STEPS):
 			var inner_index: int = radial_index * row_width + angular_index
 			var outer_index: int = inner_index + row_width
-			surface.add_index(inner_index)
-			surface.add_index(inner_index + 1)
-			surface.add_index(outer_index)
-			surface.add_index(inner_index + 1)
-			surface.add_index(outer_index + 1)
-			surface.add_index(outer_index)
+			_add_upward_triangle(surface, inner_index, inner_index + 1, outer_index, vertices)
+			_add_upward_triangle(surface, inner_index + 1, outer_index + 1, outer_index, vertices)
 	surface.generate_normals()
 	return surface.commit()
+
+func _add_upward_triangle(surface: SurfaceTool, a: int, b: int, c: int, vertices: Array[Vector3]) -> void:
+	var normal: Vector3 = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
+	if normal.y < 0.0:
+		var swap: int = b
+		b = c
+		c = swap
+	surface.add_index(a)
+	surface.add_index(b)
+	surface.add_index(c)
