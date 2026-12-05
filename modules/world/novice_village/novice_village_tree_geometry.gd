@@ -3,6 +3,21 @@ extends RefCounted
 
 const LEAVES_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_tree_leaves.gd")
 const RADIAL_SEGMENTS: int = 8
+const VARIANT_BRANCH_COUNTS: Array[int] = [4, 4, 3, 4]
+const NEAR_BRANCH_LEVELS: int = 3
+const FAR_BRANCH_LEVELS: int = 1
+const NEAR_BRANCH_SEGMENTS: int = 4
+const FAR_BRANCH_SEGMENTS: int = 2
+const BRANCH_CHILD_COUNT: int = 2
+const NEAR_LEAF_CARDS_PER_TIP: int = 10
+const FAR_LEAF_CARDS_PER_TIP: int = 4
+const ROOT_FLARE_HEIGHT: float = 0.4
+const ROOT_FLARE_SCALE: float = 1.8
+const TRUNK_BASE_RADIUS: float = 0.31
+const TRUNK_TIP_RADIUS: float = 0.075
+const BRANCH_BASE_RADIUS: float = 0.105
+const BRANCH_ANGLE_MIN: float = 0.52
+const BRANCH_ANGLE_MAX: float = 1.05
 const BRANCH_SEEDS: Array[Array] = [
 	[143, 811, 2901, 61], [277, 941, 3023, 79],
 	[389, 1061, 3187, 97], [503, 1187, 3301, 113]
@@ -24,23 +39,23 @@ func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	for index: int in range(rings):
 		var t: float = float(index) / float(rings - 1)
 		points.append(Vector3(bend.x * t * t, height * t, bend.z * t * t))
-		var radius: float = lerpf(0.31, 0.075, t)
-		if t < 0.4:
-			radius *= lerpf(1.8, 1.0, t / 0.4)
+		var radius: float = lerpf(TRUNK_BASE_RADIUS, TRUNK_TIP_RADIUS, t)
+		if t < ROOT_FLARE_HEIGHT:
+			radius *= lerpf(ROOT_FLARE_SCALE, 1.0, t / ROOT_FLARE_HEIGHT)
 		radii.append(radius)
 	_append_tube(surface, points, radii, RADIAL_SEGMENTS)
 	var branch_rng := RandomNumberGenerator.new()
 	branch_rng.seed = int(BRANCH_SEEDS[variant][1])
 	var leaf_tips: Array[Vector3] = []
-	var branch_count: int = 3 if variant == 2 else 4
-	var levels: int = 1 if far else 3
+	var branch_count: int = VARIANT_BRANCH_COUNTS[variant]
+	var levels: int = FAR_BRANCH_LEVELS if far else NEAR_BRANCH_LEVELS
 	for index: int in range(branch_count):
 		var angle: float = TAU * float(index) / float(branch_count) + branch_rng.randf_range(-0.3, 0.3)
 		var t: float = lerpf(0.36, 0.78, float(index) / float(maxi(branch_count - 1, 1)))
 		var start := Vector3(bend.x * t * t, height * t, bend.z * t * t)
 		var spread: float = 0.45 if variant == 2 else 0.78
 		var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
-		_grow_branch(surface, start, direction, height * 0.34, 0.105, 1, levels, variant, branch_rng, leaf_tips, far)
+		_grow_branch(surface, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1, levels, variant, branch_rng, leaf_tips, far)
 	cache[StringName("%s_tips" % key)] = leaf_tips
 	surface.generate_normals()
 	var mesh := surface.commit() as ArrayMesh
@@ -64,7 +79,7 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
 	var points: Array[Vector3] = []
 	var radii: Array[float] = []
 	var bend := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(-0.025, 0.08), rng.randf_range(-0.12, 0.12)) * length
-	var segments: int = 2 if far else 4
+	var segments: int = FAR_BRANCH_SEGMENTS if far else NEAR_BRANCH_SEGMENTS
 	for index: int in range(segments + 1):
 		var t: float = float(index) / float(segments)
 		points.append(start + direction * length * t + bend * t * t)
@@ -74,9 +89,9 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
 	if level >= max_levels:
 		tips.append(finish)
 		return
-	var child_count: int = 2
+	var child_count: int = BRANCH_CHILD_COUNT
 	for child: int in range(child_count):
-		var angle: float = rng.randf_range(0.52, 1.05)
+		var angle: float = rng.randf_range(BRANCH_ANGLE_MIN, BRANCH_ANGLE_MAX)
 		var around: float = TAU * float(child) / float(child_count) + rng.randf_range(-0.5, 0.5)
 		var side := Vector3(cos(around), 0.0, sin(around))
 		var child_direction := (direction * cos(angle) + side * sin(angle)).normalized()
