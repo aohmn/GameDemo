@@ -8,16 +8,17 @@
 | Per-map pond placement, fish pools, portals, fishing-spot coordinates, and spawn data | `data/maps/*.tres` | `MapData` resources; each pond is the default fishing area |
 | Public MapBuilder entry point, map build orchestration, data-positioned fishing spots, portals, and interactables | `modules/world/map_builder.gd` | `build, _add_fishing_spots, _add_portals, _add_interactables` |
 | Ground plane and collision, rolling-hill delegation, ground-cover batching, four-sided perimeter collision, shared mesh/material and map-owned shader helper API | `modules/world/map_builder_terrain.gd` | `build, _add_ground, _add_ground_cover, _add_terrain_ridges, _add_boundary_collisions, _mesh_node, _box_mesh, _sphere_mesh, _material, _add_shader_mesh` |
-| Novice Village's 28 overlapping rolling hills from the inner 38 m edge to the outer 90 m edge | `modules/world/map_builder_terrain_hills.gd` | `build`; one shared ground-shader MultiMesh; other maps retain legacy rock ridges |
+| Novice Village's 28 overlapping rolling hills from the inner 38 m edge to the outer 90 m edge | `modules/world/novice_village/novice_village_terrain_hills.gd` | `NoviceVillageTerrainHills.build_rolling_hills`; one shared ground-shader MultiMesh |
 | Seeded paths, irregular pond bowls, radial water, shoreline MultiMeshes, lotus pads/flowers, timber pier, pond collision, and raycast-only water surface collision | `modules/world/map_builder_water.gd` | `build, _add_stone_paths, _add_ponds, _add_pond_cast_surface, _add_pond_collision` |
-| Pond geometry, bank/plant MultiMeshes, and combined pier mesh helpers | `modules/world/map_builder_pond_geometry.gd`, `map_builder_pond_bank.gd`, `map_builder_pond_meshes.gd`, `map_builder_pond_plants.gd`, `map_builder_pier.gd` | procedural geometry and repeated-instance builders |
+| Pond geometry and shared bank/plant MultiMeshes | `modules/world/map_builder_pond_geometry.gd`, `map_builder_pond_bank.gd`, `map_builder_pond_meshes.gd`, `map_builder_pond_plants.gd` | procedural geometry and repeated-instance builders |
 | Detailed pavilion platforms, 24-segment round columns, column bases/caps, beams, pitched layered roofs with the ceramic roof shader | `modules/world/map_builder_architecture.gd` | `build_pavilion, _add` |
-| Seeded prop placement and batching for Novice Village; other maps retain the existing prop path | `modules/world/map_builder_props.gd`, `map_builder_props_batch.gd` | `scatter, _is_blocked, _add_prop`; three merged tree variants and three faceted rock variants are batched per mesh |
-| Novice Village distant trees placed on the rolling-hill peaks and perimeter bamboo | `modules/world/map_builder_horizon.gd` | `scatter`; collision-free tree and bamboo MultiMeshes |
-| Novice Village batched prop mesh/material and flower-palette resources | `modules/world/map_builder_props_resources.gd` | shared low-poly meshes, shader materials, procedural flower patch |
+| Shared seeded prop placement and fallback path | `modules/world/map_builder_props.gd` | `scatter, _is_blocked, _add_prop` |
+| Novice Village batched props and merged tree/rock geometry | `modules/world/novice_village/novice_village_props_batch.gd`, `novice_village_props_geometry.gd` | `NoviceVillagePropsBatch.scatter`; `NoviceVillagePropsGeometry.tree_mesh, rock_mesh` |
+| Shared low-poly prop meshes, shader materials, and standard materials | `modules/world/map_builder_props_resources.gd` | `sphere, cylinder, box, shader, standard` |
 | Novice Village merged tree and displaced faceted rock geometry | `modules/world/map_builder_props_geometry.gd` | `tree_mesh, rock_mesh`; 3 variants each, flat-shaded single-surface ArrayMeshes |
-| Seeded low-poly grass blade clusters with shared foliage shader material and reserved gameplay clearances | `modules/world/map_builder_grass.gd` | `scatter, _is_blocked, _build_cluster` |
-| Seeded 760-instance combined pebble, leaf-litter, and grass-tuft ground cover using the grass placement-clearance rules | `modules/world/map_builder_ground_cover.gd` | `scatter`; one collision-free MultiMesh, 15 triangles per instance |
+| Novice Village distant trees placed on rolling-hill peaks and perimeter bamboo | `modules/world/novice_village/novice_village_horizon.gd` | `NoviceVillageHorizon.scatter`; collision-free tree and bamboo MultiMeshes |
+| Novice Village seeded low-poly grass blade clusters with reserved gameplay clearances | `modules/world/novice_village/novice_village_grass.gd` | `NoviceVillageGrass.scatter, _is_blocked, _add_cluster` |
+| Novice Village 760-instance pebble, leaf-litter, and grass-tuft ground cover | `modules/world/novice_village/novice_village_ground_cover.gd` | `NoviceVillageGroundCover.scatter`; one collision-free MultiMesh, 15 triangles per instance |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Map-owned procedural shader variants | `modules/world/<mapname>/shaders/` | Each map selects and maintains its own shader files |
 | Novice Village foliage shader variants | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: tree shader blends vertex-alpha bark and vertex-color canopy in one pass; per-instance custom tint/wind, foliage wind deformation, backlighting, bottom AO |
@@ -30,8 +31,10 @@
 | Shader ID to shared ShaderMaterial/Shader lookup/cache and per-mesh material parameter isolation | `modules/world/world_shader_library.gd` | `get_material, get_shader, apply_instance_parameters, clear_cache` |
 | Default no-op map behavior hooks | `modules/world/map_profile.gd` | `MapProfile` virtual-style hooks |
 | Per-map profile loading, validation, and cache | `modules/world/world_map_profile_library.gd` | `get_profile, clear_cache` |
-| Novice Village-owned feature selection and builder delegation | `modules/world/novice_village/novice_village_profile.gd` | `MapProfile` overrides for day/night, ground size, pond water, pier, and extra builders |
+| Novice Village-owned feature selection and builder references | `modules/world/novice_village/novice_village_profile.gd` | `MapProfile` overrides for day/night, ground size, pond water, pier, and map-local builders |
 | Novice Village simulated-time sky, ambient color, fog tint, and sun direction/intensity | `modules/world/novice_village/day_night.gd` | `configure(environment, sun, game_hour), update_time(game_hour)` |
+| Novice Village pier geometry and flower-patch mesh/material | `modules/world/novice_village/novice_village_pier.gd`, `novice_village_flower_patch.gd` | `NoviceVillagePier.build`; `NoviceVillageFlowerPatch.flower_mesh, flower_material` |
+| Shared legacy terrain ridge fallback | `modules/world/map_builder_terrain_ridges.gd` | `MapBuilderTerrainRidges.build_legacy_ridges` |
 | Novice Village procedural atmospheric sky shader | `modules/world/novice_village/shaders/sky_atmosphere.gdshader` | gradient, sun disc/halo, animated multi-octave clouds |
 | Novice Village map-specific environment, terrain, structures, scene, and shader set | `modules/world/novice_village/` | `environment.gd`, `terrain.gd`, `structures.gd`, `scene.tscn`, `shaders/*.gdshader` |
 | Active map replacement, environment, player spawn, shared game clock tick, and Novice Village day/night refresh | `modules/world/map_host.gd` | `_ready, _process, _on_map_changed, _apply_environment` |
@@ -85,12 +88,22 @@
 
 ## Map ownership
 
-- Every map owns its implementation profile and shader sources under `modules/world/<map_id>/`; shader files live under that map's `shaders/` directory.
+- Every map owns its implementation profile, map-specific GDScript, and shader sources under `modules/world/<map_id>/`; shader files live under that map's `shaders/` directory.
+- Novice Village-only classes use the `NoviceVillage` class prefix and live under `modules/world/novice_village/`. Only `novice_village_profile.gd` selects those builders; moved Novice builders may depend on other files within the same map folder.
 - `WorldMapProfileLibrary.get_profile(map_id)` loads the optional `res://modules/world/<map_id>/<map_id>_profile.gd`, caches one profile per ID, and returns a default `MapProfile` when no profile exists. IDs containing `/`, `..`, or backslashes are rejected.
 - `MapProfile` supplies default no-op hooks and default behavior for day/night, ground visual size, water shader naming, extra builders, pier features, and pond-ring gaps. A map overrides only the hooks it owns.
 - Shared files directly under `modules/world/` must obtain behavior through the profile API; they must never compare or branch on a map ID or contain map-specific feature identifiers.
-- A map profile may delegate to existing builder scripts during migration. Builder selection and map-specific feature decisions remain in that map's profile.
+- Shared builder files must not preload, type, or call Novice Village builder classes. Shared fallback behavior belongs in shared files such as `map_builder_terrain_ridges.gd`.
 - A map must never load another map's shaders or code. `WorldShaderLibrary` accepts an explicit map ID and resolves shader resources only beneath that map's own `shaders/` directory.
+
+## Legacy, unused
+
+- `modules/world/novice_village/terrain.gd`
+- `modules/world/novice_village/structures.gd`
+- `modules/world/novice_village/environment.gd`
+- `modules/world/novice_village/scene.tscn`
+
+These are retained for owner review. A repository-wide external-reference search was not performed, so their unused status is not confirmed.
 
 ## Needs
 
