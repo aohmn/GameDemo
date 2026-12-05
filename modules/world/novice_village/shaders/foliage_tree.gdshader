@@ -60,7 +60,7 @@ void vertex() {
 	}
 	float foliage_mask = step(0.5, COLOR.a);
 	foliage_height_factor = clamp(VERTEX.y / max(sway_height, 0.001), 0.0, 1.0) * foliage_mask;
-	float phase = wind_phase + INSTANCE_CUSTOM.x;
+	float phase = wind_phase + INSTANCE_CUSTOM.x * TAU;
 	float wave = sin(TIME * wind_speed + VERTEX.x * wind_frequency + phase);
 	float secondary_wave = sin(TIME * wind_speed * 0.63 + VERTEX.z * wind_frequency * 0.7 + phase);
 	vec2 direction = wind_direction / max(length(wind_direction), 0.001);
