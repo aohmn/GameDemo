@@ -48,8 +48,10 @@ func _add_batch(root: Node3D, mesh: Mesh, material: Material, entries: Array[Dic
 	multi.instance_count = entries.size()
 	for index: int in range(entries.size()):
 		var entry: Dictionary = entries[index]
-		multi.set_instance_transform(index, entry["transform"])
-		multi.set_instance_custom_data(index, entry["custom"])
+		var transform: Transform3D = entry["transform"]
+		var custom: Color = entry["custom"]
+		multi.set_instance_transform(index, transform)
+		multi.set_instance_custom_data(index, custom)
 	var instance := MultiMeshInstance3D.new()
 	instance.multimesh = multi
 	instance.material_override = material
