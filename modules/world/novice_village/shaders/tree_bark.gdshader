@@ -7,10 +7,10 @@ uniform vec4 moss_color : source_color = vec4(0.16, 0.27, 0.09, 1.0);
 uniform float groove_scale : hint_range(4.0, 32.0) = 15.0;
 uniform float noise_scale : hint_range(0.5, 8.0) = 2.4;
 uniform float moss_height : hint_range(0.2, 3.0) = 1.1;
-uniform float instance_variation = 0.0;
-
 varying vec3 bark_world_position;
 varying vec3 bark_world_normal;
+varying vec3 bark_instance_tint;
+varying float bark_instance_variation;
 
 float hash3(vec3 p) {
 	p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
@@ -32,6 +32,8 @@ float noise3(vec3 p) {
 void vertex() {
 	bark_world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	bark_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	bark_instance_tint = INSTANCE_CUSTOM.yzw;
+	bark_instance_variation = INSTANCE_CUSTOM.x;
 }
 
 void fragment() {
@@ -45,12 +47,12 @@ void fragment() {
 	vec3 bark = mix(bark_root_color.rgb, bark_tip_color.rgb, height_noise);
 	bark *= 0.72 + broad * 0.28;
 	bark *= 1.0 - crevice * 0.28;
-	bark *= 0.92 + fine * 0.16 + instance_variation * 0.04;
+	bark *= 0.92 + fine * 0.16 + bark_instance_variation * 0.04;
 	float base_mask = 1.0 - smoothstep(0.0, moss_height, bark_world_position.y);
 	float moss_mask = base_mask * smoothstep(0.08, 0.82, bark_world_normal.y + broad * 0.35);
 	bark = mix(bark, moss_color.rgb * (0.82 + fine * 0.22), moss_mask * 0.82);
 	float bump = (fine - 0.5) * 0.12 + crevice * 0.06;
 	NORMAL = normalize(NORMAL + vec3(bump, -bump * 0.35, bump));
-	ALBEDO = bark;
+	ALBEDO = bark * bark_instance_tint;
 	ROUGHNESS = 0.94;
 }
