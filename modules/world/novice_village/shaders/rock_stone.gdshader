@@ -73,7 +73,7 @@ void fragment() {
 	float wet_mask = 1.0 - smoothstep(wet_edge_level, wet_edge_level + wet_edge_height, rock_position.y);
 	stone_color *= 1.0 - wet_mask * wet_edge_strength;
 
-	ALBEDO = stone_color * instance_tint.rgb;
+	ALBEDO = stone_color * COLOR.rgb * instance_tint.rgb;
 	ROUGHNESS = mix(0.98, 0.76, fine_noise * 0.32 + mineral_band * 0.16 + wet_mask * 0.18);
 	METALLIC = 0.0;
 }
