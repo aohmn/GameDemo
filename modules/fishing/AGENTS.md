@@ -59,6 +59,7 @@
 - Player: Player scene hosts FishingVisual; PlayerCamera consumes camera_shook. FishingModule caches the player position/facing from EventBus.player_moved and reads the active viewport camera; no Player-module node access or edits are required.
 - World: Registry.service(&"world").get_fish_pool() returns the current map's fish ids. Water-target casting requires a queryable pond surface/collision target, while shoreline/deep-water collision prevents the Player entering the pond.
 - UI: ActionButton renders offered context actions; TimingBar displays the hold-to-reel control, tension meter, and fish skill warnings through FishingModule's public API.
+- Cultivation: Fishing requires a realm-derived player Qi force value published through the Stats key `fishing.pull_power`; Fishing reads it via `Stats.get_value()` and must not access Cultivation internals.
 
 ## Roadmap
 
