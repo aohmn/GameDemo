@@ -2,6 +2,7 @@ class_name NoviceVillageTreeLeaves
 extends RefCounted
 
 const NEAR_LEAF_CARDS_PER_TIP: int = 40
+const NEAR_MID_BRANCH_CARDS: int = 16
 const FAR_LEAF_CARDS_PER_TIP: int = 4
 const LEAF_LENGTH_MIN: float = 0.25
 const LEAF_LENGTH_MAX: float = 0.4
@@ -30,6 +31,9 @@ func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Arra
     for tip: Vector3 in tips:
         var card_count: int = FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP
         _add_cluster(surface, tip, crown_center, variant, leaf_rng, color_rng, card_count)
+        if not far:
+            var mid_branch_center := tip.lerp(crown_center, 0.45)
+            _add_cluster(surface, mid_branch_center, crown_center, variant, leaf_rng, color_rng, NEAR_MID_BRANCH_CARDS)
     return surface.commit() as ArrayMesh
 
 func _add_cluster(

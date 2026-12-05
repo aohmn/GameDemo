@@ -48,6 +48,7 @@ func _add_batch(root: Node3D, mesh: Mesh, material: Material, entries: Array[Dic
     var multi := MultiMesh.new()
     multi.transform_format = MultiMesh.TRANSFORM_3D
     multi.use_custom_data = true
+    multi.use_colors = true
     multi.mesh = mesh
     multi.instance_count = entries.size()
     for index: int in range(entries.size()):
@@ -55,6 +56,7 @@ func _add_batch(root: Node3D, mesh: Mesh, material: Material, entries: Array[Dic
         var transform: Transform3D = entry["transform"]
         var custom: Color = entry["custom"]
         multi.set_instance_transform(index, transform)
+        multi.set_instance_color(index, Color.WHITE)
         multi.set_instance_custom_data(index, custom)
     var instance := MultiMeshInstance3D.new()
     instance.multimesh = multi

@@ -1,8 +1,8 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_disabled;
 
-uniform vec4 bark_root_color : source_color = vec4(0.17, 0.085, 0.035, 1.0);
-uniform vec4 bark_tip_color : source_color = vec4(0.42, 0.25, 0.12, 1.0);
+uniform vec4 bark_root_color : source_color = vec4(0.28, 0.19, 0.12, 1.0);
+uniform vec4 bark_tip_color : source_color = vec4(0.55, 0.42, 0.29, 1.0);
 uniform vec4 moss_color : source_color = vec4(0.16, 0.27, 0.09, 1.0);
 uniform float groove_scale : hint_range(4.0, 32.0) = 15.0;
 uniform float noise_scale : hint_range(0.5, 8.0) = 2.4;
