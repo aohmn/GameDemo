@@ -66,7 +66,7 @@ func _build_heightfield() -> ArrayMesh:
 
 func _add_upward_triangle(surface: SurfaceTool, a: int, b: int, c: int, vertices: Array[Vector3]) -> void:
 	var normal: Vector3 = (vertices[b] - vertices[a]).cross(vertices[c] - vertices[a])
-	if normal.y < 0.0:
+	if normal.y > 0.0:
 		var swap: int = b
 		b = c
 		c = swap
