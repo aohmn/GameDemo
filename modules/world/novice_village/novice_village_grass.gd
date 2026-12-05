@@ -83,23 +83,17 @@ func _random_point(data: MapData, rng: RandomNumberGenerator, near_spawn: bool) 
 	)
 
 func _is_blocked(data: MapData, point: Vector3) -> bool:
-	if Vector2(point.x - data.spawn.x, point.z - data.spawn.z).length() < 4.5:
-		return true
+	var point_xz := Vector2(point.x, point.z)
+	var blocked: bool = point_xz.distance_to(Vector2(data.spawn.x, data.spawn.z)) < 4.5
 	for pond: Rect2 in data.ponds:
-		if pond.grow(1.5).has_point(Vector2(point.x, point.z)):
-			return true
+		blocked = blocked or pond.grow(1.5).has_point(point_xz)
 	for portal: Vector3 in data.portal_positions:
-		if Vector2(point.x - portal.x, point.z - portal.z).length() < PAVILION_CLEARANCE:
-			return true
+		blocked = blocked or Vector2(point.x - portal.x, point.z - portal.z).length() < PAVILION_CLEARANCE
 	for interact_position: Vector3 in data.interact_positions:
-		if Vector2(point.x - interact_position.x, point.z - interact_position.z).length() < 3.5:
-			return true
+		blocked = blocked or Vector2(point.x - interact_position.x, point.z - interact_position.z).length() < 3.5
 	for spot: Vector3 in data.fishing_spots:
-		if Vector2(point.x - spot.x, point.z - spot.z).length() < 2.5:
-			return true
-	if _path_distance(Vector2(point.x, point.z)) < PATH_CLEARANCE:
-		return true
-	return false
+		blocked = blocked or Vector2(point.x - spot.x, point.z - spot.z).length() < 2.5
+	return blocked or _path_distance(point_xz) < PATH_CLEARANCE
 
 func _path_distance(point: Vector2) -> float:
 	var starts: Array[Vector2] = [Vector2(0.0, 8.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 8.0), Vector2(0.0, 3.0), Vector2(0.0, 3.0)]
@@ -130,7 +124,6 @@ func _add_cluster(surface: SurfaceTool, point: Vector3, rng: RandomNumberGenerat
 			rng.randf_range(0.12, 0.34),
 			rng.randf_range(0.0, TAU)
 		)
-
 func _add_blade(
 	surface: SurfaceTool,
 	center: Vector3,
@@ -151,7 +144,6 @@ func _add_blade(
 	_add_vertex(surface, bottom_left, Vector2(0.0, 0.0))
 	_add_vertex(surface, top_right, Vector2(1.0, 1.0))
 	_add_vertex(surface, top_left, Vector2(0.0, 1.0))
-
 func _add_vertex(surface: SurfaceTool, position: Vector3, uv: Vector2) -> void:
 	surface.set_uv(uv)
 	surface.add_vertex(position)
