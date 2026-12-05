@@ -12,6 +12,9 @@ signal minigame_updated(
 	hits: int,
 	hits_required: int
 )
+signal reeling_tension_updated(ratio: float)
+signal reeling_skill_warning_shown(text: String)
+signal reeling_skill_warning_cleared()
 
 const MIN_CAST_DISTANCE: float = 3.0
 const MAX_CAST_DISTANCE: float = 14.0
@@ -76,6 +79,8 @@ var _charge_direction: float = 1.0
 func _ready() -> void:
 	_rng.randomize()
 	_machine.state_changed.connect(_on_state_changed)
+	_fish_ai.skill_warning.connect(_on_fish_skill_warning)
+	_fish_ai.skill_cleared.connect(_on_fish_skill_cleared)
 	EventBus.fishing_started.connect(_on_fishing_started)
 	EventBus.context_action_pressed.connect(_on_context_action_pressed)
 	EventBus.player_moved.connect(_on_player_moved)
@@ -259,8 +264,9 @@ func _input(event: InputEvent) -> void:
 			_charge_mouse_dragged = true
 
 func _start_reeling() -> void:
-	if _machine.current_state != FishingStateMachine.State.BITE or _fish_data == null:
+	if _machine.current_state != FishingStateMachine.State.HOOKSET or _fish_data == null:
 		return
+	_setup_reeling_combat()
 	_elapsed = 0.0
 	var difficulty: float = clampf(_fish_data.difficulty, 0.0, 1.0)
 	_zone_width = clampf(
@@ -285,6 +291,31 @@ func set_reel_held(is_held: bool) -> void:
 	_reeling_physics.is_holding_reel = is_held
 
 
+func _setup_reeling_combat() -> void:
+	var difficulty: float = clampf(_fish_data.difficulty, 0.0, 1.0)
+	var fish_force: float = lerpf(4.0, 10.0, difficulty)
+	fish_force += clampf(_fish_data.reel_resistance, 0.0, 1.0) * 3.0
+	var pull_force: float = 8.0
+	var line_capacity: float = 12.0
+	var hook_node: FishingHook
+	if _active_rod != null:
+		var line_node: FishingLine = _active_rod.get_line()
+		if line_node != null:
+			line_capacity = maxf(1.0, line_node.strength * line_node.tension_resistance)
+		hook_node = _active_rod.get_hook()
+	if hook_node != null:
+		pull_force *= maxf(0.1, hook_node.get_hooking_strength())
+	_reeling_physics.setup(
+		fish_force,
+		pull_force,
+		3.0,
+		line_capacity,
+		18.0,
+		_fish_data.fish_hp
+	)
+	_fish_ai.setup(_fish_data, _reeling_physics)
+
+
 func get_reeling_physics() -> ReelingPhysics:
 	return _reeling_physics
 
@@ -295,6 +326,11 @@ func _update_reeling(delta: float) -> void:
 		return
 	_fish_ai.step(delta)
 	var outcome: StringName = _reeling_physics.step(delta)
+	if _active_rod != null and not _active_rod.apply_reel_tension(
+		_reeling_physics.current_tension, delta
+	):
+		outcome = &"line_break"
+	reeling_tension_updated.emit(_reeling_physics.get_tension_ratio())
 	if outcome == &"line_break" or outcome == &"rod_break":
 		if _active_rod != null:
 			_active_rod.consume_catch_durability(5.0, 5.0)
@@ -492,6 +528,8 @@ func _choose_fish() -> FishData:
 	caught_fish.cultivation_yield = selected_rank.cultivation_yield
 	caught_fish.difficulty = selected_rank.difficulty
 	caught_fish.catch_offset = selected_rank.catch_offset
+	if selected_rank.personality_id != &"":
+		caught_fish.personality = selected_rank.personality_id
 	return caught_fish
 
 
@@ -533,6 +571,9 @@ func _finish(caught: bool, reason: String) -> void:
 
 
 func _reset_session() -> void:
+	set_reel_held(false)
+	reeling_tension_updated.emit(0.0)
+	reeling_skill_warning_cleared.emit()
 	_machine.transition_to(FishingStateMachine.State.IDLE)
 	_fish_data = null
 	_wait_duration = 0.0
@@ -547,6 +588,14 @@ func _current_duration() -> float:
 	if _machine.current_state == FishingStateMachine.State.WAITING:
 		return _wait_duration
 	return float(STATE_DURATIONS.get(_machine.current_state, 0.0))
+
+
+func _on_fish_skill_warning(message: String) -> void:
+	reeling_skill_warning_shown.emit(message)
+
+
+func _on_fish_skill_cleared() -> void:
+	reeling_skill_warning_cleared.emit()
 
 
 func _on_state_changed(_state: FishingStateMachine.State) -> void:
