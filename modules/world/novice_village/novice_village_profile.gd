@@ -11,6 +11,7 @@ const PIER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_v
 const NOVICE_GROUND_VISUAL_SIZE: float = 500.0
 const PIER_GAP_ANGLE: float = 2.03
 const PIER_GAP_HALF_WIDTH: float = 0.20
+const PIER_GAP_HALF_WIDTH_X: float = 1.675
 
 func is_day_night_enabled() -> bool:
 	return true
@@ -84,5 +85,7 @@ func build_pier_water_barrier(pond: Rect2, center: Vector3, root: Node3D) -> voi
 	body.add_child(end_collision)
 	root.add_child(body)
 
-func should_skip_pond_collision_segment(angle: float) -> bool:
-	return absf(wrapf(angle - PIER_GAP_ANGLE, -PI, PI)) < PIER_GAP_HALF_WIDTH
+func should_skip_pond_collision_segment(angle: float, segment_x: float, center_x: float) -> bool:
+	var on_pier_side := absf(wrapf(angle - PIER_GAP_ANGLE, -PI, PI)) < PIER_GAP_HALF_WIDTH
+	var pier_x: float = center_x - 4.0
+	return on_pier_side and absf(segment_x - pier_x) <= PIER_GAP_HALF_WIDTH_X

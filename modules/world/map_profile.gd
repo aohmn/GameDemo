@@ -41,5 +41,5 @@ func has_pier_water_barrier() -> bool:
 func build_pier_water_barrier(_pond: Rect2, _center: Vector3, _root: Node3D) -> void:
 	pass
 
-func should_skip_pond_collision_segment(_angle: float) -> bool:
+func should_skip_pond_collision_segment(_angle: float, _segment_x: float, _center_x: float) -> bool:
 	return false

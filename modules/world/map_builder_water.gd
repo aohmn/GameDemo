@@ -104,15 +104,16 @@ func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
     var segment_count := 32
     for index: int in range(segment_count):
         var angle: float = TAU * float(index) / float(segment_count)
-        if _profile.should_skip_pond_collision_segment(angle):
+        var edge := _geometry.edge_wobble(angle)
+        var segment_x: float = center.x + cos(angle) * (radii.x * edge + 0.12)
+        if _profile.should_skip_pond_collision_segment(angle, segment_x, center.x):
             continue
         var tangent := Vector3(-sin(angle) * radii.x, 0.0, cos(angle) * radii.y)
         var shape := BoxShape3D.new()
         shape.size = Vector3(1.1, 0.8, tangent.length() * TAU / float(segment_count) + 0.3)
         var collision := CollisionShape3D.new()
         collision.shape = shape
-        var edge := _geometry.edge_wobble(angle)
-        collision.position = Vector3(cos(angle) * (radii.x * edge + 0.12), 0.4, sin(angle) * (radii.y * edge + 0.12))
+        collision.position = Vector3(segment_x - center.x, 0.4, sin(angle) * (radii.y * edge + 0.12))
         collision.rotation.y = atan2(tangent.x, tangent.z)
         body.add_child(collision)
     _root.add_child(body)
