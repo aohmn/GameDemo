@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/ui/reeling_cross_section_view.gd" id="1_reeling_view"]
+
+[node name="ReelingCrossSectionView" type="Control"]
+script = ExtResource("1_reeling_view")
