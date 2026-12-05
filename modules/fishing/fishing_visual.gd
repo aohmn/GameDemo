@@ -76,31 +76,31 @@ func _on_fishing_started(spot: Area3D) -> void:
 func _on_fishing_cast_requested(target_position: Vector3) -> void:
 	_cast_target_position = target_position
 	_has_cast_target = true
-	if _bobber == null:
-		return
-	_bobber.global_position = _cast_target_position + Vector3.UP * BOBBER_HEIGHT
+	if _rod != null:
+		_rod.cast_to(_cast_target_position)
 
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	match state_name:
 		&"CASTING":
-			if _bobber != null:
-				_bobber.visible = true
-				_fishing_line.visible = true
+			if _rod != null:
+				_rod.cast_to(_cast_target_position)
 			_play_cast()
 			_schedule_cast_splash()
 		&"WAITING":
 			_bite_active = false
 		&"BITE":
 			_bite_active = true
+			if _rod != null:
+				_rod.set_bite_active(true)
 			_play_splash()
 			EventBus.camera_shook.emit(0.3)
 		&"REELING", &"RESULT", &"IDLE":
 			_bite_active = false
+			if _rod != null:
+				_rod.set_bite_active(false)
 			_clear_bite_fish()
-			if state_name == &"IDLE":
-				if _bobber != null:
-					_bobber.visible = false
-				_fishing_line.visible = false
+			if state_name == &"IDLE" and _rod != null:
+				_rod.retract()
 
 
 func _on_fish_hooked(fish_data: FishData) -> void:
