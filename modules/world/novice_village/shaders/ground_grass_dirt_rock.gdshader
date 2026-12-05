@@ -54,7 +54,7 @@ float segment_distance(vec2 point, vec2 start_point, vec2 end_point) {
 void vertex() {
 	ground_local_position = VERTEX;
 	ground_local_normal = NORMAL;
-	ground_world_position = (MODEL_MATRIX * INSTANCE_TRANSFORM * vec4(VERTEX, 1.0)).xyz;
+	ground_world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
