@@ -1,7 +1,7 @@
 class_name NoviceVillageHorizon
 extends RefCounted
 
-const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
+const HILLS_SCRIPT = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
 const HORIZON_TREE_COUNT: int = 28
 const HORIZON_BAMBOO_COUNT: int = 8
 
