@@ -70,6 +70,7 @@
 [x] P20 independent fishing bobber system (`modules/fishing/bobbers/bobber_data.gd`, `fishing_bobber.gd`, `fishing_bobber.tscn`, `data/bobbers/bobber_cork.tres`) with idle/bite/dip/splash animations and rod equip API
 [x] P21 integrate independent rod/line/hook/bobber public APIs into `FishingModule` (usability checks, cast, tension, catch durability)
 [x] P22 touch-friendly fishing equipment UI (`modules/fishing/ui/fishing_equipment_panel.gd`) showing rod/line/hook/bobber, durability, and part replacement
+[x] P23 fishing equipment save/load (`save_equipment`, `_load_equipment_state` in `FishingModule`) persisting rod/line/hook/bobber IDs and individual durabilities via `Save`
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission

@@ -79,6 +79,52 @@ func register_rod(rod: FishingRod) -> void:
 	if _active_rod != null:
 		var rod_data: RodData = Registry.get_data(&"rods", equipped_rod_id) as RodData
 		_active_rod.configure(equipped_rod_id, rod_data)
+		_load_equipment_state()
+
+
+func save_equipment() -> void:
+	var data: Dictionary = {
+		"equipped_rod_id": String(equipped_rod_id),
+	}
+	if _active_rod != null:
+		data["equipped_line_id"] = String(_active_rod.get_equipped_line_id())
+		data["equipped_hook_id"] = String(_active_rod.get_equipped_hook_id())
+		data["equipped_bobber_id"] = String(_active_rod.get_equipped_bobber_id())
+		if _active_rod.get("durability") != null:
+			data["rod_durability"] = float(_active_rod.get("durability"))
+		var line_node: FishingLine = _active_rod.get_line()
+		if line_node != null:
+			data["line_durability"] = line_node.durability
+		var hook_node: FishingHook = _active_rod.get_hook()
+		if hook_node != null:
+			data["hook_durability"] = hook_node.durability
+	Save.save_module(&"fishing", data)
+
+
+func _load_equipment_state() -> void:
+	if _active_rod == null:
+		return
+	var saved: Dictionary = Save.load_module(&"fishing")
+	var line_id := StringName(str(saved.get("equipped_line_id", "")))
+	var line_data: LineData = Registry.get_data(&"lines", line_id) as LineData if line_id != &"" else null
+	if line_data != null:
+		_active_rod.equip_line(line_id, line_data)
+	var hook_id := StringName(str(saved.get("equipped_hook_id", "")))
+	var hook_data: HookData = Registry.get_data(&"hooks", hook_id) as HookData if hook_id != &"" else null
+	if hook_data != null:
+		_active_rod.equip_hook(hook_id, hook_data)
+	var bobber_id := StringName(str(saved.get("equipped_bobber_id", "")))
+	var bobber_data: BobberData = Registry.get_data(&"bobbers", bobber_id) as BobberData if bobber_id != &"" else null
+	if bobber_data != null:
+		_active_rod.equip_bobber(bobber_id, bobber_data)
+	if saved.has("rod_durability") and _active_rod.get("durability") != null:
+		_active_rod.set("durability", maxf(0.0, float(saved["rod_durability"])))
+	var line_node: FishingLine = _active_rod.get_line()
+	if line_node != null and saved.has("line_durability"):
+		line_node.durability = clampf(float(saved["line_durability"]), 0.0, line_node.max_durability)
+	var hook_node: FishingHook = _active_rod.get_hook()
+	if hook_node != null and saved.has("hook_durability"):
+		hook_node.durability = clampf(float(saved["hook_durability"]), 0.0, hook_node.max_durability)
 
 
 func get_rod() -> FishingRod:
@@ -99,6 +145,7 @@ func set_rod(rod_id: StringName) -> bool:
 		rod_data.bite_time_mult - 1.0
 	)
 	Save.save_module(&"fishing", {"equipped_rod_id": String(equipped_rod_id)})
+	save_equipment()
 	return true
 
 
