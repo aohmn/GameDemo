@@ -22,7 +22,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 	_flowers = FLOWER_SCRIPT.new()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
-	var geometry: MapBuilderPropsGeometry = GEOMETRY_SCRIPT.new()
+	var geometry: NoviceVillagePropsGeometry = GEOMETRY_SCRIPT.new()
 	var groups: Dictionary = {}
 	for key: StringName in [&"bamboo", &"lantern", &"bush", &"flower", &"stump"]:
 		groups[key] = []
