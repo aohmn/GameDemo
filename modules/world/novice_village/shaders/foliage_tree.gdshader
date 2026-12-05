@@ -63,7 +63,11 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 instance_tint_rgb = instance_tint.rgb * INSTANCE_CUSTOM.yzw;
+	vec3 custom_tint = INSTANCE_CUSTOM.yzw;
+	if (dot(custom_tint, custom_tint) < 0.0001) {
+		custom_tint = vec3(1.0);
+	}
+	vec3 instance_tint_rgb = instance_tint.rgb * custom_tint;
 	if (COLOR.a < 0.5) {
 		float height_factor = clamp(tree_local_position.y / max(trunk_height, 0.001), 0.0, 1.0);
 		float vertical_noise = value_noise(vec2(tree_local_position.y * grain_scale, bark_variation + 4.0));
