@@ -4,7 +4,6 @@ extends RefCounted
 const POND_GEOMETRY_SCRIPT: Script = preload("res://modules/world/map_builder_pond_geometry.gd")
 const POND_BANK_SCRIPT: Script = preload("res://modules/world/map_builder_pond_bank.gd")
 const POND_PLANTS_SCRIPT: Script = preload("res://modules/world/map_builder_pond_plants.gd")
-const PIER_SCRIPT: Script = preload("res://modules/world/map_builder_pier.gd")
 
 var _data: MapData
 var _root: Node3D
@@ -13,13 +12,14 @@ var _materials: Dictionary
 var _geometry: MapBuilderPondGeometry
 var _bank: MapBuilderPondBank
 var _plants: MapBuilderPondPlants
-var _pier: MapBuilderPondPier
+var _profile: MapProfile
 
 func build(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
     _data = data
     _root = root
     _meshes = meshes
     _materials = materials
+    _profile = WorldMapProfileLibrary.get_profile(data.id)
     _geometry = POND_GEOMETRY_SCRIPT.new()
     _bank = POND_BANK_SCRIPT.new()
     _plants = POND_PLANTS_SCRIPT.new()
@@ -64,7 +64,7 @@ func _add_ponds() -> void:
         bed_material.roughness = 0.96
         MapBuilderTerrain._add_mesh(_root, basin, bed_material, center)
         var water := _geometry.make_oval_mesh(pond, false)
-        var water_name := &"water_pond" if _data.id == &"novice_village" else StringName("water_%s" % _data.id)
+        var water_name: StringName = _profile.get_pond_water_shader_name(_data.id)
         var water_material := WorldShaderLibrary.get_material(_data.id, water_name)
         if water_material != null:
             MapBuilderTerrain._add_shader_mesh(
@@ -78,9 +78,10 @@ func _add_ponds() -> void:
         _add_pond_cast_surface(water, center)
         _plants.build(pond, center, _root, _data.id)
         _add_pond_collision(pond, center)
-        if _data.id == &"novice_village":
-            _pier.build(pond, center, _root)
-            _add_pier_water_barrier(pond, center)
+        if _profile.has_pier():
+            _profile.build_pier(pond, center, _root)
+        if _profile.has_pier_water_barrier():
+            _profile.build_pier_water_barrier(pond, center, _root)
 
 func _add_pond_cast_surface(water_mesh: ArrayMesh, center: Vector3) -> void:
     var shape := ConcavePolygonShape3D.new()
@@ -104,7 +105,7 @@ func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
     var segment_count := 32
     for index: int in range(segment_count):
         var angle: float = TAU * float(index) / float(segment_count)
-        if _data.id == &"novice_village" and absf(wrapf(angle - 2.03, -PI, PI)) < 0.20:
+        if _profile.should_skip_pond_collision_segment(angle):
             continue
         var tangent := Vector3(-sin(angle) * radii.x, 0.0, cos(angle) * radii.y)
         var shape := BoxShape3D.new()
@@ -117,32 +118,3 @@ func _add_pond_collision(pond: Rect2, center: Vector3) -> void:
         body.add_child(collision)
     _root.add_child(body)
 
-
-func _add_pier_water_barrier(pond: Rect2, center: Vector3) -> void:
-    var body := StaticBody3D.new()
-    body.name = "PondPierWaterBarrier"
-    body.collision_layer = 1
-    body.collision_mask = 0
-    var pier_x: float = center.x - 4.0
-    var shore_z: float = pond.position.y + pond.size.y + 0.12
-    var end_z: float = shore_z - 7.0
-    var deck_shape := BoxShape3D.new()
-    deck_shape.size = Vector3(2.75, 0.15, 7.4)
-    var deck_collision := CollisionShape3D.new()
-    deck_collision.shape = deck_shape
-    deck_collision.position = Vector3(pier_x, 0.62, (shore_z + end_z) * 0.5)
-    body.add_child(deck_collision)
-    for side: float in [-1.0, 1.0]:
-        var side_shape := BoxShape3D.new()
-        side_shape.size = Vector3(0.18, 1.9, 7.4)
-        var side_collision := CollisionShape3D.new()
-        side_collision.shape = side_shape
-        side_collision.position = Vector3(pier_x + side * 1.48, 0.95, (shore_z + end_z) * 0.5)
-        body.add_child(side_collision)
-    var end_shape := BoxShape3D.new()
-    end_shape.size = Vector3(3.15, 1.9, 0.18)
-    var end_collision := CollisionShape3D.new()
-    end_collision.shape = end_shape
-    end_collision.position = Vector3(pier_x, 0.95, end_z - 0.25)
-    body.add_child(end_collision)
-    _root.add_child(body)
