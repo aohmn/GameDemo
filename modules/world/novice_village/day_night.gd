@@ -74,7 +74,7 @@ func update_time(game_hour: float) -> void:
 	_environment.fog_depth_begin = 38.0
 	_environment.fog_depth_end = 125.0
 	_environment.fog_depth_curve = 1.25
-	_environment.fog_sky_affect = 0.35
+	_environment.fog_sky_affect = lerpf(0.82, 0.35, daylight)
 	_environment.fog_height = 1.0
 	_environment.fog_height_density = 0.006
 	_environment.fog_aerial_perspective = 0.05
