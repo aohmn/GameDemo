@@ -18,9 +18,9 @@ const TRUNK_TIP_RADIUS: float = 0.075
 const BRANCH_BASE_RADIUS: float = 0.105
 const BRANCH_ANGLE_MIN: float = 0.52
 const BRANCH_ANGLE_MAX: float = 1.05
-const BRANCH_SEEDS: Array[Array] = [
-    [143, 811, 2901, 61], [277, 941, 3023, 79],
-    [389, 1061, 3187, 97], [503, 1187, 3301, 113]
+const BRANCH_SEEDS: Array[PackedInt32Array] = [
+    PackedInt32Array([143, 811, 2901, 61]), PackedInt32Array([277, 941, 3023, 79]),
+    PackedInt32Array([389, 1061, 3187, 97]), PackedInt32Array([503, 1187, 3301, 113])
 ]
 const TREE_HEIGHTS: Array[float] = [5.2, 5.0, 5.8, 5.1]
 
