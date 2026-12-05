@@ -9,8 +9,6 @@ const PATH_CLEARANCE: float = 2.0
 const PAVILION_CLEARANCE: float = 7.5
 
 func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
-	if data.id != &"novice_village":
-		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value ^ 0x5A17
 	var material: Material = WorldShaderLibrary.get_material(data.id, &"foliage_grass")
@@ -83,8 +81,8 @@ func _is_blocked(data: MapData, point: Vector3) -> bool:
 	return false
 
 func _path_distance(point: Vector2) -> float:
-	var starts: Array[Vector2] = [Vector2(0.0, 8.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 8.0), Vector2(0.0, 3.0)]
-	var ends: Array[Vector2] = [Vector2(0.0, 17.0), Vector2(-14.0, 18.0), Vector2(14.0, 18.0), Vector2(0.0, 3.0), Vector2(0.0, 3.0), Vector2(-8.0, 2.2)]
+	var starts: Array[Vector2] = [Vector2(0.0, 8.0), Vector2(0.0, 17.0), Vector2(0.0, 17.0), Vector2(0.0, 8.0), Vector2(0.0, 3.0), Vector2(0.0, 3.0)]
+	var ends: Array[Vector2] = [Vector2(0.0, 17.0), Vector2(-14.0, 18.0), Vector2(14.0, 18.0), Vector2(0.0, 3.0), Vector2(-8.0, 2.2), Vector2(8.0, 2.2)]
 	var minimum: float = INF
 	for index: int in range(starts.size()):
 		var segment: Vector2 = ends[index] - starts[index]
