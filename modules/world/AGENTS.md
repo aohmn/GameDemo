@@ -19,7 +19,7 @@
 | Shared low-poly prop meshes, shader materials, and standard materials | `modules/world/map_builder_props_resources.gd` | `sphere, cylinder, box, shader, standard` |
 | Shared legacy terrain ridge fallback | `modules/world/map_builder_terrain_ridges.gd` | `MapBuilderTerrainRidges.build_legacy_ridges` |
 | Novice Village distant trees and perimeter bamboo placed only on the visible near side of each directional hill crest and rooted at the shared terrain height | `modules/world/novice_village/novice_village_horizon.gd` | `NoviceVillageHorizon.scatter`; collision-free MultiMeshes skip origins beyond the directional crest |
-| Novice Village seeded low-poly grass blade clusters with reserved gameplay clearances and directional hill-crest culling | `modules/world/novice_village/novice_village_grass.gd` | `NoviceVillageGrass.scatter, _is_blocked, _add_cluster` |
+| Novice Village seeded low-poly grass blade clusters (36 m playable-radius limit, shared hill-crest culling, reserved gameplay clearances) | `modules/world/novice_village/novice_village_grass.gd` | `NoviceVillageGrass.scatter, _is_blocked, _add_cluster`; uses `NoviceVillageTerrainHills.is_beyond_crest` |
 | Novice Village 760-instance pebble, leaf-litter, and grass-tuft ground cover, culled beyond directional hill crests | `modules/world/novice_village/novice_village_ground_cover.gd` | `NoviceVillageGroundCover.scatter`; one collision-free MultiMesh, 15 triangles per instance |
 | Reusable building, vegetation, water, terrain, rock, and prop scenes | `modules/world/assets/` | Asset library structure; scene API pending |
 | Map-owned procedural shader variants | `modules/world/<mapname>/shaders/` | Each map selects and maintains its own shader files |

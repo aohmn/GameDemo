@@ -1,6 +1,9 @@
 class_name NoviceVillageGrass
 extends RefCounted
 
+const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
+const MAX_PLAYABLE_RADIUS: float = 36.0
+
 const CLUSTER_COUNT: int = 360
 const BLADES_PER_CLUSTER: int = 12
 const BLADE_HEIGHT: float = 1.15
