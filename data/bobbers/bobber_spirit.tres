@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BobberData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/bobbers/bobber_data.gd" id="1_bobber_data"]
+
+[resource]
+script = ExtResource("1_bobber_data")
+display_name = "Phao Linh"
+bobber_color = Color(0.25, 0.78, 0.96, 1.0)
+bobber_tip_color = Color(0.98, 0.92, 0.65, 1.0)
+bobber_scale = 1.15

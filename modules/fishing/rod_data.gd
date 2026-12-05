@@ -9,3 +9,18 @@ extends Resource
 @export var default_line_id: StringName = &"line_hemp"
 @export var default_hook_id: StringName = &"hook_iron"
 @export var default_bobber_id: StringName = &"bobber_cork"
+@export var compatible_lines: Array[StringName] = [&"line_hemp"]
+@export var compatible_hooks: Array[StringName] = [&"hook_iron"]
+@export var compatible_bobbers: Array[StringName] = [&"bobber_cork"]
+
+
+func is_line_compatible(line_id: StringName) -> bool:
+	return compatible_lines.is_empty() or line_id in compatible_lines
+
+
+func is_hook_compatible(hook_id: StringName) -> bool:
+	return compatible_hooks.is_empty() or hook_id in compatible_hooks
+
+
+func is_bobber_compatible(bobber_id: StringName) -> bool:
+	return compatible_bobbers.is_empty() or bobber_id in compatible_bobbers

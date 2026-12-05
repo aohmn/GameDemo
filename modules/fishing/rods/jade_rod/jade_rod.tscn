@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/rods/jade_rod/jade_rod.gd" id="1_jade_rod"]
+
+[node name="JadeRod" type="Node3D"]
+script = ExtResource("1_jade_rod")

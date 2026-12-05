@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LineData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/fishing/lines/line_data.gd" id="1_line_data"]
+
+[resource]
+script = ExtResource("1_line_data")
+display_name = "Dây Linh Ti"
+max_durability = 200.0
+strength = 24.0
+tension_resistance = 1.8
+line_color = Color(0.55, 0.90, 0.98, 0.95)
+line_thickness = 0.005
