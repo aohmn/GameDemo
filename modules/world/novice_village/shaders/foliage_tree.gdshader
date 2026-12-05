@@ -55,7 +55,7 @@ void vertex() {
 	tree_local_position = VERTEX;
 	tree_local_normal = NORMAL;
 	instance_tree_tint = INSTANCE_CUSTOM.yzw;
-	if (dot(instance_tree_tint, instance_tree_tint) < 0.0001) {
+	if (instance_tree_tint.x < 0.5) {
 		instance_tree_tint = vec3(1.0);
 	}
 	float foliage_mask = step(0.5, COLOR.a);
