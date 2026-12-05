@@ -1,31 +1,14 @@
 class_name NoviceVillageTerrainHills
 extends RefCounted
 
-const HILL_COUNT: int = 28
-const HILL_RADIAL_SEGMENTS: int = 16
-const HILL_RINGS: int = 10
-const HILL_RING_RADIUS: float = 64.0
-const HILL_RING_VARIATION: float = 8.0
-const HILL_MIN_HEIGHT: float = 6.0
-const HILL_MAX_HEIGHT: float = 16.0
+const INNER_RADIUS: float = 37.5
+const OUTER_RADIUS: float = 112.0
+const FADE_START_RADIUS: float = 96.0
+const ANGULAR_STEPS: int = 96
+const RADIAL_STEPS: int = 24
 
-func build_rolling_hills(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = data.prop_seed ^ 0x71B3
-	var multi := MultiMesh.new()
-	multi.transform_format = MultiMesh.TRANSFORM_3D
-	multi.mesh = _hill_mesh(meshes)
-	multi.instance_count = HILL_COUNT
-	for index: int in range(HILL_COUNT):
-		var angle: float = TAU * float(index) / float(HILL_COUNT)
-		var radius: float = HILL_RING_RADIUS + sin(float(index) * 2.399963) * HILL_RING_VARIATION
-		var height: float = _hill_height(index)
-		var width: float = rng.randf_range(14.0, 18.0)
-		var depth: float = rng.randf_range(14.0, 18.0)
-		var position := Vector3(cos(angle) * radius, height * 0.5 - 0.6, sin(angle) * radius)
-		var basis := Basis.IDENTITY.rotated(Vector3.UP, angle + rng.randf_range(-0.22, 0.22))
-		basis = basis.scaled(Vector3(width, height * 0.5, depth))
-		multi.set_instance_transform(index, Transform3D(basis, position))
+func build_rolling_hills(data: MapData, root: Node3D, _meshes: Dictionary, _materials: Dictionary) -> void:
+	var mesh := _build_heightfield()
 	var material: Material = WorldShaderLibrary.get_material(data.id, &"ground_grass_dirt_rock")
 	if material is ShaderMaterial:
 		var faded := (material as ShaderMaterial).duplicate() as ShaderMaterial
@@ -39,20 +22,45 @@ func build_rolling_hills(data: MapData, root: Node3D, meshes: Dictionary, materi
 		fallback.albedo_color = data.ground_color.lerp(data.fog_color, 0.55)
 		fallback.roughness = 1.0
 		material = fallback
-	var instance := MultiMeshInstance3D.new()
-	instance.name = "RollingTerrainHills"
-	instance.multimesh = multi
+	var instance := MeshInstance3D.new()
+	instance.name = "RollingTerrainHeightfield"
+	instance.mesh = mesh
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(instance)
 
-func _hill_height(index: int) -> float:
-	return clampf(11.0 + sin(float(index) * 1.73) * 5.0, HILL_MIN_HEIGHT, HILL_MAX_HEIGHT)
+static func height_at(x: float, z: float) -> float:
+	var radius: float = Vector2(x, z).length()
+	var inner_blend: float = smoothstep(INNER_RADIUS, 47.0, radius)
+	var outer_blend: float = 1.0 - smoothstep(FADE_START_RADIUS, OUTER_RADIUS, radius)
+	var broad_noise: float = sin(x * 0.052 + cos(z * 0.031) * 1.7) * 0.52
+	broad_noise += cos(z * 0.047 - x * 0.021) * 0.31
+	broad_noise += sin((x + z) * 0.028) * 0.17
+	var peak_height: float = clampf(11.0 + broad_noise * 5.0, 6.0, 16.0)
+	return peak_height * inner_blend * outer_blend
 
-func _hill_mesh(meshes: Dictionary) -> SphereMesh:
-	if not meshes.has(&"terrain_rolling_hills"):
-		var mesh := SphereMesh.new()
-		mesh.radial_segments = HILL_RADIAL_SEGMENTS
-		mesh.rings = HILL_RINGS
-		meshes[&"terrain_rolling_hills"] = mesh
-	return meshes[&"terrain_rolling_hills"] as SphereMesh
+func _build_heightfield() -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for radial_index: int in range(RADIAL_STEPS + 1):
+		var radial_ratio: float = float(radial_index) / float(RADIAL_STEPS)
+		var radius: float = lerpf(INNER_RADIUS, OUTER_RADIUS, radial_ratio)
+		for angular_index: int in range(ANGULAR_STEPS + 1):
+			var angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
+			var x: float = cos(angle) * radius
+			var z: float = sin(angle) * radius
+			surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
+			surface.add_vertex(Vector3(x, height_at(x, z), z))
+	var row_width: int = ANGULAR_STEPS + 1
+	for radial_index: int in range(RADIAL_STEPS):
+		for angular_index: int in range(ANGULAR_STEPS):
+			var inner_index: int = radial_index * row_width + angular_index
+			var outer_index: int = inner_index + row_width
+			surface.add_index(inner_index)
+			surface.add_index(inner_index + 1)
+			surface.add_index(outer_index)
+			surface.add_index(inner_index + 1)
+			surface.add_index(outer_index + 1)
+			surface.add_index(outer_index)
+	surface.generate_normals()
+	return surface.commit()
