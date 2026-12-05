@@ -1,13 +1,11 @@
 class_name MapBuilderProps
 extends RefCounted
-const GRASS_SCRIPT: Script = preload("res://modules/world/map_builder_grass.gd")
-const NOVICE_BATCH_SCRIPT: Script = preload("res://modules/world/map_builder_props_batch.gd")
 func scatter(data: MapData, root: Node3D, meshes: Dictionary, materials: Dictionary) -> void:
-	if data.id == &"novice_village":
-		var batch: MapBuilderPropsBatch = NOVICE_BATCH_SCRIPT.new()
-		batch.scatter(data, root, meshes)
-		var novice_grass: MapBuilderGrass = GRASS_SCRIPT.new()
-		novice_grass.scatter(data, root, data.prop_seed)
+	var profile: MapProfile = WorldMapProfileLibrary.get_profile(data.id)
+	if profile.uses_batched_props():
+		profile.build_batched_props(data, root, meshes)
+		profile.build_horizon(data, root, meshes)
+		profile.build_grass(data, root, data.prop_seed)
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = data.prop_seed
