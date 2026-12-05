@@ -1,6 +1,9 @@
 class_name NoviceVillageTreeLeaves
 extends RefCounted
 
+const LEAF_LENGTH_MIN: float = 0.25
+const LEAF_LENGTH_MAX: float = 0.4
+const LEAF_WIDTH_RATIO: float = 0.34
 const LEAF_COLORS: Array[Color] = [
 	Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
 	Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
@@ -20,8 +23,8 @@ func build(tips: Array[Vector3], variant: int, far: bool, seeds: Array) -> Array
 func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng: RandomNumberGenerator, color_rng: RandomNumberGenerator, count: int) -> void:
 	for index: int in range(count):
 		var direction := Vector3(leaf_rng.randf_range(-1.0, 1.0), leaf_rng.randf_range(-0.5, 0.9), leaf_rng.randf_range(-1.0, 1.0)).normalized()
-		var length: float = leaf_rng.randf_range(0.25, 0.4)
-		var width: float = length * 0.34
+		var length: float = leaf_rng.randf_range(LEAF_LENGTH_MIN, LEAF_LENGTH_MAX)
+		var width: float = length * LEAF_WIDTH_RATIO
 		var side := direction.cross(Vector3.UP).normalized()
 		if side.length_squared() < 0.01:
 			side = Vector3.RIGHT
