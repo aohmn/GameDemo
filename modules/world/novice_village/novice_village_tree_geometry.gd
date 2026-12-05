@@ -17,112 +17,112 @@ const BRANCH_BASE_RADIUS: float = 0.105
 const BRANCH_ANGLE_MIN: float = 0.52
 const BRANCH_ANGLE_MAX: float = 1.05
 const BRANCH_SEEDS: Array[Array] = [
-	[143, 811, 2901, 61], [277, 941, 3023, 79],
-	[389, 1061, 3187, 97], [503, 1187, 3301, 113]
+    [143, 811, 2901, 61], [277, 941, 3023, 79],
+    [389, 1061, 3187, 97], [503, 1187, 3301, 113]
 ]
 const TREE_HEIGHTS: Array[float] = [5.2, 5.0, 5.8, 5.1]
 
 func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
-	var key := StringName("tree_bark_%d_%s" % [variant, str(far)])
-	if cache.has(key):
-		return cache[key] as ArrayMesh
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var height: float = TREE_HEIGHTS[variant]
-	var trunk_rng := RandomNumberGenerator.new()
-	trunk_rng.seed = int(BRANCH_SEEDS[variant][0])
-	var bend := Vector3(trunk_rng.randf_range(-0.18, 0.18), 0.0, trunk_rng.randf_range(-0.18, 0.18))
-	var points: Array[Vector3] = []
-	var radii: Array[float] = []
-	var rings: int = 4 if far else 7
-	for index: int in range(rings):
-		var t: float = float(index) / float(rings - 1)
-		points.append(Vector3(bend.x * t * t, height * t, bend.z * t * t))
-		var radius: float = lerpf(TRUNK_BASE_RADIUS, TRUNK_TIP_RADIUS, t)
-		if t < ROOT_FLARE_HEIGHT:
-			radius *= lerpf(ROOT_FLARE_SCALE, 1.0, t / ROOT_FLARE_HEIGHT)
-		radii.append(radius)
-	_append_tube(surface, points, radii, RADIAL_SEGMENTS)
-	var branch_rng := RandomNumberGenerator.new()
-	branch_rng.seed = int(BRANCH_SEEDS[variant][1])
-	var leaf_tips: Array[Vector3] = []
-	var branch_count: int = VARIANT_BRANCH_COUNTS[variant]
-	var levels: int = FAR_BRANCH_LEVELS if far else NEAR_BRANCH_LEVELS
-	for index: int in range(branch_count):
-		var angle: float = TAU * float(index) / float(branch_count) + branch_rng.randf_range(-0.3, 0.3)
-		var t: float = lerpf(0.36, 0.78, float(index) / float(maxi(branch_count - 1, 1)))
-		var start := Vector3(bend.x * t * t, height * t, bend.z * t * t)
-		var spread: float = 0.45 if variant == 2 else 0.78
-		var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
-		_grow_branch(surface, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1, levels, variant, branch_rng, leaf_tips, far)
-	cache[StringName("%s_tips" % key)] = leaf_tips
-	surface.generate_normals()
-	var mesh := surface.commit() as ArrayMesh
-	cache[key] = mesh
-	return mesh
+    var key := StringName("tree_bark_%d_%s" % [variant, str(far)])
+    if cache.has(key):
+        return cache[key] as ArrayMesh
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var height: float = TREE_HEIGHTS[variant]
+    var trunk_rng := RandomNumberGenerator.new()
+    trunk_rng.seed = int(BRANCH_SEEDS[variant][0])
+    var bend := Vector3(trunk_rng.randf_range(-0.18, 0.18), 0.0, trunk_rng.randf_range(-0.18, 0.18))
+    var points: Array[Vector3] = []
+    var radii: Array[float] = []
+    var rings: int = 4 if far else 7
+    for index: int in range(rings):
+        var t: float = float(index) / float(rings - 1)
+        points.append(Vector3(bend.x * t * t, height * t, bend.z * t * t))
+        var radius: float = lerpf(TRUNK_BASE_RADIUS, TRUNK_TIP_RADIUS, t)
+        if t < ROOT_FLARE_HEIGHT:
+            radius *= lerpf(ROOT_FLARE_SCALE, 1.0, t / ROOT_FLARE_HEIGHT)
+        radii.append(radius)
+    _append_tube(surface, points, radii, RADIAL_SEGMENTS)
+    var branch_rng := RandomNumberGenerator.new()
+    branch_rng.seed = int(BRANCH_SEEDS[variant][1])
+    var leaf_tips: Array[Vector3] = []
+    var branch_count: int = VARIANT_BRANCH_COUNTS[variant]
+    var levels: int = FAR_BRANCH_LEVELS if far else NEAR_BRANCH_LEVELS
+    for index: int in range(branch_count):
+        var angle: float = TAU * float(index) / float(branch_count) + branch_rng.randf_range(-0.3, 0.3)
+        var t: float = lerpf(0.36, 0.78, float(index) / float(maxi(branch_count - 1, 1)))
+        var start := Vector3(bend.x * t * t, height * t, bend.z * t * t)
+        var spread: float = 0.45 if variant == 2 else 0.78
+        var direction := Vector3(cos(angle) * spread, 0.82, sin(angle) * spread).normalized()
+        _grow_branch(surface, start, direction, height * 0.34, BRANCH_BASE_RADIUS, 1, levels, variant, branch_rng, leaf_tips, far)
+    cache[StringName("%s_tips" % key)] = leaf_tips
+    surface.generate_normals()
+    var mesh := surface.commit() as ArrayMesh
+    cache[key] = mesh
+    return mesh
 
 func leaf_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
-	var key := StringName("tree_leaves_%d_%s" % [variant, str(far)])
-	if cache.has(key):
-		return cache[key] as ArrayMesh
-	var bark_key := StringName("tree_bark_%d_%s" % [variant, str(far)])
-	if not cache.has(bark_key):
-		trunk_mesh(variant, far, cache)
-	var tips: Array[Vector3] = cache[StringName("%s_tips" % bark_key)]
-	var leaf_builder: NoviceVillageTreeLeaves = LEAVES_SCRIPT.new()
-	var mesh: ArrayMesh = leaf_builder.build(tips, variant, far, BRANCH_SEEDS[variant])
-	cache[key] = mesh
-	return mesh
+    var key := StringName("tree_leaves_%d_%s" % [variant, str(far)])
+    if cache.has(key):
+        return cache[key] as ArrayMesh
+    var bark_key := StringName("tree_bark_%d_%s" % [variant, str(far)])
+    if not cache.has(bark_key):
+        trunk_mesh(variant, far, cache)
+    var tips: Array[Vector3] = cache[StringName("%s_tips" % bark_key)]
+    var leaf_builder: NoviceVillageTreeLeaves = LEAVES_SCRIPT.new()
+    var mesh: ArrayMesh = leaf_builder.build(tips, variant, far, BRANCH_SEEDS[variant])
+    cache[key] = mesh
+    return mesh
 
 func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, length: float, radius: float, level: int, max_levels: int, variant: int, rng: RandomNumberGenerator, tips: Array[Vector3], far: bool) -> void:
-	var points: Array[Vector3] = []
-	var radii: Array[float] = []
-	var bend := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(-0.025, 0.08), rng.randf_range(-0.12, 0.12)) * length
-	var segments: int = FAR_BRANCH_SEGMENTS if far else NEAR_BRANCH_SEGMENTS
-	for index: int in range(segments + 1):
-		var t: float = float(index) / float(segments)
-		points.append(start + direction * length * t + bend * t * t)
-		radii.append(radius * lerpf(1.0, 0.22, t))
-	_append_tube(surface, points, radii, RADIAL_SEGMENTS)
-	var finish: Vector3 = points.back()
-	if level >= max_levels:
-		tips.append(finish)
-		return
-	var child_count: int = BRANCH_CHILD_COUNT
-	for child: int in range(child_count):
-		var angle: float = rng.randf_range(BRANCH_ANGLE_MIN, BRANCH_ANGLE_MAX)
-		var around: float = TAU * float(child) / float(child_count) + rng.randf_range(-0.5, 0.5)
-		var side := Vector3(cos(around), 0.0, sin(around))
-		var child_direction := (direction * cos(angle) + side * sin(angle)).normalized()
-		if variant == 1:
-			child_direction.y -= 0.45 * float(level)
-		elif variant == 2:
-			child_direction.y = maxf(child_direction.y, 0.82)
-		_grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
+    var points: Array[Vector3] = []
+    var radii: Array[float] = []
+    var bend := Vector3(rng.randf_range(-0.12, 0.12), rng.randf_range(-0.025, 0.08), rng.randf_range(-0.12, 0.12)) * length
+    var segments: int = FAR_BRANCH_SEGMENTS if far else NEAR_BRANCH_SEGMENTS
+    for index: int in range(segments + 1):
+        var t: float = float(index) / float(segments)
+        points.append(start + direction * length * t + bend * t * t)
+        radii.append(radius * lerpf(1.0, 0.22, t))
+    _append_tube(surface, points, radii, RADIAL_SEGMENTS)
+    var finish: Vector3 = points.back()
+    if level >= max_levels:
+        tips.append(finish)
+        return
+    var child_count: int = BRANCH_CHILD_COUNT
+    for child: int in range(child_count):
+        var angle: float = rng.randf_range(BRANCH_ANGLE_MIN, BRANCH_ANGLE_MAX)
+        var around: float = TAU * float(child) / float(child_count) + rng.randf_range(-0.5, 0.5)
+        var side := Vector3(cos(around), 0.0, sin(around))
+        var child_direction := (direction * cos(angle) + side * sin(angle)).normalized()
+        if variant == 1:
+            child_direction.y -= 0.45 * float(level)
+        elif variant == 2:
+            child_direction.y = maxf(child_direction.y, 0.82)
+        _grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
 
 func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[float], sides: int) -> void:
-	var base_index: int = surface.get_vertex_count()
-	for ring: int in range(points.size()):
-		var tangent: Vector3 = (points[mini(ring + 1, points.size() - 1)] - points[maxi(ring - 1, 0)]).normalized()
-		var axis_x := tangent.cross(Vector3.UP).normalized()
-		if axis_x.length_squared() < 0.001:
-			axis_x = Vector3.RIGHT
-		var axis_z := tangent.cross(axis_x).normalized()
-		for side: int in range(sides):
-			var angle: float = TAU * float(side) / float(sides)
-			var radial := axis_x * cos(angle) + axis_z * sin(angle)
-			surface.set_uv(Vector2(float(side) / float(sides), float(ring) / float(points.size() - 1)))
-			surface.add_vertex(points[ring] + radial * radii[ring])
-	for ring: int in range(points.size() - 1):
-		for side: int in range(sides):
-			var a: int = base_index + ring * sides + side
-			var b: int = base_index + ring * sides + (side + 1) % sides
-			var c: int = base_index + (ring + 1) * sides + side
-			var d: int = base_index + (ring + 1) * sides + (side + 1) % sides
-			surface.add_index(a)
-			surface.add_index(b)
-			surface.add_index(c)
-			surface.add_index(b)
-			surface.add_index(d)
-			surface.add_index(c)
+    var base_index: int = surface.get_vertex_count()
+    for ring: int in range(points.size()):
+        var tangent: Vector3 = (points[mini(ring + 1, points.size() - 1)] - points[maxi(ring - 1, 0)]).normalized()
+        var axis_x := tangent.cross(Vector3.UP).normalized()
+        if axis_x.length_squared() < 0.001:
+            axis_x = Vector3.RIGHT
+        var axis_z := tangent.cross(axis_x).normalized()
+        for side: int in range(sides):
+            var angle: float = TAU * float(side) / float(sides)
+            var radial := axis_x * cos(angle) + axis_z * sin(angle)
+            surface.set_uv(Vector2(float(side) / float(sides), float(ring) / float(points.size() - 1)))
+            surface.add_vertex(points[ring] + radial * radii[ring])
+    for ring: int in range(points.size() - 1):
+        for side: int in range(sides):
+            var a: int = base_index + ring * sides + side
+            var b: int = base_index + ring * sides + (side + 1) % sides
+            var c: int = base_index + (ring + 1) * sides + side
+            var d: int = base_index + (ring + 1) * sides + (side + 1) % sides
+            surface.add_index(a)
+            surface.add_index(b)
+            surface.add_index(c)
+            surface.add_index(b)
+            surface.add_index(d)
+            surface.add_index(c)
 
