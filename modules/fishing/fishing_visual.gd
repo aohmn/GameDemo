@@ -17,9 +17,9 @@ var _body_mesh: MeshInstance3D
 var _active_spot: Area3D
 var _cast_target_position: Vector3 = Vector3.ZERO
 var _has_cast_target: bool = false
-var _rod_tip: Node3D
-var _bobber: MeshInstance3D
-var _fishing_line: MeshInstance3D
+const FISHING_ROD_SCENE: PackedScene = preload("res://modules/fishing/rods/fishing_rod.tscn")
+
+var _rod: FishingRod
 var _splash: CPUParticles3D
 var _bobber_time: float = 0.0
 var _bite_active: bool = false
@@ -37,14 +37,8 @@ func _ready() -> void:
 	EventBus.fish_hooked.connect(_on_fish_hooked)
 	EventBus.fish_caught.connect(_on_fish_caught)
 
-func _process(delta: float) -> void:
-	if _bobber == null or not _has_cast_target or not is_instance_valid(_active_spot):
-		return
-	_bobber_time += delta
-	var dip: float = BITE_DIP * absf(sin(_bobber_time * BITE_DIP_SPEED)) if _bite_active else 0.0
-	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
-	_bobber.global_position = _cast_target_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
-	_update_fishing_line()
+func _process(_delta: float) -> void:
+	pass
 
 func _build_rod_visuals() -> void:
 	if _body_mesh != null:
@@ -121,9 +115,8 @@ func _on_fishing_started(spot: Area3D) -> void:
 	_bobber_time = 0.0
 	_bite_active = false
 	_has_cast_target = false
-	if _bobber != null:
-		_bobber.visible = false
-		_fishing_line.visible = false
+	if _rod != null:
+		_rod.retract()
 
 
 func _on_fishing_cast_requested(target_position: Vector3) -> void:

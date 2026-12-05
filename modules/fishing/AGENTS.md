@@ -11,7 +11,8 @@
 | Silver Minnow low-poly model, metallic palette, glint stripe, and tail-sway shader | `data/fish/silver_minnow/model/silver_minnow.tscn`, `silver_minnow.gd`, `silver_minnow.gdshader` | `set_rank_style`; shared by all five Silver Minnow ranks |
 | Jade Catfish low-poly model, four barbels, jade veins, rim light, and tail-sway shader | `data/fish/jade_catfish/model/jade_catfish.tscn`, `jade_catfish.gd`, `jade_catfish.gdshader` | `set_rank_style`; shared by all five Jade Catfish ranks |
 | Registered fish species resources | `data/fish/<fish_id>.tres` | Six map-pool species only; obsolete `fish_common.tres`, `fish_rare.tres`, and `fish_legendary.tres` resources were removed because they referenced deleted legacy model scenes |
-| Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult` |
+| Rod tier resource schema and Stats modifiers | `modules/fishing/rod_data.gd` | `RodData, display_name, zone_width_bonus, bite_time_mult, rod_scene, rod_color` |
+| Independent fishing rod scene & controller (owns model, line, hook, bobber, animations, and public API) | `modules/fishing/rods/fishing_rod.gd`, `fishing_rod.tscn` | `FishingRod`: `configure, cast_to, set_bite_active, retract, get_bobber_position, get_tip_position, play_animation` |
 | Rod tier definitions (bamboo default, jade, spirit) | `data/rods/*.tres` | `rod_bamboo, rod_jade, rod_spirit` |
 | Fishing state transitions including charge, cast, bite, reeling, and result validation | `modules/fishing/fishing_state_machine.gd` | `transition_to, get_state_name, _is_valid_transition` |
 | Context action routing, power-bar water casting, persistent rod selection, Stats modifiers, cast/wait/bite timers, map-pool weighted selection, tap minigame, result events, and session reset | `modules/fishing/fishing_module.gd` | `_ready, set_rod, _process, _input, submit_tap, _update_charging, _lock_cast, _on_player_moved, _get_cast_direction, _start_reeling, _update_reeling, _evaluate_minigame_hit, _choose_fish, _choose_rank, _finish, _reset_session, _current_duration, _on_state_changed` |
@@ -57,6 +58,7 @@
 [x] M1 cast>bite>tap timing minigame>catch or escape>result>idle, 6 map-specific fish, emit fish_caught/fishing_failed
 [x] P1 route fish context action through ActionButton
 [x] M2 rod tiers via Stats
+[x] P16 independent rod module (`modules/fishing/rods/fishing_rod.gd`, `fishing_rod.tscn`) owning model, scene, animations, line, hook, bobber, and public API
 [x] P12 reusable River Carp low-poly model, shader rank palette, boss emission, and kg-driven scale
 [x] P13 reusable Silver Minnow low-poly model, metallic glint, tail sway, and rank emission
 [x] P14 reusable Jade Catfish low-poly model, four barbels, jade veins, rim light, and rank emission

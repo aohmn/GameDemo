@@ -1,0 +1,190 @@
+class_name FishingRod
+extends Node3D
+
+const BOBBER_HEIGHT: float = 0.04
+const BOBBER_AMPLITUDE: float = 0.025
+const BOBBER_SPEED: float = 3.2
+const BITE_DIP: float = 0.08
+const BITE_DIP_SPEED: float = 11.0
+const HOOK_DEPTH: float = 0.14
+
+var _rod_mesh: MeshInstance3D
+var _rod_tip: Node3D
+var _line: MeshInstance3D
+var _hook: MeshInstance3D
+var _bobber: MeshInstance3D
+var _anim_player: AnimationPlayer
+var _target_position: Vector3 = Vector3.ZERO
+var _is_cast: bool = false
+var _bite_active: bool = false
+var _bobber_time: float = 0.0
+var _rod_material: StandardMaterial3D
+
+
+func _ready() -> void:
+	_build_rod_mesh()
+	_build_line()
+	_build_bobber()
+	_build_hook()
+	_build_animations()
+	retract()
+
+
+func configure(_rod_id: StringName, rod_data: RodData) -> void:
+	if _rod_material != null and rod_data != null:
+		_rod_material.albedo_color = rod_data.rod_color
+
+
+func cast_to(target_position: Vector3) -> void:
+	_target_position = target_position
+	_is_cast = true
+	_bite_active = false
+	_bobber_time = 0.0
+	if _bobber != null:
+		_bobber.visible = true
+		_bobber.global_position = _target_position + Vector3.UP * BOBBER_HEIGHT
+	if _hook != null:
+		_hook.visible = true
+		_hook.global_position = _target_position - Vector3.UP * HOOK_DEPTH
+	if _line != null:
+		_line.visible = true
+	_update_line()
+	play_animation(&"cast")
+
+
+func set_bite_active(active: bool) -> void:
+	_bite_active = active
+	if active:
+		play_animation(&"bite")
+
+
+func retract() -> void:
+	_is_cast = false
+	_bite_active = false
+	_bobber_time = 0.0
+	if _bobber != null:
+		_bobber.visible = false
+	if _hook != null:
+		_hook.visible = false
+	if _line != null:
+		_line.visible = false
+	play_animation(&"idle")
+
+
+func get_bobber_position() -> Vector3:
+	if _bobber != null and _bobber.visible:
+		return _bobber.global_position
+	return _target_position + Vector3.UP * BOBBER_HEIGHT
+
+
+func get_tip_position() -> Vector3:
+	if _rod_tip != null:
+		return _rod_tip.global_position
+	return global_position
+
+
+func play_animation(anim_name: StringName) -> void:
+	if _anim_player != null and _anim_player.has_animation(anim_name):
+		_anim_player.play(anim_name)
+
+
+func _process(delta: float) -> void:
+	if not _is_cast or _bobber == null:
+		return
+	_bobber_time += delta
+	var dip: float = BITE_DIP * absf(sin(_bobber_time * BITE_DIP_SPEED)) if _bite_active else 0.0
+	var wave: float = sin(_bobber_time * BOBBER_SPEED) * BOBBER_AMPLITUDE
+	var bobber_pos: Vector3 = _target_position + Vector3.UP * (BOBBER_HEIGHT + wave - dip)
+	_bobber.global_position = bobber_pos
+	if _hook != null:
+		_hook.global_position = bobber_pos - Vector3.UP * (BOBBER_HEIGHT + HOOK_DEPTH)
+	_update_line()
+
+
+func _build_rod_mesh() -> void:
+	_rod_material = StandardMaterial3D.new()
+	_rod_material.albedo_color = Color(0.34, 0.19, 0.09, 1.0)
+	_rod_material.roughness = 0.78
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.012
+	mesh.bottom_radius = 0.025
+	mesh.height = 1.0
+	_rod_mesh = MeshInstance3D.new()
+	_rod_mesh.name = "RodMesh"
+	_rod_mesh.mesh = mesh
+	_rod_mesh.material_override = _rod_material
+	_rod_mesh.position = Vector3(0.34, 0.9, 0.16)
+	_rod_mesh.rotation.z = -0.58
+	add_child(_rod_mesh)
+	_rod_tip = Node3D.new()
+	_rod_tip.name = "RodTip"
+	_rod_tip.position = Vector3(0.0, 0.53, 0.0)
+	_rod_mesh.add_child(_rod_tip)
+
+
+func _build_line() -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.004
+	mesh.bottom_radius = 0.004
+	mesh.height = 1.0
+	_line = MeshInstance3D.new()
+	_line.name = "FishingLine"
+	_line.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.88, 0.91, 0.86, 0.9)
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_line.material_override = mat
+	_line.top_level = true
+	add_child(_line)
+
+
+func _build_bobber() -> void:
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.075
+	mesh.height = 0.15
+	_bobber = MeshInstance3D.new()
+	_bobber.name = "FishingBobber"
+	_bobber.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.94, 0.27, 0.12, 1.0)
+	mat.roughness = 0.3
+	_bobber.material_override = mat
+	_bobber.top_level = true
+	add_child(_bobber)
+
+
+func _build_hook() -> void:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.008
+	mesh.bottom_radius = 0.002
+	mesh.height = 0.06
+	_hook = MeshInstance3D.new()
+	_hook.name = "FishingHook"
+	_hook.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.75, 0.78, 0.82, 1.0)
+	mat.metallic = 0.6
+	mat.roughness = 0.3
+	_hook.material_override = mat
+	_hook.top_level = true
+	add_child(_hook)
+
+
+func _build_animations() -> void:
+	_anim_player = AnimationPlayer.new()
+	_anim_player.name = "RodAnimationPlayer"
+	add_child(_anim_player)
+
+
+func _update_line() -> void:
+	if _rod_tip == null or _bobber == null or _line == null or not _line.visible:
+		return
+	var start: Vector3 = _rod_tip.global_position
+	var finish: Vector3 = _bobber.global_position
+	var difference: Vector3 = finish - start
+	var distance: float = difference.length()
+	if distance < 0.001:
+		return
+	_line.global_position = (start + finish) * 0.5
+	_line.global_basis = Basis(Quaternion(Vector3.UP, difference / distance))
+	_line.scale = Vector3(1.0, distance, 1.0)
