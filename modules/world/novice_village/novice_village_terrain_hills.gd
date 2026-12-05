@@ -7,6 +7,9 @@ const FADE_START_RADIUS: float = 96.0
 const ANGULAR_STEPS: int = 96
 const RADIAL_STEPS: int = 24
 const NORMAL_SAMPLE_DISTANCE: float = 0.25
+const CREST_SAMPLE_STEP: float = 0.5
+const CREST_LIP_OFFSET: float = 8.0
+const LIP_HEIGHT: float = -6.0
 
 func build_rolling_hills(data: MapData, root: Node3D, _meshes: Dictionary, _materials: Dictionary) -> void:
     var mesh := _build_heightfield()
@@ -39,6 +42,29 @@ static func height_at(x: float, z: float) -> float:
     broad_noise += sin((x + z) * 0.028) * 0.17
     var peak_height: float = clampf(11.0 + broad_noise * 5.0, 6.0, 16.0)
     return peak_height * inner_blend * outer_blend
+
+static func crest_radius(angle: float) -> float:
+    var maximum_height: float = -INF
+    var maximum_radius: float = INNER_RADIUS
+    var sample_count: int = int(ceil((OUTER_RADIUS - INNER_RADIUS) / CREST_SAMPLE_STEP))
+    for sample_index: int in range(sample_count + 1):
+        var radius: float = minf(
+            INNER_RADIUS + float(sample_index) * CREST_SAMPLE_STEP,
+            OUTER_RADIUS
+        )
+        var x: float = cos(angle) * radius
+        var z: float = sin(angle) * radius
+        var sample_height: float = height_at(x, z)
+        if sample_height > maximum_height:
+            maximum_height = sample_height
+            maximum_radius = radius
+    return maximum_radius
+
+static func is_beyond_crest(x: float, z: float) -> bool:
+    var radius: float = Vector2(x, z).length()
+    if radius <= INNER_RADIUS:
+        return false
+    return radius > crest_radius(atan2(z, x))
 
 func _build_heightfield() -> ArrayMesh:
     var surface := SurfaceTool.new()
