@@ -11,7 +11,7 @@ const LEAF_COLORS: Array[Color] = [
     Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
 ]
 
-func build(tips: Array[Vector3], variant: int, far: bool, seeds: Array) -> ArrayMesh:
+func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Array) -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
     var leaf_rng := RandomNumberGenerator.new()
