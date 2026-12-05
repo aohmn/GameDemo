@@ -21,6 +21,7 @@ func build(pond: Rect2, center: Vector3, root: Node3D) -> void:
     _cylinder(tool, Vector3(rail_x, 1.18, shore - 0.35), Vector3(rail_x, 1.18, end + 0.15), 0.07, Color(0.48, 0.39, 0.21), 8)
     _cylinder(tool, Vector3(rail_x, 1.58, shore - 0.35), Vector3(rail_x, 1.58, end + 0.15), 0.07, Color(0.48, 0.39, 0.21), 8)
     _add_furniture(tool, x, shore)
+    _add_ramp_wedge(tool, x, shore)
     tool.generate_normals()
     var material := StandardMaterial3D.new()
     material.vertex_color_use_as_albedo = true
@@ -29,6 +30,25 @@ func build(pond: Rect2, center: Vector3, root: Node3D) -> void:
     var pier := MapBuilderTerrain._mesh_node(tool.commit(), material, Vector3.ZERO)
     pier.name = "PondWoodenPier"
     root.add_child(pier)
+
+func _add_ramp_wedge(tool: SurfaceTool, x: float, shore: float) -> void:
+    var hx: float = 1.375
+    var z_top: float = shore
+    var z_bot: float = shore + 1.6
+    var y_top: float = 0.695
+    var color := Color(0.38, 0.25, 0.14)
+    var bl_top := Vector3(x - hx, 0.0, z_top)
+    var br_top := Vector3(x + hx, 0.0, z_top)
+    var tl_top := Vector3(x - hx, y_top, z_top)
+    var tr_top := Vector3(x + hx, y_top, z_top)
+    var bl_bot := Vector3(x - hx, 0.0, z_bot)
+    var br_bot := Vector3(x + hx, 0.0, z_bot)
+    _quad(tool, tl_top, tr_top, br_bot, bl_bot, color)
+    _quad(tool, bl_top, br_top, tr_top, tl_top, color)
+    _quad(tool, bl_top, bl_bot, br_bot, br_top, color)
+    for vertex: Vector3 in [bl_top, tl_top, bl_bot, br_top, br_bot, tr_top]:
+        tool.set_color(color)
+        tool.add_vertex(vertex)
 
 func _add_furniture(tool: SurfaceTool, x: float, shore: float) -> void:
     var base_z: float = shore + 0.28

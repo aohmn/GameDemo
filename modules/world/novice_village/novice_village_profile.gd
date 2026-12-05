@@ -87,6 +87,19 @@ func build_pier_water_barrier(pond: Rect2, center: Vector3, root: Node3D) -> voi
 	end_collision.shape = end_shape
 	end_collision.position = Vector3(pier_x, 0.95, end_z - 0.25)
 	body.add_child(end_collision)
+	var ramp_shape := ConvexPolygonShape3D.new()
+	var ramp_hx: float = 1.375
+	ramp_shape.points = PackedVector3Array([
+		Vector3(pier_x - ramp_hx, 0.0, shore_z),
+		Vector3(pier_x + ramp_hx, 0.0, shore_z),
+		Vector3(pier_x - ramp_hx, 0.695, shore_z),
+		Vector3(pier_x + ramp_hx, 0.695, shore_z),
+		Vector3(pier_x - ramp_hx, 0.0, shore_z + 1.6),
+		Vector3(pier_x + ramp_hx, 0.0, shore_z + 1.6),
+	])
+	var ramp_collision := CollisionShape3D.new()
+	ramp_collision.shape = ramp_shape
+	body.add_child(ramp_collision)
 	root.add_child(body)
 
 func should_skip_pond_collision_segment(angle: float, segment_x: float, center_x: float) -> bool:
