@@ -104,7 +104,7 @@ void fragment() {
 	vec3 tangent_x = normalize(dFdx(VERTEX));
 	vec3 tangent_y = normalize(dFdy(VERTEX));
 	float detail_normal_weight = smoothstep(0.48, 0.9, upward);
-	NORMAL = normalize(NORMAL - tangent_x * dFdx(relief_height) * normal_detail_strength * detail_normal_weight * 18.0 - tangent_y * dFdy(relief_height) * normal_detail_weight * 18.0);
+	NORMAL = normalize(NORMAL - tangent_x * dFdx(relief_height) * normal_detail_strength * detail_normal_weight * 18.0 - tangent_y * dFdy(relief_height) * normal_detail_strength * detail_normal_weight * 18.0);
 
 	float horizon_distance = length(ground_world_position.xz);
 	float horizon_blend = horizon_fade_strength * smoothstep(horizon_fade_start, horizon_fade_end, horizon_distance);

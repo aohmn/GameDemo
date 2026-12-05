@@ -8,8 +8,8 @@ const LEAF_LENGTH_MAX: float = 0.4
 const LEAF_WIDTH_RATIO: float = 0.34
 
 const LEAF_COLORS: Array[Color] = [
-    Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
-    Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
+    Color(0.28, 0.54, 0.18), Color(0.42, 0.65, 0.30),
+    Color(0.20, 0.43, 0.18), Color(0.86, 0.42, 0.56)
 ]
 
 var _vertex_count: int = 0
@@ -28,7 +28,8 @@ func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Arra
     if not tips.is_empty():
         crown_center /= float(tips.size())
     for tip: Vector3 in tips:
-        _add_cluster(surface, tip, crown_center, variant, leaf_rng, color_rng, FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP)
+        var card_count: int = FAR_LEAF_CARDS_PER_TIP if far else NEAR_LEAF_CARDS_PER_TIP
+        _add_cluster(surface, tip, crown_center, variant, leaf_rng, color_rng, card_count)
     return surface.commit() as ArrayMesh
 
 func _add_cluster(

@@ -32,8 +32,8 @@ void fragment() {
 	float vein = 1.0 - smoothstep(0.012, 0.032, distance_from_mid);
 	float fine_vein = 1.0 - smoothstep(0.004, 0.012, abs(UV.x - 0.5));
 	float edge_shade = smoothstep(width - 0.07, width, distance_from_mid);
-	vec3 leaf_color = COLOR.rgb * leaf_instance_tint * (0.82 + leaf_height * 0.18);
-	leaf_color *= 0.86 + max(leaf_volume_normal.y, 0.0) * 0.14;
+	vec3 leaf_color = COLOR.rgb * leaf_instance_tint * (0.94 + leaf_height * 0.16);
+	leaf_color *= 0.92 + max(leaf_volume_normal.y, 0.0) * 0.08;
 	leaf_color *= 1.0 - edge_shade * 0.16;
 	leaf_color *= mix(0.82, 1.0, vein);
 	leaf_color = mix(leaf_color, leaf_color * 1.22, fine_vein * 0.42);
