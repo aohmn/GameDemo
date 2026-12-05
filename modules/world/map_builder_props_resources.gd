@@ -27,8 +27,8 @@ func box(key: StringName, size: Vector3, meshes: Dictionary) -> BoxMesh:
 	return meshes[key] as BoxMesh
 
 func flower_mesh(meshes: Dictionary) -> ArrayMesh:
-	if meshes.has(&"flower_patch"):
-		return meshes[&"flower_patch"] as ArrayMesh
+	if meshes.has(&"map_flower_patch"):
+		return meshes[&"map_flower_patch"] as ArrayMesh
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for flower: int in range(3):
@@ -46,7 +46,7 @@ func flower_mesh(meshes: Dictionary) -> ArrayMesh:
 				surface.add_vertex(vertex)
 	surface.generate_normals()
 	var mesh := surface.commit() as ArrayMesh
-	meshes[&"flower_patch"] = mesh
+	meshes[&"map_flower_patch"] = mesh
 	return mesh
 
 func flower_material() -> StandardMaterial3D:
