@@ -9,8 +9,6 @@ const FAR_BRANCH_LEVELS: int = 1
 const NEAR_BRANCH_SEGMENTS: int = 4
 const FAR_BRANCH_SEGMENTS: int = 2
 const BRANCH_CHILD_COUNT: int = 2
-const NEAR_LEAF_CARDS_PER_TIP: int = 10
-const FAR_LEAF_CARDS_PER_TIP: int = 4
 const ROOT_FLARE_HEIGHT: float = 0.4
 const ROOT_FLARE_SCALE: float = 1.8
 const TRUNK_BASE_RADIUS: float = 0.31
@@ -23,6 +21,7 @@ const BRANCH_SEEDS: Array[Array] = [
 	[389, 1061, 3187, 97], [503, 1187, 3301, 113]
 ]
 const TREE_HEIGHTS: Array[float] = [5.2, 5.0, 5.8, 5.1]
+
 func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
 	var key := StringName("tree_bark_%d_%s" % [variant, str(far)])
 	if cache.has(key):
