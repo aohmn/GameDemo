@@ -6,12 +6,15 @@ const FAR_LEAF_CARDS_PER_TIP: int = 4
 const LEAF_LENGTH_MIN: float = 0.25
 const LEAF_LENGTH_MAX: float = 0.4
 const LEAF_WIDTH_RATIO: float = 0.34
+var _vertex_count: int = 0
+
 const LEAF_COLORS: Array[Color] = [
     Color(0.22, 0.43, 0.16), Color(0.38, 0.58, 0.27),
     Color(0.12, 0.31, 0.16), Color(0.78, 0.31, 0.48)
 ]
 
 func build(tips: Array[Vector3], variant: int, far: bool, seeds: PackedInt32Array) -> ArrayMesh:
+    _vertex_count = 0
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
     var leaf_rng := RandomNumberGenerator.new()
@@ -39,13 +42,14 @@ func _add_cluster(surface: SurfaceTool, center: Vector3, variant: int, leaf_rng:
         _add_vertex(surface, mid - side * width, Vector2(0.0, 0.5), normal, tint)
         _add_vertex(surface, tip, Vector2(0.5, 1.0), normal, tint)
         _add_vertex(surface, mid + side * width, Vector2(1.0, 0.5), normal, tint)
-        var first: int = surface.get_vertex_count() - 4
+        var first: int = _vertex_count - 4
         surface.add_index(first)
         surface.add_index(first + 1)
         surface.add_index(first + 2)
         surface.add_index(first)
         surface.add_index(first + 2)
         surface.add_index(first + 3)
+        _vertex_count += 4
 
 func _add_vertex(surface: SurfaceTool, point: Vector3, uv: Vector2, normal: Vector3, tint: Color) -> void:
     surface.set_uv(uv)
