@@ -25,7 +25,7 @@ func add_far_instances(root: Node3D, entries: Array[Dictionary], cache: Dictiona
 	for variant: int in range(VARIANT_COUNT):
 		var selected := _select_variant(entries, variant)
 		if not selected.is_empty():
-			_add_lod(root, variant, selected, cache, true, false)
+			_add_lod(root, variant, selected, cache, true, true)
 
 func _select_variant(entries: Array[Dictionary], variant: int) -> Array[Dictionary]:
 	var selected: Array[Dictionary] = []
