@@ -43,7 +43,13 @@ func _add_ground() -> void:
         Vector3(0.0, -0.25, 0.0),
         &"ground",
         _data.ground_color,
-        {&"terrain_variation": 0.12, &"horizon_fade_color": _data.fog_color, &"horizon_fade_strength": 0.7, &"horizon_fade_start": 70.0, &"horizon_fade_end": 135.0}
+        {
+            &"terrain_variation": 0.12,
+            &"horizon_fade_color": _data.fog_color,
+            &"horizon_fade_strength": 0.7,
+            &"horizon_fade_start": 70.0,
+            &"horizon_fade_end": 135.0
+        }
     )
 
 func _add_ground_cover() -> void:
@@ -103,53 +109,32 @@ func _add_circular_boundary_collisions(inner_radius: float) -> void:
         _root.add_child(body)
 
 static func _add_mesh(root: Node3D, mesh: Mesh, material: Material, at: Vector3) -> void:
-    root.add_child(MapBuilderTerrain._mesh_node(mesh, material, at))
+	MapBuilderTerrainMeshes._add_mesh(root, mesh, material, at)
+
 static func _add_shader_mesh(
-    root: Node3D,
-    materials: Dictionary,
-    mesh: Mesh,
-    map_id: StringName,
-    shader_name: StringName,
-    at: Vector3,
-    fallback_key: StringName,
-    fallback_color: Color,
-    instance_parameters: Dictionary
+	root: Node3D,
+	materials: Dictionary,
+	mesh: Mesh,
+	map_id: StringName,
+	shader_name: StringName,
+	at: Vector3,
+	fallback_key: StringName,
+	fallback_color: Color,
+	instance_parameters: Dictionary
 ) -> void:
-    var shader_material := WorldShaderLibrary.get_material(map_id, shader_name)
-    if shader_material == null:
-        MapBuilderTerrain._add_mesh(root, mesh, MapBuilderTerrain._material(materials, fallback_key, fallback_color), at)
-        return
-    var instance := MapBuilderTerrain._mesh_node(mesh, shader_material, at)
-    WorldShaderLibrary.apply_instance_parameters(instance, instance_parameters)
-    root.add_child(instance)
+	MapBuilderTerrainMeshes._add_shader_mesh(
+		root, materials, mesh, map_id, shader_name, at,
+		fallback_key, fallback_color, instance_parameters
+	)
+
 static func _mesh_node(mesh: Mesh, material: Material, at: Vector3) -> MeshInstance3D:
-    var instance := MeshInstance3D.new()
-    instance.mesh = mesh
-    instance.material_override = material
-    instance.position = at
-    instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    return instance
+	return MapBuilderTerrainMeshes._mesh_node(mesh, material, at)
+
 static func _box_mesh(meshes: Dictionary, key: StringName, size: Vector3) -> BoxMesh:
-    if not meshes.has(key):
-        var mesh := BoxMesh.new()
-        mesh.size = size
-        meshes[key] = mesh
-    return meshes[key] as BoxMesh
+	return MapBuilderTerrainMeshes._box_mesh(meshes, key, size)
+
 static func _sphere_mesh(meshes: Dictionary, key: StringName) -> SphereMesh:
-    if not meshes.has(key):
-        var mesh := SphereMesh.new()
-        mesh.radial_segments = 48
-        mesh.rings = 32
-        meshes[key] = mesh
-    return meshes[key] as SphereMesh
+	return MapBuilderTerrainMeshes._sphere_mesh(meshes, key)
+
 static func _material(materials: Dictionary, key: StringName, color: Color) -> StandardMaterial3D:
-    if not materials.has(key):
-        var material := StandardMaterial3D.new()
-        material.albedo_color = color
-        material.roughness = 0.88
-        if String(key).begins_with("portal_"):
-            material.emission_enabled = true
-            material.emission = color
-            material.emission_energy_multiplier = 0.55
-        materials[key] = material
-    return materials[key] as StandardMaterial3D
+	return MapBuilderTerrainMeshes._material(materials, key, color)
