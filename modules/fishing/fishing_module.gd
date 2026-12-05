@@ -260,6 +260,8 @@ func _setup_reeling_combat() -> void:
 	var fish_force: float = lerpf(4.0, 10.0, difficulty)
 	fish_force += clampf(_fish_data.reel_resistance, 0.0, 1.0) * 3.0
 	var pull_force: float = 8.0
+	var qi_force: float = maxf(Stats.get_value(&"fishing.pull_power"), 0.0)
+	var pull_power_multiplier: float = 1.0 + qi_force * 0.1
 	var line_capacity: float = 12.0
 	var hook_node: FishingHook
 	if _active_rod != null:
@@ -275,7 +277,8 @@ func _setup_reeling_combat() -> void:
 		3.0,
 		line_capacity,
 		18.0,
-		_fish_data.fish_hp
+		_fish_data.fish_hp,
+		pull_power_multiplier
 	)
 	_fish_ai.setup(_fish_data, _reeling_physics)
 
