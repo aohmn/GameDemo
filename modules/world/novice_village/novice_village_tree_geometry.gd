@@ -24,10 +24,13 @@ const BRANCH_SEEDS: Array = [
 ]
 const TREE_HEIGHTS: Array[float] = [5.2, 5.0, 5.8, 5.1]
 
+var _vertex_count: int = 0
+
 func trunk_mesh(variant: int, far: bool, cache: Dictionary) -> ArrayMesh:
     var key := StringName("tree_bark_%d_%s" % [variant, str(far)])
     if cache.has(key):
         return cache[key] as ArrayMesh
+    _vertex_count = 0
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
     var height: float = TREE_HEIGHTS[variant]
@@ -103,7 +106,7 @@ func _grow_branch(surface: SurfaceTool, start: Vector3, direction: Vector3, leng
         _grow_branch(surface, finish, child_direction.normalized(), length * 0.67, radius * 0.62, level + 1, max_levels, variant, rng, tips, far)
 
 func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[float], sides: int) -> void:
-    var base_index: int = surface.get_vertex_count()
+    var base_index: int = _vertex_count
     for ring: int in range(points.size()):
         var tangent: Vector3 = (points[mini(ring + 1, points.size() - 1)] - points[maxi(ring - 1, 0)]).normalized()
         var axis_x := tangent.cross(Vector3.UP).normalized()
@@ -115,6 +118,7 @@ func _append_tube(surface: SurfaceTool, points: Array[Vector3], radii: Array[flo
             var radial := axis_x * cos(angle) + axis_z * sin(angle)
             surface.set_uv(Vector2(float(side) / float(sides), float(ring) / float(points.size() - 1)))
             surface.add_vertex(points[ring] + radial * radii[ring])
+    _vertex_count += points.size() * sides
     for ring: int in range(points.size() - 1):
         for side: int in range(sides):
             var a: int = base_index + ring * sides + side
