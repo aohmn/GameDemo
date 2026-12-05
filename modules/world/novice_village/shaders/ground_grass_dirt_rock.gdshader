@@ -16,13 +16,9 @@ uniform vec2 pond_half_size = vec2(11.0, 8.0);
 uniform float grass_dirt_noise_scale : hint_range(0.02, 2.0) = 0.16;
 uniform float rock_slope_start : hint_range(0.0, 1.0) = 0.58;
 uniform float rock_slope_end : hint_range(0.0, 1.0) = 0.82;
-uniform float detail_scale : hint_range(0.1, 30.0) = 7.0;
-uniform float detail_strength : hint_range(0.0, 0.3) = 0.06;
 uniform float path_width : hint_range(0.5, 5.0) = 1.35;
 uniform float path_softness : hint_range(0.1, 2.0) = 0.65;
 uniform float normal_detail_strength : hint_range(0.0, 0.25) = 0.075;
-uniform float distance_fade_start : hint_range(5.0, 100.0) = 28.0;
-uniform float distance_fade_end : hint_range(10.0, 180.0) = 72.0;
 
 uniform vec4 instance_tint : source_color = vec4(1.0);
 uniform float terrain_variation = 0.0;
@@ -90,15 +86,33 @@ void fragment() {
 	float damp_mask = max(pond_damp * 0.72, path_mask * 0.42);
 	flat_ground = mix(flat_ground, flat_ground * vec3(0.68, 0.72, 0.72), damp_mask);
 
-	float fine_noise = hash_2d(floor(position * 22.0));
-	float pebble_mask = smoothstep(0.80, 0.97, fine_noise) * (1.0 - grass_mask * 0.68);
+	float fine_noise = value_noise(position * 22.0);
+	float pebble_mask = smoothstep(0.80, 0.97, fine_noise)
+		* (1.0 - grass_mask * 0.68)
+		* (1.0 - slope_rock);
 	flat_ground = mix(flat_ground, rock_color.rgb * 0.88, pebble_mask * 0.34);
 
-	vec3 terrain_color = mix(flat_ground, rock_color.rgb, slope_rock);
-	float camera_distance = length(ground_world_position - CAMERA_POSITION_WORLD);
-	float detail_fade = 1.0 - smoothstep(distance_fade_start, distance_fade_end, camera_distance);
-	float grain = sin(position.x * detail_scale * 2.1) * cos(position.y * detail_scale * 1.7);
-	terrain_color *= 1.0 + grain * detail_strength * detail_fade;
+	vec2 slope_xy = ground_world_position.xy * grass_dirt_noise_scale;
+	vec2 slope_zy = ground_world_position.zy * grass_dirt_noise_scale;
+	float slope_noise_xy = value_noise(slope_xy);
+	float slope_noise_zy = value_noise(slope_zy);
+	float projection_weight = abs(ground_world_normal.x) + abs(ground_world_normal.z);
+	float slope_patch_noise = (
+		slope_noise_xy * abs(ground_world_normal.z)
+		+ slope_noise_zy * abs(ground_world_normal.x)
+	) / max(projection_weight, 0.001);
+	float slope_grass_mask = smoothstep(0.34, 0.68, slope_patch_noise);
+	float slope_dry_mask = smoothstep(0.64, 0.86, slope_patch_noise);
+	vec3 slope_soil = mix(
+		dirt_color.rgb * vec3(1.18, 1.08, 0.92),
+		dirt_color.rgb * vec3(0.82, 0.86, 0.82),
+		smoothstep(0.22, 0.82, slope_patch_noise)
+	);
+	vec3 slope_grass = mix(grass_color.rgb, dry_grass_color.rgb, slope_dry_mask * 0.32);
+	vec3 slope_ground = mix(slope_soil, slope_grass, slope_grass_mask);
+	float rock_weight = 1.0 - smoothstep(0.18, 0.50, upward);
+	vec3 terrain_color = mix(flat_ground, slope_ground, rock_weight);
+	terrain_color = mix(terrain_color, rock_color.rgb * (0.94 + slope_patch_noise * 0.16), rock_weight * 0.24);
 
 	float relief_height = (octave_small - 0.5) * 0.08 + (fine_noise - 0.5) * 0.018;
 	vec3 tangent_x = normalize(dFdx(VERTEX));
@@ -109,5 +123,6 @@ void fragment() {
 	float horizon_distance = length(ground_world_position.xz);
 	float horizon_blend = horizon_fade_strength * smoothstep(horizon_fade_start, horizon_fade_end, horizon_distance);
 	ALBEDO = mix(terrain_color, horizon_fade_color.rgb, horizon_blend) * instance_tint.rgb;
-	ROUGHNESS = mix(0.96, 0.84, pebble_mask * (1.0 - slope_rock));
+	EMISSION = ALBEDO * 0.10 * (1.0 - upward * 0.5);
+	ROUGHNESS = mix(0.96, 0.84, pebble_mask);
 }

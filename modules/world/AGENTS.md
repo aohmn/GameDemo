@@ -26,7 +26,7 @@
 | Novice Village bush/grass foliage shader variants and retained legacy tree shader | `modules/world/novice_village/shaders/foliage_tree.gdshader`, `foliage_bush.gdshader`, `foliage_grass.gdshader` | spatial shaders: legacy tree variant plus bush/grass wind, tint, backlighting, and bottom AO |
 | Novice Village legacy stump bark shader | `modules/world/novice_village/shaders/trunk_bark.gdshader` | spatial shader: vertical grooves/strata, moss, wet base edge, instance tint |
 | Novice Village detailed tree bark and opaque procedural leaf shaders | `modules/world/novice_village/shaders/tree_bark.gdshader`, `tree_leaves.gdshader` | world-space bark noise/grooves/fake bump/base moss; alpha-scissored leaf outline/midrib, green/pink vertex-color variation, transformed crown normals, backlighting, wind |
-| Novice Village ground shader | `modules/world/novice_village/shaders/ground_grass_dirt_rock.gdshader` | spatial shader: world-space three-scale soil variation, warped grass/dirt boundary, fine grain and pebble speckle, damp pond/path edges, gradient-correct world normals, slope-reduced derivative relief, hill-to-fog fade |
+| Novice Village ground shader | `modules/world/novice_village/shaders/ground_grass_dirt_rock.gdshader` | spatial shader: world-space three-scale soil variation, warped grass/dirt boundary, smooth value-noise pebble speckle, XY/ZY projected slope patches, grass/soil on gentle slopes, rock restricted to steep faces, restrained slope ambient lift, gradient-correct normals and hill-to-fog fade |
 | Novice Village water shaders | `modules/world/novice_village/shaders/water_novice_village.gdshader`, `water_pond.gdshader` | map-owned water shaders; floating plants reuse optional bobbing uniforms on `foliage_bush.gdshader` |
 | Novice Village brick wall shader | `modules/world/novice_village/shaders/wall_brick.gdshader` | spatial shader: irregular staggered bricks, edge wear, bottom grime, instance variation |
 | Novice Village ceramic roof shader | `modules/world/novice_village/shaders/roof_ceramic.gdshader` | spatial shader: irregular ceramic tiles, edge wear, bottom grime, instance variation |
@@ -130,6 +130,9 @@ These are retained for owner review. A repository-wide external-reference search
 - Visual pass 6 complete: rebuild the Novice Village pond as an irregular 22 × 16 m basin with procedural dirt/stone banks, MultiMesh reeds/grass/lily pads/lotus, a one-sided timber/bamboo fishing pier, and map-data fishing spots anchored at the pier and pond edge.
 - Visual pass 7 complete: improve pond readability with green low-poly lily pads and visible veins, richer reeds/cattails, brighter blue-green water reflections, and a soft muddy shoreline transition. Player-attached water ripples are outside this module and remain a separate Player-module task.
 - Visual pass 8 complete: enable simulated-time directional sun shadows for Novice Village with a moving daily light arc, two-split mobile shadow coverage, daylight-weighted opacity, and night-time shadow shutdown; the pond shader receives standard spatial lighting shadows.
+
+
+- Visual pass 15 implementation (runtime verification pending): remove periodic trigonometric ground grain, replace cell-hash pebble squares with smooth value-noise speckles masked off slopes, use normal-weighted XY/ZY noise projections for hill faces, retain grass/soil variation on gentle slopes, restrict rock blending to steep faces, and add a restrained upward-weighted ambient emission lift. Verify the requested 08:26 camera view and warning-free Godot startup before marking complete.
 
 ## Roadmap
 
