@@ -1,9 +1,7 @@
 extends Control
-
 const BUTTON_SIZE: float = 112.0
 const SAFE_MARGIN: float = 20.0
 const FISH_ACTION_LABEL: String = "QUĂNG CÂU\nKÉO CÁ"
-
 var _button: Button
 var _offers: Dictionary = {}
 var _selected_source: Node
@@ -46,12 +44,8 @@ func _ready() -> void:
 	call_deferred("_connect_fishing_service")
 	get_viewport().size_changed.connect(_layout_button)
 	_layout_button()
-
-
 func _connect_fishing_service() -> void:
 	_fishing_service = Registry.service(&"fishing") as FishingModule
-
-
 func _make_action_style(background_color: Color, ring_color: Color) -> StyleBoxFlat:
 	var style: StyleBoxFlat = StyleBoxFlat.new()
 	style.bg_color = background_color
@@ -60,8 +54,6 @@ func _make_action_style(background_color: Color, ring_color: Color) -> StyleBoxF
 	style.set_corner_radius_all(int(BUTTON_SIZE * 0.5))
 	style.set_content_margin_all(5)
 	return style
-
-
 func _layout_button() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 	var safe_area: Rect2 = UITheme.safe_area_rect(viewport_size)
@@ -75,15 +67,11 @@ func _layout_button() -> void:
 	_button.offset_right = -(right_margin + SAFE_MARGIN)
 	_button.offset_top = -(bottom_margin + SAFE_MARGIN + BUTTON_SIZE)
 	_button.offset_bottom = -(bottom_margin + SAFE_MARGIN)
-
-
 func _on_action_offered(source: Node, action_id: StringName, label: String, priority: int) -> void:
 	if not is_instance_valid(source):
 		return
 	_offers[source] = {"action_id": action_id, "label": label, "priority": priority}
 	_refresh_button()
-
-
 func _on_action_cleared(source: Node) -> void:
 	_offers.erase(source)
 	_refresh_button()
@@ -112,8 +100,6 @@ func _refresh_button() -> void:
 		_start_pulse()
 	else:
 		_stop_pulse()
-
-
 func _start_pulse() -> void:
 	if _pulse_tween != null and _pulse_tween.is_running():
 		return
@@ -122,8 +108,6 @@ func _start_pulse() -> void:
 	_pulse_tween.set_loops()
 	_pulse_tween.tween_property(_button, "scale", Vector2(1.045, 1.045), 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_pulse_tween.tween_property(_button, "scale", Vector2.ONE, 0.65).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-
-
 func _stop_pulse() -> void:
 	if _pulse_tween != null:
 		_pulse_tween.kill()
@@ -133,13 +117,9 @@ func _stop_pulse() -> void:
 func _on_button_down() -> void:
 	if _fishing_state == &"REELING" and _fishing_service != null:
 		_fishing_service.set_reel_held(true)
-
-
 func _on_button_up() -> void:
 	if _fishing_service != null:
 		_fishing_service.set_reel_held(false)
-
-
 func _on_fishing_state_changed(state_name: StringName) -> void:
 	_fishing_state = state_name
 	if state_name != &"REELING" and _fishing_service != null:
