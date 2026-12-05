@@ -8,7 +8,8 @@ const GROUND_COVER_SCRIPT: Script = preload("res://modules/world/novice_village/
 const HILLS_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_terrain_hills.gd")
 const PIER_SCRIPT: Script = preload("res://modules/world/novice_village/novice_village_pier.gd")
 
-const NOVICE_GROUND_VISUAL_SIZE: float = 500.0
+const NOVICE_GROUND_VISUAL_SIZE: float = 100.0
+const NOVICE_BOUNDARY_INNER_RADIUS: float = 36.5
 const PIER_GAP_ANGLE: float = 2.03
 const PIER_GAP_HALF_WIDTH: float = 0.20
 const PIER_GAP_HALF_WIDTH_X: float = 1.675
@@ -18,6 +19,9 @@ func is_day_night_enabled() -> bool:
 
 func get_ground_visual_size(_data: MapData) -> Vector2:
 	return Vector2.ONE * NOVICE_GROUND_VISUAL_SIZE
+
+func get_boundary_collision_radius(_data: MapData) -> float:
+	return NOVICE_BOUNDARY_INNER_RADIUS
 
 func get_pond_water_shader_name(_map_id: StringName) -> StringName:
 	return &"water_pond"

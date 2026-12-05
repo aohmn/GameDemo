@@ -31,7 +31,7 @@ func scatter(data: MapData, root: Node3D) -> void:
 			0.018,
 			rng.randf_range(-data.ground_size.y * 0.5 + 2.0, data.ground_size.y * 0.5 - 2.0)
 		)
-		if rules._is_blocked(data, point):
+		if Vector2(point.x, point.z).length() > MAX_PLAYABLE_RADIUS or HILLS_SCRIPT.is_beyond_crest(point.x, point.z) or rules._is_blocked(data, point):
 			continue
 		var scale_value: float = rng.randf_range(0.72, 1.28)
 		var basis := Basis.IDENTITY.rotated(Vector3.UP, rng.randf_range(0.0, TAU))

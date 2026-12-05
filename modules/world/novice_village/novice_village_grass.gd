@@ -24,7 +24,7 @@ func scatter(data: MapData, root: Node3D, seed_value: int) -> void:
 	while placed < CLUSTER_COUNT and attempts < CLUSTER_COUNT * 16:
 		attempts += 1
 		var point := _random_point(data, rng, placed < NEAR_SPAWN_COUNT)
-		if _is_blocked(data, point):
+		if Vector2(point.x, point.z).length() > MAX_PLAYABLE_RADIUS or HILLS_SCRIPT.is_beyond_crest(point.x, point.z) or _is_blocked(data, point):
 			continue
 		_add_cluster(surface, point, rng)
 		placed += 1

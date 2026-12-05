@@ -8,6 +8,9 @@ func is_day_night_enabled() -> bool:
 func get_ground_visual_size(data: MapData) -> Vector2:
 	return data.ground_size
 
+func get_boundary_collision_radius(_data: MapData) -> float:
+	return -1.0
+
 func get_pond_water_shader_name(map_id: StringName) -> StringName:
 	return StringName("water_%s" % map_id)
 

@@ -13,11 +13,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
     var bamboo: Array[Transform3D] = []
     for index: int in range(HORIZON_TREE_COUNT):
         var angle: float = TAU * float(index) / float(HORIZON_TREE_COUNT)
-        var radius: float = clampf(
-            64.0 + sin(float(index) * 2.399963) * 8.0,
-            HILLS_SCRIPT.INNER_RADIUS + 0.5,
-            HILLS_SCRIPT.OUTER_RADIUS - 0.5
-        )
+        var crest: float = HILLS_SCRIPT.crest_radius(angle)
+        var radius: float = maxf(HILLS_SCRIPT.INNER_RADIUS + 0.5, crest - 1.0 + sin(float(index) * 2.399963) * 0.5)
         var point := _terrain_anchor(cos(angle) * radius, sin(angle) * radius)
         var scale: float = rng.randf_range(1.8, 2.5)
         var yaw: float = rng.randf_range(0.0, TAU)
@@ -31,6 +28,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
         for stalk: int in range(3):
             var x: float = edge_point.x + float(stalk - 1) * 0.24
             var z: float = edge_point.y + float(stalk % 2) * 0.18
+            if HILLS_SCRIPT.is_beyond_crest(x, z):
+                continue
             var base := _terrain_anchor(x, z)
             var stalk_scale: float = rng.randf_range(0.85, 1.15)
             bamboo.append(Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * stalk_scale), base))
@@ -39,16 +38,7 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
     _add(root, _offset_mesh(_cylinder(&"horizon_bamboo_mesh", meshes), Vector3.UP * 1.4), _standard(Color(0.28, 0.48, 0.22)), bamboo)
 
 func _terrain_anchor(x: float, z: float) -> Vector3:
-    var point := Vector2(x, z)
-    var radius: float = point.length()
-    var safe_radius: float = clampf(
-        radius,
-        HILLS_SCRIPT.INNER_RADIUS + 0.5,
-        HILLS_SCRIPT.OUTER_RADIUS - 0.5
-    )
-    if radius > 0.001:
-        point *= safe_radius / radius
-    return Vector3(point.x, HILLS_SCRIPT.height_at(point.x, point.y), point.y)
+    return Vector3(x, HILLS_SCRIPT.height_at(x, z), z)
 
 func _perimeter_point(index: int, count: int, offset: float, half_extents: Vector2) -> Vector2:
     var progress: float = float(index) / float(count) * 4.0

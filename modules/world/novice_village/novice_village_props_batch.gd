@@ -10,6 +10,7 @@ const NOVICE_PROP_COUNT: int = 70
 const TREE_VARIANT_COUNT: int = 4
 const ROCK_VARIANT_COUNT: int = 3
 const TREE_INSTANCE_CAP: int = 60
+const MAX_PLAYABLE_RADIUS: float = 36.0
 
 const FLOWER_PALETTES: Array[Color] = [
     Color(1.0, 0.94, 0.88), Color(1.0, 0.55, 0.72),

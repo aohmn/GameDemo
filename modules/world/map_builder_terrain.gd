@@ -2,6 +2,10 @@ class_name MapBuilderTerrain
 extends RefCounted
 
 const RIDGES_SCRIPT: Script = preload("res://modules/world/map_builder_terrain_ridges.gd")
+const CIRCULAR_BOUNDARY_SEGMENT_COUNT: int = 64
+const CIRCULAR_BOUNDARY_WALL_THICKNESS: float = 3.0
+const CIRCULAR_BOUNDARY_WALL_HEIGHT: float = 12.0
+const CIRCULAR_BOUNDARY_OVERLAP: float = 0.3
 
 var _data: MapData
 var _root: Node3D

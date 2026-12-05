@@ -44,17 +44,25 @@ func _build_heightfield() -> ArrayMesh:
     var surface := SurfaceTool.new()
     surface.begin(Mesh.PRIMITIVE_TRIANGLES)
     var vertices: Array[Vector3] = []
+    var crest_radii: Array[float] = []
+    for angular_index: int in range(ANGULAR_STEPS + 1):
+        var crest_angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
+        crest_radii.append(crest_radius(crest_angle))
     for radial_index: int in range(RADIAL_STEPS + 1):
         var radial_ratio: float = float(radial_index) / float(RADIAL_STEPS)
-        var radius: float = lerpf(INNER_RADIUS, OUTER_RADIUS, radial_ratio)
         for angular_index: int in range(ANGULAR_STEPS + 1):
             var angle: float = TAU * float(angular_index) / float(ANGULAR_STEPS)
+            var rim_radius: float = minf(OUTER_RADIUS, crest_radii[angular_index] + CREST_LIP_OFFSET)
+            var radius: float = lerpf(INNER_RADIUS, rim_radius, radial_ratio)
             var x: float = cos(angle) * radius
             var z: float = sin(angle) * radius
-            var vertex := Vector3(x, height_at(x, z), z)
+            var at_lip: bool = radial_index == RADIAL_STEPS
+            var vertex_height: float = LIP_HEIGHT if at_lip else height_at(x, z)
+            var vertex := Vector3(x, vertex_height, z)
             vertices.append(vertex)
             surface.set_uv(Vector2(float(angular_index) / float(ANGULAR_STEPS), radial_ratio))
-            surface.set_normal(_surface_normal(x, z))
+            var normal: Vector3 = Vector3(cos(angle), -0.25, sin(angle)).normalized() if at_lip else _surface_normal(x, z)
+            surface.set_normal(normal)
             surface.add_vertex(vertex)
     var row_width: int = ANGULAR_STEPS + 1
     for radial_index: int in range(RADIAL_STEPS):
