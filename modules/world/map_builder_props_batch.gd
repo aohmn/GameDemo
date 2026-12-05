@@ -27,10 +27,10 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 		groups[StringName("tree_%d" % variant)] = []
 	for variant: int in range(ROCK_VARIANT_COUNT):
 		groups[StringName("rock_%d" % variant)] = []
-	var sphere := _resources.sphere(&"novice_low_sphere", meshes)
-	var bamboo_mesh := _resources.cylinder(&"novice_bamboo", 2.8, 0.055, meshes)
-	var lantern_mesh := _resources.box(&"novice_lantern", Vector3(0.36, 0.58, 0.36), meshes)
-	var stump_mesh := _resources.cylinder(&"novice_stump", 0.7, 0.28, meshes)
+	var sphere := _resources.sphere(&"prop_low_sphere", meshes)
+	var bamboo_mesh := _resources.cylinder(&"prop_bamboo", 2.8, 0.055, meshes)
+	var lantern_mesh := _resources.box(&"prop_lantern", Vector3(0.36, 0.58, 0.36), meshes)
+	var stump_mesh := _resources.cylinder(&"prop_stump", 0.7, 0.28, meshes)
 	var flower_mesh := _resources.flower_mesh(meshes)
 	var target_count: int = mini(data.prop_count, NOVICE_PROP_COUNT)
 	var placed: int = 0
