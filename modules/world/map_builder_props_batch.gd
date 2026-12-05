@@ -52,10 +52,8 @@ func scatter(data: MapData, root: Node3D, meshes: Dictionary) -> void:
 			_add(groups, &"flower", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point), palette)
 		elif kind == &"small_rock":
 			_add(groups, &"small_rock", Transform3D(Basis.IDENTITY.scaled(Vector3(0.42, 0.22, 0.38) * scale), point + Vector3.UP * 0.16))
-		elif kind == &"tree_stump":
-			_add(groups, &"stump", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 0.35 * scale))
 		else:
-			_add(groups, &"rock", Transform3D(Basis.IDENTITY.scaled(Vector3(0.85, 0.55, 0.78) * scale), point + Vector3.UP * 0.32 * scale))
+			_add(groups, &"stump", Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * scale), point + Vector3.UP * 0.35 * scale))
 		placed += 1
 	var foliage := _resources.shader(data.id, &"foliage_tree", Color(0.2, 0.4, 0.16))
 	var bark := _resources.shader(data.id, &"trunk_bark", Color(0.3, 0.19, 0.1))
