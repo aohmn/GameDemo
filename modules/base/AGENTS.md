@@ -21,6 +21,9 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm thân tàu, các tầng, hành lang, cầu thang blockout và giao diện đài chỉ huy.
 - `presentation/bridge/bridge_console.gd`: giao diện đài chỉ huy, lấy danh sách và lựa chọn ngư trường qua public `MapAPI`.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
+- `scenes/player_character.tscn`: nhân vật 3D Stud-Voxel, collision, camera bám theo và joystick cảm ứng.
+- `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, di chuyển theo hướng camera và theo dõi nhân vật.
+- `presentation/player/touch_move_joystick.gd`: joystick cảm ứng vẽ procedural, phát vector di chuyển.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
