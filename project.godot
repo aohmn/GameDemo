@@ -1,0 +1,51 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Ocean Odyssey"
+run/main_scene="res://scenes/base/research_base.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/core/game_state.gd"
+SceneManager="*res://scripts/core/scene_manager.gd"
+SaveManager="*res://scripts/core/save_manager.gd"
+TouchInput="*res://scripts/core/touch_input.gd"
+CollectionManager="*res://scripts/core/collection_manager.gd"
+LocalizationManager="*res://scripts/core/localization_manager.gd"
+CompanionManager="*res://scripts/core/companion_manager.gd"
+EcosystemManager="*res://scripts/core/ecosystem_manager.gd"
+BaseManager="*res://scripts/core/base_manager.gd"
+StaffManager="*res://scripts/core/staff_manager.gd"
+WorldManager="*res://scripts/core/world_manager.gd"
+AreaLoader="*res://scripts/core/area_loader.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
