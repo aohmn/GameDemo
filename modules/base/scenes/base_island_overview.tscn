@@ -17,9 +17,9 @@ albedo_color = Color(0.22, 0.27, 0.28, 1)
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="WaterMat"]
-albedo_color = Color(0.012, 0.105, 0.16, 1)
-metallic = 0.18
-roughness = 0.28
+albedo_color = Color(0.018, 0.15, 0.20, 1)
+metallic = 0.12
+roughness = 0.34
 
 [sub_resource type="StandardMaterial3D" id="PathMat"]
 albedo_color = Color(0.52, 0.43, 0.29, 1)
