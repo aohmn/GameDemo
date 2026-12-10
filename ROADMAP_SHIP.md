@@ -70,3 +70,4 @@
 - Prototype SHIP đầu tiên: scene thuyền 3D công khai, gia tốc, giảm tốc quán tính và API snapshot vị trí/hướng; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền.
 - Trước đây SHIP tự xử lý joystick và camera orbit; đã chuyển trách nhiệm đó sang CONTROL.
 - SHIP hiện chỉ nhận vector joystick và camera yaw qua public API CONTROL, đồng thời gửi vị trí thuyền để camera bám theo. Chưa kiểm tra runtime Android.
+- Sửa SHIP: đảo dấu hai trục vector để khớp hướng joystick với góc nhìn camera; lấy camera yaw trực tiếp mỗi physics frame để hướng lái theo camera khi đang di chuyển. Chờ xác nhận trên Android.
