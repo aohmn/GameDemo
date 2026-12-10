@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://modules/control/api/control_rig.gd" id="1_control"]
+[ext_resource type="PackedScene" path="res://modules/input/api/touch_joystick.tscn" id="2_joystick"]
+
+[node name="ControlRig" type="Node3D"]
+script = ExtResource("1_control")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 8, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+position = Vector3(0, 0, -13)
+rotation_degrees = Vector3(-38, 180, 0)
+current = true
+fov = 66.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TouchJoystick" parent="HUD" instance=ExtResource("2_joystick")]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -210.0
+offset_right = 208.0
+offset_bottom = -50.0
