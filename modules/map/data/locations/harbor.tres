@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harbor"
+display_name = "Bến Cảng"
+description = "Điểm xuất phát an toàn, gần đảo trung tâm."
+map_position = Vector2(0.5, 0.9)
+world_position = Vector3(0, 0, -145)
