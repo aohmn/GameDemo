@@ -34,7 +34,7 @@ func _connect_gameplay() -> void:
     _fishing_api.cast_reset.connect(_world.reset_bobber)
     _fishing_api.bite_signaled.connect(_world.bite_bobber)
     _fishing_api.bite_signaled.connect(_hud.show_bite)
-    _fishing_api.fish_hp_changed.connect(_hud.update_values)
+    _fishing_api.fight_values_changed.connect(_hud.update_values)
     _fishing_api.warning_changed.connect(_hud.set_warning)
     _fishing_api.underwater_requested.connect(_world.set_underwater)
     _fishing_api.result_ready.connect(_hud.show_result)
