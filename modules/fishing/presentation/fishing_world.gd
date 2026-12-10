@@ -25,8 +25,11 @@ func cast_bobber() -> void:
 
 func bite_bobber() -> void:
     var tween := create_tween()
-    tween.tween_property(bobber, "position:y", -0.42, 0.12)
-    tween.tween_property(bobber, "position:y", 0.16, 0.18)
+    tween.tween_property(bobber, "position:y", -0.02, 0.1)
+    tween.tween_property(bobber, "position:y", 0.16, 0.1)
+    tween.tween_property(bobber, "position:y", -0.12, 0.1)
+    tween.tween_property(bobber, "position:y", 0.16, 0.1)
+    tween.tween_property(bobber, "position:y", -0.55, 0.18)
 
 func reset_bobber() -> void:
     var tween := create_tween()
