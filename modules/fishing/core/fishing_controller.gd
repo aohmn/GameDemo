@@ -4,7 +4,7 @@ class_name FishingController
 enum Phase { READY, CASTING, WAITING, BITE, FIGHT, RESULT }
 
 signal phase_changed(phase: int, action_label: String)
-signal cast_started
+signal cast_started(position: Vector3)
 signal bite_signaled
 signal fight_values_changed(progress: float, force: float)
 signal warning_changed(active: bool)
@@ -28,7 +28,6 @@ var _warning_time: float = 0.0
 var _burst_time: float = 0.0
 var _fish_size: float = 0.0
 var _cast_position: Vector3 = Vector3.ZERO
-
 func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
@@ -97,6 +96,7 @@ func _hook_fish() -> void:
     underwater_requested.emit(true)
     _set_phase(Phase.FIGHT, "GIỮ / NHẢ LỰC")
     fight_values_changed.emit(_progress, _force)
+
 func _process(delta: float) -> void:
     if _phase != Phase.FIGHT:
         return
