@@ -31,8 +31,9 @@ roughness = 0.58
 material = SubResource("HullMaterial")
 size = Vector3(5.8, 0.85, 2.4)
 
-[sub_resource type="ConeMesh" id="BowMesh"]
+[sub_resource type="CylinderMesh" id="BowMesh"]
 material = SubResource("HullMaterial")
+top_radius = 0.0
 bottom_radius = 1.2
 height = 2.1
 radial_segments = 6
