@@ -1,11 +1,11 @@
 # AGENTS — BASE
 
 ## Vai trò
-BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng lồ giữa đại dương. Công nghệ Godot 4.7, GDScript, Android, 3D Stud-Voxel.
+BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa đại dương. Công nghệ Godot 4.7, GDScript, Android, 3D Stud-Voxel.
 
 ## Phạm vi
-- Sở hữu silhouette, thân tàu, boong, tầng, phòng, hành lang và các điểm tương tác.
-- Tàu là đảo cố định, tuyệt đối không có điều khiển hoặc chuyển động di chuyển.
+- Sở hữu địa hình đảo, bờ biển, bãi cát, lối đi, khu vực ngoài trời và các điểm tương tác.
+- Đảo là địa hình cố định; không có hình dáng tàu và không có cơ chế di chuyển đảo.
 - Không sở hữu bản đồ/ngư trường, kinh tế, trang bị hoặc dữ liệu bộ sưu tập.
 - Không thêm gameplay sinh tồn, thu gom tài nguyên, crafting sinh tồn hoặc xây dựng sandbox.
 
@@ -18,7 +18,7 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
-- `scenes/base_island_overview.tscn`: scene chính BASE, gồm thân tàu, một boong duy nhất không phân tầng, các khu tiện ích thấp không có mái và giao diện đài chỉ huy.
+- `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo, một mặt bằng đi bộ duy nhất, các khu tiện ích ngoài trời không có mái và giao diện đài chỉ huy.
 - `presentation/bridge/bridge_console.gd`: giao diện đài chỉ huy, lấy danh sách và lựa chọn ngư trường qua public `MapAPI`.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: nhân vật 3D Stud-Voxel, collision, camera bám theo và joystick cảm ứng.
