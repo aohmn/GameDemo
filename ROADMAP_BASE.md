@@ -56,3 +56,4 @@
 - Chủ dự án chốt quy tắc di chuyển: PLAYER chỉ đi trên đất/cỏ/cát/lối đi/cầu cảng có collision; không được đi hoặc bơi trên nước. Chỉ thuyền thuộc SHIP được di chuyển trên mặt nước. BASE chịu trách nhiệm ranh giới collision đất-nước và bến tiếp cận; SHIP sở hữu điều khiển thuyền và lên/xuống thuyền. Đây là ràng buộc thiết kế bắt buộc cho mọi task sau.
 
 - Thêm nút `RA KHƠI` chỉ hiện khi PLAYER cách bến tối đa 8 m; nút mở public scene MAP. BASE có public scene để MAP quay về đảo. Thuyền hiện xuất hiện tại Bến Cảng của MAP, chưa có thuyền neo vật lý ở berth BASE hoặc berth ID. Chưa kiểm tra Android.
+- Bổ sung camera orbit cho PLAYER trên đảo: vuốt nửa phải màn hình để xoay ngang/dọc, joystick nửa trái tiếp tục điều khiển di chuyển. Chờ chủ dự án xác nhận trên Android; BASE-04 vẫn chưa hoàn tất.
