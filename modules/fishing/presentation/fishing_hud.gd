@@ -9,13 +9,14 @@ signal action_up
 signal continue_pressed
 
 var action_button: Button
-var hp_bar: ProgressBar
-var tension_bar: ProgressBar
+var progress_bar: ProgressBar
+var force_bar: ProgressBar
+var perfect_label: Label
 var bite_label: Label
 var warning_label: Label
 var result_panel: PanelContainer
 var result_text: Label
-var _tension_band: int = -1
+var _force_band: int = -1
 
 func build() -> void:
     var root := Control.new()
@@ -23,9 +24,10 @@ func build() -> void:
     add_child(root)
     _apply_safe_area(root)
     var widgets: Dictionary = FactoryScript.new().build(root)
-    hp_bar = widgets["hp"]
-    tension_bar = widgets["tension"]
+    progress_bar = widgets["progress"]
+    force_bar = widgets["force"]
     action_button = widgets["action"]
+    perfect_label = widgets["perfect"]
     bite_label = widgets["bite"]
     warning_label = widgets["warning"]
     result_panel = widgets["panel"]
@@ -34,8 +36,9 @@ func build() -> void:
     action_button.button_down.connect(func() -> void: action_down.emit())
     action_button.button_up.connect(func() -> void: action_up.emit())
     (widgets["next"] as Button).pressed.connect(func() -> void: continue_pressed.emit())
-    hp_bar.visible = false
-    tension_bar.visible = false
+    progress_bar.visible = false
+    force_bar.visible = false
+    perfect_label.visible = false
 
 func _apply_safe_area(root: Control) -> void:
     var safe: Rect2i = DisplayServer.get_display_safe_area()
@@ -56,23 +59,23 @@ func set_phase(phase: int, label_text: String) -> void:
     action_button.text = label_text
     action_button.disabled = phase == 1 or phase == 2 or phase == 5
     action_button.visible = phase != 5
-    hp_bar.visible = phase == 4
-    tension_bar.visible = phase == 4
+    progress_bar.visible = phase == 4
+    force_bar.visible = phase == 4
+    perfect_label.visible = phase == 4
     result_panel.visible = phase == 5
 
-func update_values(hp: float, max_hp: float, tension: float) -> void:
-    hp_bar.max_value = maxf(max_hp, 1.0)
-    hp_bar.value = hp
-    tension_bar.value = tension
-    var band: int = 0 if tension < 55.0 else (1 if tension < 80.0 else 2)
-    if band == _tension_band:
+func update_values(progress: float, force: float) -> void:
+    progress_bar.value = progress
+    force_bar.value = force
+    var band: int = 0 if force < 30.0 or force > 70.0 else (1 if force < 42.0 or force > 58.0 else 2)
+    if band == _force_band:
         return
-    _tension_band = band
-    var colors: Array[Color] = [Color(0.22, 0.8, 0.43), Color(0.98, 0.72, 0.16), Color(0.92, 0.22, 0.15)]
+    _force_band = band
+    var colors: Array[Color] = [Color(0.92, 0.22, 0.15), Color(0.98, 0.72, 0.16), Color(0.22, 0.8, 0.43)]
     var fill := StyleBoxFlat.new()
     fill.bg_color = colors[band]
     fill.set_corner_radius_all(8)
-    tension_bar.add_theme_stylebox_override("fill", fill)
+    force_bar.add_theme_stylebox_override("fill", fill)
 
 func show_bite() -> void:
     bite_label.visible = true
