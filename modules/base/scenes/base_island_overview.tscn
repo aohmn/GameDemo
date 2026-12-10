@@ -79,6 +79,7 @@ mesh = SubResource("DeckMesh")
 surface_material_override/0 = SubResource("DeckMat")
 
 [node name="MainDeckPhysics" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.25, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainDeckPhysics"]
 shape = SubResource("MainDeckCollision")
