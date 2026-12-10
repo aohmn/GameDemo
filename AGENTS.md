@@ -1,23 +1,23 @@
 # AGENTS — OCEAN ODYSSEY
 
-Quy định dành cho AI Builder. Kiến trúc module và giao tiếp theo `ARCHITECTURE.md`; roadmap tổng và roadmap chuyên biệt điều phối phạm vi phát triển.
+Quy định cho AI Builder. Kiến trúc và giao tiếp module theo `ARCHITECTURE.md`; roadmap điều phối nội dung phát triển.
 
-## 1. TẦM NHÌN DỰ ÁN
+## 1. TẦM NHÌN
 
-- **Tên tạm:** OCEAN ODYSSEY.
-- **Thể loại:** 3D Ocean Fishing / Fish Collection / Boat Upgrade.
-- **Nền tảng:** Android, Godot 4.7, màn hình ngang, touch-first.
-- **Trải nghiệm:** Sở hữu thuyền câu, khám phá vùng biển và ngư trường, câu cá thường lẫn cá khổng lồ/hiếm. Không khí đại dương điện ảnh: yên bình ở vùng an toàn, bí ẩn và căng thẳng ở vùng xa hoặc nước sâu.
-- **Trọng tâm:** Câu cá là gameplay chính. Hệ thống khác hỗ trợ câu cá, khám phá, sưu tập hoặc nâng cấp.
-- **Thuyền:** Phương tiện di chuyển và điểm xuất phát, không phải căn cứ sinh tồn.
+- **Tên:** OCEAN ODYSSEY. **Thể loại:** 3D Ocean Fishing / Fish Collection / Boat Upgrade.
+- **Nền tảng:** Godot 4.7, Android, màn hình ngang, touch-first.
+- Người chơi sở hữu thuyền câu, khám phá vùng biển/ngư trường, câu cá thường, cá hiếm và cá khổng lồ.
+- Không khí đại dương điện ảnh: yên bình ở vùng an toàn, bí ẩn và căng thẳng ở vùng xa hoặc nước sâu.
+- Câu cá là gameplay chính; hệ thống khác hỗ trợ câu cá, khám phá, sưu tập và nâng cấp.
+- Thuyền là phương tiện di chuyển và điểm xuất phát, không phải căn cứ sinh tồn.
 
-## 2. TRẢI NGHIỆM CÂU CÁ CỐT LÕI
+## 2. CÂU CÁ CỐT LÕI
 
 - Một nút hành động lớn bên phải; không joystick trong đấu cá.
 - Vòng lặp: thả phao → cá cắn → đóng cá → đấu cá → bắt thành công.
-- Đấu cá nhấn giữ/thả cùng nút: giữ tăng lực kéo và giảm HP cá; thả giảm sức căng dây.
+- Đấu cá dùng thao tác nhấn giữ/thả: giữ tăng lực kéo và giảm HP cá; thả giảm sức căng dây.
 - Cá có HP, lực kéo, tốc độ, hành vi vùng vẫy và giới hạn chịu lực dây. Dây quá căng có thể đứt; cá hết HP thì bắt được.
-- Khi đấu, camera mặt biển chuyển sang góc/mặt cắt dưới nước; chuyển cảnh rõ và không che điều khiển.
+- Khi đấu, camera chuyển từ mặt biển xuống góc/mặt cắt dưới nước; không che điều khiển.
 - Mỗi loài cá có hành vi và thông số riêng.
 
 ## 3. HỆ THỐNG GAMEPLAY
@@ -29,42 +29,39 @@ Quy định dành cho AI Builder. Kiến trúc module và giao tiếp theo `ARCH
 5. Sổ tay, bộ sưu tập, thành tích và nhiệm vụ câu cá.
 6. Bán cá, phần thưởng và mở khóa.
 7. Nâng cấp cần, máy, dây, mồi và thuyền để câu cá/khám phá.
-8. Âm thanh, VFX và camera tăng cảm giác đại dương điện ảnh.
+8. Âm thanh, VFX và camera tạo cảm giác đại dương điện ảnh.
 
-## 4. ĐỊNH HƯỚNG HÌNH ẢNH
+## 4. HÌNH ẢNH
 
-- 3D Stud-Voxel / 3D Pixel, ánh sáng, màu sắc và bố cục điện ảnh; tránh phong cách quá trẻ con.
-- Không dùng asset ngoài không rõ quyền; ưu tiên BoxMesh, StandardMaterial3D màu phẳng và procedural/VoxelModelBuilder.
-- Đại dương có chiều sâu, thay đổi theo vùng, thời gian và thời tiết.
-- Chất lượng hình ảnh được ưu tiên trước; tối ưu hiệu năng thực hiện ở các task chuyên biệt sau.
-- Glow, particles, lights, transparency và shaders đều được phép dùng khi giúp hình ảnh tốt hơn. Không tự loại bỏ chúng chỉ vì lo ngại hiệu năng.
+- Phong cách 3D Stud-Voxel / 3D Pixel, màu sắc và bố cục điện ảnh; tránh quá trẻ con.
+- Không dùng asset ngoài không rõ quyền; ưu tiên hình khối/procedural và tài nguyên tự tạo.
+- **Ưu tiên chất lượng hình ảnh trước, tối ưu hiệu năng ở task chuyên biệt sau.** Glow, particles, lights, transparency và shaders được phép khi cải thiện hình ảnh; không tự cấm hoặc hạn chế chúng.
 
 ## 5. NGOÀI PHẠM VI
 
 Không tự thêm:
 - Đói/khát/thể lực sinh tồn.
-- Thu gom tài nguyên để sinh tồn, chế tạo để sống.
+- Thu gom tài nguyên để sinh tồn hoặc chế tạo để sống.
 - Xây bè/căn cứ.
 - Combat bằng vũ khí hoặc combat độc lập.
 - Lặn biển thành gameplay chính.
 - Multiplayer/tài khoản/online nếu chưa được giao rõ.
 
-Bắt chai hoặc rương bằng dây câu là nội dung sưu tập, được phép và thuộc hệ thống Collection. Điều này không mở rộng thành scavenging để sinh tồn. Sinh tồn chỉ là bối cảnh/cảm xúc: biển cô độc, thời tiết dữ dội, nước sâu bí ẩn và cá khổng lồ.
+Bắt chai hoặc rương bằng dây câu là nội dung sưu tập thuộc Collection và được phép. Điều này không bao gồm scavenging để sinh tồn. Sinh tồn chỉ là bối cảnh/cảm xúc: biển cô độc, thời tiết dữ dội, nước sâu bí ẩn và cá khổng lồ.
 
-## 6. QUY TRÌNH BUILDER VÀ NGHIỆM THU
+## 6. QUY TẮC BUILDER
 
-- Trước khi sửa, luôn pull/fetch trạng thái mới nhất của nhánh `main`; không làm trên dữ liệu cũ.
-- Chủ dự án không sử dụng Godot Editor. Project phải chạy được ngay khi mở/chạy: cung cấp đầy đủ nội dung `.tscn`, `.tres` và cấu hình cần thiết trong `project.godot`; không để chủ dự án phải thao tác bổ sung trong Editor.
-- Thiết kế touch-first cho Android; không phụ thuộc chuột hoặc bàn phím.
-- Chỉ sửa đúng phạm vi task được giao. Task trực tiếp từ chủ dự án được ưu tiên hơn thứ tự phase trong roadmap.
-- Builder tự review bằng cách đọc code và tài nguyên. Không chạy game, Godot Editor, binary hoặc tự nhận đã test runtime.
-- Chủ dự án là người chạy và kiểm tra trên Android. Chỉ đánh dấu `[x]` khi chủ dự án xác nhận task hoạt động đạt yêu cầu; trước đó giữ `[ ]`.
-- Khi hoàn tất, commit và push lên `main`; báo cáo ngắn gọn các file đã tạo/sửa và nội dung thay đổi. Nêu rõ phần nào chưa được chủ dự án xác nhận trên Android.
-- Roadmap chuyên biệt ghi checklist chi tiết; `ROADMAP.md` điều phối tổng. Không tự tạo roadmap mới nếu chưa được duyệt.
+- Trước khi sửa, pull/fetch phiên bản mới nhất của `main`.
+- Chủ dự án không dùng Godot Editor. Project phải chạy ngay, không cần thao tác Editor: cung cấp đầy đủ `.tscn`, `.tres` và cấu hình trong `project.godot`.
+- Điều khiển phải touch-only, phù hợp Android.
+- Chỉ sửa đúng phạm vi task. Task trực tiếp từ chủ dự án được ưu tiên hơn thứ tự phase trong roadmap.
+- Builder chỉ review bằng cách đọc code/tài nguyên; không chạy game, Godot Editor, binary hoặc tự nhận đã test.
+- Chủ dự án tự kiểm tra trên Android. Chỉ đổi checklist thành `[x]` sau khi chủ dự án xác nhận; trước đó giữ `[ ]`.
+- Hoàn tất thì commit và push lên `main`; báo cáo các file đã tạo/sửa, thay đổi chính và phần chưa được xác nhận trên Android.
+- Dùng roadmap hiện có; không tự tạo roadmap mới nếu chưa được duyệt.
 
 ## 7. GIỚI HẠN GDSCRIPT
 
 - Mỗi file `.gd` tối đa **149 dòng vật lý**, tính cả dòng trống và comment.
-- Không tạo, sửa hoặc commit file từ 150 dòng trở lên.
-- Nếu cần vượt giới hạn, tách script theo trách nhiệm trong cùng phạm vi task.
-- Trước khi commit, đếm số dòng mọi file `.gd` được tạo/sửa; tất cả phải <=149.
+- Không tạo, sửa hoặc commit file từ 150 dòng trở lên; nếu cần, tách script theo trách nhiệm trong phạm vi task.
+- Trước commit, đếm dòng tất cả file `.gd` được tạo/sửa; mỗi file phải <=149.
