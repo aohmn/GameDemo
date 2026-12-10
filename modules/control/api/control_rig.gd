@@ -19,6 +19,7 @@ var _camera_pitch: float = deg_to_rad(-38.0)
 func _ready() -> void:
     _joystick.vector_changed.connect(_on_joystick_vector_changed)
     _camera_pivot.top_level = true
+    _camera_pivot.global_rotation = Vector3.ZERO
     _camera_pitch = _camera.rotation.x
     _camera_pivot.global_position = Vector3(0.0, 8.0, 0.0)
 
