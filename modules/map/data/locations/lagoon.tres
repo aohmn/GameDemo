@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "lagoon"
+display_name = "Phá Xanh"
+description = "Vùng nước nông phía đông, nhiều cá nhỏ."
+map_position = Vector2(0.88, 0.5)
+world_position = Vector3(145, 0, 0)
