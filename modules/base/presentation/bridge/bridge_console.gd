@@ -1,9 +1,9 @@
 extends CanvasLayer
 
-const MapMockAPI = preload("res://modules/base/adapters/map_mock_api.gd")
+const MapAPIClass = preload("res://modules/map/api/map_api.gd")
 const OceanMapView = preload("res://modules/base/presentation/bridge/ocean_map_view.gd")
 
-var _map_api: BaseMapMockAPI = MapMockAPI.new()
+var _map_api: MapAPI = MapAPIClass.new()
 var _map_view: BaseOceanMapView
 var _selected_label: Label
 var _description_label: Label
@@ -34,12 +34,12 @@ func _build_console() -> void:
     _map_view = OceanMapView.new()
     _map_view.spot_tapped.connect(_on_spot_pressed)
     layout.add_child(_map_view)
-    _map_view.set_spots(_map_api.get_spots(), _map_api.get_selected_spot_id())
+    _map_view.set_spots(_get_spots(), _map_api.get_selected_location_id())
     var spot_list := HFlowContainer.new()
     spot_list.add_theme_constant_override("h_separation", 5)
     spot_list.add_theme_constant_override("v_separation", 5)
     layout.add_child(spot_list)
-    for spot: Dictionary in _map_api.get_spots():
+    for spot: Dictionary in _get_spots():
         var spot_id := String(spot.get("id", ""))
         var button := Button.new()
         button.text = String(spot.get("name", ""))
@@ -53,17 +53,28 @@ func _build_console() -> void:
     _description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     layout.add_child(_description_label)
     _status_label = Label.new()
-    _status_label.text = "BẢN ĐỒ DEMO — dữ liệu tạm thời"
-    _status_label.modulate = Color(1.0, 0.78, 0.35, 1.0)
+    _status_label.text = "BẢN ĐỒ — dữ liệu từ MAP API"
+    _status_label.modulate = Color(0.45, 0.9, 0.72, 1.0)
     layout.add_child(_status_label)
-    _on_spot_pressed(_map_api.get_selected_spot_id())
+    _on_spot_pressed(_map_api.get_selected_location_id())
+
+func _get_spots() -> Array[Dictionary]:
+    var result: Array[Dictionary] = []
+    for location: MapLocationSnapshot in _map_api.get_locations():
+        result.append({
+            "id": location.id,
+            "name": location.display_name,
+            "description": location.description,
+            "map_position": location.map_position
+        })
+    return result
 
 func _on_spot_pressed(spot_id: String) -> void:
-    var spot := _map_api.select_spot(spot_id)
-    if spot.is_empty():
+    var location: MapLocationSnapshot = _map_api.select_location(spot_id)
+    if location == null:
         _status_label.text = "Không tìm thấy khu vực."
         return
     _map_view.set_selected(spot_id)
-    _selected_label.text = "ĐANG CHỌN: " + String(spot.get("name", ""))
-    _description_label.text = String(spot.get("description", ""))
-    _status_label.text = "Đã chọn ID: " + spot_id + "  |  API DEMO"
+    _selected_label.text = "ĐANG CHỌN: " + location.display_name
+    _description_label.text = location.description
+    _status_label.text = "Đã chọn ID: " + spot_id + "  |  MAP API"
