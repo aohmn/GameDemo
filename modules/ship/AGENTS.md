@@ -5,7 +5,7 @@ SHIP sở hữu phương tiện thuyền: scene 3D, điều khiển, trạng th�
 
 ## Phạm vi
 - SHIP là nơi duy nhất sở hữu chuyển động thuyền trên mặt nước.
-- Joystick 360° điều khiển hướng; độ đẩy quyết định tốc độ mục tiêu.
+- Joystick 360° điều khiển hướng tương đối theo trục màn hình/camera tại thời điểm chạm; độ đẩy quyết định tốc độ mục tiêu.
 - Khi thả joystick, thuyền giảm tốc từ từ theo quán tính.
 - Camera đi theo thuyền và hướng mũi thuyền.
 - Player không được di chuyển trên mặt nước; chỉ thuyền thuộc SHIP được đi trên biển.
