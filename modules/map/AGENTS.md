@@ -1,11 +1,11 @@
 # AGENTS — MAP
 
 ## Vai trò
-MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm câu. SHIP sở hữu thuyền, điều khiển và chuyển động trên biển. Godot 4.7, Android landscape, touch-first, 3D Stud-Voxel.
+MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm câu. SHIP sở hữu thuyền và chuyển động; CONTROL sở hữu điều khiển cảm ứng và camera. Godot 4.7, Android landscape, touch-first, 3D Stud-Voxel.
 
 ## Phạm vi
 - Sở hữu vùng biển, dữ liệu vùng/địa danh, hiển thị bản đồ và ranh giới vùng nước.
-- Hiển thị và bố trí thuyền bằng public scene/API của SHIP; không sở hữu chuyển động hoặc điều khiển thuyền.
+- Hiển thị và bố trí thuyền bằng public scene/API của SHIP; không sở hữu chuyển động, joystick hoặc camera điều khiển.
 - Không điều khiển đảo tàu BASE.
 - Không sở hữu loài cá, đấu cá, ngày đêm/thời tiết hoặc kinh tế.
 - Chỉ giao tiếp module khác qua public API, signals và ID.
@@ -25,7 +25,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
 - `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
 - `presentation/map_world.gd`: tạo cảnh biển, đảo, ranh giới nước và marker; instance thuyền qua public API SHIP.
-- MAP không có joystick riêng; joystick nằm trong public scene của SHIP.
+- MAP không có joystick/camera điều khiển; chúng được cung cấp bởi public scene của CONTROL trong scene SHIP.
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
 
 ## Public API
@@ -41,7 +41,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 
 ## Phụ thuộc công khai
 - SHIP: instance `res://modules/ship/api/ship_vessel.tscn` và dùng kiểu `ShipVessel`; không truy cập node con hoặc script nội bộ.
-- MAP không gửi input hoặc cập nhật vị trí thuyền; SHIP tự xử lý joystick, chuyển động và camera.
+- MAP không gửi input hoặc cập nhật vị trí thuyền; SHIP nhận input từ CONTROL và tự xử lý chuyển động.
 - BASE: dùng public scene `res://modules/base/api/base_island_overview.tscn` để quay về đảo; không preload implementation BASE.
 
 ## Roadmap
