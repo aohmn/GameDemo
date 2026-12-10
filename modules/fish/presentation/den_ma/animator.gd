@@ -24,7 +24,8 @@ func configure(root: Node3D, body_part: Node3D, jaw_part: Node3D, mouth_part: No
 func set_attack(active: bool) -> void:
     attack = active
     if is_instance_valid(mouth):
-        mouth.visible = active
+        mouth.visible = true
+        mouth.scale.y = 1.0 if active else 0.28
     for light in lights:
         light.visible = active
         light.light_energy = 3.8 if active else 0.0
@@ -48,4 +49,4 @@ func _process(delta: float) -> void:
         if i < lights.size() and attack:
             lights[i].light_energy = 3.2 + sin(elapsed * 5.0 + float(i)) * 1.1
     if is_instance_valid(jaw):
-        jaw.rotation.z = lerpf(jaw.rotation.z, 0.58 if attack else 0.0, delta * 2.5)
+        jaw.rotation.z = lerpf(jaw.rotation.z, -0.58 if attack else 0.0, delta * 2.5)

@@ -12,11 +12,11 @@ Sở hữu dữ liệu loài cá, tỷ lệ chọn cá và model voxel/animation
 ## File
 - `api/fish_api.gd`
 - `presentation/fish_visual.gd`
-- `presentation/den_ma/voxel_builder.gd`: MultiMesh voxel và studs, màu biến thiên.
-- `presentation/den_ma/body.gd`: thân đá rạn san hô 44×30×20 voxel.
-- `presentation/den_ma/head.gd`: miệng, hàm, nanh và mắt hổ phách.
-- `presentation/den_ma/fins.gd`: vây ngực, sống lưng và đuôi.
-- `presentation/den_ma/lure.gd`: cần đèn san hô, 3 đèn và ánh sáng.
+- `presentation/den_ma/voxel_builder.gd`: kích thước voxel theo world units, studs trụ phẳng theo màu vật liệu.
+- `presentation/den_ma/body.gd`: thân đá rạn dạng vòm ellipsoid, vỏ voxel bề mặt và hõm mặt phía +X.
+- `presentation/den_ma/head.gd`: mặt lộ ra ngoài thân, miệng rộng, môi, nanh và mắt hổ phách.
+- `presentation/den_ma/fins.gd`: vây ngực và đuôi nhô khỏi thân tối thiểu 2.5 units.
+- `presentation/den_ma/lure.gd`: cần san hô cao, 3 đèn hổ phách emissive và ánh sáng.
 - `presentation/den_ma/animator.gd`: trạng thái ngủ/thức và chuyển động.
 - `presentation/den_ma/den_ma.gd`: lắp ráp boss Đèn Ma.
 
