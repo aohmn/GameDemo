@@ -16,7 +16,7 @@ static func build(parent: Node3D) -> Dictionary:
     stone.finish()
     var jaw := Node3D.new()
     jaw.name = "HingedLowerLip"
-    jaw.position = Vector3(5.0, -1.0, 0.0)
+    jaw.position = Vector3(5.0, -0.55, 0.0)
     head.add_child(jaw)
     var jaw_mesh = Builder.new()
     jaw_mesh.name = "JawVoxelwork"
