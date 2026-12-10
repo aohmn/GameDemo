@@ -42,7 +42,7 @@ rings = 4
 size = Vector3(0.28, 0.18, 0.4)
 
 [node name="PlayerCharacter" type="CharacterBody3D"]
-position = Vector3(-4.5, 3.85, -3)
+position = Vector3(0, 3.85, -9)
 script = ExtResource("1_controller")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -95,8 +95,8 @@ mesh = SubResource("BootMesh")
 surface_material_override/0 = SubResource("BootMat")
 
 [node name="FollowCamera" type="Camera3D" parent="."]
-position = Vector3(0, 8.0, 12.0)
-fov = 52
+position = Vector3(0, 13.0, 12.0)
+fov = 55
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
