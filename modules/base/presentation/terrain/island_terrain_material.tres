@@ -3,4 +3,5 @@
 [resource]
 resource_name = "IslandTerrainMaterial"
 vertex_color_use_as_albedo = true
+cull_mode = 2
 roughness = 0.96
