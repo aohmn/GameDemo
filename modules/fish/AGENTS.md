@@ -12,12 +12,12 @@ Sở hữu dữ liệu loài cá, tỷ lệ chọn cá và model voxel/animation
 ## File
 - `api/fish_api.gd`
 - `presentation/fish_visual.gd`
-- `presentation/den_ma/voxel_builder.gd`: kích thước voxel theo world units, studs trụ phẳng theo màu vật liệu.
-- `presentation/den_ma/body.gd`: thân đá rạn dạng vòm ellipsoid, vỏ voxel bề mặt và hõm mặt phía +X.
-- `presentation/den_ma/head.gd`: mặt lộ ra ngoài thân, miệng rộng, môi, nanh và mắt hổ phách.
-- `presentation/den_ma/fins.gd`: vây ngực và đuôi nhô khỏi thân tối thiểu 2.5 units.
-- `presentation/den_ma/lure.gd`: cần san hô cao, 3 đèn hổ phách emissive và ánh sáng.
+- `presentation/den_ma/voxel_builder.gd`: voxel theo world units, studs trụ phẳng theo màu vật liệu.
+- `presentation/den_ma/body.gd`: thân cá cần câu vực sâu thuôn dài, vỏ voxel bề mặt và hõm mặt phía +X.
+- `presentation/den_ma/head.gd`: mặt lộ rõ, khoang miệng sâu, hàm dưới, răng kim và mắt cyan.
+- `presentation/den_ma/fins.gd`: vây ngực xòe, vây lưng gai và đuôi chẻ nhô khỏi thân.
+- `presentation/den_ma/lure.gd`: cần cong dạng vòm, 3 bóng cyan emissive và ánh sáng.
 - `presentation/den_ma/animator.gd`: trạng thái ngủ/thức và chuyển động.
-- `presentation/den_ma/den_ma.gd`: lắp ráp boss Đèn Ma.
+- `presentation/den_ma/den_ma.gd`: lắp ráp boss Đèn Ma, gai lưng và sinh trưởng rạn.
 
 Đèn Ma là model presentation nội bộ của Fish; viewer chỉ dùng để trưng bày. Fishing chỉ gọi FishAPI, không truy cập script/model nội bộ. Checklist roadmap chỉ hoàn tất sau xác nhận Android của chủ dự án.

@@ -39,17 +39,13 @@ func _build() -> void:
 
 func _add_back_growth() -> void:
     var builder = Builder.new()
-    builder.name = "BarnaclesMossAndCoral"
+    builder.name = "ReefSpinesAndBarnacles"
     add_child(builder)
-    for i in range(28):
-        var x: float = -4.8 + float((i * 13) % 41) * 0.24
-        var z: float = float((i * 7) % 13 - 6) * 0.24
-        var y: float = 2.4 + float((i * 5) % 4) * 0.13
-        builder.add_voxel(4, Vector3(x, y, z), Vector3(0.3, 0.24, 0.3))
+    for i in range(17):
+        var x: float = -3.8 + float((i * 7) % 31) * 0.25
+        var z: float = float((i * 11) % 13 - 6) * 0.22
+        var y: float = 1.85 + float((i * 3) % 3) * 0.12
+        builder.add_voxel(4, Vector3(x, y, z), Vector3(0.24, 0.2, 0.24))
         if i % 3 == 0:
-            builder.add_voxel(2, Vector3(x + 0.18, y + 0.16, z + 0.12), Vector3(0.4, 0.16, 0.28))
-        if i % 5 == 0:
-            builder.add_voxel(6, Vector3(x, y + 0.45, z), Vector3(0.18, 0.7, 0.18))
-            builder.add_voxel(6, Vector3(x + 0.24, y + 0.7, z), Vector3(0.7, 0.16, 0.16))
-            builder.add_voxel(6, Vector3(x + 0.12, y + 0.82, z + 0.18), Vector3(0.16, 0.5, 0.16))
+            builder.add_voxel(2, Vector3(x, y + 0.22, z), Vector3(0.22, 0.55, 0.22))
     builder.finish()

@@ -3,8 +3,8 @@ class_name DenMaVoxelBuilder
 
 const VOXEL: float = 0.25
 const PALETTE: Array[Color] = [
-    Color("#5A4A32"), Color("#33281C"), Color("#6B7A35"), Color("#B59A6A"),
-    Color("#D8D0BC"), Color("#3A1F2B"), Color("#8A5538"), Color("#FF9A2E")
+    Color("#172D49"), Color("#214B66"), Color("#167B7D"), Color("#2AA6A0"),
+    Color("#E5D9B8"), Color("#210F1B"), Color("#07545C"), Color("#35F3E8")
 ]
 var _buckets: Dictionary = {}
 
@@ -25,8 +25,8 @@ func _add_instance(kind: int, position: Vector3, size: Vector3, stud: bool) -> v
     var cell_x: int = roundi(position.x / VOXEL)
     var cell_z: int = roundi(position.z / VOXEL)
     var variation: int = posmod(abs(cell_x * 7385609 + cell_z * 1934966 + palette_index * 834927), 17)
-    var shade: float = 0.92 + float(variation) / 100.0
-    tint = Color(clampf(tint.r * shade, 0.0, 1.0), clampf(tint.g * shade, 0.0, 1.0), clampf(tint.b * shade, 0.0, 1.0), 1.0)
+    var shade: float = 0.94 + float(variation) / 120.0
+    tint = Color(tint.r * shade, tint.g * shade, tint.b * shade, 1.0)
     entry["colors"].append(tint)
 
 func finish() -> void:
@@ -64,8 +64,9 @@ func _material(kind: int = 0) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = Color.WHITE
     material.vertex_color_use_as_albedo = true
-    material.roughness = 0.92
+    material.roughness = 0.82
     if kind == 7:
         material.emission_enabled = true
-        material.emission = Color("#FF9A2E")
+        material.emission = Color("#35F3E8")
+        material.emission_energy_multiplier = 1.6
     return material
