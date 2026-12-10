@@ -23,7 +23,8 @@
 - Thuyền hiển thị rõ từ khu vực đảo; kích thước, hướng mũi thuyền và khoảng cách giữa các berth phải tránh chồng lấn.
 - **Điều khiển thuyền bằng một joystick cảm ứng 360° tự do.** Hướng joystick quyết định hướng lái; độ đẩy joystick quyết định mức ga/tốc độ mục tiêu.
 - Khi thả joystick, thuyền giảm tốc theo quán tính và trôi tự nhiên, không dừng khựng tức thì.
-- Camera bám theo thuyền và xoay theo hướng di chuyển; điều khiển không yêu cầu xoay màn hình bằng thao tác riêng.
+- Camera do SHIP sở hữu, bám theo vị trí thuyền trong world-space nhưng không kế thừa góc xoay của thuyền hoặc MAP; người chơi tự xoay ngang/dọc bằng thao tác vuốt nửa phải màn hình.
+- Vuốt lên làm camera ngẩng hơn; vuốt xuống làm camera chúi xuống. Pitch giới hạn -15° đến -75°.
 - Người chơi lái thuyền tới khu vực mong muốn, giảm tốc/dừng thuyền rồi bắt đầu câu cá; có thể quay về đảo và neo lại bến.
 - Thiết kế touch-first cho Android; joystick và nút tương tác có vùng chạm lớn.
 - Ưu tiên placeholder 3D procedural trước; không dùng asset ngoài không rõ quyền.
@@ -63,6 +64,6 @@
 ## Nhật ký
 - Roadmap được tạo theo yêu cầu: đảo BASE có bến tàu để neo/đậu thuyền.
 - Chủ dự án chốt điều khiển thuyền bằng joystick cảm ứng 360° tự do: hướng joystick quyết định hướng lái, độ đẩy quyết định ga; thả joystick giảm tốc có quán tính. Camera bám theo hướng di chuyển. Thuyền di chuyển tới khu vực để bắt đầu câu cá.
-- Prototype SHIP đầu tiên đã được thêm: scene thuyền 3D công khai, joystick 360° từ INPUT, gia tốc, giảm tốc quán tính, camera bám theo và API snapshot vị trí/hướng. Đã tích hợp scene thuyền vào MAP và luồng mở MAP/quay về BASE qua public scenes; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền. Checklist giữ [ ] cho tới khi chủ dự án kiểm tra trên Android.
+- Prototype SHIP đầu tiên đã được thêm: scene thuyền 3D công khai, joystick 360° từ INPUT, gia tốc, giảm tốc quán tính và API snapshot vị trí/hướng. Đã tích hợp scene thuyền vào MAP và luồng mở MAP/quay về BASE qua public scenes; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền. Checklist giữ [ ] cho tới khi chủ dự án kiểm tra trên Android.
 - Điều chỉnh hệ trục joystick theo hướng nhìn camera tại thời điểm bắt đầu chạm; giữ hướng điều khiển ổn định trong một lần kéo dù camera xoay theo thuyền. Chưa xác nhận cảm giác lái trên Android.
-- Bổ sung camera orbit cảm ứng cho SHIP: vuốt nửa phải màn hình để xoay ngang/dọc quanh thuyền; joystick trái giữ nguyên và hướng lái lấy theo góc camera lúc bắt đầu kéo. Chờ chủ dự án xác nhận trên Android.
+- Bổ sung camera orbit cảm ứng cho SHIP; camera bám theo vị trí thuyền nhưng độc lập transform world-space, không kế thừa góc xoay thuyền/MAP. Đảo chiều vuốt dọc để vuốt lên ngẩng camera, vuốt xuống chúi camera. Chờ chủ dự án xác nhận trên Android.
