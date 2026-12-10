@@ -58,15 +58,17 @@ GameRoot là composition root duy nhất: tạo/nhận module; inject dependency
 
 | Consumer | Provider API được phép |
 |---|---|
+| Ship | Control |
+| Control | Input |
 | Fishing | Fish, Rod, Map, World |
 | Fish | Không có gameplay dependency |
 | Rod | Player |
 | Player | Không có gameplay dependency |
-| Map | Player |
+| Map | Player, Ship (public scene/API để hiển thị phương tiện) |
 | World | Không có gameplay dependency |
 | Collection | Fish |
 | Quests | Chỉ nhận public events |
 | Events | Public API cần thiết và public events |
 | UI | API module cần hiển thị; signals/events |
 
-Đây là hướng phụ thuộc tối đa, không bắt buộc dùng hết. Quan hệ ngoài bảng phải ghi lý do và được xem xét trước khi thêm. Không tạo dependency chỉ để tiện lấy dữ liệu. Phối hợp nhiều module ưu tiên EventBus hoặc coordinator mỏng ở GameRoot; không chuyển quyền sở hữu nghiệp vụ sang coordinator.
+SHIP dùng CONTROL để nhận joystick/camera yaw và gửi vị trí camera follow; CONTROL chỉ dùng public scene joystick của INPUT. Không có dependency ngược từ CONTROL sang SHIP hoặc MAP.
