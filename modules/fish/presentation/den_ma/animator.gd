@@ -4,16 +4,18 @@ class_name DenMaAnimator
 var fish_root: Node3D
 var body: Node3D
 var jaw: Node3D
+var mouth: Node3D
 var fins: Array[Node3D] = []
 var lanterns: Array[Node3D] = []
 var lights: Array[OmniLight3D] = []
 var attack: bool = false
 var elapsed: float = 0.0
 
-func configure(root: Node3D, body_part: Node3D, jaw_part: Node3D, fin_parts: Array[Node3D], lure_pivots: Array[Node3D], lure_lights: Array[OmniLight3D]) -> void:
+func configure(root: Node3D, body_part: Node3D, jaw_part: Node3D, mouth_part: Node3D, fin_parts: Array[Node3D], lure_pivots: Array[Node3D], lure_lights: Array[OmniLight3D]) -> void:
     fish_root = root
     body = body_part
     jaw = jaw_part
+    mouth = mouth_part
     fins = fin_parts
     lanterns = lure_pivots
     lights = lure_lights
@@ -21,8 +23,8 @@ func configure(root: Node3D, body_part: Node3D, jaw_part: Node3D, fin_parts: Arr
 
 func set_attack(active: bool) -> void:
     attack = active
-    if is_instance_valid(jaw):
-        jaw.rotation.z = 0.58 if active else 0.0
+    if is_instance_valid(mouth):
+        mouth.visible = active
     for light in lights:
         light.visible = active
         light.light_energy = 3.8 if active else 0.0

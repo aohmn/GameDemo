@@ -26,13 +26,14 @@ func _build() -> void:
     var body: Node3D = Body.build(self)
     var head_data: Dictionary = Head.build(self)
     var jaw: Node3D = head_data["jaw"] as Node3D
+    var mouth: Node3D = head_data["mouth"] as Node3D
     var fin_data: Dictionary = Fins.build(self)
     var fin_parts: Array[Node3D] = [fin_data["left"] as Node3D, fin_data["right"] as Node3D, fin_data["tail"] as Node3D]
     var lure_data: Dictionary = Lure.build(self)
     var animator: Node3D = Animator.new()
     animator.name = "DenMaAnimator"
     add_child(animator)
-    animator.call("configure", self, body, jaw, fin_parts, lure_data["pivots"], lure_data["lights"])
+    animator.call("configure", self, body, jaw, mouth, fin_parts, lure_data["pivots"], lure_data["lights"])
     _animator = animator
     _add_back_growth()
 
@@ -49,4 +50,6 @@ func _add_back_growth() -> void:
             builder.add_voxel(2, Vector3(x + 0.18, y + 0.16, z + 0.12), Vector3(0.4, 0.16, 0.28))
         if i % 5 == 0:
             builder.add_voxel(6, Vector3(x, y + 0.45, z), Vector3(0.18, 0.7, 0.18))
+            builder.add_voxel(6, Vector3(x + 0.24, y + 0.7, z), Vector3(0.7, 0.16, 0.16))
+            builder.add_voxel(6, Vector3(x + 0.12, y + 0.82, z + 0.18), Vector3(0.16, 0.5, 0.16))
     builder.finish()

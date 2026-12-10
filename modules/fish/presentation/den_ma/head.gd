@@ -25,12 +25,13 @@ static func build(parent: Node3D) -> Dictionary:
     _tusks(jaw_mesh)
     jaw_mesh.finish()
     var cavity = Builder.new()
-    cavity.name = "DarkThroat"
+    cavity.name = "DarkThroatAndTongue"
     head.add_child(cavity)
     cavity.add_voxel(5, Vector3(3.95, 2.42, 0.0), Vector3(1.8, 0.12, 3.25))
     cavity.add_voxel(6, Vector3(4.25, 2.5, 0.0), Vector3(0.75, 0.12, 1.2))
     cavity.finish()
-    return {"root": head, "jaw": jaw}
+    cavity.visible = false
+    return {"root": head, "jaw": jaw, "mouth": cavity}
 
 static func _add_brow(builder: Node3D) -> void:
     builder.add_voxel(0, Vector3(3.55, 2.45, 0.0), Vector3(2.0, 0.7, 4.3))
