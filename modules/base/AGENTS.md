@@ -18,7 +18,9 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
-- `scenes/base_island_overview.tscn`: scene chính của BASE; gồm thân tàu, boong chính, tầng boong trên, hành lang và cầu thang blockout.
+- `scenes/base_island_overview.tscn`: scene chính của BASE; gồm thân tàu, các tầng, hành lang, cầu thang blockout và giao diện đài chỉ huy.
+- `adapters/map_mock_api.gd`: API MAP giả tạm thời, cung cấp 8 khu vực mẫu và lựa chọn điểm câu; sẽ thay bằng MAP public API khi module MAP được triển khai.
+- `presentation/bridge/bridge_console.gd`: giao diện đài chỉ huy để xem mô tả và chọn khu vực biển qua API giả.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
