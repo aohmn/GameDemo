@@ -11,24 +11,9 @@ config_version=5
 [application]
 
 config/name="Ocean Odyssey"
-run/main_scene="res://scenes/base/research_base.tscn"
+run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
-
-[autoload]
-
-GameState="*res://scripts/core/game_state.gd"
-SceneManager="*res://scripts/core/scene_manager.gd"
-SaveManager="*res://scripts/core/save_manager.gd"
-TouchInput="*res://scripts/core/touch_input.gd"
-CollectionManager="*res://scripts/core/collection_manager.gd"
-LocalizationManager="*res://scripts/core/localization_manager.gd"
-CompanionManager="*res://scripts/core/companion_manager.gd"
-EcosystemManager="*res://scripts/core/ecosystem_manager.gd"
-BaseManager="*res://scripts/core/base_manager.gd"
-StaffManager="*res://scripts/core/staff_manager.gd"
-WorldManager="*res://scripts/core/world_manager.gd"
-AreaLoader="*res://scripts/core/area_loader.gd"
 
 [display]
 
