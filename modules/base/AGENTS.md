@@ -14,7 +14,7 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - Không truy cập node tree hoặc implementation của module khác.
 - Ưu tiên mesh/material procedural và asset tự tạo; không dùng asset ngoài.
 - Thiết kế touch-first, phù hợp Android; tránh chi phí render không cần thiết.
-- Mỗi file GDScript tốiสูง 149 dòng vật lý.
+- Mỗi file GDScript tối đa 149 dòng vật lý.
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
