@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-    var local_direction: Vector3 = Vector3(_input_vector.x, 0.0, -_input_vector.y)
+    var local_direction: Vector3 = Vector3(_input_vector.x, 0.0, _input_vector.y)
     var direction: Vector3 = local_direction.rotated(Vector3.UP, _control_reference_yaw)
     var strength: float = minf(direction.length(), 1.0)
     var target_velocity: Vector3 = Vector3.ZERO
@@ -61,5 +61,5 @@ func get_heading_degrees() -> float:
 func _on_vector_changed(value: Vector2) -> void:
     if _controls_enabled:
         if _input_vector.is_zero_approx() and not value.is_zero_approx():
-            _control_reference_yaw = rotation.y
+            _control_reference_yaw = rotation.y + PI
         _input_vector = value.limit_length(1.0)
