@@ -101,6 +101,7 @@ fov = 55
 [node name="Hud" type="CanvasLayer" parent="."]
 
 [node name="MoveJoystick" parent="Hud" instance=ExtResource("2_joystick")]
+mouse_filter = 0
 offset_left = 24.0
 offset_top = -204.0
 offset_right = 204.0
