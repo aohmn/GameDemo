@@ -23,8 +23,8 @@ func _gui_input(event: InputEvent) -> void:
         accept_event()
 
 
-func _update_stick(position: Vector2) -> void:
-    var offset: Vector2 = position - size * 0.5
+func _update_stick(touch_position: Vector2) -> void:
+    var offset: Vector2 = touch_position - size * 0.5
     _knob_offset = offset.limit_length(RADIUS)
     vector_changed.emit(Vector2(_knob_offset.x / RADIUS, _knob_offset.y / RADIUS))
     queue_redraw()
