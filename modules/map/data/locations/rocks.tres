@@ -8,4 +8,4 @@ id = "rocks"
 display_name = "Bãi Đá"
 description = "Bãi đá phía bắc, nơi có cá khỏe."
 map_position = Vector2(0.5, 0.1)
-world_position = Vector3(0, 0, 145)
+world_position = Vector3(0, 0, -145)
