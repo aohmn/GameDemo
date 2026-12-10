@@ -30,7 +30,7 @@ func _input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         var touch: InputEventScreenTouch = event as InputEventScreenTouch
         if touch.pressed and camera_touch_index == -1:
-            if touch.position.x >= get_viewport_rect().size.x * 0.42:
+            if touch.position.x >= get_viewport().get_visible_rect().size.x * 0.42:
                 camera_touch_index = touch.index
         elif not touch.pressed and touch.index == camera_touch_index:
             camera_touch_index = -1
