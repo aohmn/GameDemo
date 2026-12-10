@@ -7,20 +7,24 @@ const RADIUS: float = 72.0
 const KNOB_RADIUS: float = 27.0
 
 var _touching: bool = false
+var _active_touch_index: int = -1
 var _knob_offset: Vector2 = Vector2.ZERO
 
 
 func _gui_input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
-        if event.pressed:
+        if event.pressed and not _touching:
             _touching = true
+            _active_touch_index = event.index
             _update_stick(event.position)
-        elif _touching:
+            accept_event()
+        elif not event.pressed and event.index == _active_touch_index:
             _reset_stick()
-        accept_event()
-    elif event is InputEventScreenDrag and _touching:
-        _update_stick(event.position)
-        accept_event()
+            accept_event()
+    elif event is InputEventScreenDrag:
+        if _touching and event.index == _active_touch_index:
+            _update_stick(event.position)
+            accept_event()
 
 
 func _update_stick(touch_position: Vector2) -> void:
@@ -32,6 +36,7 @@ func _update_stick(touch_position: Vector2) -> void:
 
 func _reset_stick() -> void:
     _touching = false
+    _active_touch_index = -1
     _knob_offset = Vector2.ZERO
     vector_changed.emit(Vector2.ZERO)
     queue_redraw()
