@@ -4,7 +4,7 @@
 MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm câu. SHIP sở hữu thuyền và chuyển động; CONTROL sở hữu điều khiển cảm ứng và camera. Godot 4.7, Android landscape, touch-first, 3D Stud-Voxel.
 
 ## Phạm vi
-- Sở hữu vùng biển, dữ liệu vùng/địa danh, hiển thị bản đồ và ranh giới vùng nước.
+- Sở hữu vùng biển, dữ liệu vùng/địa danh, hiển thị bản đồ, trang trí địa danh và ranh giới vùng nước.
 - Hiển thị và bố trí thuyền bằng public scene/API của SHIP; không sở hữu chuyển động, joystick hoặc camera điều khiển.
 - Không điều khiển đảo tàu BASE.
 - Không sở hữu loài cá, đấu cá, ngày đêm/thời tiết hoặc kinh tế.
@@ -25,6 +25,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
 - `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
 - `presentation/map_world.gd`: tạo cảnh biển, đảo, ranh giới nước và marker; instance thuyền qua public API SHIP.
+- `presentation/map_landmark_builder.gd`: dựng trang trí procedural riêng cho 8 địa danh bằng mesh nhẹ.
 - MAP không có joystick/camera điều khiển; chúng được cung cấp bởi public scene của CONTROL trong scene SHIP.
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
 
