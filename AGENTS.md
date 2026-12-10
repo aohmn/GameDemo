@@ -103,9 +103,12 @@ Không tự tuyên bố game chạy tốt nếu chưa được kiểm tra trên 
 
 ## 10. ROADMAP GOVERNANCE
 
-- ROADMAP.md là **roadmap duy nhất** của dự án; chứa toàn bộ phase, mục tiêu, task checklist, điều kiện hoàn tất và trạng thái triển khai.
-- Không tạo ROADMAP_BUILD.md hoặc file roadmap phụ, trừ khi người dùng yêu cầu rõ.
-- Thực hiện lần lượt theo thứ tự phase và task trong ROADMAP.md; mỗi task phải là một lát cắt nhỏ, có thể kiểm tra trên Android.
-- Chỉ đánh dấu task [x] khi đã triển khai và có kết quả kiểm tra xác nhận. Không đánh dấu hoàn thành chỉ vì code đã được viết.
-- Khi task hoàn tất, cập nhật checklist và ghi ngắn gọn kết quả/commit ngay dưới task tương ứng.
-- Task mới phát sinh phải được bổ sung vào phase phù hợp trong ROADMAP.md trước khi triển khai.
+- `ROADMAP.md` là **roadmap gốc duy nhất về điều phối**, không phải nơi chứa checklist task chi tiết.
+- Checklist chi tiết được chia theo hệ thống trong các file chuyên biệt: `ROADMAP_FISHING.md`, `ROADMAP_FISH.md`, `ROADMAP_ROD.md`, `ROADMAP_PLAYER.md`, `ROADMAP_COLLECTION.md`, `ROADMAP_MAP.md`, `ROADMAP_WORLD.md`, `ROADMAP_QUESTS.md`, `ROADMAP_EVENTS.md`, `ROADMAP_UI.md`.
+- Không tạo roadmap mới nếu chưa được người dùng duyệt. Khi cần hệ thống mới, trước tiên xác định có thể đưa vào roadmap hiện có hay không.
+- Mỗi task chi tiết chỉ được có một roadmap sở hữu; file khác chỉ ghi chú phụ thuộc/phối hợp, không tạo checklist trùng.
+- `ROADMAP.md` chỉ quản lý thứ tự ưu tiên, phase, roadmap sở hữu và trạng thái tổng hợp. Không chép checklist chi tiết từ roadmap con.
+- Khi bắt đầu task, đọc `AGENTS.md`, `ROADMAP.md` và roadmap chuyên biệt tương ứng; sau đó đọc tài liệu module liên quan trước khi sửa code.
+- Khi task hoàn tất và đã kiểm tra, đánh dấu `[x]` trong roadmap chuyên biệt, ghi kết quả/commit; tiếp đó cập nhật trạng thái tổng hợp trong `ROADMAP.md`.
+- Chỉ đánh dấu hoàn thành khi có kết quả kiểm tra xác nhận. Không đánh dấu hoàn thành chỉ vì code đã được viết.
+- Tuân thủ thứ tự phase trong `ROADMAP.md`, trừ khi người dùng duyệt thay đổi thứ tự hoặc ưu tiên.
