@@ -1,6 +1,6 @@
 # AGENTS — OCEAN GAME
 
-Tài liệu hướng dẫn dành cho AI Builder khi làm việc trên dự án. ROADMAP.md là sổ ghi nhận các mốc đã hoàn thành. ROADMAP_BUILD.md là roadmap làm việc chi tiết cho phase hiện tại và các task tương lai còn hiệu lực.
+Tài liệu hướng dẫn dành cho AI Builder khi làm việc trên dự án. ROADMAP.md là roadmap duy nhất, chứa các phase, hạng mục, checklist đang thực hiện và trạng thái hoàn thành.
 
 ## 0. LUÔN ĐỌC GAMEDEMO/SKILL.md
 
@@ -61,7 +61,7 @@ Không khí sinh tồn chỉ là **định hướng bối cảnh và cảm xúc*
 
 1. Phát triển theo vertical slice có thể chơi được; không xây toàn bộ game trong một lần.
 2. Mỗi task chỉ tập trung một module hoặc tính năng nhỏ.
-3. Trước khi sửa code, đọc AGENTS.md, ROADMAP.md, ROADMAP_BUILD.md và tài liệu module liên quan.
+3. Trước khi sửa code, đọc AGENTS.md, ROADMAP.md và tài liệu module liên quan.
 4. Không tự ý thay đổi thiết kế hoặc tạo tính năng ngoài phạm vi task.
 5. Ưu tiên API rõ ràng, module độc lập và dữ liệu .tres có thể mở rộng.
 6. Không tạo hệ thống phức tạp khi gameplay chưa cần đến.
@@ -103,7 +103,9 @@ Không tự tuyên bố game chạy tốt nếu chưa được kiểm tra trên 
 
 ## 10. ROADMAP GOVERNANCE
 
-- ROADMAP_BUILD.md là **roadmap làm việc hiện tại**, chỉ chứa phase đang triển khai/chuẩn bị triển khai và các task tương lai còn hiệu lực. Khi chuyển sang phase mới, xóa toàn bộ phase cũ đã kết thúc khỏi ROADMAP_BUILD.md; không dùng file này làm lịch sử.
-- ROADMAP.md là **sổ ghi nhận công việc đã làm**, chỉ cập nhật các kết quả/task/phase đã hoàn thành hoặc phần hoàn thành được xác nhận. Không đưa checklist công việc tương lai hoặc task chưa làm vào đây.
-- Quy trình: lập và chia nhỏ công việc trong ROADMAP_BUILD.md → thực hiện → đánh dấu hoàn thành, ghi kết quả ngắn gọn vào ROADMAP.md → dọn phase đã kết thúc khỏi ROADMAP_BUILD.md khi chuyển phase.
-- Không đánh dấu một phase lớn hoàn tất chỉ vì một module con đã xong; chỉ ghi đúng phần đã hoàn thành và giữ trạng thái chưa hoàn thành ở roadmap làm việc hiện tại.
+- ROADMAP.md là **roadmap duy nhất** của dự án; chứa toàn bộ phase, mục tiêu, task checklist, điều kiện hoàn tất và trạng thái triển khai.
+- Không tạo ROADMAP_BUILD.md hoặc file roadmap phụ, trừ khi người dùng yêu cầu rõ.
+- Thực hiện lần lượt theo thứ tự phase và task trong ROADMAP.md; mỗi task phải là một lát cắt nhỏ, có thể kiểm tra trên Android.
+- Chỉ đánh dấu task [x] khi đã triển khai và có kết quả kiểm tra xác nhận. Không đánh dấu hoàn thành chỉ vì code đã được viết.
+- Khi task hoàn tất, cập nhật checklist và ghi ngắn gọn kết quả/commit ngay dưới task tương ứng.
+- Task mới phát sinh phải được bổ sung vào phase phù hợp trong ROADMAP.md trước khi triển khai.
