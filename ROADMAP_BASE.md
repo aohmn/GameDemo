@@ -57,3 +57,5 @@
 
 - Thêm nút `RA KHƠI` chỉ hiện khi PLAYER cách bến tối đa 8 m; nút mở public scene MAP. BASE có public scene để MAP quay về đảo. Thuyền hiện xuất hiện tại Bến Cảng của MAP, chưa có thuyền neo vật lý ở berth BASE hoặc berth ID. Chưa kiểm tra Android.
 - Bổ sung camera orbit cho PLAYER trên đảo: vuốt nửa phải màn hình để xoay ngang/dọc, joystick nửa trái tiếp tục điều khiển di chuyển. Chờ chủ dự án xác nhận trên Android; BASE-04 vẫn chưa hoàn tất.
+- Đảo chiều xử lý vuốt ngang camera (`camera_yaw -= drag.relative.x`) để camera quay theo hướng kéo tay; giữ nguyên trục vuốt dọc.
+
