@@ -46,4 +46,6 @@ static func _add_moss(builder: Node3D, noise: FastNoiseLite) -> void:
         for z in range(-12, 13, 3):
             var n: float = noise.get_noise_2d(float(x) + 71.0, float(z) - 31.0)
             if n > 0.25:
-                builder.add_voxel(2, Vector3(float(x), 2.25 + n * 0.5, float(z)) * Builder.VOXEL, Vector3(0.8, 0.18, 0.8))
+                var moss_pos := Vector3(float(x), 2.25 + n * 0.5, float(z)) * Builder.VOXEL
+                builder.add_voxel(2, moss_pos, Vector3(0.8, 0.18, 0.8))
+                builder.add_stud(moss_pos + Vector3(0.0, 0.06, 0.0), 0.65)

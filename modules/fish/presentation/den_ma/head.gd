@@ -34,10 +34,10 @@ static func build(parent: Node3D) -> Dictionary:
     return {"root": head, "jaw": jaw, "mouth": cavity}
 
 static func _add_brow(builder: Node3D) -> void:
-    builder.add_voxel(0, Vector3(3.55, 2.45, 0.0), Vector3(2.0, 0.7, 4.3))
     for side in [-1.0, 1.0]:
+        builder.add_voxel(0, Vector3(3.7, 2.9, side * 1.65), Vector3(2.0, 0.8, 1.3))
         builder.add_voxel(1, Vector3(4.05, 1.85, side * 1.55), Vector3(1.2, 0.75, 1.0))
-        builder.add_voxel(0, Vector3(3.85, 2.8, side * 1.5), Vector3(1.2, 0.5, 1.2))
+        builder.add_voxel(0, Vector3(3.85, 2.58, side * 1.65), Vector3(1.8, 0.38, 0.55))
 
 static func _add_eyes(builder: Node3D) -> void:
     for side in [-1.0, 1.0]:
