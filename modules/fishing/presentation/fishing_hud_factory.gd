@@ -60,6 +60,14 @@ func build(root: Control) -> Dictionary:
     action.add_theme_stylebox_override("hover", _style(Color(0.98, 0.43, 0.16), Color(1.0, 0.82, 0.5), 90))
     root.add_child(action)
     widgets["action"] = action
+    var hint := _label(root, "CHẠM MẶT NƯỚC ĐỂ THẢ CÂU", 24, Color(0.94, 0.91, 0.8))
+    hint.anchor_left = 0.5
+    hint.anchor_right = 0.5
+    hint.offset_left = -250.0
+    hint.offset_right = 250.0
+    hint.offset_top = 28.0
+    hint.offset_bottom = 72.0
+    widgets["hint"] = hint
     var bite := _label(root, "GIẬT CÂU!", 48, Color(1.0, 0.88, 0.52))
     bite.anchor_left = 0.5
     bite.anchor_right = 0.5
