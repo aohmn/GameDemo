@@ -3,8 +3,8 @@ class_name TouchMoveJoystick
 
 signal vector_changed(value: Vector2)
 
-const RADIUS: float = 76.0
-const KNOB_RADIUS: float = 30.0
+const RADIUS: float = 72.0
+const KNOB_RADIUS: float = 27.0
 
 var _touching: bool = false
 var _knob_offset: Vector2 = Vector2.ZERO
@@ -39,7 +39,8 @@ func _reset_stick() -> void:
 
 func _draw() -> void:
     var center: Vector2 = size * 0.5
-    draw_circle(center, RADIUS, Color(0.015, 0.07, 0.1, 0.58))
-    draw_arc(center, RADIUS, 0.0, TAU, 48, Color(0.25, 0.85, 0.88, 0.85), 3.0)
-    draw_circle(center + _knob_offset, KNOB_RADIUS, Color(0.2, 0.78, 0.82, 0.88))
-    draw_arc(center + _knob_offset, KNOB_RADIUS, 0.0, TAU, 32, Color(0.8, 1.0, 1.0, 0.9), 2.0)
+    draw_circle(center, RADIUS, Color(0.015, 0.07, 0.1, 0.72))
+    draw_arc(center, RADIUS, 0.0, TAU, 56, Color(0.25, 0.85, 0.88, 0.95), 4.0)
+    draw_arc(center, RADIUS * 0.58, 0.0, TAU, 48, Color(0.25, 0.65, 0.7, 0.35), 2.0)
+    draw_circle(center + _knob_offset, KNOB_RADIUS, Color(0.2, 0.78, 0.82, 0.96))
+    draw_arc(center + _knob_offset, KNOB_RADIUS, 0.0, TAU, 36, Color(0.8, 1.0, 1.0, 1.0), 2.0)
