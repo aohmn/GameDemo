@@ -9,6 +9,7 @@
 
 **Ranh giới module:**
 - **BASE:** địa hình đảo, không gian ngoài trời, khu chức năng và điểm tương tác.
+- **INPUT:** cung cấp joystick cảm ứng qua public scene/API; BASE chỉ nhận vector để điều khiển nhân vật.
 - **MAP:** bản đồ đại dương, vùng biển, ngư trường và lựa chọn điểm câu. Không điều khiển di chuyển hòn đảo.
 - **PLAYER:** tiền tệ, cấp độ, tiến trình, cửa hàng và chi phí nâng cấp.
 - **COLLECTION:** dữ liệu cá đã bắt và bộ sưu tập; BASE chỉ trình bày dữ liệu qua API công khai.
@@ -38,3 +39,4 @@
 ## Nhật ký
 
 - Đã mở rộng `base_island_overview.tscn`: đảo tự nhiên, bờ cát/vách đá, lối đi và bốn khu tiện ích; bổ sung cầu dẫn có collision xuống bến MARINA với ba vị trí neo trực quan, đèn bến, console cho các khu chức năng, ghế khu sinh hoạt và sàn câu cá FISHING PIER. Các hạng mục checklist vẫn chờ chủ dự án kiểm tra trên Android; berth ID/API và tương tác gameplay chưa được triển khai.
+- Chuyển joystick đi bộ sang scene công khai của INPUT; BASE chỉ nhận tín hiệu vector từ component dùng chung. Chưa xác nhận trên Android.
