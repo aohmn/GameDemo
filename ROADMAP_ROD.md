@@ -1,0 +1,20 @@
+# ROADMAP_ROD — THIẾT BỊ CÂU CÁ
+
+**Phạm vi:** Cần câu, máy câu, dây câu, mồi và tác động của trang bị lên gameplay.
+**Không phụ trách:** Nhịp đấu cá (ROADMAP_FISHING.md), tiền/cửa hàng (ROADMAP_PLAYER.md), giao diện trang bị (ROADMAP_UI.md).
+
+## Checklist
+
+- [ ] ROD-01. Chuẩn hóa dữ liệu cần câu, máy câu, dây câu và mồi.
+- [ ] ROD-02. Xây chỉ số và giới hạn của từng loại thiết bị.
+- [ ] ROD-03. Áp dụng chỉ số cần câu vào khả năng kiểm soát cá.
+- [ ] ROD-04. Áp dụng máy câu vào lực kéo và khả năng xử lý cá.
+- [ ] ROD-05. Áp dụng dây câu vào giới hạn chịu tải và nguy cơ đứt dây.
+- [ ] ROD-06. Xây tác động của mồi đến nhóm cá có thể thu hút.
+- [ ] ROD-07. Xây API trang bị/tháo trang bị và lưu lựa chọn hiện tại.
+- [ ] ROD-08. Kiểm tra cân bằng thiết bị với các nhóm cá.
+
+**Điều kiện hoàn tất:** Thay đổi trang bị tạo khác biệt đo được; lựa chọn trang bị được lưu và tải đúng.
+
+## Nhật ký
+- Chưa có task nào được xác nhận hoàn thành.
