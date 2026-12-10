@@ -8,4 +8,4 @@ id = "harbor"
 display_name = "Bến Cảng"
 description = "Điểm xuất phát an toàn, gần đảo trung tâm."
 map_position = Vector2(0.5, 0.9)
-world_position = Vector3(0, 0, -145)
+world_position = Vector3(0, 0, 145)
