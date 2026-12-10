@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 const MOVE_SPEED: float = 4.2
 const TURN_SPEED: float = 10.0
-const CAMERA_OFFSET: Vector3 = Vector3(0.0, 8.0, 12.0)
+const CAMERA_OFFSET: Vector3 = Vector3(0.0, 13.0, 12.0)
 
 var move_input: Vector2 = Vector2.ZERO
 var gravity: float = 9.8
