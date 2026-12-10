@@ -7,16 +7,45 @@ const MAX_SPEED: float = 8.0
 const ACCELERATION: float = 4.2
 const COAST_DECELERATION: float = 1.6
 const TURN_RATE: float = 2.4
+const CAMERA_DRAG_SENSITIVITY: float = 0.008
+const CAMERA_MIN_PITCH: float = -1.31
+const CAMERA_MAX_PITCH: float = -0.26
 
 @onready var _joystick: TouchJoystick = $HUD/TouchJoystick
+@onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _camera: Camera3D = $CameraPivot/Camera3D
 
 var _input_vector: Vector2 = Vector2.ZERO
 var _control_reference_yaw: float = 0.0
 var _controls_enabled: bool = true
+var _camera_touch_index: int = -1
+var _camera_pitch: float = deg_to_rad(-38.0)
 
 
 func _ready() -> void:
     _joystick.vector_changed.connect(_on_vector_changed)
+    _camera_pitch = _camera.rotation.x
+
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        var touch: InputEventScreenTouch = event as InputEventScreenTouch
+        if touch.pressed:
+            var screen_width: float = get_viewport().get_visible_rect().size.x
+            if touch.position.x >= screen_width * 0.42:
+                _camera_touch_index = touch.index
+        elif touch.index == _camera_touch_index:
+            _camera_touch_index = -1
+    elif event is InputEventScreenDrag:
+        var drag: InputEventScreenDrag = event as InputEventScreenDrag
+        if drag.index == _camera_touch_index:
+            _camera_pivot.rotation.y -= drag.relative.x * CAMERA_DRAG_SENSITIVITY
+            _camera_pitch = clampf(
+                _camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
+                CAMERA_MIN_PITCH,
+                CAMERA_MAX_PITCH
+            )
+            _camera.rotation.x = _camera_pitch
 
 
 func _physics_process(delta: float) -> void:
@@ -61,5 +90,5 @@ func get_heading_degrees() -> float:
 func _on_vector_changed(value: Vector2) -> void:
     if _controls_enabled:
         if _input_vector.is_zero_approx() and not value.is_zero_approx():
-            _control_reference_yaw = rotation.y + PI
+            _control_reference_yaw = _camera.global_rotation.y
         _input_vector = value.limit_length(1.0)
