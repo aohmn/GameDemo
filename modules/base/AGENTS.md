@@ -36,11 +36,12 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; chỉ hiện nút `RA KHƠI` khi PLAYER ở trong bán kính tương tác 8 m quanh bến.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: nhân vật 3D Stud-Voxel, collision, camera bám theo và instance joystick từ public scene `res://modules/input/api/touch_joystick.tscn`.
-- `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera và theo dõi nhân vật.
+- `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera, theo dõi nhân vật và xoay camera bằng thao tác vuốt ở nửa phải màn hình.
 
 ## Phụ thuộc
 - BASE sử dụng joystick qua scene/API công khai của INPUT; không preload script hoặc truy cập implementation nội bộ INPUT.
-- BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn PLAYER đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
+- BASE chịu trách nhiệm camera khám phá khi PLAYER đi bộ trên đảo; vuốt nửa phải màn hình xoay camera, joystick bên trái vẫn dành cho di chuyển.
+- BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn player đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
 - MAP có thể mở scene đảo qua public scene `res://modules/base/api/base_island_overview.tscn`; không preload implementation BASE.
 
 ## Roadmap
