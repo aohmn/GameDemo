@@ -1,6 +1,7 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
+[ext_resource type="PackedScene" path="res://modules/base/scenes/player_character.tscn" id="2_player"]
 
 [sub_resource type="StandardMaterial3D" id="HullMat"]
 albedo_color = Color(0.055, 0.105, 0.15, 1)
@@ -43,6 +44,9 @@ size = Vector3(21, 1.2, 55)
 [sub_resource type="PlaneMesh" id="OceanMesh"]
 size = Vector2(150, 150)
 
+[sub_resource type="BoxShape3D" id="MainDeckCollision"]
+size = Vector3(21, 1.2, 55)
+
 [sub_resource type="BoxMesh" id="BlockMesh"]
 size = Vector3(1, 1, 1)
 
@@ -73,6 +77,13 @@ surface_material_override/0 = SubResource("HullMat")
 position = Vector3(0, 3.25, 0)
 mesh = SubResource("DeckMesh")
 surface_material_override/0 = SubResource("DeckMat")
+
+[node name="MainDeckPhysics" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainDeckPhysics"]
+shape = SubResource("MainDeckCollision")
+
+[node name="PlayerCharacter" parent="." instance=ExtResource("2_player")]
 
 [node name="PortSideDeck" type="MeshInstance3D" parent="."]
 position = Vector3(-10.7, 3.0, 3)
@@ -263,12 +274,6 @@ light_color = Color(0.22, 0.72, 0.82, 1)
 light_energy = 1.2
 omni_range = 45
 shadow_enabled = false
-
-[node name="OverviewCamera" type="Camera3D" parent="."]
-position = Vector3(42, 38, 58)
-rotation = Vector3(-0.48, 0.55, 0)
-current = true
-fov = 52
 
 [node name="BridgeConsole" type="CanvasLayer" parent="."]
 script = ExtResource("1_bridge_console")
