@@ -25,6 +25,8 @@ func _ready() -> void:
     _fishing_api.initialize(_fish_api, _world.fish_anchor)
 
 func _connect_gameplay() -> void:
+    _world.water_point_selected.connect(_fishing_api.cast_at)
+    _fishing_api.phase_changed.connect(func(phase: int, _label: String) -> void: _world.set_point_selection_enabled(phase == 0))
     _hud.action_pressed.connect(_fishing_api.action_tap)
     _hud.action_down.connect(func() -> void: _fishing_api.set_reeling(true))
     _hud.action_up.connect(func() -> void: _fishing_api.set_reeling(false))
