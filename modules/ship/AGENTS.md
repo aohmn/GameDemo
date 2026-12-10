@@ -6,6 +6,7 @@ SHIP sở hữu phương tiện thuyền: scene 3D, chuyển động, trạng th
 ## Phạm vi
 - SHIP là nơi duy nhất sở hữu chuyển động thuyền trên mặt nước.
 - Nhận vector joystick và camera yaw từ public API CONTROL; tự diễn giải thành hướng lái, tốc độ mục tiêu.
+- Quy đổi hai trục joystick theo hướng nhìn camera; đọc camera yaw liên tục khi xử lý vật lý.
 - Khi vector joystick về ZERO, thuyền giảm tốc từ từ theo quán tính.
 - Không sở hữu joystick, gesture cảm ứng hoặc camera orbit.
 - Camera/joystick do CONTROL sở hữu; SHIP chỉ cung cấp vị trí bám và đọc camera yaw qua API.
@@ -37,7 +38,7 @@ Consumer chỉ gọi các method trên và dùng snapshot; không đọc biến 
 
 ## File sở hữu
 - `api/ship_vessel.tscn`: thuyền 3D placeholder, collision và instance public CONTROL rig.
-- `api/ship_vessel.gd`: public ShipVessel, gia tốc, giảm tốc quán tính, hướng thuyền; kết nối joystick signal và camera yaw qua API CONTROL.
+- `api/ship_vessel.gd`: public ShipVessel, gia tốc, giảm tốc quán tính, hướng thuyền; quy đổi joystick theo camera yaw qua API CONTROL.
 
 ## Phụ thuộc
 - CONTROL: dùng public scene `res://modules/control/api/control_rig.tscn`; SHIP gửi vị trí bám, đọc camera yaw và nhận vector joystick qua signal.
