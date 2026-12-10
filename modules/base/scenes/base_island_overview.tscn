@@ -84,6 +84,96 @@ mesh = SubResource("DeckMesh")
 surface_material_override/0 = SubResource("DeckMat")
 scale = Vector3(0.22, 0.8, 0.88)
 
+[node name="UpperAftDeck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 8.25, 13)
+scale = Vector3(0.82, 0.7, 0.34)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+
+[node name="PortUpperCorridor" type="MeshInstance3D" parent="."]
+position = Vector3(-7.1, 8.15, -1)
+scale = Vector3(0.3, 0.55, 0.38)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+
+[node name="StarboardUpperCorridor" type="MeshInstance3D" parent="."]
+position = Vector3(7.1, 8.15, -1)
+scale = Vector3(0.3, 0.55, 0.38)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+
+[node name="PortStair01" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 4.0, 16.0)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="PortStair02" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 4.62, 14.9)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="PortStair03" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 5.24, 13.8)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="PortStair04" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 5.86, 12.7)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="PortStair05" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 6.48, 11.6)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="PortStair06" type="MeshInstance3D" parent="."]
+position = Vector3(-9.35, 7.1, 10.5)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair01" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 4.0, 16.0)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair02" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 4.62, 14.9)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair03" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 5.24, 13.8)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair04" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 5.86, 12.7)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair05" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 6.48, 11.6)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="StarboardStair06" type="MeshInstance3D" parent="."]
+position = Vector3(9.35, 7.1, 10.5)
+scale = Vector3(1.7, 0.35, 1.5)
+mesh = SubResource("BlockMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
 [node name="AftUtilityBlock" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.8, 17)
 scale = Vector3(15, 4.2, 15)
