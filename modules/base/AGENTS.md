@@ -18,8 +18,8 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
-- `scenes/base_island_overview.tscn`: scene tổng quan đảo tàu, hiện được cấu hình làm main scene trong `project.godot`.
+- `scenes/base_island_overview.tscn`: scene chính của BASE; gồm thân tàu, boong chính, tầng boong trên, hành lang và cầu thang blockout.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
-- BASE-01 giữ [ ] cho đến khi chủ dự án xác nhận kết quả trên Android.
+- BASE-01 và BASE-02 giữ [ ] cho đến khi chủ dự án xác nhận kết quả trên Android.
