@@ -1,6 +1,6 @@
 # ROADMAP_MAP — BẢN ĐỒ VÀ KHÁM PHÁ
 
-Phạm vi: vùng biển, địa danh, bóng cá, lựa chọn điểm câu, mở khóa, bản đồ tổng quan. SHIP sở hữu thuyền và toàn bộ điều khiển/chuyển động.
+Phạm vi: vùng biển, địa danh, bóng cá, lựa chọn điểm câu, mở khóa, bản đồ tổng quan. SHIP sở hữu thuyền và chuyển động; CONTROL sở hữu joystick và camera điều khiển.
 Không phụ trách: đấu cá (FISHING), loài cá (FISH), ngày đêm/thời tiết (WORLD).
 Kiểu bản đồ: mỗi vùng là biển mở quanh một đảo, tự do lái thuyền. 3D stud-voxel, camera nghiêng 45°, màn ngang.
 
@@ -16,7 +16,7 @@ Kiểu bản đồ: mỗi vùng là biển mở quanh một đảo, tự do lái
 | abyss | Vực Xanh | Tây Bắc | cá lớn |
 
 ## Luật chung
-- Thuyền do public scene/API SHIP điều khiển bằng joystick 360°, tốc độ tối đa 8 m/s. MAP chỉ sở hữu vùng biển, địa danh và marker. Nút lớn bên phải thả câu ở bất cứ đâu trên nước.
+- Thuyền do public scene/API SHIP di chuyển với tốc độ tối đa 8 m/s. CONTROL cung cấp joystick 360°; MAP chỉ sở hữu vùng biển, địa danh và marker. Nút lớn bên phải thả câu ở bất cứ đâu trên nước.
 - Tối đa 8 bóng cá có bọt nước, cỡ nhỏ/vừa/lớn theo cỡ cá.
 - Thả trong 6 m quanh bóng: cá cắn sau 2-5 giây. Chỗ khác: 8-15 giây.
 - Mỗi địa danh có bảng cá riêng theo ID, chia ngày/đêm.
@@ -37,5 +37,5 @@ Kiểu bản đồ: mỗi vùng là biển mở quanh một đảo, tự do lái
 - [ ] MAP-08. Mở khóa và chuyển vùng.
 - [ ] MAP-09. Tối ưu cho Android.
 
-- Đã tích hợp public scene `ShipVessel` vào MAP: thuyền xuất phát tại Bến Cảng, SHIP tự xử lý joystick/gia tốc/quán tính/camera; MAP tạo collision cho đảo và ranh giới biển. Chưa kiểm tra Android nên MAP-01 vẫn giữ [ ].
+- Đã tích hợp public scene `ShipVessel` vào MAP: thuyền xuất phát tại Bến Cảng; SHIP xử lý chuyển động, CONTROL xử lý joystick/camera; MAP tạo collision cho đảo và ranh giới biển. Chưa kiểm tra Android nên MAP-01 vẫn giữ [ ].
 - Thêm nút `VỀ ĐẢO` trong MAP, mở public scene BASE; hoàn thiện luồng scene hai chiều ở mức code. Chưa kiểm tra trên Android nên checklist giữ [ ].
