@@ -14,6 +14,7 @@ var force_bar: ProgressBar
 var perfect_label: Label
 var bite_label: Label
 var warning_label: Label
+var hint_label: Label
 var result_panel: PanelContainer
 var result_text: Label
 var _force_band: int = -1
@@ -21,6 +22,7 @@ var _force_band: int = -1
 func build() -> void:
     var root := Control.new()
     root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    root.mouse_filter = Control.MOUSE_FILTER_IGNORE
     add_child(root)
     _apply_safe_area(root)
     var widgets: Dictionary = FactoryScript.new().build(root)
@@ -30,6 +32,7 @@ func build() -> void:
     perfect_label = widgets["perfect"]
     bite_label = widgets["bite"]
     warning_label = widgets["warning"]
+    hint_label = widgets["hint"]
     result_panel = widgets["panel"]
     result_text = widgets["result"]
     action_button.pressed.connect(func() -> void: action_pressed.emit())
@@ -58,7 +61,8 @@ func _apply_safe_area(root: Control) -> void:
 func set_phase(phase: int, label_text: String) -> void:
     action_button.text = label_text
     action_button.disabled = phase == 1 or phase == 2 or phase == 5
-    action_button.visible = phase != 5
+    action_button.visible = phase != 0 and phase != 5
+    hint_label.visible = phase == 0
     progress_bar.visible = phase == 4
     force_bar.visible = phase == 4
     perfect_label.visible = phase == 4
