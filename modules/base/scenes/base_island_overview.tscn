@@ -1,4 +1,6 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
 
 [sub_resource type="StandardMaterial3D" id="HullMat"]
 albedo_color = Color(0.055, 0.105, 0.15, 1)
@@ -267,3 +269,6 @@ position = Vector3(42, 38, 58)
 rotation = Vector3(-0.48, 0.55, 0)
 current = true
 fov = 52
+
+[node name="BridgeConsole" type="CanvasLayer" parent="."]
+script = ExtResource("1_bridge_console")
