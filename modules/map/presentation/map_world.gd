@@ -44,7 +44,7 @@ func _build_island() -> void:
 
 func _build_boat() -> void:
 	_boat = Node3D.new()
-	_boat.position = Vector3(0.0, 1.0, -155.0)
+	_boat.position = Vector3(0.0, 1.0, 155.0)
 	add_child(_boat)
 	_add_box(Vector3.ZERO, Vector3(5.0, 1.4, 10.0), Color(0.83, 0.39, 0.16), _boat)
 	_add_box(Vector3(0.0, 1.2, -0.8), Vector3(2.8, 2.0, 3.0), Color(0.88, 0.84, 0.68), _boat)
