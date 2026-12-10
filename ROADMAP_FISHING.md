@@ -19,3 +19,4 @@
 
 ## Nhật ký
 - Đã tạo prototype vòng lặp, luật đấu, cảnh 3D và HUD; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].
+- Static review: sửa camera dưới nước liên tục hướng vào fish_anchor trong lúc chuyển cảnh; chưa xác nhận trên Android.
