@@ -42,3 +42,4 @@
 - Chuyển joystick đi bộ sang scene công khai của INPUT; BASE chỉ nhận tín hiệu vector từ component dùng chung. Chưa xác nhận trên Android.
 - Thay địa hình trụ và các khối cầu trang trí không đạt yêu cầu bằng mesh địa hình tam giác procedural: mặt đảo phẳng để đi bộ, sườn cát chuyển tiếp, vách đá nhiều lớp và chân đảo chìm; giữ nguyên bố cục tiện ích, bến và sàn câu cá. Chưa xác nhận hình ảnh/collision trên Android.
 - Làm lại đường bờ thành 8 vòng địa hình bất quy tắc: thảm cỏ, đất lộ thiên, cát khô, cát ướt, vách đá và chân đá chìm; tăng số mặt tam giác và chuyển màu biển sang xanh teal sáng hơn. Giữ mặt đỉnh phẳng và collision hiện tại. Chờ chủ dự án xác nhận hình ảnh trên Android.
+- Ảnh Android cho thấy phần mặt địa hình giữa đảo không hiển thị, trong khi các dải bờ vẫn xuất hiện. Tắt back-face culling trên vật liệu địa hình để kiểm tra/fix khả năng mặt tam giác bị loại theo hướng winding; chưa xác nhận sau sửa trên Android.
