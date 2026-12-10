@@ -14,6 +14,7 @@ var gravity: float = 9.8
 func _ready() -> void:
     gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
     joystick.vector_changed.connect(_on_vector_changed)
+    follow_camera.top_level = true
     follow_camera.current = true
     _update_camera(1.0)
 
