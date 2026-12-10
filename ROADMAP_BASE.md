@@ -37,4 +37,4 @@
 
 ## Nhật ký
 
-- Roadmap được tạo theo thiết kế đã được chủ dự án duyệt. Chưa có task triển khai nào được xác nhận hoàn thành.
+- Đã dựng prototype địa hình đảo trong `base_island_overview.tscn`: lõi đảo cỏ, bờ cát, nền đá, biển bao quanh, lối đi trung tâm và bốn điểm tiện ích ngoài trời dạng placeholder. BASE-01/02 vẫn chờ chủ dự án kiểm tra trên Android nên checklist chưa đánh dấu hoàn thành.
