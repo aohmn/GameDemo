@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://modules/base/presentation/player/player_controller.gd" id="1_controller"]
-[ext_resource type="Script" path="res://modules/base/presentation/player/touch_move_joystick.gd" id="2_joystick"]
+[ext_resource type="PackedScene" path="res://modules/input/api/touch_joystick.tscn" id="2_joystick"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerCollision"]
 radius = 0.36
@@ -100,7 +100,7 @@ fov = 55
 
 [node name="Hud" type="CanvasLayer" parent="."]
 
-[node name="MoveJoystick" type="Control" parent="Hud"]
+[node name="MoveJoystick" parent="Hud" instance=ExtResource("2_joystick")]
 offset_left = 24.0
 offset_top = -204.0
 offset_right = 204.0
@@ -109,5 +109,3 @@ anchor_left = 0.0
 anchor_top = 1.0
 anchor_right = 0.0
 anchor_bottom = 1.0
-mouse_filter = 0
-script = ExtResource("2_joystick")
