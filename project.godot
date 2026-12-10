@@ -1,17 +1,12 @@
 ; Engine configuration file.
-; It's best edited using the editor UI and not directly,
-; since the parameters that go here are not all obvious.
-;
-; Format:
-;   [section] ; section goes between []
-;   param=value ; assign values to parameters
+; Godot 4.7 · Android · Landscape · Touch-first
 
 config_version=5
 
 [application]
 
 config/name="Ocean Odyssey"
-run/main_scene="res://modules/fishing/scenes/fishing_game.tscn"
+run/main_scene="res://scenes/fish_viewer.tscn"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
