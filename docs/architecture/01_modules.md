@@ -31,6 +31,14 @@ Mỗi module tự chịu trách nhiệm hoàn toàn cho:
 
 Module khác không được đọc/ghi biến nội bộ, gọi hàm private, truy cập node path nội bộ hoặc preload script implementation của module đó.
 
+### 3.1. BASE — Đảo tàu căn cứ cố định
+
+- BASE sở hữu hình dáng và cấu trúc đảo tàu: thân tàu, boong, tầng, cầu thang, hành lang, phòng/khu chức năng, scene trình bày và điểm tương tác.
+- BASE sở hữu bố trí và trải nghiệm đi bộ giữa các tiện ích; không sở hữu điều khiển di chuyển đảo tàu.
+- BASE trình bày tiện ích bằng dữ liệu qua public API của module nghiệp vụ tương ứng; không tự giữ bản sao có quyền chỉnh sửa.
+- BASE không sở hữu bản đồ/ngư trường (MAP), tiền tệ/tiến trình/chi phí (PLAYER), trang bị câu cá (ROD), hoặc dữ liệu cá/bộ sưu tập (FISH/COLLECTION).
+- Không triển khai sinh tồn, thu gom tài nguyên sinh tồn, chế tạo để sống hoặc xây dựng tự do kiểu sandbox trong BASE.
+
 ## 4. Cấu trúc thư mục
 
 Cấu trúc tùy quy mô; không tạo thư mục rỗng hoặc lớp trừu tượng không cần thiết.
@@ -73,4 +81,4 @@ ROADMAP_<MODULE>.md
 - Không truy cập node tree/script/biến nội bộ module khác.
 - Không tạo phụ thuộc vòng tròn.
 - Không tạo hệ thống phức tạp/abstraction lớn khi gameplay chưa cần.
-- Kiến trúc phục vụ game câu cá; không mở rộng sang survival ngoài phạm vi.
+- Kiến trúc phục vụ game câu cá và căn cứ đảo tàu; không mở rộng sang gameplay sinh tồn.
