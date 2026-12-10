@@ -2,40 +2,31 @@
 
 ## 1. Quy trình task
 
-1. Xác định module sở hữu và roadmap liên quan; task trực tiếp từ chủ dự án được ưu tiên hơn thứ tự phase.
-2. Đọc AGENTS.md, ARCHITECTURE.md index, tài liệu kiến trúc cần thiết và roadmap liên quan.
-3. Chỉ sửa phạm vi được giao; thay đổi API phải cập nhật tài liệu API và consumer theo task được duyệt.
-4. Builder review bằng cách đọc code, scene, resource và cấu hình; không chạy game, Godot Editor hoặc binary.
-5. Hoàn tất thì commit, push `main`, báo cáo file thay đổi và các điểm cần chủ dự án kiểm tra.
-6. Chỉ đánh dấu checklist `[x]` sau khi chủ dự án xác nhận đã kiểm tra đạt trên Android. Trước xác nhận giữ `[ ]`.
+1. Xác định module sở hữu, tài liệu kiến trúc và roadmap liên quan.
+2. Task trực tiếp từ chủ dự án được ưu tiên hơn thứ tự phase trong roadmap.
+3. Chỉ sửa phạm vi được giao; thay đổi public API phải cập nhật tài liệu và consumer theo task đã duyệt.
+4. Builder chỉ review tĩnh bằng cách đọc code, scene, resource và cấu hình. Builder không chạy game, Godot Editor, binary hoặc thực hiện kiểm thử runtime.
+5. Chủ dự án không dùng Godot Editor; chủ dự án là người duy nhất chạy và kiểm tra game trên Android.
+6. Chỉ đánh dấu checklist `[x]` sau khi chủ dự án xác nhận kết quả Android đạt yêu cầu. Trước xác nhận giữ `[ ]`.
+7. Hoàn tất thì commit, push `main`, báo cáo các file đã tạo/sửa và nội dung cần chủ dự án kiểm tra.
 
-Mỗi task chi tiết chỉ thuộc một roadmap chuyên biệt; roadmap khác chỉ ghi chú phụ thuộc/phối hợp. Không tự tạo roadmap mới nếu chưa được duyệt.
+Mỗi task chi tiết thuộc roadmap chuyên biệt phù hợp; roadmap khác chỉ ghi chú phụ thuộc/phối hợp. Không tự tạo roadmap mới nếu chưa được duyệt.
 
 ## 2. Hợp đồng tài liệu API tối thiểu
 
-Mỗi module cần tài liệu ngắn ghi:
-- Module ID và trách nhiệm sở hữu.
+Mỗi module ghi ngắn gọn:
+- ID và trách nhiệm sở hữu.
 - Public API: hàm, input, output và lỗi có thể trả về.
 - Public signals: tên, payload và thời điểm phát.
-- Resource/ID công khai.
-- Module phụ thuộc và lý do.
+- Resource/ID công khai; module phụ thuộc và lý do.
 - Quy tắc lưu/tải dữ liệu.
 - Ví dụ gọi API và xử lý signal.
 
-Thay đổi breaking API phải được ghi rõ và cập nhật consumer trong task tích hợp được duyệt. Không âm thầm đổi tên signal, tham số, kiểu dữ liệu hoặc ý nghĩa ID.
+Thay đổi breaking API phải được ghi rõ và cập nhật consumer trong task tích hợp đã duyệt. Không âm thầm đổi tên signal, tham số, kiểu dữ liệu hoặc ý nghĩa ID.
 
-## 3. Phạm vi kiểm tra
+## 3. Phạm vi review và nghiệm thu
 
-- Builder chỉ thực hiện static review bằng cách đọc nội dung; không chạy game, Godot Editor, binary hoặc kiểm thử runtime.
-- Static review cần xem cú pháp, kiểu dữ liệu, đường dẫn resource, ext_resource và kết nối signal trong phạm vi có thể xác minh từ nội dung.
-- Chủ dự án chạy và kiểm tra game trên thiết bị Android. Runtime, hiệu năng và trải nghiệm chỉ được xác nhận sau phản hồi của chủ dự án.
-- Không ghi nhận checklist hoàn thành hoặc tuyên bố task đã được kiểm thử Android trước khi chủ dự án xác nhận.
-
-## 4. Tiêu chí nghiệm thu kiến trúc
-
-- Sửa logic nội bộ module không cần sửa consumer.
-- Consumer chỉ biết public API/signals/IDs.
-- Không có phụ thuộc vòng tròn.
-- Dữ liệu chỉ có một module sở hữu.
-- Có thể thay thế/kiểm thử module qua hợp đồng công khai.
-- Autoload chỉ chứa dịch vụ nền tảng, không chứa logic nghiệp vụ mọi module.
+- Static review chỉ xác minh những gì đọc được: cú pháp, kiểu dữ liệu, đường dẫn resource, ext_resource và kết nối signal.
+- Builder không được tuyên bố game đã chạy, gameplay đã test hoặc hiệu năng Android đã xác minh.
+- Runtime, hiệu năng và trải nghiệm chỉ được xác nhận sau khi chủ dự án kiểm tra trên thiết bị Android và phản hồi.
+- Tiêu chí kiến trúc: consumer chỉ dùng hợp đồng công khai; không có phụ thuộc vòng tròn; mỗi dữ liệu có một module sở hữu.
