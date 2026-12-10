@@ -3,9 +3,15 @@ extends CharacterBody3D
 const MOVE_SPEED: float = 4.2
 const TURN_SPEED: float = 10.0
 const CAMERA_OFFSET: Vector3 = Vector3(0.0, 13.0, 12.0)
+const CAMERA_DRAG_SENSITIVITY: float = 0.006
+const CAMERA_MIN_PITCH: float = 0.2
+const CAMERA_MAX_PITCH: float = 1.25
 
 var move_input: Vector2 = Vector2.ZERO
 var gravity: float = 9.8
+var camera_yaw: float = 0.0
+var camera_pitch: float = 0.825
+var camera_touch_index: int = -1
 
 @onready var joystick: TouchJoystick = $Hud/MoveJoystick
 @onready var follow_camera: Camera3D = $FollowCamera
@@ -16,7 +22,27 @@ func _ready() -> void:
     joystick.vector_changed.connect(_on_vector_changed)
     follow_camera.top_level = true
     follow_camera.current = true
+    camera_pitch = atan2(CAMERA_OFFSET.y, CAMERA_OFFSET.z)
     _update_camera(1.0)
+
+
+func _input(event: InputEvent) -> void:
+    if event is InputEventScreenTouch:
+        var touch: InputEventScreenTouch = event as InputEventScreenTouch
+        if touch.pressed and camera_touch_index == -1:
+            if touch.position.x >= get_viewport_rect().size.x * 0.42:
+                camera_touch_index = touch.index
+        elif not touch.pressed and touch.index == camera_touch_index:
+            camera_touch_index = -1
+    elif event is InputEventScreenDrag:
+        var drag: InputEventScreenDrag = event as InputEventScreenDrag
+        if drag.index == camera_touch_index:
+            camera_yaw += drag.relative.x * CAMERA_DRAG_SENSITIVITY
+            camera_pitch = clampf(
+                camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
+                CAMERA_MIN_PITCH,
+                CAMERA_MAX_PITCH
+            )
 
 
 func _physics_process(delta: float) -> void:
@@ -48,7 +74,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _update_camera(delta: float) -> void:
-    var target_position: Vector3 = global_position + CAMERA_OFFSET
+    var horizontal_distance: float = CAMERA_OFFSET.length() * cos(camera_pitch)
+    var camera_offset: Vector3 = Vector3(
+        sin(camera_yaw) * horizontal_distance,
+        sin(camera_pitch) * CAMERA_OFFSET.length(),
+        cos(camera_yaw) * horizontal_distance
+    )
+    var target_position: Vector3 = global_position + camera_offset
     follow_camera.global_position = follow_camera.global_position.lerp(
         target_position, clampf(delta * 8.0, 0.0, 1.0)
     )
