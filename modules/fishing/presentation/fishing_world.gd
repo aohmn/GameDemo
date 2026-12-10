@@ -25,7 +25,7 @@ func set_point_selection_enabled(active: bool) -> void:
     _point_selection_enabled = active
 
 func _unhandled_input(event: InputEvent) -> void:
-    if not _point_selection_enabled or not event is InputEventScreenTouch:
+    if not _point_selection_enabled or not (event is InputEventScreenTouch):
         return
     var touch: InputEventScreenTouch = event as InputEventScreenTouch
     if not touch.pressed:
