@@ -1,13 +1,13 @@
 # AGENTS — INPUT
 
 ## Vai trò
-INPUT sở hữu các thành phần nhận đầu vào cảm ứng có thể tái sử dụng giữa nhiều module gameplay. Godot 4.7, Android, touch-first.
+INPUT sở hữu các thành phần nhận đầu vào cảm ứng nguyên thủy có thể tái sử dụng giữa nhiều module. Godot 4.7, Android, touch-first.
 
 ## Phạm vi
 - Cung cấp component joystick cảm ứng dùng chung.
 - Joystick chỉ phát vector chuẩn hóa trong khoảng -1..1 và vector ZERO khi thả.
-- Không xử lý logic đi bộ, lái thuyền, tốc độ gameplay hoặc camera.
-- Không phụ thuộc BASE, PLAYER, SHIP hoặc MAP.
+- Không xử lý logic đi bộ, lái thuyền, tốc độ gameplay, camera hoặc bố cục điều khiển tổng hợp.
+- Không phụ thuộc BASE, PLAYER, SHIP, CONTROL hoặc MAP.
 - Module tiêu thụ chỉ dùng scene/API công khai trong thư mục api.
 
 ## Quy tắc
@@ -23,3 +23,4 @@ INPUT sở hữu các thành phần nhận đầu vào cảm ứng có thể tá
 
 ## Roadmap
 - ROADMAP_INPUT.md là nguồn checklist chính.
+- CONTROL sử dụng public scene joystick để tổ chức bố cục và camera; INPUT không phụ thuộc CONTROL.
