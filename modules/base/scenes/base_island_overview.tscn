@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=13 format=3]
 
 [sub_resource type="StandardMaterial3D" id="HullMat"]
 albedo_color = Color(0.055, 0.105, 0.15, 1)
@@ -38,12 +38,22 @@ radial_segments = 8
 [sub_resource type="BoxMesh" id="DeckMesh"]
 size = Vector3(21, 1.2, 55)
 
+[sub_resource type="PlaneMesh" id="OceanMesh"]
+size = Vector2(150, 150)
+
+[sub_resource type="BoxMesh" id="BlockMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="AntennaMesh"]
+top_radius = 0.08
+bottom_radius = 0.18
+height = 5.0
+
 [node name="BaseIslandOverview" type="Node3D"]
 
 [node name="Ocean" type="MeshInstance3D" parent="."]
 position = Vector3(0, -5.1, 0)
-mesh = PlaneMesh.new()
-mesh.size = Vector2(150, 150)
+mesh = SubResource("OceanMesh")
 surface_material_override/0 = SubResource("WaterMat")
 
 [node name="MainHull" type="MeshInstance3D" parent="."]
@@ -76,46 +86,43 @@ scale = Vector3(0.22, 0.8, 0.88)
 
 [node name="AftUtilityBlock" type="MeshInstance3D" parent="."]
 position = Vector3(0, 5.8, 17)
-mesh = BoxMesh.new()
-mesh.size = Vector3(15, 4.2, 15)
+scale = Vector3(15, 4.2, 15)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("ZoneGold")
 
 [node name="AquariumBlock" type="MeshInstance3D" parent="."]
 position = Vector3(-5.3, 5.8, 1)
-mesh = BoxMesh.new()
-mesh.size = Vector3(7, 4.2, 12)
+scale = Vector3(7, 4.2, 12)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("ZoneBlue")
 
 [node name="WorkshopBlock" type="MeshInstance3D" parent="."]
 position = Vector3(5.3, 5.8, 1)
-mesh = BoxMesh.new()
-mesh.size = Vector3(7, 4.2, 12)
+scale = Vector3(7, 4.2, 12)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("ZoneGold")
 
 [node name="BridgeBlock" type="MeshInstance3D" parent="."]
 position = Vector3(0, 8.5, -17)
-mesh = BoxMesh.new()
-mesh.size = Vector3(10, 5, 10)
+scale = Vector3(10, 5, 10)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("ZoneBlue")
 
 [node name="BridgeRoof" type="MeshInstance3D" parent="."]
 position = Vector3(0, 11.3, -17)
-mesh = BoxMesh.new()
-mesh.size = Vector3(11, 0.8, 11)
+scale = Vector3(11, 0.8, 11)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
 [node name="CentralTower" type="MeshInstance3D" parent="."]
 position = Vector3(0, 8.1, 7)
-mesh = BoxMesh.new()
-mesh.size = Vector3(5, 5, 7)
+scale = Vector3(5, 5, 7)
+mesh = SubResource("BlockMesh")
 surface_material_override/0 = SubResource("HullMat")
 
 [node name="Antenna" type="MeshInstance3D" parent="."]
 position = Vector3(0, 12.3, -17)
-mesh = CylinderMesh.new()
-top_radius = 0.08
-bottom_radius = 0.18
-height = 5
+mesh = SubResource("AntennaMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
 [node name="FishingDeckMarker" type="Label3D" parent="."]
