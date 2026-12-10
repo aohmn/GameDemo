@@ -7,9 +7,17 @@
 - Bố trí, hình ảnh và tương tác tại các tiện ích ngoài trời trên đảo.
 - Không sở hữu bản đồ/ngư trường, kinh tế người chơi hoặc dữ liệu bộ sưu tập.
 
+**Quy tắc di chuyển bắt buộc:**
+- PLAYER chỉ đi bộ trên đất, cỏ, cát, lối đi và cầu cảng có collision.
+- PLAYER không được đi/bơi trên mặt nước; ranh giới đất-nước phải chặn PLAYER bằng địa hình/collision.
+- Mặt nước chỉ dành cho thuyền thuộc SHIP di chuyển. Không tạo đường đi hoặc mặt sàn cho PLAYER trên nước.
+- PLAYER lên/xuống thuyền tại bến qua tương tác; BASE cung cấp bến, SHIP sở hữu thuyền và logic điều khiển.
+- Không có bơi/lặn cho PLAYER, trừ khi chủ dự án đổi yêu cầu.
+
 **Ranh giới module:**
-- **BASE:** địa hình đảo, không gian ngoài trời, khu chức năng và điểm tương tác.
+- **BASE:** địa hình đảo, không gian ngoài trời, khu chức năng, bến và ranh giới đất-nước ngăn PLAYER.
 - **INPUT:** cung cấp joystick cảm ứng qua public scene/API; BASE chỉ nhận vector để điều khiển nhân vật.
+- **SHIP:** sở hữu thuyền, trạng thái lên/xuống thuyền và chuyển động phương tiện trên mặt nước.
 - **MAP:** bản đồ đại dương, vùng biển, ngư trường và lựa chọn điểm câu. Không điều khiển di chuyển hòn đảo.
 - **PLAYER:** tiền tệ, cấp độ, tiến trình, cửa hàng và chi phí nâng cấp.
 - **COLLECTION:** dữ liệu cá đã bắt và bộ sưu tập; BASE chỉ trình bày dữ liệu qua API công khai.
@@ -32,6 +40,8 @@
 ## Điều kiện hoàn tất
 
 - Hòn đảo có địa hình tự nhiên, đứng cố định giữa đại dương; không có hình dáng tàu.
+- PLAYER chỉ đi bộ trên bề mặt đất/cầu cảng có collision và bị chặn tại mép nước; không thể đi/bơi trên biển.
+- Chỉ thuyền thuộc SHIP di chuyển trên mặt nước; lên/xuống thuyền tại bến qua tương tác.
 - Người chơi có thể đi bộ và truy cập các khu tiện ích đã triển khai.
 - Các tiện ích hiển thị/điều khiển đúng dữ liệu qua API của module sở hữu.
 - Không có cơ chế di chuyển đảo tàu, sinh tồn, thu gom tài nguyên hoặc chế tạo để sống.
@@ -43,3 +53,4 @@
 - Thay địa hình trụ và các khối cầu trang trí không đạt yêu cầu bằng mesh địa hình tam giác procedural: mặt đảo phẳng để đi bộ, sườn cát chuyển tiếp, vách đá nhiều lớp và chân đảo chìm; giữ nguyên bố cục tiện ích, bến và sàn câu cá. Chưa xác nhận hình ảnh/collision trên Android.
 - Làm lại đường bờ thành 8 vòng địa hình bất quy tắc: thảm cỏ, đất lộ thiên, cát khô, cát ướt, vách đá và chân đá chìm; tăng số mặt tam giác và chuyển màu biển sang xanh teal sáng hơn. Giữ mặt đỉnh phẳng và collision hiện tại. Chờ chủ dự án xác nhận hình ảnh trên Android.
 - Ảnh Android cho thấy phần mặt địa hình giữa đảo không hiển thị, trong khi các dải bờ vẫn xuất hiện. Tắt back-face culling trên vật liệu địa hình để kiểm tra/fix khả năng mặt tam giác bị loại theo hướng winding; chưa xác nhận sau sửa trên Android.
+- Chủ dự án chốt quy tắc di chuyển: PLAYER chỉ đi trên đất/cỏ/cát/lối đi/cầu cảng có collision; không được đi hoặc bơi trên nước. Chỉ thuyền thuộc SHIP được di chuyển trên mặt nước. BASE chịu trách nhiệm ranh giới collision đất-nước và bến tiếp cận; SHIP sở hữu điều khiển thuyền và lên/xuống thuyền. Đây là ràng buộc thiết kế bắt buộc cho mọi task sau.
