@@ -6,7 +6,7 @@ const ControllerScript = preload("res://modules/fishing/core/fishing_controller.
 signal phase_changed(phase: int, action_label: String)
 signal cast_started
 signal bite_signaled
-signal fish_hp_changed(hp: float, max_hp: float, tension: float)
+signal fight_values_changed(progress: float, force: float)
 signal warning_changed(active: bool)
 signal underwater_requested(active: bool)
 signal result_ready(caught: bool, title: String, size_cm: float)
@@ -22,7 +22,7 @@ func initialize(fish_api: FishAPI, visual_root: Node3D) -> void:
     _controller.phase_changed.connect(func(p: int, label: String) -> void: phase_changed.emit(p, label))
     _controller.cast_started.connect(func() -> void: cast_started.emit())
     _controller.bite_signaled.connect(func() -> void: bite_signaled.emit())
-    _controller.fish_hp_changed.connect(func(hp: float, max_hp: float, tension: float) -> void: fish_hp_changed.emit(hp, max_hp, tension))
+    _controller.fight_values_changed.connect(func(progress: float, force: float) -> void: fight_values_changed.emit(progress, force))
     _controller.warning_changed.connect(func(active: bool) -> void: warning_changed.emit(active))
     _controller.underwater_requested.connect(func(active: bool) -> void: underwater_requested.emit(active))
     _controller.result_ready.connect(func(caught: bool, title: String, size: float) -> void: result_ready.emit(caught, title, size))
