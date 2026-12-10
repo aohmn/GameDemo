@@ -54,3 +54,5 @@
 - Làm lại đường bờ thành 8 vòng địa hình bất quy tắc: thảm cỏ, đất lộ thiên, cát khô, cát ướt, vách đá và chân đá chìm; tăng số mặt tam giác và chuyển màu biển sang xanh teal sáng hơn. Giữ mặt đỉnh phẳng và collision hiện tại. Chờ chủ dự án xác nhận hình ảnh trên Android.
 - Ảnh Android cho thấy phần mặt địa hình giữa đảo không hiển thị, trong khi các dải bờ vẫn xuất hiện. Tắt back-face culling trên vật liệu địa hình để kiểm tra/fix khả năng mặt tam giác bị loại theo hướng winding; chưa xác nhận sau sửa trên Android.
 - Chủ dự án chốt quy tắc di chuyển: PLAYER chỉ đi trên đất/cỏ/cát/lối đi/cầu cảng có collision; không được đi hoặc bơi trên nước. Chỉ thuyền thuộc SHIP được di chuyển trên mặt nước. BASE chịu trách nhiệm ranh giới collision đất-nước và bến tiếp cận; SHIP sở hữu điều khiển thuyền và lên/xuống thuyền. Đây là ràng buộc thiết kế bắt buộc cho mọi task sau.
+
+- Thêm nút `RA KHƠI` trong bảng OCEAN MAP để mở public scene của MAP; thêm public scene entry của BASE để MAP có thể quay về đảo. Luồng chuyển scene mới được static review, chưa kiểm tra Android.
