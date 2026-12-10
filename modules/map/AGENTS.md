@@ -1,0 +1,41 @@
+# AGENTS — MAP
+
+## Vai trò
+MAP sở hữu bản đồ đại dương, vùng biển, địa danh, điểm câu và điều khiển thuyền. Godot 4.7, Android landscape, touch-first, 3D Stud-Voxel.
+
+## Phạm vi
+- Sở hữu vùng biển, dữ liệu vùng/địa danh, hiển thị bản đồ và vị trí thuyền.
+- Thuyền di chuyển tự do trong vùng biển; không điều khiển đảo tàu BASE.
+- Không sở hữu loài cá, đấu cá, ngày đêm/thời tiết hoặc kinh tế.
+- Chỉ giao tiếp module khác qua public API, signals và ID.
+
+## Quy tắc
+- Public facade: `api/map_api.gd`; consumer không preload implementation hoặc truy cập node tree MAP.
+- Dữ liệu cấu hình lưu bằng Resource `.tres`.
+- Snapshot trả qua API phải độc lập, không cho consumer sửa dữ liệu nguồn.
+- GDScript typed, snake_case, spaces indentation; mỗi file tối đa 149 dòng vật lý.
+- Touch-first; không phụ thuộc chuột/bàn phím.
+- Không chạy Godot/game/editor; chỉ static review. Không tuyên bố đã test Android.
+- Chỉ đánh dấu roadmap hoàn thành sau khi chủ dự án xác nhận test trên Android.
+
+## File sở hữu
+- `api/map_api.gd`: facade truy vấn vùng/địa danh và chọn địa danh.
+- `api/map_location_snapshot.gd`: snapshot độc lập cho consumer.
+- `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
+- `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
+- `presentation/map_world.gd`: tạo cảnh biển, đảo, thuyền, camera và marker.
+- `presentation/touch_joystick.gd`: joystick cảm ứng.
+- `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
+
+## Public API
+- `MapAPI.get_region_id() -> String`
+- `MapAPI.get_region_name() -> String`
+- `MapAPI.get_region_size() -> Vector2`
+- `MapAPI.get_island_radius() -> float`
+- `MapAPI.get_locations() -> Array[MapLocationSnapshot]`
+- `MapAPI.select_location(location_id: String) -> MapLocationSnapshot` (null nếu ID không hợp lệ)
+- `MapAPI.get_selected_location_id() -> String`
+- Signal `location_selected(location_id: String)`
+
+## Roadmap
+Nguồn checklist: `ROADMAP_MAP.md`. MAP-01/MAP-02 chưa được xác nhận hoàn thành trên Android.
