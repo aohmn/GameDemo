@@ -9,6 +9,14 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - Không sở hữu bản đồ/ngư trường, kinh tế, trang bị hoặc dữ liệu bộ sưu tập.
 - Không thêm gameplay sinh tồn, thu gom tài nguyên, crafting sinh tồn hoặc xây dựng sandbox.
 
+## Quy tắc di chuyển — BẮT BUỘC
+- PLAYER chỉ được đi bộ trên phần đất liền có thể đi lại: đất, cỏ, cát, lối đi và cầu cảng có collision.
+- PLAYER tuyệt đối không được đi, chạy, bơi hoặc tự di chuyển trên mặt nước. Không cho phép player đi xuyên mép đảo xuống biển.
+- Nước là vùng di chuyển dành riêng cho thuyền. Chỉ phương tiện thuộc module SHIP được phép di chuyển trên mặt nước.
+- Bờ đảo phải có địa hình/collision chặn player tại ranh giới đất-nước; không dùng mặt nước như mặt sàn hoặc đường đi của PLAYER.
+- Lên/xuống thuyền chỉ qua điểm tương tác tại bến; logic sở hữu thuyền và chuyển trạng thái người lái thuộc SHIP. BASE chỉ cung cấp bến và điểm tiếp cận trên đất.
+- Không triển khai bơi hoặc lặn cho PLAYER trừ khi chủ dự án thay đổi quy tắc này một cách rõ ràng.
+
 ## Quy tắc
 - Chỉ giao tiếp module khác qua public API/signals và ID.
 - Không truy cập node tree hoặc implementation của module khác.
@@ -28,6 +36,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 
 ## Phụ thuộc
 - BASE sử dụng joystick qua scene/API công khai của INPUT; không preload script hoặc truy cập implementation nội bộ INPUT.
+- BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn PLAYER đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
