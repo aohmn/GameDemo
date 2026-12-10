@@ -45,3 +45,8 @@ Chỉ số cân theo cần cơ bản 10 HP/giây, dây chịu 100. "Kéo" là đ
 - [ ] FISH-07. Bốc cỡ và tính giá.
 - [ ] FISH-08. Lão Mú Đá.
 - [ ] FISH-09. Cân bằng tỷ lệ, độ khó, giá.
+
+
+## Nhật ký
+
+- Đã có FishAPI, tỷ lệ 60/30/10 và model voxel/animation cho cá cơm, cá thu, cá mú; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].

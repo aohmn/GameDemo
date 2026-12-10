@@ -18,4 +18,4 @@
 **Điều kiện hoàn tất:** Người chơi liên tục thả câu, đóng cá, đấu cá, bắt cá hoặc thất bại và bắt đầu lượt mới.
 
 ## Nhật ký
-- Chưa có task nào được xác nhận hoàn thành.
+- Đã tạo prototype vòng lặp, luật đấu, cảnh 3D và HUD; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].

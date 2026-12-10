@@ -16,8 +16,8 @@
 
 | Roadmap | Phạm vi sở hữu | Phase liên quan | Trạng thái |
 |---|---|---:|---|
-| [ROADMAP_FISHING.md](ROADMAP_FISHING.md) | Vòng lặp và cơ chế câu cá | 1 | Chưa bắt đầu |
-| [ROADMAP_FISH.md](ROADMAP_FISH.md) | Dữ liệu cá, AI, hành vi, cá hiếm/huyền thoại | 2, một phần 9 | Chưa bắt đầu |
+| [ROADMAP_FISHING.md](ROADMAP_FISHING.md) | Vòng lặp và cơ chế câu cá | 1 | Chờ xác nhận Android |
+| [ROADMAP_FISH.md](ROADMAP_FISH.md) | Dữ liệu cá, AI, hành vi, cá hiếm/huyền thoại | 2, một phần 9 | Chờ xác nhận Android |
 | [ROADMAP_ROD.md](ROADMAP_ROD.md) | Cần, máy câu, dây, mồi và chỉ số thiết bị | 3 | Chưa bắt đầu |
 | [ROADMAP_PLAYER.md](ROADMAP_PLAYER.md) | Người chơi, tiền, phần thưởng, cửa hàng, tiến trình, nâng cấp thuyền | 4 | Chưa bắt đầu |
 | [ROADMAP_COLLECTION.md](ROADMAP_COLLECTION.md) | Sổ tay cá và bộ sưu tập | 5 | Chưa bắt đầu |
@@ -25,14 +25,14 @@
 | [ROADMAP_WORLD.md](ROADMAP_WORLD.md) | Ngày/đêm, thời tiết và tác động môi trường | 7 | Chưa bắt đầu |
 | [ROADMAP_QUESTS.md](ROADMAP_QUESTS.md) | Nhiệm vụ và thử thách câu cá | 8 | Chưa bắt đầu |
 | [ROADMAP_EVENTS.md](ROADMAP_EVENTS.md) | Sự kiện câu cá đặc biệt | 9 | Chưa bắt đầu |
-| [ROADMAP_UI.md](ROADMAP_UI.md) | UI/HUD, hướng dẫn, âm thanh, polish và phát hành | 1–10 | Chưa bắt đầu |
+| [ROADMAP_UI.md](ROADMAP_UI.md) | UI/HUD, hướng dẫn, âm thanh, polish và phát hành | 1–10 | Có HUD prototype, chờ xác nhận Android |
 
 ## 3. Tiến độ tổng thể
 
 | Phase | Mốc cần đạt | Roadmap sở hữu | Trạng thái |
 |---|---|---|---|
-| 1 | Vòng lặp câu cá chơi được từ thả câu đến bắt cá/thất bại | FISHING | Chưa bắt đầu |
-| 2 | Cá có dữ liệu, AI và hành vi khác biệt | FISH | Chưa bắt đầu |
+| 1 | Vòng lặp câu cá chơi được từ thả câu đến bắt cá/thất bại | FISHING | Chờ xác nhận Android |
+| 2 | Cá có dữ liệu, AI và hành vi khác biệt | FISH | Có 3 loài prototype, chờ xác nhận Android |
 | 3 | Trang bị câu cá tác động rõ đến gameplay | ROD | Chưa bắt đầu |
 | 4 | Có kinh tế và tiến trình người chơi được lưu | PLAYER | Chưa bắt đầu |
 | 5 | Sổ tay và bộ sưu tập theo dõi chính xác | COLLECTION | Chưa bắt đầu |
@@ -40,7 +40,7 @@
 | 7 | Ngày/đêm và thời tiết ảnh hưởng hợp lý đến câu cá | WORLD | Chưa bắt đầu |
 | 8 | Nhiệm vụ theo dõi gameplay và trao thưởng chính xác | QUESTS | Chưa bắt đầu |
 | 9 | Cá đặc biệt và sự kiện có điều kiện/phần thưởng riêng | FISH + EVENTS | Chưa bắt đầu |
-| 10 | UI, âm thanh, độ ổn định và bản build Android hoàn thiện | UI | Chưa bắt đầu |
+| 10 | UI, âm thanh, độ ổn định và bản build Android hoàn thiện | UI | Có HUD prototype, chờ xác nhận Android |
 
 **Trạng thái hiện tại:** Chưa có task nào trong các roadmap chuyên biệt được xác nhận hoàn thành. Không tự suy diễn trạng thái từ code tồn tại; phải kiểm tra theo task.
 

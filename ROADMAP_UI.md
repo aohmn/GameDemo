@@ -37,3 +37,8 @@ Nguyên tắc: UI chỉ gọi public API và nghe signal, không chứa luật g
 - [ ] UI-11. Âm thanh thả câu, cá cắn, đấu cá, bắt cá.
 - [ ] UI-12. Hiệu ứng và chuyển camera trên/dưới nước.
 - [ ] UI-13. Cấu hình export Android.
+
+
+## Nhật ký
+
+- Đã dựng HUD tối thiểu cho vòng lặp đầu tiên: nút hành động 180 px, thanh HP/căng dây, cảnh báo và popup kết quả; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].
