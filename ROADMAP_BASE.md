@@ -37,4 +37,4 @@
 
 ## Nhật ký
 
-- Đã dựng prototype địa hình đảo trong `base_island_overview.tscn`: lõi đảo cỏ, bờ cát, nền đá, biển bao quanh, lối đi trung tâm và bốn điểm tiện ích ngoài trời dạng placeholder. BASE-01/02 vẫn chờ chủ dự án kiểm tra trên Android nên checklist chưa đánh dấu hoàn thành.
+- Đã mở rộng `base_island_overview.tscn`: đảo tự nhiên, bờ cát/vách đá, lối đi và bốn khu tiện ích; bổ sung cầu dẫn có collision xuống bến MARINA với ba vị trí neo trực quan, đèn bến, console cho các khu chức năng, ghế khu sinh hoạt và sàn câu cá FISHING PIER. Các hạng mục checklist vẫn chờ chủ dự án kiểm tra trên Android; berth ID/API và tương tác gameplay chưa được triển khai.
