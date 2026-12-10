@@ -1,0 +1,45 @@
+extends Control
+class_name TouchMoveJoystick
+
+signal vector_changed(value: Vector2)
+
+const RADIUS: float = 76.0
+const KNOB_RADIUS: float = 30.0
+
+var _touching: bool = false
+var _knob_offset: Vector2 = Vector2.ZERO
+
+
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_touching = true
+			_update_stick(event.position)
+		elif _touching:
+			_reset_stick()
+		accept_event()
+	elif event is InputEventScreenDrag and _touching:
+		_update_stick(event.position)
+		accept_event()
+
+
+func _update_stick(position: Vector2) -> void:
+	var offset: Vector2 = position - size * 0.5
+	_knob_offset = offset.limit_length(RADIUS)
+	vector_changed.emit(Vector2(_knob_offset.x / RADIUS, _knob_offset.y / RADIUS))
+	queue_redraw()
+
+
+func _reset_stick() -> void:
+	_touching = false
+	_knob_offset = Vector2.ZERO
+	vector_changed.emit(Vector2.ZERO)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var center: Vector2 = size * 0.5
+	draw_circle(center, RADIUS, Color(0.015, 0.07, 0.1, 0.58))
+	draw_arc(center, RADIUS, 0.0, TAU, 48, Color(0.25, 0.85, 0.88, 0.85), 3.0)
+	draw_circle(center + _knob_offset, KNOB_RADIUS, Color(0.2, 0.78, 0.82, 0.88))
+	draw_arc(center + _knob_offset, KNOB_RADIUS, 0.0, TAU, 32, Color(0.8, 1.0, 1.0, 0.9), 2.0)
