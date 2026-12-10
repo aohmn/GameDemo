@@ -33,7 +33,7 @@ size = Vector3(5.8, 0.85, 2.4)
 
 [sub_resource type="ConeMesh" id="BowMesh"]
 material = SubResource("HullMaterial")
-radius = 1.2
+bottom_radius = 1.2
 height = 2.1
 radial_segments = 6
 
