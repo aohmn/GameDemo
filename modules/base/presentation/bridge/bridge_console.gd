@@ -64,6 +64,11 @@ func _build_console() -> void:
     _status_label.text = "BẢN ĐỒ — dữ liệu từ MAP API"
     _status_label.modulate = Color(0.45, 0.9, 0.72, 1.0)
     layout.add_child(_status_label)
+    var sail_button := Button.new()
+    sail_button.text = "RA KHƠI"
+    sail_button.custom_minimum_size = Vector2(180.0, 52.0)
+    sail_button.pressed.connect(_on_sail_pressed)
+    layout.add_child(sail_button)
     _on_spot_pressed(_map_api.get_selected_location_id())
 
 func _toggle_panel(panel: PanelContainer) -> void:
@@ -89,3 +94,8 @@ func _on_spot_pressed(spot_id: String) -> void:
     _selected_label.text = "ĐANG CHỌN: " + location.display_name
     _description_label.text = location.description
     _status_label.text = "Đã chọn ID: " + spot_id + "  |  MAP API"
+
+func _on_sail_pressed() -> void:
+    var scene_error: Error = get_tree().change_scene_to_file("res://modules/map/api/map_overview.tscn")
+    if scene_error != OK:
+        _status_label.text = "Không thể ra khơi. Lỗi: " + str(scene_error)
