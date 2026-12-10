@@ -29,6 +29,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
 
 ## Public API
+- Public scene `res://modules/map/api/map_overview.tscn`: entry point for opening the ocean map.
 - `MapAPI.get_region_id() -> String`
 - `MapAPI.get_region_name() -> String`
 - `MapAPI.get_region_size() -> Vector2`
