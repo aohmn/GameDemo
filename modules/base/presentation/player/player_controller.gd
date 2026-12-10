@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
     elif event is InputEventScreenDrag:
         var drag: InputEventScreenDrag = event as InputEventScreenDrag
         if drag.index == camera_touch_index:
-            camera_yaw += drag.relative.x * CAMERA_DRAG_SENSITIVITY
+            camera_yaw -= drag.relative.x * CAMERA_DRAG_SENSITIVITY
             camera_pitch = clampf(
                 camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
                 CAMERA_MIN_PITCH,
