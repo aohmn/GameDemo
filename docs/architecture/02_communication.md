@@ -70,7 +70,3 @@ GameRoot là composition root duy nhất: tạo/nhận module; inject dependency
 | UI | API module cần hiển thị; signals/events |
 
 Đây là hướng phụ thuộc tối đa, không bắt buộc dùng hết. Quan hệ ngoài bảng phải ghi lý do và được xem xét trước khi thêm. Không tạo dependency chỉ để tiện lấy dữ liệu. Phối hợp nhiều module ưu tiên EventBus hoặc coordinator mỏng ở GameRoot; không chuyển quyền sở hữu nghiệp vụ sang coordinator.
-
-## 6. Mâu thuẫn tên Core Event Bus từ tài liệu cũ
-
-Bản kiến trúc trước đây gọi dịch vụ broadcast là `GameEvents` ở mục 5.3, nhưng mục 13.2 gọi là `EventBus`. Hai tên này mâu thuẫn; tài liệu tách giữ nguyên xung đột để chủ dự án quyết định tên canonical trước khi triển khai service. Không tự tạo alias hoặc đổi tên API.
