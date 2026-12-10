@@ -25,7 +25,11 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - Mỗi file GDScript tối đa 149 dòng vật lý.
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
+## Public scene
+- `res://modules/base/api/base_island_overview.tscn`: điểm vào công khai để trở về đảo BASE.
+
 ## File sở hữu
+- `api/base_island_overview.tscn`: wrapper công khai của scene đảo.
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo mesh tam giác low-poly nhiều tầng cao độ, mặt cỏ đi bộ, sườn cát, vách đá phân lớp và nền đá ngập nước; lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy.
 - `presentation/terrain/island_terrain_builder.gd`: dựng mesh địa hình đảo procedural có đường viền bất quy tắc, các mặt tam giác phẳng và màu theo lớp địa chất.
 - `presentation/terrain/island_terrain_material.tres`: vật liệu màu đỉnh cho mesh địa hình. Địa hình đi bộ chính là đỉnh đảo phẳng; bến có collision riêng.
@@ -37,6 +41,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 ## Phụ thuộc
 - BASE sử dụng joystick qua scene/API công khai của INPUT; không preload script hoặc truy cập implementation nội bộ INPUT.
 - BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn PLAYER đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
+- MAP có thể mở scene đảo qua public scene `res://modules/base/api/base_island_overview.tscn`; không preload implementation BASE.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
