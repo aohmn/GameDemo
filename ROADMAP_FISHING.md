@@ -7,16 +7,16 @@
 
 - [ ] FISHING-01. Xác định trạng thái và luồng chuyển đổi của một lượt câu.
 - [ ] FISHING-02. Xây thao tác thả phao bằng nút cảm ứng.
-- [ ] FISHING-03. Tạo tín hiệu cá cắn câu dễ nhận biết bằng hình ảnh và âm thanh.
+- [ ] FISHING-03. Tạo tín hiệu phao rung/chìm dễ nhận biết.
 - [ ] FISHING-04. Xây thao tác chạm đúng thời điểm để đóng cá.
-- [ ] FISHING-05. Xây đấu cá bằng nhấn giữ/thả trên một nút hành động.
-- [ ] FISHING-06. Tạo HP cá, lực kéo và độ căng dây; dây có thể đứt khi quá tải.
+- [ ] FISHING-05. Xây minigame giữ/thả để điều chỉnh lực cho cá lớn/hiếm.
+- [ ] FISHING-06. Tạo vùng PERFECT, tiến độ bắt cá và ngưỡng đứt dây.
 - [ ] FISHING-07. Hoàn thiện kết quả bắt thành công/thất bại và lượt câu tiếp theo.
 - [ ] FISHING-08. Hoàn thiện HUD tối thiểu cho lượt câu (phối hợp ROADMAP_UI.md).
 - [ ] FISHING-09. Kiểm tra vòng lặp câu cá trên Android và sửa lỗi.
 
-**Điều kiện hoàn tất:** Người chơi liên tục thả câu, đóng cá, đấu cá, bắt cá hoặc thất bại và bắt đầu lượt mới.
+**Điều kiện hoàn tất:** Người chơi liên tục thả câu, canh phao chìm, đóng cá, giữ lực trong vùng PERFECT khi gặp cá lớn/hiếm, bắt cá hoặc thất bại và bắt đầu lượt mới.
 
 ## Nhật ký
-- Đã tạo prototype vòng lặp, luật đấu, cảnh 3D và HUD; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].
-- Static review: sửa camera dưới nước liên tục hướng vào fish_anchor trong lúc chuyển cảnh; chưa xác nhận trên Android.
+- Prototype cũ dùng HP cá và độ căng dây đã được thay bằng thao tác đóng cá + minigame vùng PERFECT cho cá lớn/hiếm.
+- Static review: chưa chạy Godot/editor; chờ chủ dự án kiểm tra trên Android. Checklist vẫn giữ [ ].
