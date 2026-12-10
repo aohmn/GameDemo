@@ -11,6 +11,7 @@ const TURN_RATE: float = 2.4
 @onready var _joystick: TouchJoystick = $HUD/TouchJoystick
 
 var _input_vector: Vector2 = Vector2.ZERO
+var _control_reference_yaw: float = 0.0
 var _controls_enabled: bool = true
 
 
@@ -19,7 +20,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-    var direction: Vector3 = Vector3(_input_vector.x, 0.0, -_input_vector.y)
+    var local_direction: Vector3 = Vector3(_input_vector.x, 0.0, -_input_vector.y)
+    var direction: Vector3 = local_direction.rotated(Vector3.UP, _control_reference_yaw)
     var strength: float = minf(direction.length(), 1.0)
     var target_velocity: Vector3 = Vector3.ZERO
     if strength > 0.01:
@@ -58,4 +60,6 @@ func get_heading_degrees() -> float:
 
 func _on_vector_changed(value: Vector2) -> void:
     if _controls_enabled:
+        if _input_vector.is_zero_approx() and not value.is_zero_approx():
+            _control_reference_yaw = rotation.y
         _input_vector = value.limit_length(1.0)
