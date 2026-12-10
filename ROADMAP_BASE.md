@@ -55,4 +55,4 @@
 - Ảnh Android cho thấy phần mặt địa hình giữa đảo không hiển thị, trong khi các dải bờ vẫn xuất hiện. Tắt back-face culling trên vật liệu địa hình để kiểm tra/fix khả năng mặt tam giác bị loại theo hướng winding; chưa xác nhận sau sửa trên Android.
 - Chủ dự án chốt quy tắc di chuyển: PLAYER chỉ đi trên đất/cỏ/cát/lối đi/cầu cảng có collision; không được đi hoặc bơi trên nước. Chỉ thuyền thuộc SHIP được di chuyển trên mặt nước. BASE chịu trách nhiệm ranh giới collision đất-nước và bến tiếp cận; SHIP sở hữu điều khiển thuyền và lên/xuống thuyền. Đây là ràng buộc thiết kế bắt buộc cho mọi task sau.
 
-- Thêm nút `RA KHƠI` trong bảng OCEAN MAP để mở public scene của MAP; thêm public scene entry của BASE để MAP có thể quay về đảo. Luồng chuyển scene mới được static review, chưa kiểm tra Android.
+- Thêm nút `RA KHƠI` chỉ hiện khi PLAYER cách bến tối đa 8 m; nút mở public scene MAP. BASE có public scene để MAP quay về đảo. Thuyền hiện xuất hiện tại Bến Cảng của MAP, chưa có thuyền neo vật lý ở berth BASE hoặc berth ID. Chưa kiểm tra Android.
