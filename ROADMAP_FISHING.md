@@ -6,7 +6,7 @@
 ## Checklist
 
 - [ ] FISHING-01. Xác định trạng thái và luồng chuyển đổi của một lượt câu.
-- [ ] FISHING-02. Xây thao tác thả phao bằng nút cảm ứng.
+- [ ] FISHING-02. Chạm vùng nước để chọn điểm và thả phao.
 - [ ] FISHING-03. Tạo tín hiệu phao rung/chìm dễ nhận biết.
 - [ ] FISHING-04. Xây thao tác chạm đúng thời điểm để đóng cá.
 - [ ] FISHING-05. Xây minigame giữ/thả để điều chỉnh lực cho cá lớn/hiếm.
