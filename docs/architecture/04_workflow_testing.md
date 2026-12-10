@@ -7,7 +7,7 @@
 3. Chỉ sửa phạm vi được giao; thay đổi API phải cập nhật tài liệu API và consumer theo task được duyệt.
 4. Builder review bằng cách đọc code, scene, resource và cấu hình; không chạy game, Godot Editor hoặc binary.
 5. Hoàn tất thì commit, push `main`, báo cáo file thay đổi và các điểm cần chủ dự án kiểm tra.
-6. Chỉ đánh dấu checklist `[x]) sau khi chủ dự án xác nhận đã kiểm tra đạt trên Android. Trước xác nhận giữ `[ ]`.
+6. Chỉ đánh dấu checklist `[x]` sau khi chủ dự án xác nhận đã kiểm tra đạt trên Android. Trước xác nhận giữ `[ ]`.
 
 Mỗi task chi tiết chỉ thuộc một roadmap chuyên biệt; roadmap khác chỉ ghi chú phụ thuộc/phối hợp. Không tự tạo roadmap mới nếu chưa được duyệt.
 
