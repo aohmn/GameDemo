@@ -19,4 +19,4 @@
 **Điều kiện hoàn tất:** Người chơi nhận thưởng, bán cá, mua/nâng cấp và tiếp tục tiến trình sau khi mở lại game.
 
 ## Nhật ký
-- Chưa có task nào được xác nhận hoàn thành.
+- Khởi tạo module PLAYER: PlayerAPI, hồ sơ hiển thị, ví tiền, cấu hình mặc định và tài liệu quyền sở hữu. PLAYER-01 vẫn chờ kiểm tra tích hợp trên Android.
