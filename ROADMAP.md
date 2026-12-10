@@ -1,16 +1,13 @@
 # ROADMAP — OCEAN ODYSSEY
 
-Đây là **roadmap gốc và bảng điều phối toàn dự án**. Checklist chi tiết nằm trong các roadmap chuyên biệt được liên kết bên dưới. Không tạo checklist trùng lặp giữa các file.
+Đây là **roadmap gốc và bảng điều phối toàn dự án**. Checklist chi tiết nằm ở các roadmap chuyên biệt bên dưới.
 
 ## 1. Quy tắc điều phối
 
-1. Mỗi task chi tiết chỉ thuộc **một roadmap chuyên biệt**.
-2. AI Builder phải đọc file roadmap chuyên biệt của task trước khi làm.
-3. Khi hoàn tất task và đã kiểm tra đạt, đánh dấu `[x]` trong roadmap chuyên biệt, ghi kết quả/commit tại đó.
-4. Sau đó cập nhật trạng thái tương ứng tại bảng tổng quan này. Roadmap gốc chỉ ghi trạng thái tổng hợp, không chép lại checklist chi tiết.
-5. Chỉ đánh dấu hoàn thành khi có kết quả kiểm tra xác nhận; không tính việc chỉ viết code là hoàn thành.
-6. Nếu phát sinh hệ thống mới, đề xuất nơi quản lý trước; chỉ tạo roadmap mới khi người dùng duyệt.
-7. Một task chỉ được giao cho một module sở hữu. Các roadmap khác chỉ ghi chú phụ thuộc/phối hợp, không tạo task trùng.
+1. Mỗi task chi tiết chỉ thuộc một roadmap chuyên biệt.
+2. AI Builder phải đọc roadmap chuyên biệt của task trước khi làm.
+3. Chỉ đánh dấu hoàn thành khi có kết quả kiểm tra xác nhận; không tính việc chỉ viết code là hoàn thành.
+4. Một task chỉ được giao cho một module sở hữu. Roadmap khác chỉ ghi chú phụ thuộc/phối hợp, không tạo task trùng.
 
 ## 2. Bản đồ roadmap chuyên biệt
 
@@ -19,9 +16,10 @@
 | [ROADMAP_FISHING.md](ROADMAP_FISHING.md) | Vòng lặp và cơ chế câu cá | 1 | Chờ xác nhận Android |
 | [ROADMAP_FISH.md](ROADMAP_FISH.md) | Dữ liệu cá, AI, hành vi, cá hiếm/huyền thoại | 2, một phần 9 | Chờ xác nhận Android |
 | [ROADMAP_ROD.md](ROADMAP_ROD.md) | Cần, máy câu, dây, mồi và chỉ số thiết bị | 3 | Chưa bắt đầu |
-| [ROADMAP_PLAYER.md](ROADMAP_PLAYER.md) | Người chơi, tiền, phần thưởng, cửa hàng, tiến trình, nâng cấp thuyền | 4 | Chưa bắt đầu |
+| [ROADMAP_PLAYER.md](ROADMAP_PLAYER.md) | Người chơi, tiền, phần thưởng, cửa hàng, tiến trình và kinh tế nâng cấp | 4 | Chưa bắt đầu |
 | [ROADMAP_COLLECTION.md](ROADMAP_COLLECTION.md) | Sổ tay cá và bộ sưu tập | 5 | Chưa bắt đầu |
-| [ROADMAP_MAP.md](ROADMAP_MAP.md) | Bản đồ, vùng biển, ngư trường, điểm câu, di chuyển thuyền | 6 | Chưa bắt đầu |
+| [ROADMAP_MAP.md](ROADMAP_MAP.md) | Bản đồ, vùng biển, ngư trường và lựa chọn điểm câu | 6 | Chưa bắt đầu |
+| [ROADMAP_BASE.md](ROADMAP_BASE.md) | Kiến trúc đảo tàu cố định, các tầng, tiện ích và tương tác tại căn cứ | Xuyên suốt | Chưa bắt đầu |
 | [ROADMAP_WORLD.md](ROADMAP_WORLD.md) | Ngày/đêm, thời tiết và tác động môi trường | 7 | Chưa bắt đầu |
 | [ROADMAP_QUESTS.md](ROADMAP_QUESTS.md) | Nhiệm vụ và thử thách câu cá | 8 | Chưa bắt đầu |
 | [ROADMAP_EVENTS.md](ROADMAP_EVENTS.md) | Sự kiện câu cá đặc biệt | 9 | Chưa bắt đầu |
@@ -36,13 +34,13 @@
 | 3 | Trang bị câu cá tác động rõ đến gameplay | ROD | Chưa bắt đầu |
 | 4 | Có kinh tế và tiến trình người chơi được lưu | PLAYER | Chưa bắt đầu |
 | 5 | Sổ tay và bộ sưu tập theo dõi chính xác | COLLECTION | Chưa bắt đầu |
-| 6 | Di chuyển thuyền, khám phá và chọn ngư trường | MAP | Chưa bắt đầu |
+| 6 | Khám phá vùng biển và chọn ngư trường/điểm câu | MAP | Chưa bắt đầu |
 | 7 | Ngày/đêm và thời tiết ảnh hưởng hợp lý đến câu cá | WORLD | Chưa bắt đầu |
 | 8 | Nhiệm vụ theo dõi gameplay và trao thưởng chính xác | QUESTS | Chưa bắt đầu |
 | 9 | Cá đặc biệt và sự kiện có điều kiện/phần thưởng riêng | FISH + EVENTS | Chưa bắt đầu |
 | 10 | UI, âm thanh, độ ổn định và bản build Android hoàn thiện | UI | Có HUD prototype, chờ xác nhận Android |
 
-**Trạng thái hiện tại:** Chưa có task nào trong các roadmap chuyên biệt được xác nhận hoàn thành. Không tự suy diễn trạng thái từ code tồn tại; phải kiểm tra theo task.
+**Trạng thái hiện tại:** Chưa có task nào trong các roadmap chuyên biệt được xác nhận hoàn thành. Các task BASE mới đều chưa bắt đầu.
 
 ## 4. Quy tắc kỹ thuật chung
 
@@ -53,5 +51,5 @@
 
 ## 5. Lịch sử cập nhật
 
-- Tách checklist theo hệ thống; tạo 10 roadmap chuyên biệt và chuyển ROADMAP.md thành bảng điều phối tổng.
-- Toàn bộ task được giữ ở trạng thái chưa bắt đầu cho đến khi có xác nhận triển khai/kiểm tra.
+- Tách checklist theo hệ thống; chuyển ROADMAP.md thành bảng điều phối tổng.
+- Thêm ROADMAP_BASE theo thiết kế đảo tàu cố định đã được chủ dự án duyệt; chuyển phạm vi tàu từ phương tiện di chuyển sang căn cứ tiện ích cố định.
