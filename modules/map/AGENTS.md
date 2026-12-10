@@ -29,7 +29,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
 
 ## Public API
-- Public scene `res://modules/map/api/map_overview.tscn`: entry point for opening the ocean map.
+- Public scene `res://modules/map/api/map_overview.tscn`: điểm vào để mở bản đồ đại dương.
 - `MapAPI.get_region_id() -> String`
 - `MapAPI.get_region_name() -> String`
 - `MapAPI.get_region_size() -> Vector2`
@@ -42,6 +42,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 ## Phụ thuộc công khai
 - SHIP: instance `res://modules/ship/api/ship_vessel.tscn` và dùng kiểu `ShipVessel`; không truy cập node con hoặc script nội bộ.
 - MAP không gửi input hoặc cập nhật vị trí thuyền; SHIP tự xử lý joystick, chuyển động và camera.
+- BASE: dùng public scene `res://modules/base/api/base_island_overview.tscn` để quay về đảo; không preload implementation BASE.
 
 ## Roadmap
 Nguồn checklist: `ROADMAP_MAP.md`. MAP-01/MAP-02 chưa được xác nhận hoàn thành trên Android.
