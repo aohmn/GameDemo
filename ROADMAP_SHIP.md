@@ -63,5 +63,5 @@
 ## Nhật ký
 - Roadmap được tạo theo yêu cầu: đảo BASE có bến tàu để neo/đậu thuyền.
 - Chủ dự án chốt điều khiển thuyền bằng joystick cảm ứng 360° tự do: hướng joystick quyết định hướng lái, độ đẩy quyết định ga; thả joystick giảm tốc có quán tính. Camera bám theo hướng di chuyển. Thuyền di chuyển tới khu vực để bắt đầu câu cá.
-- Prototype SHIP đầu tiên đã được thêm: scene thuyền 3D công khai, joystick 360° từ INPUT, gia tốc, giảm tốc quán tính, camera bám theo và API snapshot vị trí/hướng. Chưa tích hợp MAP/BASE, chưa có berth ID, dữ liệu sở hữu hoặc chọn thuyền. Checklist giữ [ ] cho tới khi chủ dự án kiểm tra trên Android.
+- Prototype SHIP đầu tiên đã được thêm: scene thuyền 3D công khai, joystick 360° từ INPUT, gia tốc, giảm tốc quán tính, camera bám theo và API snapshot vị trí/hướng. Đã tích hợp scene thuyền vào MAP và luồng mở MAP/quay về BASE qua public scenes; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền. Checklist giữ [ ] cho tới khi chủ dự án kiểm tra trên Android.
 - Điều chỉnh hệ trục joystick theo hướng nhìn camera tại thời điểm bắt đầu chạm; giữ hướng điều khiển ổn định trong một lần kéo dù camera xoay theo thuyền. Chưa xác nhận cảm giác lái trên Android.
