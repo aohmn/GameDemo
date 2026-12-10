@@ -97,7 +97,6 @@ func _hook_fish() -> void:
     underwater_requested.emit(true)
     _set_phase(Phase.FIGHT, "GIỮ / NHẢ LỰC")
     fight_values_changed.emit(_progress, _force)
-
 func _process(delta: float) -> void:
     if _phase != Phase.FIGHT:
         return
