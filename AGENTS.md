@@ -1,6 +1,6 @@
 # AGENTS — OCEAN GAME
 
-Tài liệu hướng dẫn dành cho AI Builder khi làm việc trên dự án. ROADMAP.md là roadmap duy nhất, chứa các phase, hạng mục, checklist đang thực hiện và trạng thái hoàn thành.
+Tài liệu quy định dành cho AI Builder. Dự án dùng kiến trúc module độc lập theo ARCHITECTURE.md; ROADMAP.md là roadmap gốc điều phối, checklist chi tiết nằm trong roadmap chuyên biệt.
 
 ## 0. LUÔN ĐỌC GAMEDEMO/SKILL.md
 
@@ -63,7 +63,7 @@ Không khí sinh tồn chỉ là **định hướng bối cảnh và cảm xúc*
 2. Mỗi task chỉ tập trung một module hoặc tính năng nhỏ.
 3. Trước khi sửa code, đọc AGENTS.md, ROADMAP.md và tài liệu module liên quan.
 4. Không tự ý thay đổi thiết kế hoặc tạo tính năng ngoài phạm vi task.
-5. Ưu tiên API rõ ràng, module độc lập và dữ liệu .tres có thể mở rộng.
+5. Bắt buộc tuân thủ ARCHITECTURE.md: module tự sở hữu logic/dữ liệu/API; giao tiếp liên module chỉ qua public API, signals, Autoload hạ tầng và ID.
 6. Không tạo hệ thống phức tạp khi gameplay chưa cần đến.
 7. Không dùng asset có bản quyền không rõ ràng; ưu tiên asset procedural và model voxel tự dựng.
 8. Mọi chức năng phải kiểm tra được trên Android.
@@ -84,8 +84,8 @@ Không khí sinh tồn chỉ là **định hướng bối cảnh và cảm xúc*
 
 Mỗi task phải:
 1. Đọc AGENTS.md, ROADMAP.md và tài liệu module liên quan.
-2. Xác định module sở hữu chức năng và kiểm tra public API hiện có.
-3. Chỉ sửa phần được giao; không tự ý sửa chéo module.
+2. Xác định module sở hữu chức năng và kiểm tra public API/hợp đồng trong ARCHITECTURE.md.
+3. Chỉ sửa module được giao; không truy cập implementation hoặc sửa chéo module.
 4. Tự kiểm tra cú pháp, kiểu dữ liệu, đường dẫn, resource và kết nối signal.
 5. Báo cáo file đã tạo/sửa, cách kiểm tra trên Android và rủi ro còn tồn tại.
 
@@ -103,12 +103,16 @@ Không tự tuyên bố game chạy tốt nếu chưa được kiểm tra trên 
 
 ## 10. ROADMAP GOVERNANCE
 
-- `ROADMAP.md` là **roadmap gốc duy nhất về điều phối**, không phải nơi chứa checklist task chi tiết.
+- `ROADMAP.md` là roadmap gốc điều phối; checklist chi tiết nằm trong roadmap chuyên biệt. Kiến trúc module bắt buộc theo `ARCHITECTURE.md`.
 - Checklist chi tiết được chia theo hệ thống trong các file chuyên biệt: `ROADMAP_FISHING.md`, `ROADMAP_FISH.md`, `ROADMAP_ROD.md`, `ROADMAP_PLAYER.md`, `ROADMAP_COLLECTION.md`, `ROADMAP_MAP.md`, `ROADMAP_WORLD.md`, `ROADMAP_QUESTS.md`, `ROADMAP_EVENTS.md`, `ROADMAP_UI.md`.
 - Không tạo roadmap mới nếu chưa được người dùng duyệt. Khi cần hệ thống mới, trước tiên xác định có thể đưa vào roadmap hiện có hay không.
 - Mỗi task chi tiết chỉ được có một roadmap sở hữu; file khác chỉ ghi chú phụ thuộc/phối hợp, không tạo checklist trùng.
 - `ROADMAP.md` chỉ quản lý thứ tự ưu tiên, phase, roadmap sở hữu và trạng thái tổng hợp. Không chép checklist chi tiết từ roadmap con.
-- Khi bắt đầu task, đọc `AGENTS.md`, `ROADMAP.md` và roadmap chuyên biệt tương ứng; sau đó đọc tài liệu module liên quan trước khi sửa code.
+- Khi bắt đầu task, đọc `AGENTS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, roadmap chuyên biệt và `AGENTS.md` của module sở hữu trước khi sửa code.
 - Khi task hoàn tất và đã kiểm tra, đánh dấu `[x]` trong roadmap chuyên biệt, ghi kết quả/commit; tiếp đó cập nhật trạng thái tổng hợp trong `ROADMAP.md`.
 - Chỉ đánh dấu hoàn thành khi có kết quả kiểm tra xác nhận. Không đánh dấu hoàn thành chỉ vì code đã được viết.
 - Tuân thủ thứ tự phase trong `ROADMAP.md`, trừ khi người dùng duyệt thay đổi thứ tự hoặc ưu tiên.
+- Module chỉ được giao tiếp qua public API, signals, Autoload hạ tầng và ID; cấm truy cập node tree/script/biến nội bộ module khác.
+- Không tạo Autoload cho mọi module. Chỉ Autoload dịch vụ cấp ứng dụng; gameplay logic và dữ liệu thuộc module sở hữu.
+- Không tạo phụ thuộc vòng tròn. Nếu cần thay đổi API module khác, dừng và đề xuất hợp đồng/ticket tích hợp riêng.
+- Mỗi module phải duy trì tài liệu trách nhiệm, public API, signals, dependency và roadmap riêng theo ARCHITECTURE.md.
