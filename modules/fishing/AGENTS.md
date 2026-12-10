@@ -4,11 +4,11 @@
 Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, đóng cá, luật đấu, căng dây và kết quả.
 
 ## API và signals
-- `configure(fish_api, visual_root)`: inject FishAPI và điểm gắn visual.
-- `action_tap()`, `set_reeling(active)`, `continue_after_result()`.
+- `api/fishing_api.gd` là facade công khai: `initialize(fish_api, visual_root)`, `action_tap()`, `set_reeling(active)`, `continue_after_result()`.
 - Signals: `phase_changed`, `cast_started`, `bite_signaled`, `fish_hp_changed`, `warning_changed`, `underwater_requested`, `result_ready`, `cast_reset`.
 
 ## File
+- `api/fishing_api.gd`
 - `config/fishing_config.gd`
 - `core/fishing_controller.gd`
 - `presentation/fishing_world_builder.gd`

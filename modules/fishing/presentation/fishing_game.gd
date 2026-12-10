@@ -3,12 +3,12 @@ class_name FishingGame
 
 const WorldScript = preload("res://modules/fishing/presentation/fishing_world.gd")
 const HudScript = preload("res://modules/fishing/presentation/fishing_hud.gd")
-const ControllerScript = preload("res://modules/fishing/core/fishing_controller.gd")
+const FishingApiScript = preload("res://modules/fishing/api/fishing_api.gd")
 const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
 
 var _world: FishingWorld
 var _hud: FishingHUD
-var _controller: FishingController
+var _fishing_api: FishingAPI
 var _fish_api: FishAPI
 
 func _ready() -> void:
@@ -16,25 +16,25 @@ func _ready() -> void:
     add_child(_world)
     _world.build()
     _fish_api = FishApiScript.new() as FishAPI
-    _controller = ControllerScript.new() as FishingController
-    add_child(_controller)
+    _fishing_api = FishingApiScript.new() as FishingAPI
+    add_child(_fishing_api)
     _hud = HudScript.new() as FishingHUD
     add_child(_hud)
     _hud.build()
     _connect_gameplay()
-    _controller.configure(_fish_api, _world.fish_anchor)
+    _fishing_api.initialize(_fish_api, _world.fish_anchor)
 
 func _connect_gameplay() -> void:
-    _hud.action_pressed.connect(_controller.action_tap)
-    _hud.action_down.connect(func() -> void: _controller.set_reeling(true))
-    _hud.action_up.connect(func() -> void: _controller.set_reeling(false))
-    _hud.continue_pressed.connect(_controller.continue_after_result)
-    _controller.phase_changed.connect(_hud.set_phase)
-    _controller.cast_started.connect(_world.cast_bobber)
-    _controller.cast_reset.connect(_world.reset_bobber)
-    _controller.bite_signaled.connect(_world.bite_bobber)
-    _controller.bite_signaled.connect(_hud.show_bite)
-    _controller.fish_hp_changed.connect(_hud.update_values)
-    _controller.warning_changed.connect(_hud.set_warning)
-    _controller.underwater_requested.connect(_world.set_underwater)
-    _controller.result_ready.connect(_hud.show_result)
+    _hud.action_pressed.connect(_fishing_api.action_tap)
+    _hud.action_down.connect(func() -> void: _fishing_api.set_reeling(true))
+    _hud.action_up.connect(func() -> void: _fishing_api.set_reeling(false))
+    _hud.continue_pressed.connect(_fishing_api.continue_after_result)
+    _fishing_api.phase_changed.connect(_hud.set_phase)
+    _fishing_api.cast_started.connect(_world.cast_bobber)
+    _fishing_api.cast_reset.connect(_world.reset_bobber)
+    _fishing_api.bite_signaled.connect(_world.bite_bobber)
+    _fishing_api.bite_signaled.connect(_hud.show_bite)
+    _fishing_api.fish_hp_changed.connect(_hud.update_values)
+    _fishing_api.warning_changed.connect(_hud.set_warning)
+    _fishing_api.underwater_requested.connect(_world.set_underwater)
+    _fishing_api.result_ready.connect(_hud.show_result)
