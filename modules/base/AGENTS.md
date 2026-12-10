@@ -18,7 +18,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
-- `scenes/base_island_overview.tscn`: scene chính BASE, gồm đảo nổi giữa biển với lõi cỏ, bờ cát, nền đá, lối đi trung tâm, các điểm tiện ích ngoài trời dạng khối placeholder không mái, cây trang trí và giao diện đài chỉ huy. Mặt đi bộ hiện tại là đỉnh đảo phẳng.
+- `scenes/base_island_overview.tscn`: scene chính BASE, gồm đảo tự nhiên giữa biển, lõi cỏ, bờ cát, nền đá, lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy. Địa hình đi bộ chính là đỉnh đảo phẳng; bến có collision riêng.
 - `presentation/bridge/bridge_console.gd`: giao diện đài chỉ huy, lấy danh sách và lựa chọn ngư trường qua public `MapAPI`.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: nhân vật 3D Stud-Voxel, collision, camera bám theo và joystick cảm ứng.
