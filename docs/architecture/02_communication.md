@@ -53,7 +53,7 @@ GameRoot là composition root duy nhất: tạo/nhận module; inject dependency
 
 - Dependency có hướng; không tạo vòng tròn. Chỉ dùng public API; không gọi ngược implementation module gọi mình.
 - Cấm `get_node()`/NodePath vào node tree module khác và preload/load script nội bộ module khác.
-- Không sửa module khác trong task hiện tại. Nếu cần đổi hợp đồng, dừng và đề xuất API/task tích hợp riêng.
+- Không sửa module khác nếu task chưa được chủ dự án duyệt rõ phạm vi liên module. Khi đã được duyệt, cập nhật đồng bộ producer, consumer và tài liệu hợp đồng trong cùng task.
 - GameRoot được inject/kết nối nhưng không chứa nghiệp vụ.
 
 | Consumer | Provider API được phép |
