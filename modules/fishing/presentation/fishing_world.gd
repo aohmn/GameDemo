@@ -1,6 +1,8 @@
 extends Node3D
 class_name FishingWorld
 
+signal water_point_selected(position: Vector3)
+
 const BuilderScript = preload("res://modules/fishing/presentation/fishing_world_builder.gd")
 
 var fish_anchor: Node3D
@@ -10,6 +12,7 @@ var _builder: FishingWorldBuilder
 var _camera_tween: Tween
 var _elapsed: float = 0.0
 var _underwater: bool = false
+var _point_selection_enabled: bool = false
 
 func build() -> void:
     _builder = BuilderScript.new() as FishingWorldBuilder
@@ -18,10 +21,37 @@ func build() -> void:
     camera = _builder.camera
     bobber = _builder.bobber
 
-func cast_bobber() -> void:
-    bobber.position = Vector3(-0.6, 0.2, -1.2)
+func set_point_selection_enabled(active: bool) -> void:
+    _point_selection_enabled = active
+
+func _unhandled_input(event: InputEvent) -> void:
+    if not _point_selection_enabled or not event is InputEventScreenTouch:
+        return
+    var touch: InputEventScreenTouch = event as InputEventScreenTouch
+    if not touch.pressed:
+        return
+    var ray_origin: Vector3 = camera.project_ray_origin(touch.position)
+    var ray_direction: Vector3 = camera.project_ray_normal(touch.position)
+    if absf(ray_direction.y) < 0.001:
+        return
+    var distance: float = -ray_origin.y / ray_direction.y
+    if distance <= 0.0:
+        return
+    var point: Vector3 = ray_origin + ray_direction * distance
+    if absf(point.x) > 38.0 or absf(point.z) > 38.0:
+        return
+    if point.x > -5.1 and point.x < 0.1 and point.z > -1.4 and point.z < 1.4:
+        return
+    point.y = 0.16
+    water_point_selected.emit(point)
+    get_viewport().set_input_as_handled()
+
+func cast_bobber(target: Vector3) -> void:
+    target.y = 0.16
+    bobber.position = _builder.rod_tip
+    fish_anchor.position = target + Vector3(0.0, -3.0, -0.7)
     var tween := create_tween()
-    tween.tween_property(bobber, "position", Vector3(3.2, 0.16, -4.8), 0.58).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+    tween.tween_property(bobber, "position", target, 0.58).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func bite_bobber() -> void:
     var tween := create_tween()
@@ -33,7 +63,7 @@ func bite_bobber() -> void:
 
 func reset_bobber() -> void:
     var tween := create_tween()
-    tween.tween_property(bobber, "position", Vector3(-0.6, 0.2, -1.2), 0.45)
+    tween.tween_property(bobber, "position", _builder.rod_tip, 0.45)
 
 func set_underwater(active: bool) -> void:
     if _camera_tween != null and _camera_tween.is_running():
