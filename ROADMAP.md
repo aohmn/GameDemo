@@ -19,7 +19,10 @@
 | [ROADMAP_PLAYER.md](ROADMAP_PLAYER.md) | Người chơi, tiền, phần thưởng, cửa hàng, tiến trình và kinh tế nâng cấp | 4 | Chưa bắt đầu |
 | [ROADMAP_COLLECTION.md](ROADMAP_COLLECTION.md) | Sổ tay cá và bộ sưu tập | 5 | Chưa bắt đầu |
 | [ROADMAP_MAP.md](ROADMAP_MAP.md) | Bản đồ, vùng biển, ngư trường và lựa chọn điểm câu | 6 | Chưa bắt đầu |
-| [ROADMAP_BASE.md](ROADMAP_BASE.md) | Địa hình đảo, bờ biển, bến tàu và tiện ích cố định trên đảo | Xuyên suốt | Đang dựng prototype đảo |\n| [ROADMAP_SHIP.md](ROADMAP_SHIP.md) | Dữ liệu, scene, neo đậu, lựa chọn và điều khiển thuyền | Sau khi BASE có bến tàu | Chưa bắt đầu |
+| [ROADMAP_BASE.md](ROADMAP_BASE.md) | Địa hình đảo, bờ biển, bến tàu và tiện ích cố định trên đảo | Xuyên suốt | Đang dựng prototype đảo |
+| [ROADMAP_SHIP.md](ROADMAP_SHIP.md) | Dữ liệu, scene, neo đậu, lựa chọn và chuyển động thuyền | Sau khi BASE có bến tàu | Chưa bắt đầu |
+| [ROADMAP_CONTROL.md](ROADMAP_CONTROL.md) | Joystick, gesture cảm ứng và camera orbit | Xuyên suốt | Prototype, chờ xác nhận Android |
+| [ROADMAP_INPUT.md](ROADMAP_INPUT.md) | Component nhận đầu vào cảm ứng nguyên thủy | Xuyên suốt | Prototype, chờ xác nhận Android |
 | [ROADMAP_WORLD.md](ROADMAP_WORLD.md) | Ngày/đêm, thời tiết và tác động môi trường | 7 | Chưa bắt đầu |
 | [ROADMAP_QUESTS.md](ROADMAP_QUESTS.md) | Nhiệm vụ và thử thách câu cá | 8 | Chưa bắt đầu |
 | [ROADMAP_EVENTS.md](ROADMAP_EVENTS.md) | Sự kiện câu cá đặc biệt | 9 | Chưa bắt đầu |
@@ -53,3 +56,4 @@
 
 - Tách checklist theo hệ thống; chuyển ROADMAP.md thành bảng điều phối tổng.
 - Thêm ROADMAP_BASE theo thiết kế đảo tàu cố định đã được chủ dự án duyệt; chuyển phạm vi tàu từ phương tiện di chuyển sang căn cứ tiện ích cố định.
+- Thêm module CONTROL để sở hữu joystick và camera cảm ứng; SHIP chỉ diễn giải dữ liệu điều khiển.
