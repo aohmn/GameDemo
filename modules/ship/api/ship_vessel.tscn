@@ -100,8 +100,8 @@ position = Vector3(1.08, 0.68, -0.1)
 mesh = SubResource("RailMesh")
 
 [node name="Camera3D" type="Camera3D" parent="."]
-position = Vector3(0, 8, 13)
-rotation_degrees = Vector3(-28, 0, 0)
+position = Vector3(0, 8, -13)
+rotation_degrees = Vector3(-28, 180, 0)
 current = true
 fov = 66.0
 
