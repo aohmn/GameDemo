@@ -1,0 +1,22 @@
+# ROADMAP_PLAYER — NGƯỜI CHƠI VÀ TIẾN TRÌNH
+
+**Phạm vi:** Hồ sơ người chơi, tiền tệ, XP/cấp độ, phần thưởng, bán cá, cửa hàng và nâng cấp thuyền.
+**Không phụ trách:** Chỉ số thiết bị (ROADMAP_ROD.md), sổ tay cá (ROADMAP_COLLECTION.md), di chuyển vùng biển (ROADMAP_MAP.md).
+
+## Checklist
+
+- [ ] PLAYER-01. Xây dữ liệu ví tiền và đơn vị tiền tệ.
+- [ ] PLAYER-02. Tạo kết quả thưởng sau mỗi lượt câu.
+- [ ] PLAYER-03. Xây chức năng bán cá; tính giá theo loài/kích thước/độ hiếm.
+- [ ] PLAYER-04. Xây cửa hàng thiết bị cơ bản.
+- [ ] PLAYER-05. Xây mua thiết bị và kiểm tra điều kiện tiền.
+- [ ] PLAYER-06. Xây cấp độ/ngưỡng tiến trình dựa trên hoạt động câu.
+- [ ] PLAYER-07. Xây nâng cấp thuyền khi được mở trong thiết kế gameplay.
+- [ ] PLAYER-08. Xây lưu/tải tiến trình bằng user://.
+- [ ] PLAYER-09. Xử lý dữ liệu lưu có phiên bản và giá trị mặc định an toàn.
+- [ ] PLAYER-10. Kiểm tra đóng/mở game và xác nhận tiến trình không mất.
+
+**Điều kiện hoàn tất:** Người chơi nhận thưởng, bán cá, mua/nâng cấp và tiếp tục tiến trình sau khi mở lại game.
+
+## Nhật ký
+- Chưa có task nào được xác nhận hoàn thành.
