@@ -1,0 +1,172 @@
+[gd_scene load_steps=10 format=3]
+
+[sub_resource type="StandardMaterial3D" id="HullMat"]
+albedo_color = Color(0.055, 0.105, 0.15, 1)
+metallic = 0.48
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="DeckMat"]
+albedo_color = Color(0.22, 0.29, 0.31, 1)
+metallic = 0.25
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="AccentMat"]
+albedo_color = Color(0.12, 0.68, 0.72, 1)
+emission_enabled = true
+emission = Color(0.025, 0.22, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="ZoneBlue"]
+albedo_color = Color(0.13, 0.31, 0.47, 1)
+
+[sub_resource type="StandardMaterial3D" id="ZoneGold"]
+albedo_color = Color(0.62, 0.39, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="WaterMat"]
+albedo_color = Color(0.012, 0.105, 0.16, 1)
+metallic = 0.18
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="HullMesh"]
+size = Vector3(18, 7, 60)
+
+[sub_resource type="CylinderMesh" id="BowMesh"]
+top_radius = 0.15
+bottom_radius = 9.0
+height = 22.0
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="DeckMesh"]
+size = Vector3(21, 1.2, 55)
+
+[node name="BaseIslandOverview" type="Node3D"]
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+position = Vector3(0, -5.1, 0)
+mesh = PlaneMesh.new()
+mesh.size = Vector2(150, 150)
+surface_material_override/0 = SubResource("WaterMat")
+
+[node name="MainHull" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.8, 2)
+mesh = SubResource("HullMesh")
+surface_material_override/0 = SubResource("HullMat")
+
+[node name="Bow" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.8, -39)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("BowMesh")
+surface_material_override/0 = SubResource("HullMat")
+
+[node name="MainDeck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.25, 0)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+
+[node name="PortSideDeck" type="MeshInstance3D" parent="."]
+position = Vector3(-10.7, 3.0, 3)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+scale = Vector3(0.22, 0.8, 0.88)
+
+[node name="StarboardSideDeck" type="MeshInstance3D" parent="."]
+position = Vector3(10.7, 3.0, 3)
+mesh = SubResource("DeckMesh")
+surface_material_override/0 = SubResource("DeckMat")
+scale = Vector3(0.22, 0.8, 0.88)
+
+[node name="AftUtilityBlock" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.8, 17)
+mesh = BoxMesh.new()
+mesh.size = Vector3(15, 4.2, 15)
+surface_material_override/0 = SubResource("ZoneGold")
+
+[node name="AquariumBlock" type="MeshInstance3D" parent="."]
+position = Vector3(-5.3, 5.8, 1)
+mesh = BoxMesh.new()
+mesh.size = Vector3(7, 4.2, 12)
+surface_material_override/0 = SubResource("ZoneBlue")
+
+[node name="WorkshopBlock" type="MeshInstance3D" parent="."]
+position = Vector3(5.3, 5.8, 1)
+mesh = BoxMesh.new()
+mesh.size = Vector3(7, 4.2, 12)
+surface_material_override/0 = SubResource("ZoneGold")
+
+[node name="BridgeBlock" type="MeshInstance3D" parent="."]
+position = Vector3(0, 8.5, -17)
+mesh = BoxMesh.new()
+mesh.size = Vector3(10, 5, 10)
+surface_material_override/0 = SubResource("ZoneBlue")
+
+[node name="BridgeRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 11.3, -17)
+mesh = BoxMesh.new()
+mesh.size = Vector3(11, 0.8, 11)
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="CentralTower" type="MeshInstance3D" parent="."]
+position = Vector3(0, 8.1, 7)
+mesh = BoxMesh.new()
+mesh.size = Vector3(5, 5, 7)
+surface_material_override/0 = SubResource("HullMat")
+
+[node name="Antenna" type="MeshInstance3D" parent="."]
+position = Vector3(0, 12.3, -17)
+mesh = CylinderMesh.new()
+top_radius = 0.08
+bottom_radius = 0.18
+height = 5
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="FishingDeckMarker" type="Label3D" parent="."]
+position = Vector3(0, 4.2, -4)
+text = "FISHING DECK"
+font_size = 42
+pixel_size = 0.012
+modulate = Color(0.35, 0.95, 0.95, 1)
+
+[node name="AquariumMarker" type="Label3D" parent="."]
+position = Vector3(-5.3, 8.1, 1)
+text = "AQUARIUM"
+font_size = 30
+pixel_size = 0.012
+modulate = Color(0.55, 0.85, 1, 1)
+
+[node name="WorkshopMarker" type="Label3D" parent="."]
+position = Vector3(5.3, 8.1, 1)
+text = "WORKSHOP"
+font_size = 30
+pixel_size = 0.012
+modulate = Color(1, 0.8, 0.42, 1)
+
+[node name="BridgeMarker" type="Label3D" parent="."]
+position = Vector3(0, 11.2, -17)
+text = "COMMAND"
+font_size = 30
+pixel_size = 0.012
+modulate = Color(0.55, 0.85, 1, 1)
+
+[node name="AftMarker" type="Label3D" parent="."]
+position = Vector3(0, 8.1, 17)
+text = "HUB / LIVING"
+font_size = 30
+pixel_size = 0.012
+modulate = Color(1, 0.8, 0.42, 1)
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.75, -0.6, 0)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 16, 0)
+light_color = Color(0.22, 0.72, 0.82, 1)
+light_energy = 1.2
+omni_range = 45
+shadow_enabled = false
+
+[node name="OverviewCamera" type="Camera3D" parent="."]
+position = Vector3(42, 38, 58)
+rotation = Vector3(-0.48, 0.55, 0)
+current = true
+fov = 52
