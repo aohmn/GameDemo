@@ -1,24 +1,22 @@
 # 04 — WORKFLOW, API DOC VÀ KIỂM THỬ
 
-## 1. Quy trình thêm/sửa module
+## 1. Quy trình task
 
-1. Xác định module sở hữu task trong roadmap gốc và roadmap chuyên biệt.
-2. Đọc AGENTS.md, ARCHITECTURE.md index, đúng file kiến trúc liên quan và roadmap chuyên biệt cần thiết.
-3. Chỉ sửa module được giao.
-4. Giao tiếp module khác bằng API hiện có; nếu chưa có, đề xuất hợp đồng API trước, không xâm nhập module kia.
-5. Cập nhật tài liệu API, AGENTS của module và roadmap chuyên biệt ở thư mục gốc khi có thay đổi.
-6. Kiểm tra module độc lập và điểm tích hợp liên quan.
-7. Báo cáo file thay đổi, API ảnh hưởng, kiểm tra đã thực hiện và rủi ro.
-8. Chỉ đánh dấu roadmap hoàn thành khi có bằng chứng kiểm tra.
+1. Xác định module sở hữu và roadmap liên quan; task trực tiếp từ chủ dự án được ưu tiên hơn thứ tự phase.
+2. Đọc AGENTS.md, ARCHITECTURE.md index, tài liệu kiến trúc cần thiết và roadmap liên quan.
+3. Chỉ sửa phạm vi được giao; thay đổi API phải cập nhật tài liệu API và consumer theo task được duyệt.
+4. Builder review bằng cách đọc code, scene, resource và cấu hình; không chạy game, Godot Editor hoặc binary.
+5. Hoàn tất thì commit, push `main`, báo cáo file thay đổi và các điểm cần chủ dự án kiểm tra.
+6. Chỉ đánh dấu checklist `[x]) sau khi chủ dự án xác nhận đã kiểm tra đạt trên Android. Trước xác nhận giữ `[ ]`.
 
-Mỗi task chi tiết chỉ thuộc một roadmap chuyên biệt; roadmap khác chỉ ghi chú phụ thuộc/phối hợp, không tạo task trùng. Không tự tạo roadmap mới nếu chưa được người dùng duyệt.
+Mỗi task chi tiết chỉ thuộc một roadmap chuyên biệt; roadmap khác chỉ ghi chú phụ thuộc/phối hợp. Không tự tạo roadmap mới nếu chưa được duyệt.
 
 ## 2. Hợp đồng tài liệu API tối thiểu
 
-Mỗi module phải có tài liệu ngắn ghi:
+Mỗi module cần tài liệu ngắn ghi:
 - Module ID và trách nhiệm sở hữu.
-- Public API: hàm, input, output, lỗi có thể trả về.
-- Public signals: tên, payload, thời điểm phát.
+- Public API: hàm, input, output và lỗi có thể trả về.
+- Public signals: tên, payload và thời điểm phát.
 - Resource/ID công khai.
 - Module phụ thuộc và lý do.
 - Quy tắc lưu/tải dữ liệu.
@@ -26,29 +24,14 @@ Mỗi module phải có tài liệu ngắn ghi:
 
 Thay đổi breaking API phải được ghi rõ và cập nhật consumer trong task tích hợp được duyệt. Không âm thầm đổi tên signal, tham số, kiểu dữ liệu hoặc ý nghĩa ID.
 
-## 3. Kiểm thử ranh giới
+## 3. Phạm vi kiểm tra
 
-Mỗi module cần tối thiểu:
-- Kiểm tra API với input hợp lệ/không hợp lệ.
-- Kiểm tra signal đúng tên, kiểu và thời điểm.
-- Kiểm tra lifecycle không tạo kết nối trùng hoặc giữ trạng thái phiên cũ.
-- Kiểm tra serialize/deserialize và dữ liệu sai phiên bản nếu module có save.
-- Kiểm tra consumer chỉ dùng public API, không truy cập implementation.
+- Builder chỉ thực hiện static review bằng cách đọc nội dung; không chạy game, Godot Editor, binary hoặc kiểm thử runtime.
+- Static review cần xem cú pháp, kiểu dữ liệu, đường dẫn resource, ext_resource và kết nối signal trong phạm vi có thể xác minh từ nội dung.
+- Chủ dự án chạy và kiểm tra game trên thiết bị Android. Runtime, hiệu năng và trải nghiệm chỉ được xác nhận sau phản hồi của chủ dự án.
+- Không ghi nhận checklist hoàn thành hoặc tuyên bố task đã được kiểm thử Android trước khi chủ dự án xác nhận.
 
-Static review bắt buộc. Chỉ xác nhận runtime/hiệu năng khi thực sự chạy trên môi trường phù hợp/thiết bị Android.
-
-## 4. Quy tắc kỹ thuật
-
-- Godot 4.7, GDScript có kiểu dữ liệu rõ ràng.
-- Signal payload chỉ ID/primitive theo hợp đồng.
-- Mỗi file GDScript tối đa 149 dòng vật lý theo AGENTS.md.
-- Không thêm addon hoặc abstraction lớn nếu chưa có nhu cầu.
-- Kiểm tra cú pháp/tĩnh; không tuyên bố đã chạy game hoặc đo hiệu năng nếu chưa thực hiện trên thiết bị.
-- Android ưu tiên; touch-first, màn hình ngang, UI thích ứng tỷ lệ màn hình và vùng an toàn.
-- Giới hạn cá/vật thể hoạt động; tránh shader, particle, transparency, ánh sáng đắt đỏ và xử lý toàn bộ AI/ngư trường mỗi frame.
-- Chỉ xác nhận hiệu năng sau khi đo trên Android thật.
-
-## 5. Tiêu chí nghiệm thu kiến trúc
+## 4. Tiêu chí nghiệm thu kiến trúc
 
 - Sửa logic nội bộ module không cần sửa consumer.
 - Consumer chỉ biết public API/signals/IDs.
