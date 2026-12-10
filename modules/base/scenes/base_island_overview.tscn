@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
 [ext_resource type="PackedScene" path="res://modules/base/scenes/player_character.tscn" id="2_player"]
@@ -74,6 +74,65 @@ rings = 4
 [sub_resource type="CylinderShape3D" id="IslandCollision"]
 radius = 13.0
 height = 4.8
+
+
+[sub_resource type="StandardMaterial3D" id="DockWoodMat"]
+albedo_color = Color(0.31, 0.19, 0.11, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="DockMetalMat"]
+albedo_color = Color(0.13, 0.2, 0.22, 1)
+metallic = 0.72
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="DockLightMat"]
+albedo_color = Color(1, 0.68, 0.28, 1)
+emission_enabled = true
+emission = Color(1, 0.32, 0.06, 1)
+
+[sub_resource type="StandardMaterial3D" id="StationMat"]
+albedo_color = Color(0.08, 0.23, 0.27, 1)
+metallic = 0.35
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="DockDeckMesh"]
+size = Vector3(12.5, 0.34, 5.2)
+
+[sub_resource type="BoxMesh" id="DockRampMesh"]
+size = Vector3(12.5, 0.34, 4.6)
+
+[sub_resource type="BoxMesh" id="DockRailMesh"]
+size = Vector3(12.5, 0.18, 0.18)
+
+[sub_resource type="BoxMesh" id="DockPostMesh"]
+size = Vector3(0.24, 1.1, 0.24)
+
+[sub_resource type="CylinderMesh" id="DockLampMesh"]
+top_radius = 0.08
+bottom_radius = 0.12
+height = 2.5
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="DockBollardMesh"]
+top_radius = 0.13
+bottom_radius = 0.18
+height = 0.62
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="StationConsoleMesh"]
+size = Vector3(1.5, 0.82, 0.72)
+
+[sub_resource type="BoxMesh" id="StationScreenMesh"]
+size = Vector3(1.25, 0.08, 0.52)
+
+[sub_resource type="BoxMesh" id="BenchMesh"]
+size = Vector3(2.0, 0.18, 0.55)
+
+[sub_resource type="BoxShape3D" id="DockDeckCollision"]
+size = Vector3(12.5, 0.34, 5.2)
+
+[sub_resource type="BoxShape3D" id="DockRampCollision"]
+size = Vector3(12.5, 0.34, 4.6)
 
 [node name="BaseIslandOverview" type="Node3D"]
 
@@ -206,6 +265,198 @@ surface_material_override/0 = SubResource("PathMat")
 position = Vector3(0, 3.2, 0)
 mesh = SubResource("PalmCanopyMesh")
 surface_material_override/0 = SubResource("GrassMat")
+
+
+[node name="DockApproachLanding" type="MeshInstance3D" parent="."]
+position = Vector3(12.3, 3.68, 0)
+mesh = SubResource("DockDeckMesh")
+scale = Vector3(0.36, 1.0, 0.88)
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="DockRamp" type="MeshInstance3D" parent="."]
+position = Vector3(18.7, 0.1, 0)
+rotation = Vector3(0, 0, -0.55)
+mesh = SubResource("DockRampMesh")
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="DockRampPhysics" type="StaticBody3D" parent="."]
+position = Vector3(18.7, 0.1, 0)
+rotation = Vector3(0, 0, -0.55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockRampPhysics"]
+shape = SubResource("DockRampCollision")
+
+[node name="DockDeck" type="MeshInstance3D" parent="."]
+position = Vector3(29.0, -3.35, 0)
+mesh = SubResource("DockDeckMesh")
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="DockDeckPhysics" type="StaticBody3D" parent="."]
+position = Vector3(29.0, -3.35, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockDeckPhysics"]
+shape = SubResource("DockDeckCollision")
+
+[node name="DockRampRailNorth" type="MeshInstance3D" parent="."]
+position = Vector3(18.7, 0.72, -2.18)
+rotation = Vector3(0, 0, -0.55)
+mesh = SubResource("DockRailMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockRampRailSouth" type="MeshInstance3D" parent="."]
+position = Vector3(18.7, 0.72, 2.18)
+rotation = Vector3(0, 0, -0.55)
+mesh = SubResource("DockRailMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockDeckRailNorth" type="MeshInstance3D" parent="."]
+position = Vector3(29, -2.72, -2.5)
+mesh = SubResource("DockRailMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockDeckRailSouth" type="MeshInstance3D" parent="."]
+position = Vector3(29, -2.72, 2.5)
+mesh = SubResource("DockRailMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostNorthA" type="MeshInstance3D" parent="."]
+position = Vector3(24, -2.72, -2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostNorthB" type="MeshInstance3D" parent="."]
+position = Vector3(29, -2.72, -2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostNorthC" type="MeshInstance3D" parent="."]
+position = Vector3(34, -2.72, -2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostSouthA" type="MeshInstance3D" parent="."]
+position = Vector3(24, -2.72, 2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostSouthB" type="MeshInstance3D" parent="."]
+position = Vector3(29, -2.72, 2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="DockPostSouthC" type="MeshInstance3D" parent="."]
+position = Vector3(34, -2.72, 2.5)
+mesh = SubResource("DockPostMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth01NorthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(24, -3.0, -1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth01SouthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(24, -3.0, 1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth02NorthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(29, -3.0, -1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth02SouthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(29, -3.0, 1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth03NorthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(34, -3.0, -1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth03SouthBollard" type="MeshInstance3D" parent="."]
+position = Vector3(34, -3.0, 1.9)
+mesh = SubResource("DockBollardMesh")
+surface_material_override/0 = SubResource("DockMetalMat")
+
+[node name="Berth01Marker" type="Label3D" parent="."]
+position = Vector3(24, -2.35, 0)
+text = "BERTH 01"
+font_size = 22
+pixel_size = 0.012
+modulate = Color(1, 0.78, 0.42, 1)
+
+[node name="Berth02Marker" type="Label3D" parent="."]
+position = Vector3(29, -2.35, 0)
+text = "BERTH 02"
+font_size = 22
+pixel_size = 0.012
+modulate = Color(1, 0.78, 0.42, 1)
+
+[node name="Berth03Marker" type="Label3D" parent="."]
+position = Vector3(34, -2.35, 0)
+text = "BERTH 03"
+font_size = 22
+pixel_size = 0.012
+modulate = Color(1, 0.78, 0.42, 1)
+
+[node name="DockLampWest" type="MeshInstance3D" parent="."]
+position = Vector3(23.5, -2.0, -2.0)
+mesh = SubResource("DockLampMesh")
+surface_material_override/0 = SubResource("DockLightMat")
+
+[node name="DockLampEast" type="MeshInstance3D" parent="."]
+position = Vector3(34.5, -2.0, -2.0)
+mesh = SubResource("DockLampMesh")
+surface_material_override/0 = SubResource("DockLightMat")
+
+[node name="AquariumConsole" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 4.55, 3.1)
+mesh = SubResource("StationConsoleMesh")
+surface_material_override/0 = SubResource("StationMat")
+
+[node name="AquariumScreen" type="MeshInstance3D" parent="."]
+position = Vector3(-7, 5.02, 3.1)
+mesh = SubResource("StationScreenMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="WorkshopConsole" type="MeshInstance3D" parent="."]
+position = Vector3(7, 4.55, 3.1)
+mesh = SubResource("StationConsoleMesh")
+surface_material_override/0 = SubResource("StationMat")
+
+[node name="WorkshopScreen" type="MeshInstance3D" parent="."]
+position = Vector3(7, 5.02, 3.1)
+mesh = SubResource("StationScreenMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="CommandConsole" type="MeshInstance3D" parent="."]
+position = Vector3(2.0, 4.55, -8)
+mesh = SubResource("StationConsoleMesh")
+surface_material_override/0 = SubResource("StationMat")
+
+[node name="CommandScreen" type="MeshInstance3D" parent="."]
+position = Vector3(2.0, 5.02, -8)
+mesh = SubResource("StationScreenMesh")
+surface_material_override/0 = SubResource("AccentMat")
+
+[node name="HubBenchA" type="MeshInstance3D" parent="."]
+position = Vector3(-2.8, 4.2, 8.0)
+mesh = SubResource("BenchMesh")
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="HubBenchB" type="MeshInstance3D" parent="."]
+position = Vector3(2.8, 4.2, 8.0)
+mesh = SubResource("BenchMesh")
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="DockTitle" type="Label3D" parent="."]
+position = Vector3(29, -1.0, 0)
+text = "MARINA"
+font_size = 34
+pixel_size = 0.014
+modulate = Color(0.65, 0.95, 1, 1)
+
 
 [node name="KeyLight" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.75, -0.6, 0)
