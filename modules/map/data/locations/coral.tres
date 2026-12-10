@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "coral"
+display_name = "Rạn San Hô"
+description = "Rạn san hô phía đông nam, cá nhiều màu."
+map_position = Vector2(0.78, 0.78)
+world_position = Vector3(105, 0, 105)
