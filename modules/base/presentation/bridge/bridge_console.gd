@@ -2,15 +2,25 @@ extends CanvasLayer
 
 const MapAPIClass = preload("res://modules/map/api/map_api.gd")
 const OceanMapView = preload("res://modules/base/presentation/bridge/ocean_map_view.gd")
+const DOCK_POSITION: Vector3 = Vector3(29.0, -3.35, 0.0)
+const DOCK_INTERACTION_RADIUS: float = 8.0
 
 var _map_api: MapAPI = MapAPIClass.new()
 var _map_view: BaseOceanMapView
 var _selected_label: Label
 var _description_label: Label
 var _status_label: Label
+var _player: Node3D
+var _dock_button: Button
 
 func _ready() -> void:
+    _player = get_parent().get_node_or_null("PlayerCharacter") as Node3D
     _build_console()
+
+func _process(_delta: float) -> void:
+    if _player == null or _dock_button == null:
+        return
+    _dock_button.visible = _player.global_position.distance_to(DOCK_POSITION) <= DOCK_INTERACTION_RADIUS
 
 func _build_console() -> void:
     var root := Control.new()
@@ -28,6 +38,14 @@ func _build_console() -> void:
     map_button.custom_minimum_size = Vector2(132.0, 48.0)
     map_button.pressed.connect(_toggle_panel.bind(panel))
     root.add_child(map_button)
+    _dock_button = Button.new()
+    _dock_button.text = "RA KHƠI"
+    _dock_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+    _dock_button.position = Vector2(-220.0, -92.0)
+    _dock_button.custom_minimum_size = Vector2(180.0, 56.0)
+    _dock_button.visible = false
+    _dock_button.pressed.connect(_on_sail_pressed)
+    root.add_child(_dock_button)
     var layout := VBoxContainer.new()
     layout.add_theme_constant_override("separation", 8)
     panel.add_child(layout)
@@ -64,11 +82,6 @@ func _build_console() -> void:
     _status_label.text = "BẢN ĐỒ — dữ liệu từ MAP API"
     _status_label.modulate = Color(0.45, 0.9, 0.72, 1.0)
     layout.add_child(_status_label)
-    var sail_button := Button.new()
-    sail_button.text = "RA KHƠI"
-    sail_button.custom_minimum_size = Vector2(180.0, 52.0)
-    sail_button.pressed.connect(_on_sail_pressed)
-    layout.add_child(sail_button)
     _on_spot_pressed(_map_api.get_selected_location_id())
 
 func _toggle_panel(panel: PanelContainer) -> void:
