@@ -40,7 +40,7 @@ Consumer chỉ gọi các method trên và dùng snapshot; không đọc biến 
 
 ## Phụ thuộc
 - INPUT: chỉ dùng public scene joystick; INPUT không xử lý tốc độ hoặc gameplay thuyền.
-- BASE và MAP chưa được tích hợp trong slice hiện tại. Mọi kết nối tiếp theo phải qua public API/ID, không truy cập nội bộ.
+- MAP instances public scene `ship_vessel.tscn`; BASE mở MAP và MAP có thể quay về BASE qua public scene. Berth ID, neo đậu tại bến, lên/xuống thuyền và quyền sở hữu vẫn chưa tích hợp.
 
 ## Roadmap
 - `ROADMAP_SHIP.md` là checklist chính.
