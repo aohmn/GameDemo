@@ -19,7 +19,7 @@ SHIP sở hữu phương tiện thuyền: scene 3D, điều khiển, trạng th�
 - Joystick dùng scene công khai `res://modules/input/api/touch_joystick.tscn`.
 - Không tạo Autoload gameplay.
 - GDScript typed, snake_case, mỗi file tối đa 149 dòng vật lý.
-- Static review בלבד; không chạy Godot/editor/binary và không tuyên bố đã test Android.
+- Static review only; không chạy Godot/editor/binary và không tuyên bố đã test Android.
 - Chỉ đánh dấu roadmap hoàn thành sau khi chủ dự án xác nhận trên Android.
 
 ## Public API
