@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "kelp"
+display_name = "Rừng Tảo"
+description = "Rừng tảo phía tây, nơi cá ẩn nấp."
+map_position = Vector2(0.12, 0.5)
+world_position = Vector3(-145, 0, 0)
