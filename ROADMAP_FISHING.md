@@ -18,5 +18,6 @@
 **Điều kiện hoàn tất:** Người chơi liên tục thả câu, canh phao chìm, đóng cá, giữ lực trong vùng PERFECT khi gặp cá lớn/hiếm, bắt cá hoặc thất bại và bắt đầu lượt mới.
 
 ## Nhật ký
+- Người chơi chọn điểm câu bằng thao tác chạm mặt nước; phao bay đến tọa độ được chọn, không còn dùng điểm thả cố định.
 - Prototype cũ dùng HP cá và độ căng dây đã được thay bằng thao tác đóng cá + minigame vùng PERFECT cho cá lớn/hiếm.
 - Static review: chưa chạy Godot/editor; chờ chủ dự án kiểm tra trên Android. Checklist vẫn giữ [ ].
