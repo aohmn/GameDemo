@@ -27,6 +27,7 @@ var _behavior_timer: float = 0.0
 var _warning_time: float = 0.0
 var _burst_time: float = 0.0
 var _fish_size: float = 0.0
+var _cast_position: Vector3 = Vector3.ZERO
 
 func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _fish_api = fish_api
@@ -35,10 +36,14 @@ func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _set_phase(Phase.READY, "Thả câu")
 
 func action_tap() -> void:
-    if _phase == Phase.READY:
-        _cast_sequence()
-    elif _phase == Phase.BITE:
+    if _phase == Phase.BITE:
         _hook_fish()
+
+func cast_at(position: Vector3) -> void:
+    if _phase != Phase.READY:
+        return
+    _cast_position = position
+    _cast_sequence()
 
 func set_reeling(active: bool) -> void:
     if _phase != Phase.FIGHT:
@@ -59,7 +64,7 @@ func continue_after_result() -> void:
 
 func _cast_sequence() -> void:
     _set_phase(Phase.CASTING, "Đang thả")
-    cast_started.emit()
+    cast_started.emit(_cast_position)
     await get_tree().create_timer(Config.CAST_DURATION).timeout
     if _phase != Phase.CASTING:
         return
