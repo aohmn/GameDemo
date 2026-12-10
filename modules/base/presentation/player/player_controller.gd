@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 const MOVE_SPEED: float = 4.2
 const TURN_SPEED: float = 10.0
-const CAMERA_OFFSET: Vector3 = Vector3(0.0, 5.2, 8.5)
+const CAMERA_OFFSET: Vector3 = Vector3(0.0, 8.0, 12.0)
 
 var move_input: Vector2 = Vector2.ZERO
 var gravity: float = 9.8
@@ -14,7 +14,6 @@ var gravity: float = 9.8
 func _ready() -> void:
     gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
     joystick.vector_changed.connect(_on_vector_changed)
-    follow_camera.top_level = true
     follow_camera.current = true
     _update_camera(1.0)
 
@@ -50,7 +49,7 @@ func _physics_process(delta: float) -> void:
 func _update_camera(delta: float) -> void:
     var target_position: Vector3 = global_position + CAMERA_OFFSET
     follow_camera.global_position = follow_camera.global_position.lerp(
-        target_position, clampf(delta * 5.0, 0.0, 1.0)
+        target_position, clampf(delta * 8.0, 0.0, 1.0)
     )
     follow_camera.look_at(global_position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
 
