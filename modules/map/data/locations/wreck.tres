@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wreck"
+display_name = "Xác Tàu"
+description = "Xác tàu phía tây nam, có cá hiếm và đồ cổ."
+map_position = Vector2(0.18, 0.82)
+world_position = Vector3(-115, 0, 115)
