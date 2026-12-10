@@ -20,6 +20,13 @@ func _build_console() -> void:
     panel.position = Vector2(24.0, 24.0)
     panel.custom_minimum_size = Vector2(390.0, 0.0)
     root.add_child(panel)
+    panel.visible = false
+    var map_button := Button.new()
+    map_button.text = "OCEAN MAP"
+    map_button.position = Vector2(24.0, 24.0)
+    map_button.custom_minimum_size = Vector2(132.0, 48.0)
+    map_button.pressed.connect(_toggle_panel.bind(panel))
+    root.add_child(map_button)
     var layout := VBoxContainer.new()
     layout.add_theme_constant_override("separation", 8)
     panel.add_child(layout)
@@ -57,6 +64,9 @@ func _build_console() -> void:
     _status_label.modulate = Color(0.45, 0.9, 0.72, 1.0)
     layout.add_child(_status_label)
     _on_spot_pressed(_map_api.get_selected_location_id())
+
+func _toggle_panel(panel: PanelContainer) -> void:
+    panel.visible = not panel.visible
 
 func _get_spots() -> Array[Dictionary]:
     var result: Array[Dictionary] = []
