@@ -2,6 +2,7 @@ extends Node3D
 
 const MAP_API_SCRIPT = preload("res://modules/map/api/map_api.gd")
 const SHIP_SCENE: PackedScene = preload("res://modules/ship/api/ship_vessel.tscn")
+const LANDMARK_BUILDER = preload("res://modules/map/presentation/map_landmark_builder.gd")
 
 var _map_api: MapAPI
 var _ship: ShipVessel
@@ -71,6 +72,7 @@ func _build_boat() -> void:
 
 func _build_locations() -> void:
     for location: MapLocationSnapshot in _map_api.get_locations():
+        LANDMARK_BUILDER.build(location, self)
         var marker := MeshInstance3D.new()
         var mesh := CylinderMesh.new()
         mesh.top_radius = 2.8
