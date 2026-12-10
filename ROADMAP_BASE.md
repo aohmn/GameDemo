@@ -40,3 +40,4 @@
 
 - Đã mở rộng `base_island_overview.tscn`: đảo tự nhiên, bờ cát/vách đá, lối đi và bốn khu tiện ích; bổ sung cầu dẫn có collision xuống bến MARINA với ba vị trí neo trực quan, đèn bến, console cho các khu chức năng, ghế khu sinh hoạt và sàn câu cá FISHING PIER. Các hạng mục checklist vẫn chờ chủ dự án kiểm tra trên Android; berth ID/API và tương tác gameplay chưa được triển khai.
 - Chuyển joystick đi bộ sang scene công khai của INPUT; BASE chỉ nhận tín hiệu vector từ component dùng chung. Chưa xác nhận trên Android.
+- Làm dày địa hình bằng các cụm đá vách, đá bờ biển và gò cỏ low-poly để phá đường viền hình trụ; giữ mặt bằng đi bộ và lối đi hiện tại. Chưa xác nhận hình ảnh/collision trên Android.
