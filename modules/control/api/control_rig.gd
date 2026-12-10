@@ -55,6 +55,8 @@ func get_camera_yaw() -> float:
 
 
 func set_controls_enabled(enabled: bool) -> void:
+    if _controls_enabled == enabled:
+        return
     _controls_enabled = enabled
     _joystick.visible = enabled
     if not enabled:
