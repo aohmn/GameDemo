@@ -38,3 +38,4 @@ Kiểu bản đồ: mỗi vùng là biển mở quanh một đảo, tự do lái
 - [ ] MAP-09. Tối ưu cho Android.
 
 - Đã tích hợp public scene `ShipVessel` vào MAP: thuyền xuất phát tại Bến Cảng, SHIP tự xử lý joystick/gia tốc/quán tính/camera; MAP tạo collision cho đảo và ranh giới biển. Chưa kiểm tra Android nên MAP-01 vẫn giữ [ ].
+- Thêm nút `VỀ ĐẢO` trong MAP, mở public scene BASE; hoàn thiện luồng scene hai chiều ở mức code. Chưa kiểm tra trên Android nên checklist giữ [ ].
