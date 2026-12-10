@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapLocationData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/map/data/map_location_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "abyss"
+display_name = "Vực Xanh"
+description = "Vùng nước sâu phía tây bắc, nơi có cá lớn."
+map_position = Vector2(0.16, 0.16)
+world_position = Vector3(-125, 0, -125)
