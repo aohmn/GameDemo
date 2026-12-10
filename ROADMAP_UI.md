@@ -1,28 +1,39 @@
-# ROADMAP_UI — GIAO DIỆN VÀ HOÀN THIỆN TRẢI NGHIỆM
+# ROADMAP_UI — GIAO DIỆN
 
-**Phạm vi:** Menu, HUD, giao diện bản đồ/sổ tay/cửa hàng/nhiệm vụ, hướng dẫn, âm thanh và polish trình bày.
-**Nguyên tắc:** Giao diện ngang Android, touch-first, vùng chạm lớn, không che khu vực gameplay.
-**Không phụ trách:** Logic gameplay của các hệ thống; UI chỉ gọi API và phản ánh trạng thái có thẩm quyền.
+Phạm vi: HUD, popup, menu, hướng dẫn, âm thanh, polish.
+Nguyên tắc: UI chỉ gọi public API và nghe signal, không chứa luật gameplay.
+
+## Luật chung
+- Màn ngang 1280x720, neo theo góc, lề 24 px cộng vùng an toàn.
+- Nút nhỏ nhất 88 px. Nền panel xanh đậm, chữ trắng, nút câu màu cam.
+- Nút Back Android: đóng panel đang mở; ở HUD thì mở tạm dừng.
+
+## HUD đi thuyền
+- Dưới trái: joystick 200 px.
+- Dưới phải: nút hành động 180 px, chữ đổi theo trạng thái (Thả câu, Giật, Giữ để kéo).
+- Trên trái: xu, ngày/đêm.
+- Trên phải: bản đồ nhỏ 200x140, chạm để mở bản đồ lớn.
+- Dưới bản đồ nhỏ, xếp dọc: Sổ tay, Kho cá, Nhiệm vụ.
+
+## HUD đấu cá
+- Ẩn joystick, bản đồ nhỏ, 3 nút menu.
+- Thanh căng dây dọc cạnh nút câu: xanh, vàng, đỏ. Đỏ thì rung nhẹ.
+- Thanh HP cá ở giữa phía trên.
+
+## Popup bắt được cá
+- Tên, cỡ, độ hiếm, giá, nhãn "MỚI" nếu bắt lần đầu. Một nút "Tiếp tục".
 
 ## Checklist
-
-- [ ] UI-01. Rà soát và thống nhất luồng UI từ khởi động đến gameplay.
-- [ ] UI-02. Hoàn thiện HUD tối thiểu cho lượt câu (phối hợp ROADMAP_FISHING.md).
-- [ ] UI-03. Xây giao diện bản đồ tổng quan và thông tin vùng biển (phối hợp ROADMAP_MAP.md).
-- [ ] UI-04. Xây giao diện thiết bị/cửa hàng (phối hợp ROADMAP_ROD.md / ROADMAP_PLAYER.md).
-- [ ] UI-05. Xây giao diện sổ tay cá (phối hợp ROADMAP_COLLECTION.md).
-- [ ] UI-06. Xây giao diện nhiệm vụ và sự kiện (phối hợp ROADMAP_QUESTS.md / ROADMAP_EVENTS.md).
-- [ ] UI-07. Hoàn thiện hướng dẫn thao tác cho người chơi mới.
-- [ ] UI-08. Bổ sung âm thanh cho thả câu, cá cắn, đấu cá và bắt cá.
-- [ ] UI-09. Hoàn thiện hiệu ứng hình ảnh và chuyển camera có kiểm soát.
-- [ ] UI-10. Kiểm tra pause, resume và nút Back trên Android.
-- [ ] UI-11. Kiểm tra nhiều tỷ lệ màn hình ngang và vùng an toàn.
-- [ ] UI-12. Kiểm tra hiệu năng trên thiết bị Android mục tiêu và xử lý điểm nghẽn đo được.
-- [ ] UI-13. Kiểm tra luồng chơi chính, lỗi dữ liệu và trường hợp biên.
-- [ ] UI-14. Chuẩn bị cấu hình export Android và kiểm tra bản build cài đặt được.
-- [ ] UI-15. Chốt danh sách lỗi còn lại; chỉ phát hành khi lỗi nghiêm trọng đã xử lý.
-
-**Điều kiện hoàn tất:** Giao diện nhất quán, thao tác tốt trên Android và bản build cài đặt được.
-
-## Nhật ký
-- Chưa có task nào được xác nhận hoàn thành.
+- [ ] UI-01. Khung HUD, neo góc, vùng an toàn, nút hành động.
+- [ ] UI-02. HUD đấu cá.
+- [ ] UI-03. Popup bắt được cá và báo sổng cá.
+- [ ] UI-04. Kho cá.
+- [ ] UI-05. Sổ tay cá, loài chưa bắt hiện bóng đen.
+- [ ] UI-06. Cửa hàng và bán cá ở Bến Cảng.
+- [ ] UI-07. Nút mở bản đồ nhỏ/lớn (nội dung bản đồ thuộc MAP-05).
+- [ ] UI-08. Nhiệm vụ và thông báo sự kiện.
+- [ ] UI-09. Tạm dừng, cài đặt âm lượng, nút Back.
+- [ ] UI-10. Hướng dẫn người mới: 3 bước thả, giật, kéo.
+- [ ] UI-11. Âm thanh thả câu, cá cắn, đấu cá, bắt cá.
+- [ ] UI-12. Hiệu ứng và chuyển camera trên/dưới nước.
+- [ ] UI-13. Cấu hình export Android.
