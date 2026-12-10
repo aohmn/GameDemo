@@ -7,7 +7,8 @@ SHIP sở hữu phương tiện thuyền: scene 3D, điều khiển, trạng th�
 - SHIP là nơi duy nhất sở hữu chuyển động thuyền trên mặt nước.
 - Joystick 360° điều khiển hướng tương đối theo trục màn hình/camera tại thời điểm chạm; độ đẩy quyết định tốc độ mục tiêu.
 - Khi thả joystick, thuyền giảm tốc từ từ theo quán tính.
-- Camera đi theo thuyền và hướng mũi thuyền.
+- Camera đi theo thuyền; người chơi vuốt nửa phải màn hình để xoay tự do quanh thuyền, pitch giới hạn từ -15° đến -75°. Joystick vẫn nằm bên trái.
+- Hướng joystick được quy chiếu theo góc camera tại thời điểm bắt đầu chạm.
 - Player không được di chuyển trên mặt nước; chỉ thuyền thuộc SHIP được đi trên biển.
 - MAP sở hữu biển, vùng và địa danh; không sở hữu điều khiển hoặc chuyển động thuyền.
 - BASE sở hữu bến và lối đi trên đảo; SHIP nhận berth ID qua hợp đồng công khai khi tích hợp.
@@ -35,8 +36,8 @@ Script/API công khai gắn ở root scene: `ShipVessel`.
 Consumer chỉ gọi các method trên và dùng snapshot; không đọc biến nội bộ hoặc node con.
 
 ## File sở hữu
-- `api/ship_vessel.tscn`: thuyền 3D placeholder, collision, camera theo thuyền và joystick cảm ứng.
-- `api/ship_vessel.gd`: public ShipVessel, xử lý joystick, gia tốc, giảm tốc quán tính và hướng thuyền.
+- `api/ship_vessel.tscn`: thuyền 3D placeholder, collision, camera orbit theo cảm ứng và joystick.
+- `api/ship_vessel.gd`: public ShipVessel, xử lý joystick, gia tốc, giảm tốc quán tính, hướng thuyền và camera orbit cảm ứng.
 
 ## Phụ thuộc
 - INPUT: chỉ dùng public scene joystick; INPUT không xử lý tốc độ hoặc gameplay thuyền.
