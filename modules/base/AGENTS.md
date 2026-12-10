@@ -18,7 +18,7 @@ BASE quản lý căn cứ cố định hình dáng tàu thám hiểm khổng l�
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## File sở hữu
-- `scenes/base_island_overview.tscn`: scene chính BASE, gồm thân tàu, các tầng, hành lang, cầu thang blockout và giao diện đài chỉ huy.
+- `scenes/base_island_overview.tscn`: scene chính BASE, gồm thân tàu, một boong duy nhất không phân tầng, các khu tiện ích thấp không có mái và giao diện đài chỉ huy.
 - `presentation/bridge/bridge_console.gd`: giao diện đài chỉ huy, lấy danh sách và lựa chọn ngư trường qua public `MapAPI`.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: nhân vật 3D Stud-Voxel, collision, camera bám theo và joystick cảm ứng.
