@@ -96,6 +96,19 @@ func _build_touch_ui() -> void:
     _status_label.position = Vector2(24.0, 20.0)
     _status_label.add_theme_font_size_override("font_size", 22)
     layer.add_child(_status_label)
+    var return_button := Button.new()
+    return_button.text = "VỀ ĐẢO"
+    return_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+    return_button.position = Vector2(-180.0, 24.0)
+    return_button.custom_minimum_size = Vector2(156.0, 52.0)
+    return_button.pressed.connect(_on_return_pressed)
+    layer.add_child(return_button)
+
+
+func _on_return_pressed() -> void:
+    var scene_error: Error = get_tree().change_scene_to_file("res://modules/base/api/base_island_overview.tscn")
+    if scene_error != OK:
+        _status_label.text = "Không thể về đảo. Lỗi: " + str(scene_error)
 
 
 func _add_cylinder(at: Vector3, dimensions: Vector3, color: Color) -> void:
