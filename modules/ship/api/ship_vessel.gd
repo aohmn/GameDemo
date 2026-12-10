@@ -25,6 +25,12 @@ var _camera_pitch: float = deg_to_rad(-38.0)
 func _ready() -> void:
     _joystick.vector_changed.connect(_on_vector_changed)
     _camera_pitch = _camera.rotation.x
+    _camera_pivot.top_level = true
+    _camera_pivot.global_position = global_position + Vector3(0.0, 8.0, 0.0)
+
+
+func _process(_delta: float) -> void:
+    _camera_pivot.global_position = global_position + Vector3(0.0, 8.0, 0.0)
 
 
 func _input(event: InputEvent) -> void:
@@ -41,7 +47,7 @@ func _input(event: InputEvent) -> void:
         if drag.index == _camera_touch_index:
             _camera_pivot.rotation.y -= drag.relative.x * CAMERA_DRAG_SENSITIVITY
             _camera_pitch = clampf(
-                _camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
+                _camera_pitch - drag.relative.y * CAMERA_DRAG_SENSITIVITY,
                 CAMERA_MIN_PITCH,
                 CAMERA_MAX_PITCH
             )
