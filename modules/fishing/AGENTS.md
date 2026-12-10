@@ -18,4 +18,4 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, đóng
 - `presentation/fishing_game.gd`
 - `scenes/fishing_game.tscn`
 
-Fish data/model chỉ được lấy qua FishAPI. Builder chỉ static-review; chủ dự án xác nhận gameplay trên Android trước khi đánh dấu roadmap.
+Fish data/model chỉ được lấy qua FishAPI. FishingWorld phải duy trì hướng nhìn camera vào fish_anchor trong toàn bộ chuyển cảnh dưới nước. Builder chỉ static-review; chủ dự án xác nhận gameplay trên Android trước khi đánh dấu roadmap.
