@@ -17,11 +17,16 @@ func _build_island_mesh() -> void:
 		var ring: PackedVector3Array = PackedVector3Array()
 		for point_index in range(SEGMENTS):
 			var angle: float = TAU * float(point_index) / float(SEGMENTS)
-			var shape: float = sin(angle * 3.0 + 0.4) * 0.035 + cos(angle * 5.0 - 0.7) * 0.018
+			var amplitudes: Array[float] = [0.0, 0.075, 0.12, 0.07, 0.035]
+			var amplitude: float = amplitudes[ring_index]
+			var shape: float = sin(angle * 3.0 + 0.4 + float(ring_index) * 0.47) * amplitude
+			shape += cos(angle * 6.0 - 0.7 + float(ring_index) * 0.31) * amplitude * 0.36
+			shape += sin(angle * 11.0 + float(ring_index) * 0.8) * amplitude * 0.16
 			var radius: float = radii[ring_index] * (1.0 + shape)
 			var y: float = heights[ring_index]
 			if ring_index > 0:
-				y += sin(angle * 4.0 + float(ring_index)) * 0.18
+				y += sin(angle * 4.0 + float(ring_index) * 1.3) * (0.1 + float(ring_index) * 0.08)
+				y += cos(angle * 7.0 - float(ring_index)) * 0.07
 			ring.append(Vector3(cos(angle) * radius, y, sin(angle) * radius))
 		rings.append(ring)
 	var center: Vector3 = Vector3(0.0, 3.82, 0.0)
