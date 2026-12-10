@@ -19,7 +19,7 @@
 | [ROADMAP_PLAYER.md](ROADMAP_PLAYER.md) | Người chơi, tiền, phần thưởng, cửa hàng, tiến trình và kinh tế nâng cấp | 4 | Chưa bắt đầu |
 | [ROADMAP_COLLECTION.md](ROADMAP_COLLECTION.md) | Sổ tay cá và bộ sưu tập | 5 | Chưa bắt đầu |
 | [ROADMAP_MAP.md](ROADMAP_MAP.md) | Bản đồ, vùng biển, ngư trường và lựa chọn điểm câu | 6 | Chưa bắt đầu |
-| [ROADMAP_BASE.md](ROADMAP_BASE.md) | Kiến trúc đảo tàu cố định, các tầng, tiện ích và tương tác tại căn cứ | Xuyên suốt | Chưa bắt đầu |
+| [ROADMAP_BASE.md](ROADMAP_BASE.md) | Địa hình đảo, bờ biển, bến tàu và tiện ích cố định trên đảo | Xuyên suốt | Đang dựng prototype đảo |\n| [ROADMAP_SHIP.md](ROADMAP_SHIP.md) | Dữ liệu, scene, neo đậu, lựa chọn và điều khiển thuyền | Sau khi BASE có bến tàu | Chưa bắt đầu |
 | [ROADMAP_WORLD.md](ROADMAP_WORLD.md) | Ngày/đêm, thời tiết và tác động môi trường | 7 | Chưa bắt đầu |
 | [ROADMAP_QUESTS.md](ROADMAP_QUESTS.md) | Nhiệm vụ và thử thách câu cá | 8 | Chưa bắt đầu |
 | [ROADMAP_EVENTS.md](ROADMAP_EVENTS.md) | Sự kiện câu cá đặc biệt | 9 | Chưa bắt đầu |
