@@ -7,7 +7,7 @@ const CAMERA_OFFSET: Vector3 = Vector3(0.0, 13.0, 12.0)
 var move_input: Vector2 = Vector2.ZERO
 var gravity: float = 9.8
 
-@onready var joystick: TouchMoveJoystick = $Hud/MoveJoystick
+@onready var joystick: TouchJoystick = $Hud/MoveJoystick
 @onready var follow_camera: Camera3D = $FollowCamera
 
 
