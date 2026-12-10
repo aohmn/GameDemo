@@ -278,6 +278,3 @@ shadow_enabled = false
 
 [node name="BridgeConsole" type="CanvasLayer" parent="."]
 script = ExtResource("1_bridge_console")
-
-[node name="BridgeConsole" type="CanvasLayer" parent="."]
-script = ExtResource("1_bridge_console")
