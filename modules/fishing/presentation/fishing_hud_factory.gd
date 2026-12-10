@@ -11,6 +11,7 @@ func build(root: Control) -> Dictionary:
     progress.offset_top = 30.0
     progress.offset_bottom = 54.0
     progress.max_value = 100.0
+    progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
     progress.show_percentage = false
     progress.add_theme_stylebox_override("background", _style(Color(0.025, 0.07, 0.1, 0.9), Color(0.7, 0.84, 0.82), 8))
     progress.add_theme_stylebox_override("fill", _style(Color(0.22, 0.8, 0.43), Color(0.0, 0.0, 0.0, 0.0), 8))
@@ -26,6 +27,7 @@ func build(root: Control) -> Dictionary:
     force.offset_top = -276.0
     force.offset_bottom = -52.0
     force.max_value = 100.0
+    force.mouse_filter = Control.MOUSE_FILTER_IGNORE
     force.fill_mode = ProgressBar.FILL_BOTTOM_TO_TOP
     force.show_percentage = false
     force.add_theme_stylebox_override("background", _style(Color(0.025, 0.07, 0.1, 0.82), Color(0.75, 0.85, 0.84), 8))
@@ -121,6 +123,7 @@ func build(root: Control) -> Dictionary:
 func _label(parent: Control, value: String, size: int, color: Color) -> Label:
     var label := Label.new()
     label.text = value
+    label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     label.add_theme_font_size_override("font_size", size)
     label.add_theme_color_override("font_color", color)
