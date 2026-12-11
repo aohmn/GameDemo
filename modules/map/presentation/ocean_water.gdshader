@@ -34,7 +34,7 @@ void fragment() {
     vec2 local_cell = fract(grid);
     float random_cell = fract(sin(dot(cell, vec2(127.1, 311.7))) * 43758.5453);
     float square_glint = step(0.992, random_cell)
-        * step(0.82, max(local_cell.x, local_cell.y));
+        * step(0.82, local_cell.x) * step(0.82, local_cell.y);
     float shimmer = 0.5 + 0.5 * sin(TIME * 2.0 + random_cell * 6.28);
     water_color += vec3(0.24, 0.34, 0.39) * square_glint * shimmer * 0.35;
     ALBEDO = water_color;
