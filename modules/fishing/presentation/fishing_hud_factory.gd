@@ -34,7 +34,7 @@ func build(root: Control) -> Dictionary:
     force.add_theme_stylebox_override("fill", _style(Color(0.22, 0.8, 0.43), Color(0.0, 0.0, 0.0, 0.0), 8))
     root.add_child(force)
     widgets["force"] = force
-    var perfect := _label(root, "PERFECT\n42–58", 17, Color(0.42, 1.0, 0.66))
+    var perfect := _label(root, "LỰC TỐT\n40–75", 17, Color(0.42, 1.0, 0.66))
     perfect.anchor_left = 1.0
     perfect.anchor_right = 1.0
     perfect.anchor_top = 1.0
