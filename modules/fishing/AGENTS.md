@@ -1,7 +1,7 @@
 # FISHING — Module Guide
 
 ## Trách nhiệm
-Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao tác giật câu, minigame lực kéo cho cá lớn/hiếm và kết quả.
+Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao tác giật câu, minigame lực kéo cho mọi loài cá và kết quả.
 
 ## API và signals
 - `api/fishing_api.gd` là facade công khai: `initialize(fish_api, visual_root)`, `cast_at(position)`, `action_tap()`, `set_reeling(active)`, `continue_after_result()`.
@@ -21,15 +21,16 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao t
 - Môi trường camera dưới nước dùng ambient màu xanh nhạt để giữ chi tiết cá.
 - Người chơi chạm vùng nước để chọn điểm thả trong gameplay câu cá thường; phao bay đến tọa độ được chọn.
 - Phao rung/chìm; người chơi chạm nút trong cửa sổ BITE để đóng cá.
-- Cá behavior `calm` được bắt ngay sau khi đóng cá.
-- Cá `runner` và `heavy` vào minigame lực kéo; giữ/thả để giữ lực trong vùng PERFECT (42–58).
+- Mọi cá (`calm`, `runner`, `heavy`) đều vào minigame lực kéo sau khi đóng cá; giữ/thả để giữ lực trong vùng PERFECT (42–58).
+- Cá `calm`: không có burst, biên độ lực kéo 8 và tiến độ bắt 30 điểm/giây.
+- Cá `runner` và `heavy` giữ nguyên thông số/nhịp đấu hiện tại.
 - Lực chạm 0 hoặc 100 làm đứt dây; tiến độ PERFECT đạt 100% thì bắt được cá.
-- Chỉ minigame cá lớn/hiếm mới chuyển camera xuống dưới nước.
+- Minigame đấu cá chuyển camera xuống dưới nước.
 - Fish data/model chỉ được lấy qua FishAPI.
 
 ## File
 - `api/fishing_api.gd`
-- `api/fishing_session.gd`
+- `api/fishing_session.gd` — ẩn dây/phao khi setup, READY và RESULT; chỉ hiện từ lúc cast đến trước kết quả.
 - `api/fishing_session.tscn`
 - `config/fishing_config.gd`
 - `core/fishing_controller.gd`

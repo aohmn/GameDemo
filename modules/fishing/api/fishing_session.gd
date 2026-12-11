@@ -17,12 +17,12 @@ var _cast_origin: Vector3
 var _phase: int = 0
 var _active: bool = false
 var _session_in_progress: bool = false
-var _underwater: bool = false
 func setup(boat: Node3D) -> void:
-    if _active or boat == null:
-        return
+    if _active or boat == null: return
     _boat = boat
     _create_visuals()
+    _line.visible = false
+    _bobber.visible = false
     var fish_api: FishAPI = FishApiScript.new() as FishAPI
     _fishing_api = FishingApiScript.new() as FishingAPI
     add_child(_fishing_api)
@@ -85,18 +85,16 @@ func _connect_gameplay() -> void:
 func _on_phase_changed(phase: int, label_text: String) -> void:
     _phase = phase
     _hud.set_phase(phase, label_text)
+    var show_cast_visuals: bool = phase != 0 and phase != 5
+    _line.visible = show_cast_visuals
+    _bobber.visible = show_cast_visuals
     _hud.hint_label.visible = false
     _hud.action_button.visible = phase == 0 or phase == 3 or phase == 4
     _hud.action_button.disabled = phase != 0 and phase != 3 and phase != 4
-    if phase == 0:
-        _hud.action_button.text = "Thả câu"
-        if _session_in_progress:
-            _session_in_progress = false
-            session_ended.emit()
-    elif phase == 3:
-        _hud.action_button.text = "Giật"
-    elif phase == 4:
-        _hud.action_button.text = "Giữ kéo"
+    _hud.action_button.text = "Thả câu" if phase == 0 else "Giật" if phase == 3 else "Giữ kéo" if phase == 4 else _hud.action_button.text
+    if phase == 0 and _session_in_progress:
+        _session_in_progress = false
+        session_ended.emit()
 func _on_action_pressed() -> void:
     if not _active: return
     if _phase == 0:
@@ -112,13 +110,13 @@ func _on_cast_started(target: Vector3) -> void:
     if not _session_in_progress:
         _session_in_progress = true
         session_started.emit()
+    _line.scale = Vector3(1.0, 0.0, 1.0)
     _bobber.global_position = _cast_origin
     _fish_anchor.global_position = target + Vector3(0.0, -2.5, -1.2)
     var tween := create_tween()
     tween.tween_property(_bobber, "global_position", target, 0.58)
 func _on_cast_reset() -> void: _bobber.global_position = _cast_origin
 func _set_underwater(active: bool) -> void:
-    _underwater = active
     if active:
         _previous_camera = get_viewport().get_camera_3d()
         _camera.global_position = _bobber.global_position + Vector3(0.0, -1.4, -3.2)
@@ -129,21 +127,22 @@ func _set_underwater(active: bool) -> void:
 func end_session() -> void:
     if not _active: return
     _active = false
-    _underwater = false
+    _line.visible = false
+    _bobber.visible = false
     if is_instance_valid(_previous_camera): _previous_camera.make_current()
     if _session_in_progress:
         _session_in_progress = false
         session_ended.emit()
 func _process(_delta: float) -> void:
-    if _underwater and is_instance_valid(_camera) and is_instance_valid(_fish_anchor):
-        _camera.look_at(_fish_anchor.global_position, Vector3.UP)
-    if not is_instance_valid(_line) or not is_instance_valid(_bobber):
-        return
+    if _camera.current and is_instance_valid(_fish_anchor): _camera.look_at(_fish_anchor.global_position, Vector3.UP)
+    if not is_instance_valid(_line) or not is_instance_valid(_bobber): return
     var direction: Vector3 = _bobber.global_position - _cast_origin
     _line.global_position = (_cast_origin + _bobber.global_position) * 0.5
     if direction.length() > 0.05:
         _line.global_basis = Basis(Quaternion(Vector3.UP, direction.normalized()))
         _line.scale = Vector3(1.0, direction.length(), 1.0)
+    else:
+        _line.scale = Vector3(1.0, 0.0, 1.0)
 func _exit_tree() -> void:
     if is_instance_valid(_previous_camera): _previous_camera.make_current()
     if _session_in_progress: session_ended.emit()
