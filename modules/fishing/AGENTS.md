@@ -13,32 +13,29 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 ## Luật gameplay
 - Camera luôn giữ góc mặt biển; không tạo camera/môi trường dưới nước.
 - Giữ nút ở READY để tích lực ném; thả nút mới cast. Khoảng ném 6–18 m theo hướng mũi thuyền local +Z; quỹ đạo chịu trọng lực.
-- Phao nổi bằng spring-damper; các tham số gameplay/physics nằm trong config/fishing_config.gd.
+- Phao nổi bằng spring-damper; tín hiệu rung/chìm khi cá cắn.
 - Dây dùng Verlet 24 segments, có độ võng khi chùng và thẳng khi chịu lực.
 - Giữ nút FIGHT thu dây; thả nút cho drag nhả dây.
 - Tension lấy từ độ giãn dây và lực cá; vùng lý tưởng 40–75. Đứt khi tension 100 liên tục 0.6 s; tuột lưỡi khi dưới 10 liên tục 2 s.
-- Cá có mass theo loài và kích thước, thrust, drag nước và đổi hướng. Cá thu burst; cá mú dive theo nhịp và kéo nặng.
+- Cá có mass theo loài và kích thước, thrust, drag nước và đổi hướng. Cá thu burst; cá mú dive và kéo nặng.
 - Bắt khi cá cách thuyền dưới 2 m; không dùng progress tích lũy theo vùng PERFECT cũ.
-- Thời gian mục tiêu: cá cơm 8 s, cá thu 15 s, cá mú 25 s.
-- Trong FIGHT, bóng cá voxel tối trên mặt biển bám phao và phân biệt kích thước theo loài.
-- Dây trắng bán kính 0.03; phao đỏ bán kính 0.3.
 - Fish profile/model chỉ lấy qua FishAPI.
 
 ## File
-- api/fishing_api.gd — facade gameplay, gồm signal fish_position_changed và set_boat_position().
+- api/fishing_api.gd — facade gameplay.
 - api/fishing_session.gd — tích lực cast, quỹ đạo phao, nổi phao và kết nối gameplay.
 - api/fishing_session.tscn
-- config/fishing_config.gd — toàn bộ thông số cast, rope, bobber, fish mass/thrust/drag, tension và fight duration.
+- config/fishing_config.gd — thông số cast, rope, bobber, fish physics, tension và fight duration.
 - core/fishing_controller.gd — trạng thái và điều phối vật lý cá.
-- core/fishing_fight_physics.gd — khối lượng, lực đẩy, drag, hướng bơi, burst/dive và lực căng.
+- core/fishing_fight_physics.gd — khối lượng, lực đẩy, drag, hướng bơi và lực căng.
 - presentation/fishing_verlet_rope.gd — dây Verlet 24 đoạn.
-- presentation/fishing_session_builder.gd — dựng HUD và visuals phiên câu.
 - presentation/fishing_surface_shadow.gd
 - presentation/fishing_world_builder.gd
 - presentation/fishing_world.gd
-- presentation/fishing_hud_factory.gd
-- presentation/fishing_hud.gd — hiển thị tension 0–100 và vùng lý tưởng 40–75.
+- presentation/fishing_hud_factory.gd — HUD ngang, nút giữ, chỉ báo bite và popup bắt cá.
+- presentation/fishing_catch_card_factory.gd — card bắt cá và SubViewport cá voxel.
+- presentation/fishing_hud.gd — điều phối HUD, safe area, hiển thị card qua FishAPI.
+- presentation/fishing_hud_bar.gd — thanh lực, vùng 40–75, tiến độ khoảng cách và icon reel/fish.
 - presentation/fishing_game.gd
-- scenes/fishing_game.tscn
 
 Static review only; không chạy Godot/editor. Checklist chờ chủ dự án kiểm tra Android.

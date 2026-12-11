@@ -18,6 +18,7 @@ func _ready() -> void:
     _hud = HudScript.new() as FishingHUD
     add_child(_hud)
     _hud.build()
+    _hud.set_fish_api(_fish_api)
     _connect_gameplay()
     _fishing_api.initialize(_fish_api, _world.fish_anchor)
 func _connect_gameplay() -> void:
@@ -31,6 +32,7 @@ func _connect_gameplay() -> void:
     _fishing_api.cast_started.connect(_world.cast_bobber)
     _fishing_api.cast_reset.connect(_world.reset_bobber)
     _fishing_api.fish_selected.connect(_world.set_fish_species)
+    _fishing_api.fish_selected.connect(_hud.set_fish_species)
     _fishing_api.bite_signaled.connect(_world.bite_bobber)
     _fishing_api.bite_signaled.connect(_hud.show_bite)
     _fishing_api.fight_values_changed.connect(_hud.update_values)
@@ -39,3 +41,6 @@ func _connect_gameplay() -> void:
 func _on_phase_changed(phase: int, _label: String) -> void:
     _world.set_point_selection_enabled(phase == 0)
     _world.set_fight_active(phase == 4)
+func _process(_delta: float) -> void:
+    if _hud != null and _world != null:
+        _hud.update_bobber_marker(_world.camera, _world.bobber)

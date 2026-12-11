@@ -12,6 +12,7 @@ var _bobber: MeshInstance3D
 var _rope: FishingVerletRope
 var _surface_shadow: FishingSurfaceShadow
 var _fishing_api: FishingAPI
+var _fish_api: FishAPI
 var _hud: FishingHUD
 var _cast_origin := Vector3.ZERO
 var _cast_target := Vector3.ZERO
@@ -38,10 +39,11 @@ func setup(boat: ShipVessel) -> void:
     _rope.visible = false
     _bobber.visible = false
     _surface_shadow.visible = false
-    var fish_api: FishAPI = FishApiScript.new() as FishAPI
+    _fish_api = FishApiScript.new() as FishAPI
     _fishing_api = FishingApiScript.new() as FishingAPI
     add_child(_fishing_api)
-    _fishing_api.initialize(fish_api, _fish_anchor)
+    _fishing_api.initialize(_fish_api, _fish_anchor)
+    _hud.set_fish_api(_fish_api)
     _connect_gameplay()
     _active = true
 func _connect_gameplay() -> void:
@@ -53,6 +55,7 @@ func _connect_gameplay() -> void:
     _fishing_api.cast_started.connect(_on_cast_started)
     _fishing_api.cast_reset.connect(_on_cast_reset)
     _fishing_api.fish_selected.connect(_surface_shadow.set_species)
+    _fishing_api.fish_selected.connect(_hud.set_fish_species)
     _fishing_api.fish_position_changed.connect(_on_fish_position_changed)
     _fishing_api.fight_values_changed.connect(_on_fight_values)
     _fishing_api.warning_changed.connect(_hud.set_warning)
@@ -63,9 +66,7 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
     _hud.set_phase(phase, label_text)
     _hud.hint_label.visible = false
     var visible_cast: bool = phase != 0 and phase != 5
-    _bobber.visible = visible_cast
-    _rope.visible = visible_cast
-    _surface_shadow.visible = phase == 4
+    _bobber.visible = visible_cast; _rope.visible = visible_cast; _surface_shadow.visible = phase == 4
     if phase != 4: _boat.set_rod_tension(Config.FISH_TIMER_ZERO)
     _hud.action_button.visible = phase == 0 or phase == 3 or phase == 4
     _hud.action_button.disabled = phase == 1 or phase == 2 or phase == 5
@@ -89,7 +90,8 @@ func _cast_from_boat() -> void:
     _cast_origin = _boat.get_rod_tip_position()
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
     var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
-    var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio); _cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
+    var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
+    _cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
     _cast_target = _boat.global_position + forward.normalized() * distance
     _cast_target.y = Config.CAST_SURFACE_Y
     _fishing_api.cast_at(_cast_target)
@@ -108,38 +110,31 @@ func _on_fish_position_changed(position: Vector3) -> void:
         _bobber.global_position.x = lerpf(_bobber.global_position.x, position.x, Config.BOBBER_DRIFT_FACTOR)
         _bobber.global_position.z = lerpf(_bobber.global_position.z, position.z, Config.BOBBER_DRIFT_FACTOR)
 func _on_fight_values(progress: float, force: float) -> void:
-    _tension = force; _boat.set_rod_tension(force)
-    _hud.update_values(progress, force)
+    _tension = force; _boat.set_rod_tension(force); _hud.update_values(progress, force)
 func _on_cast_reset() -> void:
-    _bobber.global_position = _cast_origin
-    _bobber_velocity = Vector3.ZERO; _rope.visible = false
+    _bobber.global_position = _cast_origin; _bobber_velocity = Vector3.ZERO; _rope.visible = false
 func _physics_process(delta: float) -> void:
     if not _active: return
-    if _charge_active:
-        _charge_time = minf(_charge_time + delta, Config.CAST_CHARGE_SECONDS)
+    if _charge_active: _charge_time = minf(_charge_time + delta, Config.CAST_CHARGE_SECONDS)
     if _cast_airborne:
         _cast_velocity.y -= Config.CAST_GRAVITY * delta
         _bobber.global_position += _cast_velocity * delta
         if _bobber.global_position.y <= _cast_target.y + Config.BOBBER_LAND_EPSILON:
-            _bobber.global_position = _cast_target
-            _cast_airborne = false
-            _bobber_velocity = Vector3.ZERO
+            _bobber.global_position = _cast_target; _cast_airborne = false; _bobber_velocity = Vector3.ZERO
     elif _bobber.visible:
-        _bobber_wave_clock += delta; var displacement: float = Config.CAST_SURFACE_Y + sin(_bobber_wave_clock * Config.BOBBER_WAVE_SPEED) * Config.BOBBER_WAVE_AMPLITUDE - _bobber.global_position.y
+        _bobber_wave_clock += delta
+        var displacement: float = Config.CAST_SURFACE_Y + sin(_bobber_wave_clock * Config.BOBBER_WAVE_SPEED) * Config.BOBBER_WAVE_AMPLITUDE - _bobber.global_position.y
         _bobber_velocity.y += displacement * Config.BOBBER_SPRING * delta
         _bobber_velocity.y *= exp(-Config.BOBBER_DAMPING * delta)
         _bobber.global_position.y += _bobber_velocity.y * delta
     _fishing_api.set_boat_position(_boat.get_position_snapshot())
-    if _rope.visible:
-        _rope.simulate(_boat.get_rod_tip_position(), _bobber.global_position, _tension, delta)
+    if _rope.visible: _rope.simulate(_boat.get_rod_tip_position(), _bobber.global_position, _tension, delta)
 func _process(_delta: float) -> void:
-    if is_instance_valid(_bobber): _surface_shadow.follow_position(_bobber.global_position)
+    if is_instance_valid(_bobber):
+        _surface_shadow.follow_position(_bobber.global_position); _hud.update_bobber_marker(get_viewport().get_camera_3d(), _bobber)
 func end_session() -> void:
     if not _active: return
-    _active = false
-    _rope.visible = false
-    _bobber.visible = false
-    _surface_shadow.visible = false
+    _active = false; _rope.visible = false; _bobber.visible = false; _surface_shadow.visible = false
     _boat.set_rod_tension(0.0)
     if _session_in_progress:
         _session_in_progress = false
