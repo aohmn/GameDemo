@@ -19,10 +19,12 @@
 
 ## Nhật ký
 - Người chơi chọn điểm câu bằng thao tác chạm mặt nước; phao bay đến tọa độ được chọn, không còn dùng điểm thả cố định.
-- Sau khi đóng cá, mọi loài đều vào minigame vùng PERFECT; không còn bắt tức thì với behavior `calm`.
-- Cá `calm`: không burst, biên độ lực kéo 8, tiến độ bắt 30 điểm/giây; `runner` và `heavy` giữ nguyên.
+- Sau khi đóng cá, mọi loài đều vào minigame vùng PERFECT; không còn bắt tức thì với behavior calm.
+- Cá calm: không burst, biên độ lực kéo 8, tiến độ bắt 30 điểm/giây; runner và heavy giữ nguyên.
 - Dây và phao chỉ hiển thị từ lúc bắt đầu cast đến trước khi hiện kết quả; ẩn khi setup và READY.
-- Điểm gốc dây lấy từ `ShipVessel.get_rod_tip_position()` để khớp đầu cần câu trên thuyền voxel.
+- Điểm gốc dây lấy từ ShipVessel.get_rod_tip_position() để khớp đầu cần câu trên thuyền voxel.
 - Prototype cũ dùng HP cá và độ căng dây đã được thay bằng thao tác đóng cá + minigame vùng PERFECT.
+- Dây câu trắng bán kính 0.03; phao đỏ bán kính 0.3, tăng độ rõ từ camera cao.
+- Camera câu cá giữ góc mặt biển xuyên suốt; bỏ camera và môi trường dưới nước, không còn tín hiệu đổi camera.
+- Trong FIGHT hiển thị bóng cá voxel tối trên mặt biển, di chuyển theo phao; kích thước phân biệt theo loài.
 - Static review: chưa chạy Godot/editor; chờ chủ dự án kiểm tra trên Android. Checklist vẫn giữ [ ].
-- Làm rõ visual dây câu: dây trắng mảnh (bán kính 0.006), phao đỏ; gốc dây vẫn lấy từ đầu cần qua public API SHIP. Chưa test Android.
