@@ -42,3 +42,4 @@ Nguyên tắc: UI chỉ gọi public API và nghe signal, không chứa luật g
 ## Nhật ký
 
 - Đã dựng HUD tối thiểu cho vòng lặp đầu tiên: nút hành động 180 px, thanh HP/căng dây, cảnh báo và popup kết quả; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].
+- Thiết kế lại HUD đấu cá: dấu "!" bám phao, thanh tension ngang 60% với vùng 40–75, thanh tiến độ khoảng cách, nút giữ tròn 160 px và rung/cảnh báo khi gần đứt dây. Popup bắt cá dùng FishAPI để dựng voxel fish xoay trong SubViewport, glow cyan, độ hiếm, 1–5 sao và cân nặng theo công thức yêu cầu; chờ chủ dự án kiểm tra Android. Checklist giữ [ ].
