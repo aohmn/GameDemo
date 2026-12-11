@@ -30,7 +30,7 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao t
 
 ## File
 - `api/fishing_api.gd`
-- `api/fishing_session.gd` — ẩn dây/phao khi setup, READY và RESULT; chỉ hiện từ lúc cast đến trước kết quả; lấy gốc dây qua API công khai SHIP.
+- `api/fishing_session.gd` — ẩn dây/phao khi setup, READY và RESULT; chỉ hiện từ lúc cast đến trước kết quả; lấy gốc dây qua API công khai SHIP; dây trắng mảnh và phao đỏ.
 - `api/fishing_session.tscn`
 - `config/fishing_config.gd`
 - `core/fishing_controller.gd`
