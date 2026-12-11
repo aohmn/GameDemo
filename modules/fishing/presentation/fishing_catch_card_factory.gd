@@ -81,7 +81,6 @@ func _build_fish_view() -> Dictionary:
     camera.position = Vector3(0.0, 0.0, 5.8)
     camera.current = true
     scene.add_child(camera)
-    camera.look_at(Vector3.ZERO, Vector3.UP)
     var light := OmniLight3D.new()
     light.light_color = Color(0.15, 0.88, 1.0)
     light.light_energy = 2.0
