@@ -35,11 +35,15 @@ var _turn_elapsed: float = 0.0
 var _burst_elapsed: float = 0.0
 var _fight_limit: float = 0.0
 var _warning_time: float = 0.0
+var _burst_cooldown: float = 0.0
+var _boat_position := Vector3.ZERO
 func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
     _rng.randomize()
     _set_phase(Phase.READY, "Thả câu")
+func set_boat_position(position: Vector3) -> void:
+    _boat_position = position
 func action_tap() -> void:
     if _phase == Phase.BITE: _hook_fish()
 func cast_at(position: Vector3) -> void:
@@ -78,10 +82,10 @@ func _cast_sequence() -> void:
 func _hook_fish() -> void:
     _fish_size = _rng.randf_range(float(_fish.get("min_cm", 5.0)), float(_fish.get("max_cm", 15.0)))
     var species: String = str(_fish.get("id", "anchovy"))
-    var size_factor: float = clampf(_fish_size / 50.0, 0.25, 1.8)
+    var size_factor: float = clampf(_fish_size / 50.0, Config.FISH_SIZE_FACTOR_MIN, Config.FISH_SIZE_FACTOR_MAX)
     match species:
         "mackerel":
-            _mass = lerpf(Config.MACKEREL_MASS_MIN, Config.MACKEREL_MASS_MAX, size_factor / 1.8)
+            _mass = lerpf(Config.MACKEREL_MASS_MIN, Config.MACKEREL_MASS_MAX, size_factor / Config.FISH_SIZE_FACTOR_MAX)
             _fight_limit = Config.MACKEREL_FIGHT_SECONDS
         "grouper":
             _mass = lerpf(Config.GROUPER_MASS_MIN, Config.GROUPER_MASS_MAX, size_factor / 1.8)
@@ -99,6 +103,7 @@ func _hook_fish() -> void:
     _slip_elapsed = 0.0
     _turn_elapsed = 0.0
     _burst_elapsed = 0.0
+    _burst_cooldown = Config.MACKEREL_BURST_START
     _force = 50.0
     _progress = 0.0
     _holding = false
@@ -113,9 +118,11 @@ func _physics_process(delta: float) -> void:
         _turn_elapsed = 0.0
         _fish_direction = Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-0.3, 0.3), _rng.randf_range(-1.0, 1.0)).normalized()
     var species: String = str(_fish.get("id", "anchovy"))
-    if species == "mackerel" and _burst_elapsed <= 0.0 and _fight_elapsed > 2.0:
+    _burst_cooldown -= delta
+    if species == "mackerel" and _burst_elapsed <= 0.0 and _burst_cooldown <= 0.0:
         _burst_elapsed = Config.MACKEREL_BURST_SECONDS
-    var thrust: float = Config.FISH_THRUST / maxf(_mass, 0.1)
+        _burst_cooldown = Config.MACKEREL_BURST_COOLDOWN
+    var thrust: float = Config.FISH_THRUST / maxf(_mass, Config.FISH_MASS_FLOOR)
     if species == "mackerel" and _burst_elapsed > 0.0:
         thrust = Config.MACKEREL_BURST_SPEED
         _burst_elapsed -= delta
@@ -123,15 +130,17 @@ func _physics_process(delta: float) -> void:
         _fish_direction.y = -1.0
         thrust += Config.FISH_DIVE_SPEED
     _fish_velocity += _fish_direction * thrust * delta
+    var pull_to_boat: Vector3 = (_boat_position - _fish_position).normalized()
+    _fish_velocity += pull_to_boat * _force * Config.FISH_REEL_PULL / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
     _fish_velocity = _fish_velocity.move_toward(Vector3.ZERO, Config.FISH_WATER_DRAG * delta)
     _fish_position += _fish_velocity * delta
-    var distance: float = _fish_position.distance_to(_cast_position)
+    var distance: float = _fish_position.distance_to(_boat_position)
     if _holding:
         _line_paid_out = maxf(0.0, _line_paid_out - Config.REEL_SPEED * delta)
     else:
         _line_paid_out += Config.DRAG_PAYOUT_SPEED * delta
     var stretch: float = maxf(0.0, distance - _line_paid_out)
-    _force = clampf(Config.LINE_BASE_TENSION + stretch * Config.LINE_STRETCH_GAIN + _fish_velocity.length() * _mass * 1.5, 0.0, 100.0)
+    _force = clampf(Config.LINE_BASE_TENSION + stretch * Config.LINE_STRETCH_GAIN + _fish_velocity.length() * _mass * Config.FISH_VELOCITY_PULL, Config.FORCE_MIN, Config.FORCE_MAX)
     if _force >= Config.SNAP_TENSION: _snap_elapsed += delta
     else: _snap_elapsed = 0.0
     if _force < Config.SLIP_TENSION: _slip_elapsed += delta
