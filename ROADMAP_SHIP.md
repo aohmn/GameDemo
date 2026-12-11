@@ -16,9 +16,9 @@
 - **CONTROL:** sở hữu joystick, gesture camera và camera orbit; phát vector điều khiển và cung cấp camera yaw qua public API.
 - **INPUT:** cung cấp component joystick cảm ứng nguyên thủy; không xử lý camera hoặc gameplay.
 - **MAP:** sở hữu vùng biển/ngư trường và lựa chọn điểm câu; SHIP di chuyển tự do trên mặt biển và có thể dùng ID điểm đến qua hợp đồng công khai khi tích hợp.
-- **FISHING:** sở hữu phiên câu và gameplay câu cá; SHIP chỉ cung cấp phương tiện/vị trí, không sở hữu cơ chế câu.
+- **FISHING:** sở hữu phiên câu và gameplay câu cá; SHIP chỉ cung cấp phương tiện/vị trí, không sở hữu cơ chế câu cá.
 - **PLAYER:** sở hữu tiền và tiến trình mở khóa; SHIP không tự quản lý tiền.
-- Các module giao tiếp qua public API/signals/ID; không truy cập node tree hoặc implementation nội bộ của nhau.
+- Các module giao tiếp qua public API/signals/ID; không truy cập node tree hoặc implementation nội bộ của module khác.
 
 ## Nguyên tắc thiết kế và điều khiển đã chốt
 - Thuyền đậu tại bến, không đặt rải rác trên đảo hoặc trên lối đi bộ.
@@ -70,4 +70,5 @@
 - Prototype SHIP đầu tiên: scene thuyền 3D công khai, gia tốc, giảm tốc quán tính và API snapshot vị trí/hướng; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền.
 - Trước đây SHIP tự xử lý joystick và camera orbit; đã chuyển trách nhiệm đó sang CONTROL.
 - SHIP hiện chỉ nhận vector joystick và camera yaw qua public API CONTROL, đồng thời gửi vị trí thuyền để camera bám theo. Chưa kiểm tra runtime Android.
+- Thay placeholder bằng thuyền voxel 5.8 m theo local +Z, rộng 2.4 m; collision đồng bộ kích thước, thêm API vị trí đầu cần câu. Chờ kiểm tra hướng mũi, va chạm và chuyển động trình diễn trên Android.
 - Sửa SHIP: đảo dấu hai trục vector để khớp hướng joystick với góc nhìn camera; lấy camera yaw trực tiếp mỗi physics frame để hướng lái theo camera khi đang di chuyển. Chờ xác nhận trên Android.

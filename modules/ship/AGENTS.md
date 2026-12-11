@@ -32,13 +32,15 @@ Script/API công khai gắn ở root scene: `ShipVessel`.
 - `request_stop() -> void`: bỏ ga; thuyền giảm tốc theo quán tính.
 - `get_position_snapshot() -> Vector3`: vị trí toàn cục hiện tại.
 - `get_heading_degrees() -> float`: hướng mũi thuyền theo độ.
+- `get_rod_tip_position() -> Vector3`: vị trí world của đầu cần câu, bao gồm chuyển động trình diễn của thuyền.
 - Signal `controls_enabled_changed(enabled: bool)`.
 
 Consumer chỉ gọi các method trên và dùng snapshot; không đọc biến nội bộ hoặc node con.
 
 ## File sở hữu
-- `api/ship_vessel.tscn`: thuyền 3D placeholder, collision và instance public CONTROL rig.
-- `api/ship_vessel.gd`: public ShipVessel, gia tốc, giảm tốc quán tính, hướng thuyền; quy đổi joystick theo camera yaw qua API CONTROL.
+- `api/ship_vessel.tscn`: public CharacterBody3D, collision và instance public CONTROL rig + presentation.
+- `api/ship_vessel.gd`: public ShipVessel, gia tốc, giảm tốc quán tính, hướng thuyền và API đầu cần câu; quy đổi joystick theo camera yaw qua API CONTROL.
+- `presentation/ship_presentation.gd`: dựng thuyền voxel bằng 5 mesh vertex-color; bob/roll/nâng mũi chỉ tác động presentation.
 
 ## Phụ thuộc
 - CONTROL: dùng public scene `res://modules/control/api/control_rig.tscn`; SHIP gửi vị trí bám, đọc camera yaw và nhận vector joystick qua signal.

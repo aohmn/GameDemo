@@ -9,6 +9,7 @@ const COAST_DECELERATION: float = 1.6
 const TURN_RATE: float = 2.4
 
 @onready var _control_rig: ControlRig = $ControlRig
+@onready var _presentation: ShipPresentation = $Presentation
 
 var _input_vector: Vector2 = Vector2.ZERO
 var _controls_enabled: bool = true
@@ -63,6 +64,10 @@ func get_position_snapshot() -> Vector3:
 
 func get_heading_degrees() -> float:
     return rad_to_deg(rotation.y)
+
+
+func get_rod_tip_position() -> Vector3:
+    return _presentation.get_rod_tip_position()
 
 
 func _on_joystick_changed(value: Vector2) -> void:
