@@ -18,6 +18,7 @@ var _cast_target := Vector3.ZERO
 var _cast_velocity := Vector3.ZERO
 var _cast_speed: float = 0.0
 var _bobber_velocity := Vector3.ZERO
+var _bobber_wave_clock: float = 0.0
 var _charge_time: float = 0.0
 var _charge_active: bool = false
 var _cast_airborne: bool = false
@@ -107,8 +108,7 @@ func _on_fish_position_changed(position: Vector3) -> void:
         _bobber.global_position.x = lerpf(_bobber.global_position.x, position.x, Config.BOBBER_DRIFT_FACTOR)
         _bobber.global_position.z = lerpf(_bobber.global_position.z, position.z, Config.BOBBER_DRIFT_FACTOR)
 func _on_fight_values(progress: float, force: float) -> void:
-    _tension = force
-    _boat.set_rod_tension(force)
+    _tension = force; _boat.set_rod_tension(force)
     _hud.update_values(progress, force)
 func _on_cast_reset() -> void:
     _bobber.global_position = _cast_origin
@@ -125,7 +125,7 @@ func _physics_process(delta: float) -> void:
             _cast_airborne = false
             _bobber_velocity = Vector3.ZERO
     elif _bobber.visible:
-        var displacement: float = Config.CAST_SURFACE_Y - _bobber.global_position.y
+        _bobber_wave_clock += delta; var displacement: float = Config.CAST_SURFACE_Y + sin(_bobber_wave_clock * Config.BOBBER_WAVE_SPEED) * Config.BOBBER_WAVE_AMPLITUDE - _bobber.global_position.y
         _bobber_velocity.y += displacement * Config.BOBBER_SPRING * delta
         _bobber_velocity.y *= exp(-Config.BOBBER_DAMPING * delta)
         _bobber.global_position.y += _bobber_velocity.y * delta
