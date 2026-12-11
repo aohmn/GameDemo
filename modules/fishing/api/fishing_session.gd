@@ -68,7 +68,8 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
     if phase == 0 and _session_in_progress:
         _session_in_progress = false
         session_ended.emit()
-func _on_action_pressed() -> void: _fishing_api.action_tap() if _active and _phase == 3 else null
+func _on_action_pressed() -> void:
+    if _active and _phase == 3: _fishing_api.action_tap()
 func _on_action_down() -> void:
     if _phase == 0:
         _charge_active = true
@@ -111,8 +112,7 @@ func _on_fight_values(progress: float, force: float) -> void:
     _hud.update_values(progress, force)
 func _on_cast_reset() -> void:
     _bobber.global_position = _cast_origin
-    _bobber_velocity = Vector3.ZERO
-    _rope.visible = false
+    _bobber_velocity = Vector3.ZERO; _rope.visible = false
 func _physics_process(delta: float) -> void:
     if not _active: return
     if _charge_active:
