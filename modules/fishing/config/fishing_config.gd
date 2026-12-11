@@ -4,6 +4,7 @@ class_name FishingConfig
 const BITE_WAIT_MIN: float = 2.0
 const BITE_WAIT_MAX: float = 6.0
 const HOOK_WINDOW: float = 0.8
+const CAST_DURATION: float = 0.65
 const CAST_MIN_DISTANCE: float = 6.0
 const CAST_MAX_DISTANCE: float = 18.0
 const CAST_CHARGE_SECONDS: float = 1.5
