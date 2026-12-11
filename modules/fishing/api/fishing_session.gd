@@ -69,8 +69,7 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
         _session_in_progress = false
         session_ended.emit()
 func _on_action_pressed() -> void:
-    if _active and _phase == 3:
-        _fishing_api.action_tap()
+    if _active and _phase == 3: _fishing_api.action_tap()
 func _on_action_down() -> void:
     if _phase == 0:
         _charge_active = true
