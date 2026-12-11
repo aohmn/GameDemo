@@ -54,7 +54,7 @@ func build(root: Control) -> Dictionary:
     action.offset_right = -34.0
     action.offset_top = -214.0
     action.offset_bottom = -34.0
-    action.text = "Thả câu"
+    action.text = "GIỮ ĐỂ NÉM"
     action.add_theme_font_size_override("font_size", 23)
     action.add_theme_color_override("font_color", Color(1.0, 0.96, 0.84))
     action.add_theme_stylebox_override("normal", _style(Color(0.91, 0.34, 0.12), Color(1.0, 0.72, 0.35), 90))
