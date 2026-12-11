@@ -74,3 +74,4 @@
 
 - Cập nhật hình dáng thuyền: mũi nhọn local +Z, đuôi vuông hơn; bổ sung chi tiết chân vịt động cơ và dây trên boong. Kích thước thân và collision giữ đồng bộ 5.8 × 2.4 m; chờ chủ dự án kiểm tra Android.
 - Chuẩn hóa thuyền voxel 0.2 m: 29 lát thân và boong theo local +Z, tổng chiều dài 5.8 m; collision 5.8 × 2.4 m giữ nguyên. Chờ chủ dự án kiểm tra Android.
+- Đồng bộ collision theo thân thuyền: 2.4 × 1.0 × 5.8 m, tâm local y=-0.2; thân voxel chạm waterline local y=0. Chờ chủ dự án kiểm tra va chạm trên Android.
