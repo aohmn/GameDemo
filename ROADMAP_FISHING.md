@@ -17,6 +17,7 @@
 **Điều kiện hoàn tất:** Cast, phao nổi, đóng cá, đấu cá bằng vật lý dây/cá và bắt hoặc thất bại; thời gian mục tiêu cá cơm 8 s, cá thu 15 s, cá mú 25 s.
 
 ## Nhật ký
+- Sửa định vị dấu cắn phao: đổi tọa độ viewport sang local bằng inverse canvas transform, không gọi `Control.to_local()` (API không tồn tại).
 - Sửa lỗi khởi tạo SubViewport cá trong catch card: bỏ `Camera3D.look_at()` khi camera còn detached; camera mặc định đã hướng -Z đúng về gốc cảnh.
 - Camera câu cá giữ góc mặt biển xuyên suốt; không tạo camera/môi trường dưới nước.
 - Bóng cá voxel tối trên mặt biển bám phao, scale theo loài.
