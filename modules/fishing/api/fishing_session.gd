@@ -16,6 +16,7 @@ var _hud: FishingHUD
 var _cast_origin: Vector3
 var _phase: int = 0
 var _active: bool = false
+var _session_in_progress: bool = false
 var _underwater: bool = false
 func setup(boat: Node3D) -> void:
     if _active or boat == null:
@@ -29,9 +30,9 @@ func setup(boat: Node3D) -> void:
     _hud = HudScript.new() as FishingHUD
     add_child(_hud)
     _hud.build()
+    _hud.hint_label.visible = false
     _connect_gameplay()
     _active = true
-    session_started.emit()
 func _create_visuals() -> void:
     _fish_anchor = Node3D.new()
     add_child(_fish_anchor)
@@ -63,12 +64,15 @@ func _create_visuals() -> void:
     env.fog_enabled = true
     env.fog_light_color = Color(0.025, 0.2, 0.29)
     env.fog_density = 0.035
+    env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    env.ambient_light_color = Color(0.6, 0.85, 0.9)
+    env.ambient_light_energy = 1.2
     _camera.environment = env
     add_child(_camera)
 func _connect_gameplay() -> void:
     _hud.action_button.pressed.connect(_on_action_pressed)
-    _hud.action_button.button_down.connect(_on_action_down)
-    _hud.action_button.button_up.connect(_on_action_up)
+    _hud.action_button.button_down.connect(_fishing_api.set_reeling.bind(true))
+    _hud.action_button.button_up.connect(_fishing_api.set_reeling.bind(false))
     _hud.continue_pressed.connect(_fishing_api.continue_after_result)
     _fishing_api.phase_changed.connect(_on_phase_changed)
     _fishing_api.cast_started.connect(_on_cast_started)
@@ -81,10 +85,13 @@ func _connect_gameplay() -> void:
 func _on_phase_changed(phase: int, label_text: String) -> void:
     _phase = phase
     _hud.set_phase(phase, label_text)
+    _hud.hint_label.visible = false
     _hud.action_button.visible = phase == 0 or phase == 3 or phase == 4
     _hud.action_button.disabled = phase != 0 and phase != 3 and phase != 4
     if phase == 0:
         _hud.action_button.text = "Thả câu"
+        if _session_in_progress:
+            _session_in_progress = false; session_ended.emit()
     elif phase == 3:
         _hud.action_button.text = "Giật"
     elif phase == 4:
@@ -96,17 +103,16 @@ func _on_action_pressed() -> void:
         _cast_from_boat()
     elif _phase == 3:
         _fishing_api.action_tap()
-func _on_action_down() -> void:
-    if _active and _phase == 4:
-        _fishing_api.set_reeling(true)
-func _on_action_up() -> void:
-    if _active:
-        _fishing_api.set_reeling(false)
 func _cast_from_boat() -> void:
-    _cast_origin = _boat.to_global(Vector3(0.0, -0.8, 0.0))
-    var point: Vector3 = _boat.to_global(Vector3(0.0, -1.0, 8.0))
+    _cast_origin = _boat.global_position + Vector3.UP * 2.2
+    var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
+    var point: Vector3 = _boat.global_position + forward.normalized() * 8.0
+    point.y = -0.85
     _fishing_api.cast_at(point)
 func _on_cast_started(target: Vector3) -> void:
+    if not _session_in_progress:
+        _session_in_progress = true
+        session_started.emit()
     _bobber.global_position = _cast_origin
     _fish_anchor.global_position = target + Vector3(0.0, -2.5, -1.2)
     var tween := create_tween()
@@ -129,7 +135,8 @@ func end_session() -> void:
     _underwater = false
     if is_instance_valid(_previous_camera):
         _previous_camera.make_current()
-    session_ended.emit()
+    if _session_in_progress:
+        _session_in_progress = false; session_ended.emit()
 func _process(_delta: float) -> void:
     if _underwater and is_instance_valid(_camera) and is_instance_valid(_fish_anchor):
         _camera.look_at(_fish_anchor.global_position, Vector3.UP)
@@ -140,9 +147,3 @@ func _process(_delta: float) -> void:
     if direction.length() > 0.05:
         _line.global_basis = Basis(Quaternion(Vector3.UP, direction.normalized()))
         _line.scale = Vector3(1.0, direction.length(), 1.0)
-func _exit_tree() -> void:
-    if _active:
-        _active = false
-        if is_instance_valid(_previous_camera):
-            _previous_camera.make_current()
-        session_ended.emit()
