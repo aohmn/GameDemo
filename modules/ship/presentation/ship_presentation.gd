@@ -77,7 +77,6 @@ func _build_hull() -> void:
             var color: Color = Color("#b83d35") if yi == 3 else Color("#164b54")
             _add_box(0, Vector3(0.0, y, z), Vector3(width, VOXEL, VOXEL), color)
         _add_box(2, Vector3(0.0, 0.09, z), Vector3(2.12 * taper, VOXEL * 0.5, VOXEL), PALETTE[2])
-
 func _build_deck() -> void:
     for zi: int in range(29):
         var z: float = -2.8 + float(zi) * VOXEL
@@ -96,7 +95,6 @@ func _build_deck() -> void:
         var z: float = 1.95 + float(zi) * VOXEL * 0.7
         var width: float = 0.9 - float(zi) * 0.13
         _add_box(1, Vector3(0.0, 0.39 + float(zi) * 0.07, z), Vector3(width, VOXEL, VOXEL), PALETTE[1])
-
 func _build_cabin() -> void:
     _add_box(3, Vector3(0.0, 0.82, -0.92), Vector3(1.38, 1.0, 1.25), Color("#e7d3a9"))
     _add_box(2, Vector3(0.0, 1.39, -0.92), Vector3(1.62, 0.18, 1.48), PALETTE[2])
@@ -110,7 +108,6 @@ func _build_cabin() -> void:
     _add_box(2, Vector3(0.2, -0.36, -2.7), Vector3(0.08, 0.08, 0.42), PALETTE[2])
     _add_box(1, Vector3(0.82, 0.25, -0.2), Vector3(0.08, 0.08, 0.9), PALETTE[1])
     _add_box(2, Vector3(0.0, 0.77, -2.55), Vector3(0.82, 0.12, 0.3), PALETTE[2])
-
 func _build_equipment() -> void:
     _add_box(3, Vector3(-0.65, 0.48, -1.9), Vector3(0.72, 0.48, 0.62), Color("#9b7046"))
     for side: float in [-1.0, 1.0]:
@@ -129,7 +126,6 @@ func _build_equipment() -> void:
     _add_box(2, Vector3(0.88, 0.91, -0.35), Vector3(0.28, 0.08, 0.28), PALETTE[2])
     _add_box(3, Vector3(0.0, 2.0, -0.8), Vector3(0.06, 1.0, 0.06), PALETTE[3])
     _add_box(2, Vector3(0.28, 2.22, -0.8), Vector3(0.5, 0.32, 0.06), Color("#e5a34d"))
-
 func _build_angler() -> void:
     _add_box(4, Vector3(-0.2, 0.58, 1.28), Vector3(0.28, 0.62, 0.3), Color("#304b58"))
     _add_box(4, Vector3(-0.2, 1.05, 1.28), Vector3(0.52, 0.58, 0.34), Color("#e36f35"))
@@ -138,7 +134,6 @@ func _build_angler() -> void:
     _add_box(4, Vector3(-0.2, 1.72, 1.28), Vector3(0.48, 0.1, 0.48), Color("#c39b54"))
     _add_box(4, Vector3(0.1, 1.05, 1.48), Vector3(0.14, 0.48, 0.14), Color("#dca77c"))
     _add_box(4, Vector3(0.16, 1.28, 1.62), Vector3(0.12, 0.12, 0.12), Color("#dca77c"))
-
 func _commit_meshes() -> void:
     for index: int in range(_tools.size()):
         var tool: SurfaceTool = _tools[index]
