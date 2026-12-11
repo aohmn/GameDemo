@@ -22,7 +22,8 @@
 - Thay progress PERFECT cũ bằng tiến độ % khoảng cách cá đã thu về; signal fight_values_changed(progress, force) giữ nguyên hợp đồng.
 - Thêm tích lực cast, quỹ đạo trọng lực, spring-damper phao và dây Verlet 24 đoạn.
 - Thêm khối lượng theo loài/kích thước, lực đẩy, drag nước, đổi hướng; cá thu burst, cá mú dive và kéo nặng.
-- Tách mô phỏng cá và dựng visuals phiên câu thành helper thuộc FISHING; gom thông số điều chỉnh vào fishing_config.gd.\n- Nối tension từ FISHING sang public ShipVessel.set_rod_tension() để cần câu uốn theo tải.
+- Tách mô phỏng cá và dựng visuals phiên câu thành helper thuộc FISHING; gom thông số điều chỉnh vào fishing_config.gd.
+- Nối tension từ FISHING sang public ShipVessel.set_rod_tension() để cần câu uốn theo tải.
 - Thu dây khi giữ, nhả dây khi thả; tension dựa trên độ giãn và lực cá; ngưỡng snap/slip theo thời gian.
 - Toàn bộ tham số gameplay/physics được gom trong config/fishing_config.gd.
 - Static review; chưa chạy Godot/editor; checklist vẫn chờ xác nhận Android.
