@@ -4,10 +4,10 @@ static func build(location: MapLocationSnapshot, parent: Node3D) -> void:
     var origin: Vector3 = location.world_position
     match location.id:
         "harbor":
-            _box(parent, origin + Vector3(0.0, 0.0, 10.0), Vector3(18.0, 1.0, 24.0), Color(0.39, 0.25, 0.14))
-            _box(parent, origin + Vector3(-7.0, 1.0, 4.0), Vector3(2.0, 2.0, 2.0), Color(0.65, 0.43, 0.22))
+            _box(parent, origin + Vector3(18.0, 0.0, 8.0), Vector3(18.0, 1.0, 24.0), Color(0.39, 0.25, 0.14))
+            _box(parent, origin + Vector3(11.0, 1.0, 2.0), Vector3(2.0, 2.0, 2.0), Color(0.65, 0.43, 0.22))
             _box(parent, origin + Vector3(7.0, 1.0, 4.0), Vector3(2.0, 2.0, 2.0), Color(0.65, 0.43, 0.22))
-            _cylinder(parent, origin + Vector3(0.0, 5.0, -8.0), 3.0, 10.0, Color(0.92, 0.86, 0.67))
+            _cylinder(parent, origin + Vector3(-16.0, 5.0, 0.0), 3.0, 10.0, Color(0.92, 0.86, 0.67))
         "lagoon":
             _cylinder(parent, origin, 16.0, 0.35, Color(0.12, 0.58, 0.62))
             for i: int in range(5):

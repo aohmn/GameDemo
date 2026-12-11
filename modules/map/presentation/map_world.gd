@@ -11,6 +11,7 @@ var _status_label: Label
 
 func _ready() -> void:
     _map_api = MAP_API_SCRIPT.new()
+    _build_environment()
     _build_ocean()
     _build_ocean_bounds()
     _build_island()
@@ -19,6 +20,20 @@ func _ready() -> void:
     _build_touch_ui()
 
 
+func _build_environment() -> void:
+    var world_environment := WorldEnvironment.new()
+    var environment := Environment.new()
+    var sky := Sky.new()
+    sky.sky_material = ProceduralSkyMaterial.new()
+    environment.background_mode = Environment.BG_SKY
+    environment.sky = sky
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+    world_environment.environment = environment
+    add_child(world_environment)
+    var sunlight := DirectionalLight3D.new()
+    sunlight.rotation_degrees = Vector3(-50.0, -30.0, 0.0)
+    sunlight.shadow_enabled = true
+    add_child(sunlight)
 func _build_ocean() -> void:
     var sea := MeshInstance3D.new()
     var mesh := PlaneMesh.new()
@@ -73,15 +88,6 @@ func _build_boat() -> void:
 func _build_locations() -> void:
     for location: MapLocationSnapshot in _map_api.get_locations():
         LANDMARK_BUILDER.build(location, self)
-        var marker := MeshInstance3D.new()
-        var mesh := CylinderMesh.new()
-        mesh.top_radius = 2.8
-        mesh.bottom_radius = 2.8
-        mesh.height = 1.0
-        marker.mesh = mesh
-        marker.position = location.world_position + Vector3(0.0, 0.4, 0.0)
-        marker.material_override = _material(Color(0.95, 0.72, 0.27))
-        add_child(marker)
         var label := Label3D.new()
         label.text = location.display_name
         label.position = location.world_position + Vector3(0.0, 3.0, 0.0)
