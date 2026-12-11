@@ -60,7 +60,9 @@ func _build_hull() -> void:
     var levels: Array[float] = [0.42, 0.68, 0.88, 1.0]
     for zi: int in range(31):
         var z: float = -2.7 + float(zi) * VOXEL
-        var taper: float = clampf(minf(float(zi), float(30 - zi)) / 8.0, 0.18, 1.0)
+        var bow_taper: float = clampf((30.0 - float(zi)) / 9.0, 0.12, 1.0)
+        var stern_shape: float = clampf(float(zi + 4) / 8.0, 0.72, 1.0)
+        var taper: float = minf(bow_taper, stern_shape)
         for yi: int in range(4):
             var y: float = -0.63 + float(yi) * VOXEL
             var width: float = 1.08 * taper * levels[yi] * 2.0
@@ -71,7 +73,7 @@ func _build_hull() -> void:
 func _build_deck() -> void:
     for zi: int in range(28):
         var z: float = -2.43 + float(zi) * VOXEL
-        var taper: float = clampf(minf(float(zi + 1), float(28 - zi)) / 7.0, 0.22, 1.0)
+        var taper: float = clampf((28.0 - float(zi)) / 8.0, 0.18, 1.0)
         var width: float = 2.05 * taper
         var plank: Color = Color("#c99a63") if zi % 2 == 0 else Color("#b88750")
         _add_box(1, Vector3(0.0, 0.19, z), Vector3(width, VOXEL * 0.55, VOXEL * 0.92), plank)
@@ -93,6 +95,10 @@ func _build_cabin() -> void:
         _add_box(2, Vector3(side * 0.73, 0.91, -0.92), Vector3(0.04, 0.49, 0.78), PALETTE[2])
     _add_box(4, Vector3(0.0, 1.0, -0.275), Vector3(0.92, 0.42, 0.04), Color("#4b9ba5"))
     _add_box(3, Vector3(0.0, 0.35, -2.55), Vector3(0.72, 0.78, 0.24), Color("#303b3d"))
+    _add_box(3, Vector3(0.0, -0.18, -2.68), Vector3(0.12, 0.48, 0.12), Color("#59686a"))
+    _add_box(2, Vector3(-0.2, -0.36, -2.7), Vector3(0.42, 0.08, 0.08), PALETTE[2])
+    _add_box(2, Vector3(0.2, -0.36, -2.7), Vector3(0.08, 0.08, 0.42), PALETTE[2])
+    _add_box(1, Vector3(0.82, 0.25, -0.2), Vector3(0.08, 0.08, 0.9), PALETTE[1])
     _add_box(2, Vector3(0.0, 0.77, -2.55), Vector3(0.82, 0.12, 0.3), PALETTE[2])
 
 func _build_equipment() -> void:
