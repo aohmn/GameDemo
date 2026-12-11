@@ -1,7 +1,7 @@
 # AGENTS — CONTROL
 
 ## Vai trò
-CONTROL sở hữu lớp điều khiển cảm ứng kết hợp cho các phương tiện: joystick, gesture camera và rig camera. Godot 4.7, Android landscape, touch-first.
+CONTROL sở hữu lớp điều khiển cảm ứng kết hợp cho các phương tiện: joystick và rig camera bám cố định theo mục tiêu. Godot 4.7, Android landscape, touch-first.
 
 ## Phạm vi
 - Tổ chức component joystick dùng chung từ INPUT thành bộ điều khiển công khai.
