@@ -3,9 +3,7 @@ class_name FishingSession
 
 const FishingApiScript = preload("res://modules/fishing/api/fishing_api.gd")
 const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
-const HudScript = preload("res://modules/fishing/presentation/fishing_hud.gd")
-const ShadowScript = preload("res://modules/fishing/presentation/fishing_surface_shadow.gd")
-const RopeScript = preload("res://modules/fishing/presentation/fishing_verlet_rope.gd")
+const BuilderScript = preload("res://modules/fishing/presentation/fishing_session_builder.gd")
 const Config = preload("res://modules/fishing/config/fishing_config.gd")
 signal session_started
 signal session_ended
@@ -31,21 +29,12 @@ var _session_in_progress: bool = false
 func setup(boat: ShipVessel) -> void:
     if _active or boat == null: return
     _boat = boat
-    _fish_anchor = Node3D.new()
-    add_child(_fish_anchor)
-    _bobber = MeshInstance3D.new()
-    var sphere := SphereMesh.new()
-    sphere.radius = Config.BOBBER_RADIUS
-    sphere.height = Config.BOBBER_RADIUS * 2.0
-    _bobber.mesh = sphere
-    var bobber_material := StandardMaterial3D.new()
-    bobber_material.albedo_color = Color("#ed3438")
-    _bobber.material_override = bobber_material
-    add_child(_bobber)
-    _rope = RopeScript.new() as FishingVerletRope
-    add_child(_rope)
-    _surface_shadow = ShadowScript.new() as FishingSurfaceShadow
-    add_child(_surface_shadow)
+    var visuals: Dictionary = BuilderScript.build(self)
+    _fish_anchor = visuals["fish_anchor"] as Node3D
+    _bobber = visuals["bobber"] as MeshInstance3D
+    _rope = visuals["rope"] as FishingVerletRope
+    _surface_shadow = visuals["shadow"] as FishingSurfaceShadow
+    _hud = visuals["hud"] as FishingHUD
     _rope.visible = false
     _bobber.visible = false
     _surface_shadow.visible = false
@@ -162,11 +151,9 @@ func _physics_process(delta: float) -> void:
     _fishing_api.set_boat_position(_boat.get_position_snapshot())
     if _rope.visible:
         _rope.simulate(_boat.get_rod_tip_position(), _bobber.global_position, _tension, delta)
-
 func _process(_delta: float) -> void:
     if is_instance_valid(_bobber):
         _surface_shadow.follow_position(_bobber.global_position)
-
 func end_session() -> void:
     if not _active: return
     _active = false
@@ -177,6 +164,5 @@ func end_session() -> void:
     if _session_in_progress:
         _session_in_progress = false
         session_ended.emit()
-
 func _exit_tree() -> void:
     if _session_in_progress: session_ended.emit()
