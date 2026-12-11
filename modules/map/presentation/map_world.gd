@@ -3,6 +3,7 @@ const MAP_API_SCRIPT = preload("res://modules/map/api/map_api.gd")
 const SHIP_SCENE: PackedScene = preload("res://modules/ship/api/ship_vessel.tscn")
 const FISHING_SESSION_SCENE: PackedScene = preload("res://modules/fishing/api/fishing_session.tscn")
 const LANDMARK_BUILDER = preload("res://modules/map/presentation/map_landmark_builder.gd")
+const OCEAN_PRESENTATION = preload("res://modules/map/presentation/map_ocean_presentation.gd")
 var _map_api: MapAPI
 var _ship: ShipVessel
 var _status_label: Label
@@ -11,10 +12,10 @@ var _fishing_session: FishingSession
 func _ready() -> void:
     _map_api = MAP_API_SCRIPT.new()
     _build_environment()
-    _build_ocean()
     _build_ocean_bounds()
     _build_island()
     _build_boat()
+    _build_ocean()
     _build_locations()
     _build_touch_ui()
     _setup_fishing_session()
@@ -51,13 +52,9 @@ func _build_environment() -> void:
     sunlight.shadow_enabled = true
     add_child(sunlight)
 func _build_ocean() -> void:
-    var sea := MeshInstance3D.new()
-    var mesh := PlaneMesh.new()
-    mesh.size = Vector2(400.0, 400.0)
-    sea.mesh = mesh
-    sea.position.y = -1.0
-    sea.material_override = _material(Color(0.025, 0.22, 0.31))
-    add_child(sea)
+    var ocean: MapOceanPresentation = OCEAN_PRESENTATION.new()
+    add_child(ocean)
+    ocean.setup(_map_api, _ship)
 func _build_ocean_bounds() -> void:
     _add_ocean_wall(Vector3(0.0, 2.0, -200.0), Vector3(400.0, 8.0, 4.0))
     _add_ocean_wall(Vector3(0.0, 2.0, 200.0), Vector3(400.0, 8.0, 4.0))
