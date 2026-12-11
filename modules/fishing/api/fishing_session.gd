@@ -135,6 +135,7 @@ func _on_fish_position_changed(position: Vector3) -> void:
 
 func _on_fight_values(progress: float, force: float) -> void:
     _tension = force
+    _boat.set_rod_tension(force)
     _hud.update_values(progress, force)
 
 func _on_cast_reset() -> void:
@@ -172,6 +173,7 @@ func end_session() -> void:
     _rope.visible = false
     _bobber.visible = false
     _surface_shadow.visible = false
+    _boat.set_rod_tension(0.0)
     if _session_in_progress:
         _session_in_progress = false
         session_ended.emit()
