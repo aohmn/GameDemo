@@ -37,6 +37,8 @@ var _fight_limit: float = 0.0
 var _warning_time: float = 0.0
 var _burst_cooldown: float = 0.0
 var _boat_position := Vector3.ZERO
+var _grouper_dive: bool = true
+var _grouper_timer: float = 0.0
 func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
@@ -96,8 +98,10 @@ func _hook_fish() -> void:
     _fish_position = _cast_position + Vector3(0.0, -2.0, 0.0)
     _fish_velocity = Vector3.ZERO
     _fish_direction = Vector3.RIGHT
-    _line_paid_out = _fish_position.distance_to(_cast_position) + 1.0
-    _initial_distance = _fish_position.distance_to(_cast_position)
+    _line_paid_out = _fish_position.distance_to(_boat_position) + 1.0
+    _initial_distance = _fish_position.distance_to(_boat_position)
+    _grouper_dive = true
+    _grouper_timer = Config.GROUPER_DIVE_SECONDS
     _fight_elapsed = 0.0
     _snap_elapsed = 0.0
     _slip_elapsed = 0.0
@@ -127,8 +131,12 @@ func _physics_process(delta: float) -> void:
         thrust = Config.MACKEREL_BURST_SPEED
         _burst_elapsed -= delta
     if species == "grouper":
-        _fish_direction.y = -1.0
-        thrust += Config.FISH_DIVE_SPEED
+        _grouper_timer -= delta
+        if _grouper_timer <= 0.0:
+            _grouper_dive = not _grouper_dive
+            _grouper_timer = Config.GROUPER_DIVE_SECONDS if _grouper_dive else Config.GROUPER_RECOVERY_SECONDS
+        _fish_direction.y = -1.0 if _grouper_dive else 0.15
+        if _grouper_dive: thrust += Config.FISH_DIVE_SPEED
     _fish_velocity += _fish_direction * thrust * delta
     var pull_to_boat: Vector3 = (_boat_position - _fish_position).normalized()
     _fish_velocity += pull_to_boat * _force * Config.FISH_REEL_PULL / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
