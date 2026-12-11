@@ -5,8 +5,8 @@ CONTROL sở hữu lớp điều khiển cảm ứng kết hợp cho các phươ
 
 ## Phạm vi
 - Tổ chức component joystick dùng chung từ INPUT thành bộ điều khiển công khai.
-- Nhận joystick 360°, giới hạn touch camera ở nửa phải màn hình và xử lý xoay ngang/dọc.
-- Camera orbit world-space, bám theo vị trí mục tiêu do consumer cung cấp.
+- Nhận joystick 360°; không nhận gesture camera.
+- Camera cố định world-space, bám theo vị trí mục tiêu do consumer cung cấp.
 - Không sở hữu chuyển động, tốc độ, hướng hoặc gameplay của phương tiện.
 - Không phụ thuộc SHIP hoặc MAP.
 
@@ -21,12 +21,12 @@ CONTROL sở hữu lớp điều khiển cảm ứng kết hợp cho các phươ
 Scene công khai: `res://modules/control/api/control_rig.tscn`.
 Script công khai: `ControlRig`.
 - Signal `joystick_changed(value: Vector2)`: vector chuẩn hóa trong miền -1..1, phát ZERO khi tắt điều khiển.
-- `set_follow_position(ship_position: Vector3) -> void`: đặt camera ở vị trí mục tiêu + độ cao 8 m.
+- `set_follow_position(ship_position: Vector3) -> void`: đặt camera pivot ở mục tiêu +34 m; camera cách pivot 18 m về local -Z, pitch -62°, FOV 45°.
 - `get_camera_yaw() -> float`: góc yaw world-space để consumer quy chiếu hướng joystick.
 - `set_controls_enabled(enabled: bool) -> void`: bật/tắt nhận input và hiển thị joystick.
 
 ## File sở hữu
-- `api/control_rig.gd`: public API, joystick relay và camera touch orbit.
+- `api/control_rig.gd`: public API, joystick relay và camera cố định.
 - `api/control_rig.tscn`: camera, HUD và joystick instance từ INPUT.
 
 ## Phụ thuộc
