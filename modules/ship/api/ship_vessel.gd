@@ -69,6 +69,9 @@ func get_heading_degrees() -> float:
 func get_rod_tip_position() -> Vector3:
     return _presentation.get_rod_tip_position()
 
+func set_rod_tension(tension: float) -> void:
+    _presentation.set_rod_tension(tension)
+
 
 func _on_joystick_changed(value: Vector2) -> void:
     if _controls_enabled:
