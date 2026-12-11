@@ -63,6 +63,7 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
     _bobber.visible = visible_cast
     _rope.visible = visible_cast
     _surface_shadow.visible = phase == 4
+    if phase != 4: _boat.set_rod_tension(Config.FISH_TIMER_ZERO)
     _hud.action_button.visible = phase == 0 or phase == 3 or phase == 4
     _hud.action_button.disabled = phase == 1 or phase == 2 or phase == 5
     if phase == 0 and _session_in_progress:
@@ -85,7 +86,7 @@ func _on_action_up() -> void:
 func _cast_from_boat() -> void:
     _cast_origin = _boat.get_rod_tip_position()
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
-    var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, 0.0, 1.0)
+    var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
     var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
     _cast_target = _boat.global_position + forward.normalized() * distance
     _cast_target.y = Config.CAST_SURFACE_Y
@@ -120,7 +121,7 @@ func _physics_process(delta: float) -> void:
     if _cast_airborne:
         _cast_velocity.y -= Config.CAST_GRAVITY * delta
         _bobber.global_position += _cast_velocity * delta
-        if _bobber.global_position.y <= _cast_target.y:
+        if _bobber.global_position.y <= _cast_target.y + Config.BOBBER_LAND_EPSILON:
             _bobber.global_position = _cast_target
             _cast_airborne = false
             _bobber_velocity = Vector3.ZERO
@@ -145,4 +146,5 @@ func end_session() -> void:
         _session_in_progress = false
         session_ended.emit()
 func _exit_tree() -> void:
+    _boat.set_rod_tension(Config.FISH_TIMER_ZERO)
     if _session_in_progress: session_ended.emit()
