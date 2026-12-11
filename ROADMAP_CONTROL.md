@@ -14,11 +14,11 @@
 
 ## Điều kiện hoàn tất
 - Joystick phát vector chuẩn hóa và ZERO khi tắt.
-- Camera ở offset cao 34 m/lùi 18 m theo hướng mục tiêu, pitch -62°, FOV 45°; không có gesture orbit.
+- Camera ở offset cao 34 m/lùi 18 m theo world -Z, yaw cố định, pitch -62°, FOV 45°; không có gesture orbit.
 - Không có phụ thuộc vào SHIP hoặc MAP.
 
 ## Nhật ký
 - Tạo CONTROL-01: đưa joystick và camera orbit ra khỏi SHIP; CONTROL dùng public joystick scene của INPUT. SHIP chỉ nhận vector, đọc camera yaw và cung cấp vị trí bám qua public API. Chưa kiểm tra runtime Android.
 
 - CONTROL-01 cập nhật theo yêu cầu: bỏ gesture orbit, camera cố định cao 34 m và lùi 18 m, pitch -62°, FOV 45°; joystick giữ nguyên. Chờ chủ dự án kiểm tra trên Android.
-- Rig camera không còn top-level: offset sau thuyền xoay theo heading của parent, giữ đúng vị trí phía sau khi thuyền đổi hướng; không có swipe orbit.
+- Rig camera dùng top-level world-space để không tạo vòng lặp yaw với điều khiển lái; camera theo vị trí thuyền, hướng nhìn cố định, không swipe.
