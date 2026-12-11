@@ -53,10 +53,11 @@ func simulate(start: Vector3, finish: Vector3, tension: float, delta: float) -> 
             var target: float = distance / float(Config.ROPE_SEGMENTS) if tight else rest_length / float(Config.ROPE_SEGMENTS)
             var correction: Vector3 = offset * ((length - target) / length)
             if index > 0: _points[index] += correction * Config.ROPE_HALF_CORRECTION
-            if index + 1 < Config.ROPE_SEGMENTS: _points[index + 1] -= correction * 0.5
+            if index + 1 < Config.ROPE_SEGMENTS: _points[index + 1] -= correction * Config.ROPE_HALF_CORRECTION
     for index: int in range(Config.ROPE_SEGMENTS):
-        var midpoint: Vector3 = (_points[index] + _points[index + 1]) * 0.5
+        var midpoint: Vector3 = (_points[index] + _points[index + 1]) * Config.ROPE_HALF_CORRECTION
         var direction: Vector3 = _points[index + 1] - _points[index]
+        if direction.length() <= Config.ROPE_EPSILON: direction = Vector3.DOWN
         var part: MeshInstance3D = _segments[index]
         part.global_position = midpoint
         part.global_basis = Basis(Quaternion(Vector3.UP, direction.normalized()))
