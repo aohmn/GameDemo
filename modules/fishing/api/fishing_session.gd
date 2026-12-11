@@ -16,6 +16,7 @@ var _hud: FishingHUD
 var _cast_origin := Vector3.ZERO
 var _cast_target := Vector3.ZERO
 var _cast_velocity := Vector3.ZERO
+var _cast_speed: float = 0.0
 var _bobber_velocity := Vector3.ZERO
 var _charge_time: float = 0.0
 var _charge_active: bool = false
@@ -87,6 +88,7 @@ func _cast_from_boat() -> void:
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
     var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
     var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
+    _cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
     _cast_target = _boat.global_position + forward.normalized() * distance
     _cast_target.y = Config.CAST_SURFACE_Y
     _fishing_api.cast_at(_cast_target)
@@ -96,7 +98,7 @@ func _on_cast_started(target: Vector3) -> void:
         session_started.emit()
     _cast_target = target
     _bobber.global_position = _cast_origin
-    var duration: float = _cast_origin.distance_to(target) / Config.CAST_MAX_SPEED + Config.CAST_FLIGHT_BASE_TIME
+    var duration: float = _cast_origin.distance_to(target) / _cast_speed + Config.CAST_FLIGHT_BASE_TIME
     duration = maxf(duration, Config.CAST_MIN_FLIGHT_TIME)
     _cast_velocity = (target - _cast_origin + Vector3.UP * 0.5 * Config.CAST_GRAVITY * duration * duration) / duration
     _cast_airborne = true
