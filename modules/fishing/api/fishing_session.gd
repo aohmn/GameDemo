@@ -1,6 +1,5 @@
 extends Node3D
 class_name FishingSession
-
 const FishingApiScript = preload("res://modules/fishing/api/fishing_api.gd")
 const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
 const BuilderScript = preload("res://modules/fishing/presentation/fishing_session_builder.gd")
@@ -25,7 +24,6 @@ var _tension: float = 0.0
 var _phase: int = 0
 var _active: bool = false
 var _session_in_progress: bool = false
-
 func setup(boat: ShipVessel) -> void:
     if _active or boat == null: return
     _boat = boat
@@ -42,13 +40,8 @@ func setup(boat: ShipVessel) -> void:
     _fishing_api = FishingApiScript.new() as FishingAPI
     add_child(_fishing_api)
     _fishing_api.initialize(fish_api, _fish_anchor)
-    _hud = HudScript.new() as FishingHUD
-    add_child(_hud)
-    _hud.build()
-    _hud.hint_label.visible = false
     _connect_gameplay()
     _active = true
-
 func _connect_gameplay() -> void:
     _hud.action_button.pressed.connect(_on_action_pressed)
     _hud.action_down.connect(_on_action_down)
@@ -63,7 +56,6 @@ func _connect_gameplay() -> void:
     _fishing_api.warning_changed.connect(_hud.set_warning)
     _fishing_api.bite_signaled.connect(_hud.show_bite)
     _fishing_api.result_ready.connect(_hud.show_result)
-
 func _on_phase_changed(phase: int, label_text: String) -> void:
     _phase = phase
     _hud.set_phase(phase, label_text)
@@ -76,25 +68,21 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
     if phase == 0 and _session_in_progress:
         _session_in_progress = false
         session_ended.emit()
-
 func _on_action_pressed() -> void:
     if _active and _phase == 3:
         _fishing_api.action_tap()
-
 func _on_action_down() -> void:
     if _phase == 0:
         _charge_active = true
         _charge_time = 0.0
     elif _phase == 4:
         _fishing_api.set_reeling(true)
-
 func _on_action_up() -> void:
     if _phase == 0 and _charge_active:
         _charge_active = false
         _cast_from_boat()
     elif _phase == 4:
         _fishing_api.set_reeling(false)
-
 func _cast_from_boat() -> void:
     _cast_origin = _boat.get_rod_tip_position()
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
@@ -103,7 +91,6 @@ func _cast_from_boat() -> void:
     _cast_target = _boat.global_position + forward.normalized() * distance
     _cast_target.y = Config.CAST_SURFACE_Y
     _fishing_api.cast_at(_cast_target)
-
 func _on_cast_started(target: Vector3) -> void:
     if not _session_in_progress:
         _session_in_progress = true
@@ -115,23 +102,19 @@ func _on_cast_started(target: Vector3) -> void:
     _cast_velocity = (target - _cast_origin + Vector3.UP * 0.5 * Config.CAST_GRAVITY * duration * duration) / duration
     _cast_airborne = true
     _rope.reset(_cast_origin, _cast_origin)
-
 func _on_fish_position_changed(position: Vector3) -> void:
     _fish_anchor.global_position = position
     if _phase == 4:
         _bobber.global_position.x = lerpf(_bobber.global_position.x, position.x, Config.BOBBER_DRIFT_FACTOR)
         _bobber.global_position.z = lerpf(_bobber.global_position.z, position.z, Config.BOBBER_DRIFT_FACTOR)
-
 func _on_fight_values(progress: float, force: float) -> void:
     _tension = force
     _boat.set_rod_tension(force)
     _hud.update_values(progress, force)
-
 func _on_cast_reset() -> void:
     _bobber.global_position = _cast_origin
     _bobber_velocity = Vector3.ZERO
     _rope.visible = false
-
 func _physics_process(delta: float) -> void:
     if not _active: return
     if _charge_active:
@@ -152,8 +135,7 @@ func _physics_process(delta: float) -> void:
     if _rope.visible:
         _rope.simulate(_boat.get_rod_tip_position(), _bobber.global_position, _tension, delta)
 func _process(_delta: float) -> void:
-    if is_instance_valid(_bobber):
-        _surface_shadow.follow_position(_bobber.global_position)
+    if is_instance_valid(_bobber): _surface_shadow.follow_position(_bobber.global_position)
 func end_session() -> void:
     if not _active: return
     _active = false
