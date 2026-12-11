@@ -130,8 +130,8 @@ func _on_cast_started(target: Vector3) -> void:
 func _on_fish_position_changed(position: Vector3) -> void:
     _fish_anchor.global_position = position
     if _phase == 4:
-        _bobber.global_position.x = lerpf(_bobber.global_position.x, position.x, 0.18)
-        _bobber.global_position.z = lerpf(_bobber.global_position.z, position.z, 0.18)
+        _bobber.global_position.x = lerpf(_bobber.global_position.x, position.x, Config.BOBBER_DRIFT_FACTOR)
+        _bobber.global_position.z = lerpf(_bobber.global_position.z, position.z, Config.BOBBER_DRIFT_FACTOR)
 
 func _on_fight_values(progress: float, force: float) -> void:
     _tension = force
