@@ -107,7 +107,9 @@ func update_bobber_marker(camera: Camera3D, bobber: Node3D) -> void:
         return
     bite_label.visible = true
     var screen_pos: Vector2 = camera.unproject_position(marker_world)
-    bite_label.position = _root.to_local(screen_pos) - bite_label.size * 0.5
+    var root_transform: Transform2D = _root.get_global_transform_with_canvas()
+    var local_pos: Vector2 = root_transform.affine_inverse() * screen_pos
+    bite_label.position = local_pos - bite_label.size * 0.5
 func set_warning(active: bool) -> void:
     if not active:
         _warning_active = false
