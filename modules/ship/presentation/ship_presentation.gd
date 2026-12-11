@@ -71,9 +71,11 @@ func _build_hull() -> void:
         _add_box(2, Vector3(0.0, 0.09, z), Vector3(2.12 * taper, VOXEL * 0.5, VOXEL), PALETTE[2])
 
 func _build_deck() -> void:
-    for zi: int in range(27):
-        var z: float = -2.5 + float(zi) * VOXEL
-        var taper: float = clampf((26.0 - float(zi)) / 8.0, 0.18, 1.0)
+    for zi: int in range(29):
+        var z: float = -2.8 + float(zi) * VOXEL
+        var bow_taper: float = clampf((28.0 - float(zi)) / 8.0, 0.18, 1.0)
+        var stern_shape: float = clampf(float(zi + 4) / 8.0, 0.72, 1.0)
+        var taper: float = minf(bow_taper, stern_shape)
         var width: float = 2.05 * taper
         var plank: Color = Color("#c99a63") if zi % 2 == 0 else Color("#b88750")
         _add_box(1, Vector3(0.0, 0.19, z), Vector3(width, VOXEL * 0.55, VOXEL * 0.92), plank)
