@@ -25,7 +25,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
 - `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
 - `presentation/map_world.gd`: tạo cảnh đảo, ranh giới nước và marker; instance thuyền qua public API SHIP; kết nối FishingSession và khóa/mở điều khiển theo lifecycle phiên câu.
-- `presentation/map_ocean_presentation.gd`, `presentation/ocean_water.gdshader`: shader nước nông/sâu, vùng màu lagoon/abyss, mảng tối, glint vuông và sóng 0.08; không đọc screen/depth texture.
+- `presentation/map_ocean_presentation.gd`, `presentation/ocean_water.gdshader`: shader biển deep/mid/shallow, bờ nông rộng 25 units với noise, seabed sand/rock procedural, caustic, hai dải foam và glint vuông; không đọc screen/depth texture.
 - `presentation/map_ocean_effects.gd`: foam voxel dọc bờ đảo, 10 bóng cá chuyển động quanh điểm câu và wake cube fade 1.5 giây.
 - `presentation/map_landmark_builder.gd`: dựng trang trí procedural riêng cho 8 địa danh bằng mesh nhẹ.
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
