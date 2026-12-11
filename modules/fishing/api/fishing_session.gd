@@ -93,7 +93,7 @@ func _cast_from_boat() -> void:
     _cast_target = _boat.global_position + forward.normalized() * distance
     _cast_target.y = Config.CAST_SURFACE_Y
     _fishing_api.cast_at(_cast_target)
-func _on_cast_started(_target: Vector3) -> void:
+func _on_cast_started(target: Vector3) -> void:
     if not _session_in_progress:
         _session_in_progress = true
         session_started.emit()
