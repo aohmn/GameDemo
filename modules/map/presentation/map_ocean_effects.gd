@@ -21,7 +21,8 @@ var _clock: float = 0.0
 
 func setup(locations: Array[MapLocationSnapshot], ship: ShipVessel) -> void:
     _ship = ship
-    _last_boat_position = ship.get_position_snapshot()
+    if is_instance_valid(ship):
+        _last_boat_position = ship.get_position_snapshot()
     _build_foam()
     _build_fish(locations)
 
