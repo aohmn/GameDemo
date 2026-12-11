@@ -90,7 +90,7 @@ func _fish_box(at: Vector3) -> MeshInstance3D:
     var mesh := BoxMesh.new()
     mesh.size = Vector3(0.48, 0.07, 1.25)
     if at.z < -0.5:
-        mesh.size = Vector3(0.12, 0.06, 0.42)
+        mesh.size = Vector3(0.42, 0.06, 0.12)
     elif at.z > 0.0:
         mesh.size = Vector3(0.12, 0.06, 0.42)
     instance.mesh = mesh
