@@ -4,9 +4,9 @@ enum Phase { READY, CASTING, WAITING, BITE, FIGHT, RESULT }
 signal phase_changed(phase: int, action_label: String)
 signal cast_started(position: Vector3)
 signal bite_signaled
+signal fish_selected(fish_id: String)
 signal fight_values_changed(progress: float, force: float)
 signal warning_changed(active: bool)
-signal underwater_requested(active: bool)
 signal result_ready(caught: bool, title: String, size_cm: float)
 signal cast_reset
 const Config = preload("res://modules/fishing/config/fishing_config.gd")
@@ -64,6 +64,7 @@ func _cast_sequence() -> void:
         return
     _fish = _fish_api.roll_fish()
     _fish_api.mount_visual(_visual_root, str(_fish.get("id", "")))
+    fish_selected.emit(str(_fish.get("id", "")))
     bite_signaled.emit()
     Input.vibrate_handheld(65)
     _set_phase(Phase.BITE, "GIẬT CÂU!")
@@ -80,7 +81,6 @@ func _hook_fish() -> void:
     _warning_time = 0.0
     _burst_time = 0.0
     _fish_api.set_struggling(false)
-    underwater_requested.emit(true)
     _set_phase(Phase.FIGHT, "GIỮ / NHẢ LỰC")
     fight_values_changed.emit(_progress, _force)
 func _process(delta: float) -> void:
@@ -129,7 +129,6 @@ func _finish(caught: bool, title: String, size_cm: float) -> void:
     _fish_api.set_struggling(false)
     _fish_api.clear_visual()
     warning_changed.emit(false)
-    underwater_requested.emit(false)
     result_ready.emit(caught, title, size_cm)
     _set_phase(Phase.RESULT, "Tiếp tục")
 func _set_phase(next_phase: Phase, label: String) -> void:
