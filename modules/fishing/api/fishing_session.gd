@@ -91,18 +91,17 @@ func _on_phase_changed(phase: int, label_text: String) -> void:
     if phase == 0:
         _hud.action_button.text = "Thả câu"
         if _session_in_progress:
-            _session_in_progress = false; session_ended.emit()
+            _session_in_progress = false
+            session_ended.emit()
     elif phase == 3:
         _hud.action_button.text = "Giật"
     elif phase == 4:
         _hud.action_button.text = "Giữ kéo"
 func _on_action_pressed() -> void:
-    if not _active:
-        return
+    if not _active: return
     if _phase == 0:
         _cast_from_boat()
-    elif _phase == 3:
-        _fishing_api.action_tap()
+    elif _phase == 3: _fishing_api.action_tap()
 func _cast_from_boat() -> void:
     _cast_origin = _boat.global_position + Vector3.UP * 2.2
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
@@ -117,8 +116,7 @@ func _on_cast_started(target: Vector3) -> void:
     _fish_anchor.global_position = target + Vector3(0.0, -2.5, -1.2)
     var tween := create_tween()
     tween.tween_property(_bobber, "global_position", target, 0.58)
-func _on_cast_reset() -> void:
-    _bobber.global_position = _cast_origin
+func _on_cast_reset() -> void: _bobber.global_position = _cast_origin
 func _set_underwater(active: bool) -> void:
     _underwater = active
     if active:
@@ -129,14 +127,13 @@ func _set_underwater(active: bool) -> void:
     elif is_instance_valid(_previous_camera):
         _previous_camera.make_current()
 func end_session() -> void:
-    if not _active:
-        return
+    if not _active: return
     _active = false
     _underwater = false
-    if is_instance_valid(_previous_camera):
-        _previous_camera.make_current()
+    if is_instance_valid(_previous_camera): _previous_camera.make_current()
     if _session_in_progress:
-        _session_in_progress = false; session_ended.emit()
+        _session_in_progress = false
+        session_ended.emit()
 func _process(_delta: float) -> void:
     if _underwater and is_instance_valid(_camera) and is_instance_valid(_fish_anchor):
         _camera.look_at(_fish_anchor.global_position, Vector3.UP)
@@ -147,3 +144,6 @@ func _process(_delta: float) -> void:
     if direction.length() > 0.05:
         _line.global_basis = Basis(Quaternion(Vector3.UP, direction.normalized()))
         _line.scale = Vector3(1.0, direction.length(), 1.0)
+func _exit_tree() -> void:
+    if is_instance_valid(_previous_camera): _previous_camera.make_current()
+    if _session_in_progress: session_ended.emit()
