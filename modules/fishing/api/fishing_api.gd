@@ -25,6 +25,8 @@ func initialize(fish_api: FishAPI, visual_root: Node3D) -> void:
     _controller.result_ready.connect(func(caught: bool, title: String, size: float) -> void: result_ready.emit(caught, title, size))
     _controller.cast_reset.connect(func() -> void: cast_reset.emit())
     _controller.configure(fish_api, visual_root)
+func set_boat_position(position: Vector3) -> void:
+    if _controller != null: _controller.set_boat_position(position)
 func cast_at(position: Vector3) -> void:
     if _controller != null: _controller.cast_at(position)
 func action_tap() -> void:
