@@ -7,7 +7,6 @@ const CAMERA_HEIGHT: float = 34.0
 
 @onready var _joystick: TouchJoystick = $HUD/TouchJoystick
 @onready var _camera_pivot: Node3D = $CameraPivot
-@onready var _camera: Camera3D = $CameraPivot/Camera3D
 
 var _controls_enabled: bool = true
 
