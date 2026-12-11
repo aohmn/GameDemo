@@ -26,8 +26,7 @@
 - Thuyền hiển thị rõ từ khu vực đảo; kích thước, hướng mũi thuyền và khoảng cách giữa các berth phải tránh chồng lấn.
 - **Điều khiển thuyền bằng joystick cảm ứng 360° do CONTROL cung cấp.** Hướng joystick quyết định hướng lái; độ đẩy joystick quyết định mức ga/tốc độ mục tiêu.
 - Khi thả joystick, CONTROL phát vector ZERO; thuyền giảm tốc theo quán tính và trôi tự nhiên.
-- Camera do CONTROL sở hữu, bám theo vị trí thuyền trong world-space nhưng không kế thừa góc xoay thuyền hoặc MAP; người chơi tự xoay ngang/dọc bằng thao tác vuốt nửa phải màn hình.
-- Vuốt lên làm camera ngẩng hơn; vuốt xuống làm camera chúi xuống. Pitch giới hạn -15° đến -75°.
+- Camera do CONTROL sở hữu, cố định theo thuyền: offset 34 m phía trên và 18 m phía sau, pitch -62°, FOV 45°; chỉ bám vị trí, không xoay theo gesture hoặc góc thuyền.
 - Người chơi lái thuyền tới khu vực mong muốn, giảm tốc/dừng thuyền rồi bắt đầu câu cá; có thể quay về đảo và neo lại bến.
 - Thiết kế touch-first cho Android; joystick và vùng chạm có kích thước lớn.
 - Ưu tiên placeholder 3D procedural trước; không dùng asset ngoài không rõ quyền.
@@ -72,3 +71,5 @@
 - SHIP hiện chỉ nhận vector joystick và camera yaw qua public API CONTROL, đồng thời gửi vị trí thuyền để camera bám theo. Chưa kiểm tra runtime Android.
 - Thay placeholder bằng thuyền voxel 5.8 m theo local +Z, rộng 2.4 m; collision đồng bộ kích thước, thêm API vị trí đầu cần câu. Chờ kiểm tra hướng mũi, va chạm và chuyển động trình diễn trên Android.
 - Sửa SHIP: đảo dấu hai trục vector để khớp hướng joystick với góc nhìn camera; lấy camera yaw trực tiếp mỗi physics frame để hướng lái theo camera khi đang di chuyển. Chờ xác nhận trên Android.
+
+- Cập nhật hình dáng thuyền: mũi nhọn local +Z, đuôi vuông hơn; bổ sung chi tiết chân vịt động cơ và dây trên boong. Kích thước thân và collision giữ đồng bộ 5.8 × 2.4 m; chờ chủ dự án kiểm tra Android.
