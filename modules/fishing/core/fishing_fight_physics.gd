@@ -72,7 +72,10 @@ func simulate(delta: float, holding: bool, boat: Vector3, tension: float) -> Dic
     _fish_position += _fish_velocity * delta
     var distance: float = _fish_position.distance_to(boat)
     if holding:
-        _line_paid_out = maxf(Config.FISH_TIMER_ZERO, _line_paid_out - Config.REEL_SPEED * delta)
+        var reel_rate: float = Config.REEL_SPEED
+        if tension < Config.IDEAL_FORCE_MIN or tension > Config.IDEAL_FORCE_MAX:
+            reel_rate *= Config.REEL_OUTSIDE_IDEAL_MULTIPLIER
+        _line_paid_out = maxf(Config.FISH_TIMER_ZERO, _line_paid_out - reel_rate * delta)
     else:
         _line_paid_out += Config.DRAG_PAYOUT_SPEED * delta
     var stretch: float = maxf(Config.FISH_TIMER_ZERO, distance - _line_paid_out)
