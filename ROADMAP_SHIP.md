@@ -13,7 +13,7 @@
 ## Ranh giới module
 - **BASE:** xây bến tàu cố định trên đảo, lối đi ra bến, vùng đậu và các berth ID ổn định.
 - **SHIP:** sở hữu dữ liệu, scene, chuyển động, trạng thái, lựa chọn và vòng đời thuyền.
-- **CONTROL:** sở hữu joystick, gesture camera và camera orbit; phát vector điều khiển và cung cấp camera yaw qua public API.
+- **CONTROL:** sở hữu joystick và camera cố định; phát vector điều khiển và cung cấp camera yaw qua public API.
 - **INPUT:** cung cấp component joystick cảm ứng nguyên thủy; không xử lý camera hoặc gameplay.
 - **MAP:** sở hữu vùng biển/ngư trường và lựa chọn điểm câu; SHIP di chuyển tự do trên mặt biển và có thể dùng ID điểm đến qua hợp đồng công khai khi tích hợp.
 - **FISHING:** sở hữu phiên câu và gameplay câu cá; SHIP chỉ cung cấp phương tiện/vị trí, không sở hữu cơ chế câu cá.
@@ -58,7 +58,7 @@
 ## Phụ thuộc và thứ tự triển khai
 1. BASE cung cấp bến tàu và berth ID ổn định.
 2. SHIP triển khai dữ liệu, scene thuyền và hiển thị thuyền tại berth.
-3. CONTROL cung cấp joystick 360° và camera orbit qua public API.
+3. CONTROL cung cấp joystick 360° và camera cố định bám thuyền qua public API.
 4. SHIP kết nối CONTROL để điều khiển chuyển động; kiểm tra di chuyển độc lập trên biển.
 5. SHIP bổ sung chọn thuyền; tích hợp PLAYER cho quyền sở hữu.
 6. Kết nối vị trí/điểm câu với MAP và bàn giao phiên câu cho FISHING qua public API.
@@ -73,3 +73,4 @@
 - Sửa SHIP: đảo dấu hai trục vector để khớp hướng joystick với góc nhìn camera; lấy camera yaw trực tiếp mỗi physics frame để hướng lái theo camera khi đang di chuyển. Chờ xác nhận trên Android.
 
 - Cập nhật hình dáng thuyền: mũi nhọn local +Z, đuôi vuông hơn; bổ sung chi tiết chân vịt động cơ và dây trên boong. Kích thước thân và collision giữ đồng bộ 5.8 × 2.4 m; chờ chủ dự án kiểm tra Android.
+- Chuẩn hóa thuyền voxel 0.2 m: 29 lát thân và boong theo local +Z, tổng chiều dài 5.8 m; collision 5.8 × 2.4 m giữ nguyên. Chờ chủ dự án kiểm tra Android.
