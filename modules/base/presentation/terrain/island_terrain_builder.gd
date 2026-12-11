@@ -73,11 +73,11 @@ func _build_island_mesh() -> void:
 func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: Color, color_c: Color, vertices: PackedVector3Array, normals: PackedVector3Array, colors: PackedColorArray) -> void:
 	var normal: Vector3 = (b - a).cross(c - a).normalized()
 	vertices.append(a)
-	vertices.append(b)
 	vertices.append(c)
+	vertices.append(b)
 	normals.append(normal)
 	normals.append(normal)
 	normals.append(normal)
 	colors.append(color_a)
-	colors.append(color_b)
 	colors.append(color_c)
+	colors.append(color_b)
