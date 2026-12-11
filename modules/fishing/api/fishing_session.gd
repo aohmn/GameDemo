@@ -42,17 +42,17 @@ func _create_visuals() -> void:
     sphere.height = 0.32
     _bobber.mesh = sphere
     var bobber_material := StandardMaterial3D.new()
-    bobber_material.albedo_color = Color(1.0, 0.32, 0.08)
+    bobber_material.albedo_color = Color("#ed3438")
     _bobber.material_override = bobber_material
     add_child(_bobber)
     _line = MeshInstance3D.new()
     var rope := CylinderMesh.new()
-    rope.top_radius = 0.012
-    rope.bottom_radius = 0.012
+    rope.top_radius = 0.006
+    rope.bottom_radius = 0.006
     rope.height = 1.0
     _line.mesh = rope
     var line_material := StandardMaterial3D.new()
-    line_material.albedo_color = Color(0.08, 0.1, 0.12)
+    line_material.albedo_color = Color("#f5fbff")
     _line.material_override = line_material
     add_child(_line)
     _camera = Camera3D.new()
