@@ -24,9 +24,8 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - `api/map_location_snapshot.gd`: snapshot độc lập cho consumer.
 - `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
 - `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
-- `presentation/map_world.gd`: tạo cảnh biển, đảo, ranh giới nước và marker; instance thuyền qua public API SHIP.
+- `presentation/map_world.gd`: tạo cảnh biển, đảo, ranh giới nước và marker; instance thuyền qua public API SHIP; kết nối FishingSession và khóa/mở điều khiển thuyền cùng nút về đảo theo lifecycle phiên câu.
 - `presentation/map_landmark_builder.gd`: dựng trang trí procedural riêng cho 8 địa danh bằng mesh nhẹ.
-- MAP không có joystick/camera điều khiển; chúng được cung cấp bởi public scene của CONTROL trong scene SHIP.
 - `scenes/map_overview.tscn`: cảnh bản đồ độc lập.
 
 ## Public API
@@ -41,7 +40,8 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - Signal `location_selected(location_id: String)`
 
 ## Phụ thuộc công khai
-- SHIP: instance `res://modules/ship/api/ship_vessel.tscn` và dùng kiểu `ShipVessel`; không truy cập node con hoặc script nội bộ.
+- SHIP: instance `res://modules/ship/api/ship_vessel.tscn` và dùng kiểu `ShipVessel`; gọi `set_controls_enabled(enabled: bool)`; không truy cập node con hoặc script nội bộ.
+- FISHING: instance `res://modules/fishing/api/fishing_session.tscn`; kết nối `session_started` / `session_ended` trước khi gọi `setup(_ship)`; gọi `end_session()` khi MAP thoát.
 - MAP không gửi input hoặc cập nhật vị trí thuyền; SHIP nhận input từ CONTROL và tự xử lý chuyển động.
 - BASE: dùng public scene `res://modules/base/api/base_island_overview.tscn` để quay về đảo; không preload implementation BASE.
 
