@@ -92,3 +92,4 @@ const FISH_DISTANCE_EPSILON: float = 0.01
 const BITE_VIBRATION_MS: int = 65
 const FISH_SIZE_FALLBACK_MIN: float = 5.0
 const FISH_SIZE_FALLBACK_MAX: float = 15.0
+const BOBBER_DIAMETER_MULTIPLIER: float = 2.0
