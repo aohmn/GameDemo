@@ -6,7 +6,7 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao t
 ## API và signals
 - `api/fishing_api.gd` là facade công khai: `initialize(fish_api, visual_root)`, `cast_at(position)`, `action_tap()`, `set_reeling(active)`, `continue_after_result()`.
 - Public session scene: `api/fishing_session.tscn`; script `api/fishing_session.gd`, class `FishingSession`.
-- `FishingSession.setup(boat: Node3D)` khởi tạo phiên câu trên thuyền; không phát signal lúc setup.
+- `FishingSession.setup(boat: ShipVessel)` khởi tạo phiên câu trên thuyền; không phát signal lúc setup.
 - `session_started` phát khi phao thực sự bắt đầu cast; `session_ended` phát khi lượt câu trở về READY (0), hoặc khi phiên đang chạy được kết thúc qua `end_session()`.
 - `end_session()` kết thúc phiên công khai và khôi phục camera trước đó.
 - Signals FishingAPI: `phase_changed`, `cast_started(position)`, `bite_signaled`, `fight_values_changed(progress, force)`, `warning_changed`, `underwater_requested`, `result_ready`, `cast_reset`.
@@ -15,8 +15,8 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao t
 - `set_reeling(active)`: giữ/thả nút để điều chỉnh lực trong FIGHT.
 
 ## Luật gameplay
-- Phiên câu từ thuyền đặt mặt nước ở world y = -1; phao nhắm y = -0.85, cách thuyền 8 m theo hướng local +Z đã chuyển sang world.
-- Điểm gốc dây nằm cao hơn world origin của thuyền 2.2 m.
+- Phiên câu lấy điểm gốc dây trực tiếp từ public API `ShipVessel.get_rod_tip_position()`; không tự tính offset từ origin thuyền.
+- Phao nhắm y = -0.85, cách thuyền 8 m theo hướng local +Z đã chuyển sang world.
 - HUD phiên thuyền chỉ dùng nút hành động; không hiển thị gợi ý chạm mặt nước.
 - Môi trường camera dưới nước dùng ambient màu xanh nhạt để giữ chi tiết cá.
 - Người chơi chạm vùng nước để chọn điểm thả trong gameplay câu cá thường; phao bay đến tọa độ được chọn.
@@ -30,7 +30,7 @@ Sở hữu trạng thái lượt câu, thả phao, thời gian cá cắn, thao t
 
 ## File
 - `api/fishing_api.gd`
-- `api/fishing_session.gd` — ẩn dây/phao khi setup, READY và RESULT; chỉ hiện từ lúc cast đến trước kết quả.
+- `api/fishing_session.gd` — ẩn dây/phao khi setup, READY và RESULT; chỉ hiện từ lúc cast đến trước kết quả; lấy gốc dây qua API công khai SHIP.
 - `api/fishing_session.tscn`
 - `config/fishing_config.gd`
 - `core/fishing_controller.gd`

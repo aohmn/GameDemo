@@ -22,5 +22,6 @@
 - Sau khi đóng cá, mọi loài đều vào minigame vùng PERFECT; không còn bắt tức thì với behavior `calm`.
 - Cá `calm`: không burst, biên độ lực kéo 8, tiến độ bắt 30 điểm/giây; `runner` và `heavy` giữ nguyên.
 - Dây và phao chỉ hiển thị từ lúc bắt đầu cast đến trước khi hiện kết quả; ẩn khi setup và READY.
+- Điểm gốc dây lấy từ `ShipVessel.get_rod_tip_position()` để khớp đầu cần câu trên thuyền voxel.
 - Prototype cũ dùng HP cá và độ căng dây đã được thay bằng thao tác đóng cá + minigame vùng PERFECT.
 - Static review: chưa chạy Godot/editor; chờ chủ dự án kiểm tra trên Android. Checklist vẫn giữ [ ].

@@ -5,7 +5,7 @@ const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
 const HudScript = preload("res://modules/fishing/presentation/fishing_hud.gd")
 signal session_started
 signal session_ended
-var _boat: Node3D
+var _boat: ShipVessel
 var _fish_anchor: Node3D
 var _bobber: MeshInstance3D
 var _line: MeshInstance3D
@@ -17,7 +17,7 @@ var _cast_origin: Vector3
 var _phase: int = 0
 var _active: bool = false
 var _session_in_progress: bool = false
-func setup(boat: Node3D) -> void:
+func setup(boat: ShipVessel) -> void:
     if _active or boat == null: return
     _boat = boat
     _create_visuals()
@@ -101,7 +101,7 @@ func _on_action_pressed() -> void:
         _cast_from_boat()
     elif _phase == 3: _fishing_api.action_tap()
 func _cast_from_boat() -> void:
-    _cast_origin = _boat.global_position + Vector3.UP * 2.2
+    _cast_origin = _boat.get_rod_tip_position()
     var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
     var point: Vector3 = _boat.global_position + forward.normalized() * 8.0
     point.y = -0.85
