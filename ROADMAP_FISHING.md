@@ -25,3 +25,4 @@
 - Điểm gốc dây lấy từ `ShipVessel.get_rod_tip_position()` để khớp đầu cần câu trên thuyền voxel.
 - Prototype cũ dùng HP cá và độ căng dây đã được thay bằng thao tác đóng cá + minigame vùng PERFECT.
 - Static review: chưa chạy Godot/editor; chờ chủ dự án kiểm tra trên Android. Checklist vẫn giữ [ ].
+- Làm rõ visual dây câu: dây trắng mảnh (bán kính 0.006), phao đỏ; gốc dây vẫn lấy từ đầu cần qua public API SHIP. Chưa test Android.
