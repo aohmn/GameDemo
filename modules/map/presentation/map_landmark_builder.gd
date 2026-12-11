@@ -9,7 +9,6 @@ static func build(location: MapLocationSnapshot, parent: Node3D) -> void:
             _box(parent, origin + Vector3(7.0, 1.0, 4.0), Vector3(2.0, 2.0, 2.0), Color(0.65, 0.43, 0.22))
             _cylinder(parent, origin + Vector3(-16.0, 5.0, 0.0), 3.0, 10.0, Color(0.92, 0.86, 0.67))
         "lagoon":
-            _cylinder(parent, origin, 16.0, 0.35, Color(0.12, 0.58, 0.62))
             for i: int in range(5):
                 var x: float = float(i - 2) * 5.0
                 _cylinder(parent, origin + Vector3(x, 2.0, 8.0), 0.45, 4.0, Color(0.24, 0.48, 0.25))
@@ -36,7 +35,6 @@ static func build(location: MapLocationSnapshot, parent: Node3D) -> void:
             _box(parent, origin + Vector3(0.0, 5.0, 0.0), Vector3(1.0, 10.0, 1.0), Color(0.35, 0.24, 0.16))
             _box(parent, origin + Vector3(4.0, 3.0, 0.0), Vector3(8.0, 1.0, 2.0), Color(0.4, 0.27, 0.17), -0.35)
         "abyss":
-            _cylinder(parent, origin + Vector3(0.0, -0.4, 0.0), 26.0, 0.4, Color(0.015, 0.07, 0.12))
             _cylinder(parent, origin + Vector3(-8.0, 5.0, 2.0), 2.0, 10.0, Color(0.12, 0.19, 0.23))
             _cylinder(parent, origin + Vector3(7.0, 7.0, -3.0), 2.5, 14.0, Color(0.1, 0.16, 0.2))
 
