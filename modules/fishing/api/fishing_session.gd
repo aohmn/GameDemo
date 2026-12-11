@@ -61,6 +61,7 @@ func _connect_gameplay() -> void:
 func _on_phase_changed(phase: int, label_text: String) -> void:
     _phase = phase
     _hud.set_phase(phase, label_text)
+    _hud.hint_label.visible = false
     var visible_cast: bool = phase != 0 and phase != 5
     _bobber.visible = visible_cast
     _rope.visible = visible_cast
@@ -96,7 +97,6 @@ func _on_cast_started(target: Vector3) -> void:
     if not _session_in_progress:
         _session_in_progress = true
         session_started.emit()
-    _cast_target = target
     _bobber.global_position = _cast_origin
     var duration: float = maxf(_cast_origin.distance_to(target) / _cast_speed + Config.CAST_FLIGHT_BASE_TIME, Config.CAST_MIN_FLIGHT_TIME)
     _cast_velocity = (target - _cast_origin + Vector3.UP * Config.CAST_GRAVITY_HALF_FACTOR * Config.CAST_GRAVITY * duration * duration) / duration
