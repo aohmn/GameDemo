@@ -26,4 +26,5 @@
 - Nối tension từ FISHING sang public ShipVessel.set_rod_tension() để cần câu uốn theo tải.
 - Thu dây khi giữ, nhả dây khi thả; tension dựa trên độ giãn và lực cá; ngưỡng snap/slip theo thời gian.
 - Toàn bộ tham số gameplay/physics được gom trong config/fishing_config.gd.
+- Sửa lỗi callback cast dùng biến target chưa khai báo: đồng bộ tham số _on_cast_started() với biến được sử dụng.
 - Static review; chưa chạy Godot/editor; checklist vẫn chờ xác nhận Android.
