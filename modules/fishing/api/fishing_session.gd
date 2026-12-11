@@ -99,7 +99,7 @@ func _on_cast_started(target: Vector3) -> void:
     _cast_target = target
     _bobber.global_position = _cast_origin
     var duration: float = maxf(_cast_origin.distance_to(target) / _cast_speed + Config.CAST_FLIGHT_BASE_TIME, Config.CAST_MIN_FLIGHT_TIME)
-    _cast_velocity = (target - _cast_origin + Vector3.UP * 0.5 * Config.CAST_GRAVITY * duration * duration) / duration
+    _cast_velocity = (target - _cast_origin + Vector3.UP * Config.CAST_GRAVITY_HALF_FACTOR * Config.CAST_GRAVITY * duration * duration) / duration
     _cast_airborne = true
     _rope.reset(_cast_origin, _cast_origin)
 func _on_fish_position_changed(position: Vector3) -> void:
