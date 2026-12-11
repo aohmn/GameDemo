@@ -25,7 +25,6 @@ func setup(locations: Array[MapLocationSnapshot], ship: ShipVessel) -> void:
         _last_boat_position = ship.get_position_snapshot()
     _build_foam()
     _build_fish(locations)
-
 func _process(delta: float) -> void:
     _clock += delta
     _animate_foam()
