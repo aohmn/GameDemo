@@ -1,6 +1,7 @@
 extends Node3D
 class_name ShipPresentation
 
+const RodScript = preload("res://modules/ship/presentation/ship_rod_presentation.gd")
 const VOXEL: float = 0.2
 const PALETTE: Array[Color] = [
     Color("#123f49"), Color("#b88750"), Color("#f0e1c0"),
@@ -9,6 +10,7 @@ const PALETTE: Array[Color] = [
 var _tools: Array[SurfaceTool] = []
 var _clock: float = 0.0
 var _vessel: CharacterBody3D
+var _rod: ShipRodPresentation
 
 func _ready() -> void:
     _vessel = get_parent() as CharacterBody3D
@@ -21,6 +23,9 @@ func _ready() -> void:
     _build_cabin()
     _build_equipment()
     _build_angler()
+    _rod = RodScript.new() as ShipRodPresentation
+    _rod.position = Vector3(0.19, 1.64, 1.62)
+    add_child(_rod)
     _commit_meshes()
 
 func _process(delta: float) -> void:
@@ -31,7 +36,10 @@ func _process(delta: float) -> void:
     rotation.x = -speed * deg_to_rad(1.5)
 
 func get_rod_tip_position() -> Vector3:
-    return to_global(Vector3(0.19, 1.64, 2.76))
+    return _rod.get_tip_position()
+
+func set_rod_tension(tension: float) -> void:
+    _rod.set_tension(tension)
 
 func _add_box(group: int, center: Vector3, size: Vector3, color: Color) -> void:
     var half: Vector3 = size * 0.5
@@ -130,8 +138,6 @@ func _build_angler() -> void:
     _add_box(4, Vector3(-0.2, 1.72, 1.28), Vector3(0.48, 0.1, 0.48), Color("#c39b54"))
     _add_box(4, Vector3(0.1, 1.05, 1.48), Vector3(0.14, 0.48, 0.14), Color("#dca77c"))
     _add_box(4, Vector3(0.16, 1.28, 1.62), Vector3(0.12, 0.12, 0.12), Color("#dca77c"))
-    _add_box(3, Vector3(0.19, 1.64, 2.05), Vector3(0.035, 0.035, 1.25), Color("#493b31"))
-    _add_box(3, Vector3(0.19, 1.64, 2.69), Vector3(0.025, 0.025, 0.08), PALETTE[2])
 
 func _commit_meshes() -> void:
     for index: int in range(_tools.size()):
