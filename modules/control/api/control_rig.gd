@@ -13,6 +13,8 @@ var _controls_enabled: bool = true
 
 func _ready() -> void:
     _joystick.vector_changed.connect(_on_joystick_vector_changed)
+    _camera_pivot.top_level = true
+    _camera_pivot.global_rotation = Vector3.ZERO
 
 
 func set_follow_position(ship_position: Vector3) -> void:
