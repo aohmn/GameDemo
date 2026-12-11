@@ -102,7 +102,7 @@ func _animate_fish() -> void:
         var angle: float = _clock * _fish_speed[i] + _fish_phase[i]
         var radius: float = _fish_radius[i]
         _fish[i].position = _fish_anchors[i] + Vector3(
-            cos(angle) * radius, -0.82, sin(angle) * radius
+            cos(angle) * radius, -0.91, sin(angle) * radius
         )
         _fish[i].rotation.y = atan2(-sin(angle), cos(angle))
 
