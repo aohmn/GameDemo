@@ -40,7 +40,7 @@ func _build_foam() -> void:
     multimesh.instance_count = FOAM_COUNT
     for i: int in range(FOAM_COUNT):
         var angle: float = TAU * float(i) / float(FOAM_COUNT)
-        var at := Vector3(cos(angle) * FOAM_RADIUS, -0.72, sin(angle) * FOAM_RADIUS)
+        var at := Vector3(cos(angle) * FOAM_RADIUS, -0.86, sin(angle) * FOAM_RADIUS)
         multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.UP, angle), at))
     _foam = MultiMeshInstance3D.new()
     _foam.multimesh = multimesh
@@ -56,7 +56,7 @@ func _animate_foam() -> void:
         angle += sin(_clock * 0.55 + float(i)) * 0.025
         var at := Vector3(
             cos(angle) * FOAM_RADIUS,
-            -0.72 + sin(_clock * 1.8 + float(i) * 0.4) * 0.025,
+            -0.86 + sin(_clock * 1.8 + float(i) * 0.4) * 0.025,
             sin(angle) * FOAM_RADIUS
         )
         _foam.multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.UP, angle), at))
