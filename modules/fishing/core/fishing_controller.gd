@@ -1,5 +1,6 @@
 extends Node
 class_name FishingController
+
 enum Phase { READY, CASTING, WAITING, BITE, FIGHT, RESULT }
 signal phase_changed(phase: int, action_label: String)
 signal cast_started(position: Vector3)
@@ -9,42 +10,48 @@ signal fight_values_changed(progress: float, force: float)
 signal warning_changed(active: bool)
 signal result_ready(caught: bool, title: String, size_cm: float)
 signal cast_reset
+signal fish_position_changed(position: Vector3)
 const Config = preload("res://modules/fishing/config/fishing_config.gd")
 var _fish_api: FishAPI
 var _visual_root: Node3D
-var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _rng := RandomNumberGenerator.new()
 var _fish: Dictionary = {}
 var _phase: Phase = Phase.READY
 var _force: float = 50.0
 var _progress: float = 0.0
 var _holding: bool = false
-var _fight_clock: float = 0.0
-var _behavior_timer: float = 0.0
-var _warning_time: float = 0.0
-var _burst_time: float = 0.0
 var _fish_size: float = 0.0
-var _cast_position: Vector3 = Vector3.ZERO
+var _cast_position := Vector3.ZERO
+var _fish_position := Vector3.ZERO
+var _fish_velocity := Vector3.ZERO
+var _fish_direction := Vector3.RIGHT
+var _mass: float = 1.0
+var _line_paid_out: float = 0.0
+var _initial_distance: float = 0.0
+var _fight_elapsed: float = 0.0
+var _snap_elapsed: float = 0.0
+var _slip_elapsed: float = 0.0
+var _turn_elapsed: float = 0.0
+var _burst_elapsed: float = 0.0
+var _fight_limit: float = 0.0
+var _warning_time: float = 0.0
 func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
     _rng.randomize()
     _set_phase(Phase.READY, "Thả câu")
 func action_tap() -> void:
-    if _phase == Phase.BITE:
-        _hook_fish()
+    if _phase == Phase.BITE: _hook_fish()
 func cast_at(position: Vector3) -> void:
-    if _phase != Phase.READY:
-        return
+    if _phase != Phase.READY: return
     _cast_position = position
     _cast_sequence()
 func set_reeling(active: bool) -> void:
-    if _phase != Phase.FIGHT:
-        return
+    if _phase != Phase.FIGHT: return
     _holding = active
     _fish_api.set_struggling(active)
 func continue_after_result() -> void:
-    if _phase != Phase.RESULT:
-        return
+    if _phase != Phase.RESULT: return
     _fish.clear()
     _holding = false
     _force = 50.0
@@ -53,15 +60,13 @@ func continue_after_result() -> void:
     fight_values_changed.emit(0.0, 50.0)
     _set_phase(Phase.READY, "Thả câu")
 func _cast_sequence() -> void:
-    _set_phase(Phase.CASTING, "Đang thả")
+    _set_phase(Phase.CASTING, "Đang ném phao")
     cast_started.emit(_cast_position)
     await get_tree().create_timer(Config.CAST_DURATION).timeout
-    if _phase != Phase.CASTING:
-        return
+    if _phase != Phase.CASTING: return
     _set_phase(Phase.WAITING, "Chờ phao chìm")
     await get_tree().create_timer(_rng.randf_range(Config.BITE_WAIT_MIN, Config.BITE_WAIT_MAX)).timeout
-    if _phase != Phase.WAITING:
-        return
+    if _phase != Phase.WAITING: return
     _fish = _fish_api.roll_fish()
     _fish_api.mount_visual(_visual_root, str(_fish.get("id", "")))
     fish_selected.emit(str(_fish.get("id", "")))
@@ -69,61 +74,76 @@ func _cast_sequence() -> void:
     Input.vibrate_handheld(65)
     _set_phase(Phase.BITE, "GIẬT CÂU!")
     await get_tree().create_timer(Config.HOOK_WINDOW).timeout
-    if _phase == Phase.BITE:
-        _finish(false, "Cá đã nhả mồi", 0.0)
+    if _phase == Phase.BITE: _finish(false, "Cá đã nhả mồi", 0.0)
 func _hook_fish() -> void:
     _fish_size = _rng.randf_range(float(_fish.get("min_cm", 5.0)), float(_fish.get("max_cm", 15.0)))
+    var species: String = str(_fish.get("id", "anchovy"))
+    var size_factor: float = clampf(_fish_size / 50.0, 0.25, 1.8)
+    match species:
+        "mackerel":
+            _mass = lerpf(Config.MACKEREL_MASS_MIN, Config.MACKEREL_MASS_MAX, size_factor / 1.8)
+            _fight_limit = Config.MACKEREL_FIGHT_SECONDS
+        "grouper":
+            _mass = lerpf(Config.GROUPER_MASS_MIN, Config.GROUPER_MASS_MAX, size_factor / 1.8)
+            _fight_limit = Config.GROUPER_FIGHT_SECONDS
+        _:
+            _mass = lerpf(Config.ANCHOVY_MASS_MIN, Config.ANCHOVY_MASS_MAX, size_factor / 1.8)
+            _fight_limit = Config.ANCHOVY_FIGHT_SECONDS
+    _fish_position = _cast_position + Vector3(0.0, -2.0, 0.0)
+    _fish_velocity = Vector3.ZERO
+    _fish_direction = Vector3.RIGHT
+    _line_paid_out = _fish_position.distance_to(_cast_position) + 1.0
+    _initial_distance = _fish_position.distance_to(_cast_position)
+    _fight_elapsed = 0.0
+    _snap_elapsed = 0.0
+    _slip_elapsed = 0.0
+    _turn_elapsed = 0.0
+    _burst_elapsed = 0.0
     _force = 50.0
     _progress = 0.0
     _holding = false
-    _fight_clock = 0.0
-    _behavior_timer = Config.RUNNER_CYCLE - Config.BURST_WARNING
-    _warning_time = 0.0
-    _burst_time = 0.0
     _fish_api.set_struggling(false)
-    _set_phase(Phase.FIGHT, "GIỮ / NHẢ LỰC")
+    _set_phase(Phase.FIGHT, "GIỮ ĐỂ THU DÂY")
     fight_values_changed.emit(_progress, _force)
-func _process(delta: float) -> void:
-    if _phase != Phase.FIGHT:
-        return
-    _fight_clock += delta
-    var behavior: String = str(_fish.get("behavior", "calm"))
-    if behavior == "runner":
-        _update_runner(delta)
-    var pull_amplitude: float = Config.FISH_PULL_AMPLITUDE
-    var catch_rate: float = Config.CATCH_PROGRESS_PER_SECOND
-    if behavior == "calm":
-        pull_amplitude = Config.CALM_FISH_PULL_AMPLITUDE
-        catch_rate = Config.CALM_CATCH_PROGRESS_PER_SECOND
-    var pull: float = sin(_fight_clock * 2.4) * pull_amplitude
-    if _burst_time > 0.0:
-        pull *= Config.RUNNER_PULL_MULTIPLIER
-    var control: float = Config.HOLD_FORCE_PER_SECOND if _holding else -Config.RELEASE_FORCE_PER_SECOND
-    _force = clampf(_force + (control + pull) * delta, Config.FORCE_MIN, Config.FORCE_MAX)
-    if _force > Config.PERFECT_MIN and _force < Config.PERFECT_MAX:
-        _progress = minf(100.0, _progress + catch_rate * delta)
-    fight_values_changed.emit(_progress, _force)
-    if _force <= Config.FORCE_MIN or _force >= Config.FORCE_MAX:
-        _finish(false, "Đứt dây câu!", 0.0)
-    elif _progress >= 100.0:
-        _finish(true, str(_fish.get("name", "Cá")), _fish_size)
-func _update_runner(delta: float) -> void:
-    if _warning_time > 0.0:
-        _warning_time -= delta
-        if _warning_time <= 0.0:
-            _warning_time = 0.0
-            _burst_time = Config.BURST_DURATION
-            warning_changed.emit(false)
-    elif _burst_time > 0.0:
-        _burst_time -= delta
-        if _burst_time <= 0.0:
-            _burst_time = 0.0
-            _behavior_timer = Config.RUNNER_CYCLE - Config.BURST_WARNING - Config.BURST_DURATION
+func _physics_process(delta: float) -> void:
+    if _phase != Phase.FIGHT: return
+    _fight_elapsed += delta
+    _turn_elapsed += delta
+    if _turn_elapsed >= Config.FISH_TURN_SECONDS:
+        _turn_elapsed = 0.0
+        _fish_direction = Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(-0.3, 0.3), _rng.randf_range(-1.0, 1.0)).normalized()
+    var species: String = str(_fish.get("id", "anchovy"))
+    if species == "mackerel" and _burst_elapsed <= 0.0 and _fight_elapsed > 2.0:
+        _burst_elapsed = Config.MACKEREL_BURST_SECONDS
+    var thrust: float = Config.FISH_THRUST / maxf(_mass, 0.1)
+    if species == "mackerel" and _burst_elapsed > 0.0:
+        thrust = Config.MACKEREL_BURST_SPEED
+        _burst_elapsed -= delta
+    if species == "grouper":
+        _fish_direction.y = -1.0
+        thrust += Config.FISH_DIVE_SPEED
+    _fish_velocity += _fish_direction * thrust * delta
+    _fish_velocity = _fish_velocity.move_toward(Vector3.ZERO, Config.FISH_WATER_DRAG * delta)
+    _fish_position += _fish_velocity * delta
+    var distance: float = _fish_position.distance_to(_cast_position)
+    if _holding:
+        _line_paid_out = maxf(0.0, _line_paid_out - Config.REEL_SPEED * delta)
     else:
-        _behavior_timer -= delta
-        if _behavior_timer <= 0.0:
-            _warning_time = Config.BURST_WARNING
-            warning_changed.emit(true)
+        _line_paid_out += Config.DRAG_PAYOUT_SPEED * delta
+    var stretch: float = maxf(0.0, distance - _line_paid_out)
+    _force = clampf(Config.LINE_BASE_TENSION + stretch * Config.LINE_STRETCH_GAIN + _fish_velocity.length() * _mass * 1.5, 0.0, 100.0)
+    if _force >= Config.SNAP_TENSION: _snap_elapsed += delta
+    else: _snap_elapsed = 0.0
+    if _force < Config.SLIP_TENSION: _slip_elapsed += delta
+    else: _slip_elapsed = 0.0
+    var closed: float = clampf(1.0 - distance / maxf(_initial_distance, 0.01), 0.0, 1.0)
+    _progress = closed * 100.0
+    fish_position_changed.emit(_fish_position)
+    fight_values_changed.emit(_progress, _force)
+    if distance <= Config.CATCH_DISTANCE: _finish(true, str(_fish.get("name", "Cá")), _fish_size)
+    elif _snap_elapsed >= Config.SNAP_SECONDS: _finish(false, "Đứt dây câu!", 0.0)
+    elif _slip_elapsed >= Config.SLIP_SECONDS: _finish(false, "Cá tuột lưỡi!", 0.0)
+    elif _fight_elapsed >= _fight_limit: _finish(false, "Cá thoát mất rồi!", 0.0)
 func _finish(caught: bool, title: String, size_cm: float) -> void:
     _holding = false
     _fish_api.set_struggling(false)
