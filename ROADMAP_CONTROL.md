@@ -9,7 +9,7 @@
 - Phát vector joystick và cung cấp yaw camera; không xử lý chuyển động gameplay.
 
 ## Checklist
-- [ ] CONTROL-01. Public scene/API kết hợp joystick INPUT và camera orbit world-space; chờ chủ dự án xác nhận trên Android.
+- [ ] CONTROL-01. Public scene/API kết hợp joystick INPUT và camera cố định bám theo vị trí/hướng mục tiêu; chờ chủ dự án xác nhận trên Android.
 - [ ] CONTROL-02. Mở rộng preset/layout điều khiển cho consumer khác khi có task riêng.
 
 ## Điều kiện hoàn tất
