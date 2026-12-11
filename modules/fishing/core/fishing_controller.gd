@@ -35,7 +35,7 @@ func configure(fish_api: FishAPI, visual_root: Node3D) -> void:
     _visual_root = visual_root
     _fight_physics = FightPhysicsScript.new() as FishingFightPhysics
     _rng.randomize()
-    _set_phase(Phase.READY, "Thả câu")
+    _set_phase(Phase.READY, "GIỮ ĐỂ NÉM")
 
 func set_boat_position(position: Vector3) -> void:
     _boat_position = position
