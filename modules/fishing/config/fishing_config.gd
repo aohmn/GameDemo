@@ -89,3 +89,6 @@ const FISH_DIRECTION_VARIANCE: float = 0.3
 const FISH_TIMER_ZERO: float = 0.0
 const FISH_DIVE_Y: float = -1.0
 const FISH_DISTANCE_EPSILON: float = 0.01
+const BITE_VIBRATION_MS: int = 65
+const FISH_SIZE_FALLBACK_MIN: float = 5.0
+const FISH_SIZE_FALLBACK_MAX: float = 15.0
