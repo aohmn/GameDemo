@@ -2,6 +2,7 @@ extends CanvasLayer
 class_name FishingHUD
 
 const FactoryScript = preload("res://modules/fishing/presentation/fishing_hud_factory.gd")
+const Config = preload("res://modules/fishing/config/fishing_config.gd")
 
 signal action_pressed
 signal action_down
@@ -71,7 +72,7 @@ func set_phase(phase: int, label_text: String) -> void:
 func update_values(progress: float, force: float) -> void:
     progress_bar.value = progress
     force_bar.value = force
-    var band: int = 0 if force < 30.0 or force > 70.0 else (1 if force < 42.0 or force > 58.0 else 2)
+    var band: int = 0 if force < Config.IDEAL_FORCE_MIN or force > Config.IDEAL_FORCE_MAX else 2
     if band == _force_band:
         return
     _force_band = band
