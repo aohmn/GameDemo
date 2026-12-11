@@ -29,8 +29,8 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 - api/fishing_session.gd — tích lực cast, quỹ đạo phao, nổi phao và kết nối gameplay.
 - api/fishing_session.tscn
 - config/fishing_config.gd — toàn bộ thông số cast, rope, bobber, fish mass/thrust/drag, tension và fight duration.
-- core/fishing_controller.gd — trạng thái và mô phỏng vật lý cá.
-- presentation/fishing_verlet_rope.gd — dây Verlet 24 đoạn.
+- core/fishing_controller.gd — trạng thái và điều phối vật lý cá.\n- core/fishing_fight_physics.gd — khối lượng, lực đẩy, drag, hướng bơi, burst/dive và lực căng.
+- presentation/fishing_verlet_rope.gd — dây Verlet 24 đoạn.\n- presentation/fishing_session_builder.gd — dựng HUD và visuals phiên câu.
 - presentation/fishing_surface_shadow.gd
 - presentation/fishing_world_builder.gd
 - presentation/fishing_world.gd
