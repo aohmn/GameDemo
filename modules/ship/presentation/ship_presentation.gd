@@ -1,7 +1,7 @@
 extends Node3D
 class_name ShipPresentation
 
-const VOXEL: float = 0.18
+const VOXEL: float = 0.2
 const PALETTE: Array[Color] = [
     Color("#123f49"), Color("#b88750"), Color("#f0e1c0"),
     Color("#263e40"), Color("#e7a05d")
@@ -58,9 +58,9 @@ func _add_box(group: int, center: Vector3, size: Vector3, color: Color) -> void:
 
 func _build_hull() -> void:
     var levels: Array[float] = [0.42, 0.68, 0.88, 1.0]
-    for zi: int in range(31):
-        var z: float = -2.7 + float(zi) * VOXEL
-        var bow_taper: float = clampf((30.0 - float(zi)) / 9.0, 0.12, 1.0)
+    for zi: int in range(29):
+        var z: float = -2.8 + float(zi) * VOXEL
+        var bow_taper: float = clampf((28.0 - float(zi)) / 8.0, 0.12, 1.0)
         var stern_shape: float = clampf(float(zi + 4) / 8.0, 0.72, 1.0)
         var taper: float = minf(bow_taper, stern_shape)
         for yi: int in range(4):
@@ -71,14 +71,14 @@ func _build_hull() -> void:
         _add_box(2, Vector3(0.0, 0.09, z), Vector3(2.12 * taper, VOXEL * 0.5, VOXEL), PALETTE[2])
 
 func _build_deck() -> void:
-    for zi: int in range(28):
-        var z: float = -2.43 + float(zi) * VOXEL
-        var taper: float = clampf((28.0 - float(zi)) / 8.0, 0.18, 1.0)
+    for zi: int in range(27):
+        var z: float = -2.5 + float(zi) * VOXEL
+        var taper: float = clampf((26.0 - float(zi)) / 8.0, 0.18, 1.0)
         var width: float = 2.05 * taper
         var plank: Color = Color("#c99a63") if zi % 2 == 0 else Color("#b88750")
         _add_box(1, Vector3(0.0, 0.19, z), Vector3(width, VOXEL * 0.55, VOXEL * 0.92), plank)
     for side: float in [-1.0, 1.0]:
-        for zi: int in range(22):
+        for zi: int in range(20):
             var z: float = -1.8 + float(zi) * VOXEL
             _add_box(3, Vector3(side * 1.0, 0.53, z), Vector3(VOXEL * 0.55, 0.58, VOXEL * 0.55), PALETTE[3])
         _add_box(2, Vector3(side * 1.0, 0.82, 0.12), Vector3(VOXEL * 0.55, VOXEL * 0.55, 3.95), PALETTE[2])
