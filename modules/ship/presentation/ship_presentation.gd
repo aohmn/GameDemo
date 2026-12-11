@@ -64,7 +64,7 @@ func _build_hull() -> void:
         var stern_shape: float = clampf(float(zi + 4) / 8.0, 0.72, 1.0)
         var taper: float = minf(bow_taper, stern_shape)
         for yi: int in range(4):
-            var y: float = -0.63 + float(yi) * VOXEL
+            var y: float = -0.6 + float(yi) * VOXEL
             var width: float = 1.08 * taper * levels[yi] * 2.0
             var color: Color = Color("#b83d35") if yi == 3 else Color("#164b54")
             _add_box(0, Vector3(0.0, y, z), Vector3(width, VOXEL, VOXEL), color)
