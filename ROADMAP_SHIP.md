@@ -26,7 +26,7 @@
 - Thuyền hiển thị rõ từ khu vực đảo; kích thước, hướng mũi thuyền và khoảng cách giữa các berth phải tránh chồng lấn.
 - **Điều khiển thuyền bằng joystick cảm ứng 360° do CONTROL cung cấp.** Hướng joystick quyết định hướng lái; độ đẩy joystick quyết định mức ga/tốc độ mục tiêu.
 - Khi thả joystick, CONTROL phát vector ZERO; thuyền giảm tốc theo quán tính và trôi tự nhiên.
-- Camera do CONTROL sở hữu, cố định theo thuyền: offset 34 m phía trên và 18 m phía sau, pitch -62°, FOV 45°; chỉ bám vị trí, không xoay theo gesture hoặc góc thuyền.
+- Camera do CONTROL sở hữu, cố định theo thuyền: offset 34 m phía trên và 18 m phía sau theo hướng mũi thuyền, pitch -62°, FOV 45°; không nhận gesture xoay camera.
 - Người chơi lái thuyền tới khu vực mong muốn, giảm tốc/dừng thuyền rồi bắt đầu câu cá; có thể quay về đảo và neo lại bến.
 - Thiết kế touch-first cho Android; joystick và vùng chạm có kích thước lớn.
 - Ưu tiên placeholder 3D procedural trước; không dùng asset ngoài không rõ quyền.
@@ -58,7 +58,7 @@
 ## Phụ thuộc và thứ tự triển khai
 1. BASE cung cấp bến tàu và berth ID ổn định.
 2. SHIP triển khai dữ liệu, scene thuyền và hiển thị thuyền tại berth.
-3. CONTROL cung cấp joystick 360° và camera cố định bám thuyền qua public API.
+3. CONTROL cung cấp joystick 360° và camera cố định bám theo vị trí và heading thuyền qua public API.
 4. SHIP kết nối CONTROL để điều khiển chuyển động; kiểm tra di chuyển độc lập trên biển.
 5. SHIP bổ sung chọn thuyền; tích hợp PLAYER cho quyền sở hữu.
 6. Kết nối vị trí/điểm câu với MAP và bàn giao phiên câu cho FISHING qua public API.
