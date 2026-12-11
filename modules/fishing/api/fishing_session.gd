@@ -145,5 +145,5 @@ func end_session() -> void:
         _session_in_progress = false
         session_ended.emit()
 func _exit_tree() -> void:
-    _boat.set_rod_tension(Config.FISH_TIMER_ZERO)
+    if is_instance_valid(_boat): _boat.set_rod_tension(Config.FISH_TIMER_ZERO)
     if _session_in_progress: session_ended.emit()
