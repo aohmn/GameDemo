@@ -1,20 +1,20 @@
 extends FishingAnglerSource
 class_name BaseFishingAnglerSource
 
-var _base_api: BaseAPI
+var _availability_check: Callable
 var _bridge: BasePlayerFishingBridge
 
 
-func _init(base_api: BaseAPI, bridge: BasePlayerFishingBridge) -> void:
-    _base_api = base_api
+func _init(bridge: BasePlayerFishingBridge, availability_check: Callable) -> void:
     _bridge = bridge
+    _availability_check = availability_check
 
 
 func is_available() -> bool:
     return (
-        _base_api != null
-        and _bridge != null
-        and _base_api.is_player_fishing_source_available()
+        _bridge != null
+        and _availability_check.is_valid()
+        and bool(_availability_check.call())
         and _bridge.is_available()
     )
 
