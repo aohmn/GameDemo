@@ -414,7 +414,7 @@ mesh = SubResource("GloveMesh")
 surface_material_override/0 = SubResource("GloveMat")
 
 [node name="RightArmPivot" type="Node3D" parent="TorsoPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.52, 0)
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.573576, 0, 0.573576, 0.819152, 0.37, 0.52, 0)
 
 [node name="RightArm" type="Node3D" parent="TorsoPivot/RightArmPivot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, -1.32, 0)
@@ -433,6 +433,9 @@ surface_material_override/0 = SubResource("JacketTrimMat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.84, 0)
 mesh = SubResource("GloveMesh")
 surface_material_override/0 = SubResource("GloveMat")
+
+[node name="RodGripMarker" type="Marker3D" parent="TorsoPivot/RightArmPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.82, -0.06)
 
 [node name="Legs" type="Node3D" parent="."]
 
