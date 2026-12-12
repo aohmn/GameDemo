@@ -19,3 +19,34 @@ func get_dock_position(berth_id: StringName = DEFAULT_BERTH_ID) -> Vector3:
     if berth_id == DEFAULT_BERTH_ID:
         return DEFAULT_DOCK_POSITION
     return Vector3.ZERO
+
+
+func set_player_handoff_active(active: bool) -> bool:
+    var player: Node = _get_player()
+    if player == null or not player.has_method("set_handoff_active"):
+        return false
+    player.call("set_handoff_active", active)
+    return true
+
+
+func set_player_world_position(position: Vector3) -> bool:
+    if not position.is_finite():
+        return false
+    var player: Node3D = _get_player() as Node3D
+    if player == null or not player.has_method("set_world_position"):
+        return false
+    player.call("set_world_position", position)
+    return true
+
+
+func get_player_world_position() -> Vector3:
+    var player: Node3D = _get_player() as Node3D
+    if player == null:
+        return Vector3.ZERO
+    return player.global_position
+
+
+func _get_player() -> Node:
+    if get_parent() == null:
+        return null
+    return get_parent().get_node_or_null("PlayerCharacter")

@@ -12,9 +12,12 @@ var gravity: float = 9.8
 var camera_yaw: float = 0.0
 var camera_pitch: float = 0.825
 var camera_touch_index: int = -1
+var _handoff_active: bool = false
 
 @onready var joystick: TouchJoystick = $Hud/MoveJoystick
 @onready var follow_camera: Camera3D = $FollowCamera
+@onready var _collision: CollisionShape3D = $CollisionShape3D
+@onready var _player_visual: Node3D = $PlayerVisual
 
 
 func _ready() -> void:
@@ -46,6 +49,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _handoff_active:
+		return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 	else:
@@ -88,4 +93,26 @@ func _update_camera(delta: float) -> void:
 
 
 func _on_vector_changed(value: Vector2) -> void:
+	if _handoff_active:
+		move_input = Vector2.ZERO
+		return
 	move_input = value
+
+
+func set_handoff_active(active: bool) -> void:
+	_handoff_active = active
+	move_input = Vector2.ZERO
+	velocity = Vector3.ZERO
+	if _collision != null:
+		_collision.disabled = active
+	if _player_visual != null:
+		_player_visual.visible = not active
+	if joystick != null:
+		joystick.visible = not active
+		joystick.set_process_input(not active)
+
+
+func set_world_position(pos: Vector3) -> void:
+	global_position = pos
+	move_input = Vector2.ZERO
+	velocity = Vector3.ZERO

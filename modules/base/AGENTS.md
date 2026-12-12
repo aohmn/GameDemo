@@ -31,6 +31,9 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
   - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến (`DEFAULT_BERTH_ID = &"marina_berth_0"`, `DEFAULT_DOCK_POSITION = Vector3(29.0, -3.35, 0.0)`), không gửi Node reference. Nút `LÊN THUYỀN` trong `BridgeConsole` gọi `BaseAPI.request_boarding()`.
   - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`
   - `get_dock_position(berth_id: StringName) -> Vector3`
+  - `set_player_handoff_active(active: bool) -> bool`: bật/tắt bàn giao nhân vật sang SHIP (dừng di chuyển, ẩn `PlayerVisual`, tắt collision và joystick khi active; khôi phục khi inactive).
+  - `set_player_world_position(position: Vector3) -> bool`: đặt vị trí world-space cho `PlayerCharacter` và xóa vận tốc/input dư.
+  - `get_player_world_position() -> Vector3`: lấy vị trí world-space hiện tại của `PlayerCharacter`. Module khác không được truy cập trực tiếp node `PlayerCharacter`.
 
 ## File sở hữu
 - `api/base_api.gd`: facade công khai `BaseAPI` phát tín hiệu yêu cầu lên thuyền tại bến.
