@@ -37,9 +37,6 @@ func setup(boat: ShipVessel) -> void:
 	_rope = visuals["rope"] as FishingVerletRope
 	_surface_shadow = visuals["shadow"] as FishingSurfaceShadow
 	_hud = visuals["hud"] as FishingHUD
-	_rope.visible = false
-	_bobber.visible = false
-	_surface_shadow.visible = false
 	_fish_api = FishApiScript.new() as FishAPI
 	var rod_api := RodApiScript.new() as RodAPI
 	if rod_api == null or not rod_api.initialize(): return

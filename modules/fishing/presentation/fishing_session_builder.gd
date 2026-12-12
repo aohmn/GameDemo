@@ -19,12 +19,15 @@ static func build(root: Node3D) -> Dictionary:
     var material := StandardMaterial3D.new()
     material.albedo_color = Color("#ed3438")
     bobber.material_override = material
+    bobber.visible = false
     root.add_child(bobber)
     result["bobber"] = bobber
     var rope: FishingVerletRope = RopeScript.new() as FishingVerletRope
+    rope.visible = false
     root.add_child(rope)
     result["rope"] = rope
     var shadow: FishingSurfaceShadow = ShadowScript.new() as FishingSurfaceShadow
+    shadow.visible = false
     root.add_child(shadow)
     result["shadow"] = shadow
     var hud: FishingHUD = HudScript.new() as FishingHUD

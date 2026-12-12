@@ -25,8 +25,10 @@ func _ready() -> void:
     if _rod_api == null or not _rod_api.initialize():
         push_error("FishingGame: failed to initialize RodAPI.")
         return
+    if not _fishing_api.initialize(_fish_api, _rod_api, _world.fish_anchor):
+        push_error("FishingGame: failed to initialize FishingAPI.")
+        return
     _connect_gameplay()
-    _fishing_api.initialize(_fish_api, _rod_api, _world.fish_anchor)
 func _connect_gameplay() -> void:
     _world.water_point_selected.connect(_fishing_api.cast_at)
     _fishing_api.phase_changed.connect(_on_phase_changed)
