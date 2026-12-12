@@ -29,8 +29,10 @@ static func add_tail_fins(voxels: Dictionary) -> void:
             voxels[Vector3i(cx, -1, 0)] = AnchovyPalette.FIN
 
 
-static func build_pectoral_voxels() -> Dictionary:
+static func build_pectoral_voxels(side: int) -> Dictionary:
     var voxels: Dictionary = {}
     voxels[Vector3i(0, 0, 0)] = AnchovyPalette.FIN
-    voxels[Vector3i(-1, 0, 0)] = AnchovyPalette.FIN
+    voxels[Vector3i(0, 0, side)] = AnchovyPalette.FIN
+    voxels[Vector3i(-1, 0, side)] = AnchovyPalette.FIN
+    voxels[Vector3i(-1, 0, side * 2)] = AnchovyPalette.FIN
     return voxels

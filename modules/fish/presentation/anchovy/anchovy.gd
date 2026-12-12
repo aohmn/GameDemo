@@ -18,11 +18,10 @@ func _ready() -> void:
     AnchovyShape.add_head_details(front_voxels)
     _add_mesh_child(front, AnchovyPalette.bake_voxels(front_voxels, Vector3.ZERO))
 
-    var pec_mesh: ArrayMesh = AnchovyPalette.bake_voxels(AnchovyFins.build_pectoral_voxels(), Vector3.ZERO)
-    var pec_l := _add_mesh_child(front, pec_mesh)
+    var pec_l := _add_mesh_child(front, AnchovyPalette.bake_voxels(AnchovyFins.build_pectoral_voxels(1), Vector3.ZERO))
     pec_l.name = "PectoralLeft"
     pec_l.position = Vector3(AnchovyShape.col_x(5) * v, -1.0 * v, 2.0 * v)
-    var pec_r := _add_mesh_child(front, pec_mesh)
+    var pec_r := _add_mesh_child(front, AnchovyPalette.bake_voxels(AnchovyFins.build_pectoral_voxels(-1), Vector3.ZERO))
     pec_r.name = "PectoralRight"
     pec_r.position = Vector3(AnchovyShape.col_x(5) * v, -1.0 * v, -2.0 * v)
 

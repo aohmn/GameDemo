@@ -40,6 +40,6 @@ func update(delta: float) -> void:
     if _tail != null:
         _tail.rotation.y = sin(_time * freq - 1.8) * amp_tail
     if _pec_l != null:
-        _pec_l.rotation.y = 0.3 + sin(_time * freq * 1.2) * amp_pec
+        _pec_l.rotation.x = 0.25 + sin(_time * freq * 1.2) * amp_pec
     if _pec_r != null:
-        _pec_r.rotation.y = -0.3 - sin(_time * freq * 1.2) * amp_pec
+        _pec_r.rotation.x = -0.25 - sin(_time * freq * 1.2) * amp_pec
