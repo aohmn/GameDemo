@@ -18,3 +18,4 @@
 
 ## Nhật ký
 - Hoàn thành lớp dữ liệu nền tảng ROD-01 (`RodData`, `ReelData`, `LineData`, `BaitData`), các file mẫu `.tres` và tài liệu `modules/rod/AGENTS.md`. Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.
+- Hoàn thành ROD-02: định nghĩa giới hạn chỉ số hợp lệ (`@export_range`), hàm `is_valid()` chặn ID/tên rỗng, giá trị ngoài dải, `NaN`/`INF`, và công thức `LineData.get_effective_break_threshold()`. Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.
