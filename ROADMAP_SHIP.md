@@ -79,3 +79,5 @@
 
 - Tách cần câu khỏi mesh voxel gộp thành mesh riêng; set_rod_tension(0–100) uốn cần và get_rod_tip_position() trả về đầu cần đã uốn. Chờ chủ dự án kiểm tra trên Android.
 - Thay thế placeholder người câu trong `ShipPropsBuilder` bằng public scene `res://modules/player/api/player_visual.tscn` gắn vào `StandPoint_0`; MAP tự động hiển thị nhân vật qua `ShipVessel`. Chưa kiểm tra trên Android.
+
+- Hoàn thiện guard boarding/disembark trong SHIP: yêu cầu lên thuyền và xác nhận lên thuyền phải khớp berth đang neo; yêu cầu/xác nhận xuống thuyền bị từ chối nếu thuyền không còn neo đúng berth đã boarding. Checklist tích hợp vẫn chờ BASE cung cấp berth và chủ dự án kiểm tra Android.
