@@ -1,4 +1,6 @@
-[gd_scene format=3]
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://modules/player/api/player_visual.gd" id="1_pv"]
 
 [sub_resource type="StandardMaterial3D" id="SkinMat"]
 albedo_color = Color(0.76, 0.53, 0.37, 1)
@@ -199,6 +201,7 @@ size = Vector3(0.14, 0.16, 0.12)
 size = Vector3(0.09, 0.12, 0.08)
 
 [node name="PlayerVisual" type="Node3D"]
+script = ExtResource("1_pv")
 
 [node name="TorsoPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

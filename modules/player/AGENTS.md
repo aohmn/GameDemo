@@ -28,7 +28,12 @@ File: `api/player_api.gd`
 
 ## Public Visual Scene & Hợp đồng tích hợp (BASE <-> PLAYER)
 File: `res://modules/player/api/player_visual.tscn`
-- Root node: `Node3D` (`PlayerVisual`) ổn định; không gắn script nội bộ ra ngoài.
+- Root node: `Node3D` (`PlayerVisual`, script `api/player_visual.gd`) ổn định; cung cấp API animation thủ tục công khai:
+  - `set_locomotion(speed_ratio: float)` (`0` đứng yên, `~0.5` đi bộ, `1.0` chạy)
+  - `set_pose(pose: StringName)` (`&"idle"`, `&"charge"`, `&"wait"`, `&"reel"`)
+  - `set_charge(ratio: float)` (`0..1`), `set_tension(value: float)` (`0..100`)
+  - `play_once(name: StringName)` (`&"cast"`, `&"bite"`, `&"victory"`, `&"fail"`), signal `one_shot_finished(name: StringName)`
+  - `look_at_world(point: Vector3)`, `clear_look()` (giới hạn yaw 50°, pitch 20°)
 - Hướng mặt (forward): `-Z`.
 - Gốc tọa độ & căn mặt đất: `(0, 0, 0)` nằm tại tâm mặt đất dưới chân nhân vật (`y = 0.0` là mặt sàn, thân nhân vật hướng lên `+Y`).
 - Cách dùng: BASE instance trực tiếp `res://modules/player/api/player_visual.tscn` làm con của `CharacterBody3D` trong `modules/base/scenes/player_character.tscn`; không truy cập node con hoặc implementation nội bộ của PLAYER.
@@ -38,6 +43,10 @@ File: `res://modules/player/api/player_visual.tscn`
 ## Cấu trúc
 - `api/player_api.gd`: facade công khai.
 - `api/player_visual.tscn`: scene hiển thị nhân vật chính công khai.
+- `api/player_visual.gd`: root script và public animation API cho `PlayerVisual`.
+- `presentation/player_locomotion.gd`: animation đứng yên và di chuyển theo tốc độ.
+- `presentation/player_fishing_poses.gd`: animation tư thế câu cá (`charge`, `wait`, `reel`).
+- `presentation/player_one_shots.gd`: animation một lần (`cast`, `bite`, `victory`, `fail`).
 - `core/player_profile.gd`: dữ liệu hồ sơ.
 - `core/wallet.gd`: số dư và giao dịch cộng/trừ cơ bản.
 - `data/player_config.gd`, `data/player_config.tres`: cấu hình mặc định.
