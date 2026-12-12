@@ -30,6 +30,9 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if _handoff_active:
+		camera_touch_index = -1
+		return
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		if touch.pressed and camera_touch_index == -1:
@@ -101,6 +104,7 @@ func _on_vector_changed(value: Vector2) -> void:
 
 func set_handoff_active(active: bool) -> void:
 	_handoff_active = active
+	camera_touch_index = -1
 	move_input = Vector2.ZERO
 	velocity = Vector3.ZERO
 	if _collision != null:
@@ -110,6 +114,10 @@ func set_handoff_active(active: bool) -> void:
 	if joystick != null:
 		joystick.visible = not active
 		joystick.set_process_input(not active)
+		joystick.mouse_filter = Control.MOUSE_FILTER_IGNORE if active else Control.MOUSE_FILTER_STOP
+		if joystick.has_method("reset"):
+			joystick.call("reset")
+		joystick.vector_changed.emit(Vector2.ZERO)
 
 
 func set_world_position(pos: Vector3) -> void:
