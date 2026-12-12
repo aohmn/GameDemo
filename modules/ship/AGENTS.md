@@ -26,9 +26,11 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - `get_rod_tip_position() -> Vector3`: đầu cần world-space thực tế trên tay nhân vật (báo lỗi qua `push_error` và trả `Vector3.ZERO` nếu chưa sẵn sàng).
 - set_rod_tension(tension: float): điều khiển độ uốn cần, nhận tension 0–100 từ consumer.
 - `is_onboard() -> bool`: kiểm tra trạng thái người chơi đang ở trên thuyền (`SHIP` sở hữu trạng thái onboard/ashore).
-- `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: nhận yêu cầu lên thuyền theo berth ID hợp lệ (`&"marina_berth_0"`) và vị trí bến hữu hạn.
-- `request_disembark() -> bool`: yêu cầu rời thuyền về bến đã lưu.
-- Signals: `controls_enabled_changed(enabled: bool)`, `boarded(berth_id: StringName, dock_position: Vector3)`, `disembarked(berth_id: StringName, dock_position: Vector3)`.
+- `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: kiểm tra hợp lệ và phát `boarding_requested` (chưa đổi trạng thái onboard).
+- `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: xác nhận sau khi chuyển cảnh/vị trí thành công, cập nhật `onboard = true` và phát `boarded`.
+- `request_disembark() -> bool`: kiểm tra đang onboard và phát `disembark_requested` (chưa đổi trạng thái ashore).
+- `confirm_disembark() -> bool`: xác nhận sau khi đưa người chơi về bến, dừng ga/đi bộ, cập nhật `onboard = false` và phát `disembarked`.
+- Signals: `controls_enabled_changed(enabled: bool)`, `boarding_requested(berth_id, dock_position)`, `disembark_requested(berth_id, dock_position)`, `boarded(berth_id, dock_position)`, `disembarked(berth_id, dock_position)`.
 
 Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node con.
 

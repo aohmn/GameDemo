@@ -2,6 +2,8 @@ extends CharacterBody3D
 class_name ShipVessel
 
 signal controls_enabled_changed(enabled: bool)
+signal boarding_requested(berth_id: StringName, dock_position: Vector3)
+signal disembark_requested(berth_id: StringName, dock_position: Vector3)
 signal boarded(berth_id: StringName, dock_position: Vector3)
 signal disembarked(berth_id: StringName, dock_position: Vector3)
 
@@ -33,12 +35,8 @@ func _ready() -> void:
     _mode_hud = ModeHudScript.new() as ShipModeHud
     _mode_hud.mode_toggled.connect(_on_mode_toggled)
     add_child(_mode_hud)
-
-
 func _process(_delta: float) -> void:
     _control_rig.set_follow_position(global_position)
-
-
 func _physics_process(delta: float) -> void:
     var local_direction: Vector3 = Vector3(-_input_vector.x, 0.0, -_input_vector.y)
     var direction: Vector3 = local_direction.rotated(
@@ -59,8 +57,6 @@ func _physics_process(delta: float) -> void:
         rotation.y = lerp_angle(rotation.y, target_angle, minf(TURN_RATE * delta, 1.0))
     if _controls_enabled and _mode == ControlMode.WALK:
         _presentation.step_walker(delta, _control_rig.get_camera_yaw(), global_basis)
-
-
 func set_controls_enabled(enabled: bool) -> void:
     if _controls_enabled == enabled:
         return
@@ -72,8 +68,6 @@ func set_controls_enabled(enabled: bool) -> void:
         request_stop()
         _presentation.set_walk_input(Vector2.ZERO)
     controls_enabled_changed.emit(enabled)
-
-
 func request_stop() -> void:
     _input_vector = Vector2.ZERO
 func get_position_snapshot() -> Vector3:
@@ -105,17 +99,25 @@ func set_rod_tension(tension: float) -> void:
 
 func is_onboard() -> bool:
     return _onboard
+func _is_valid_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
+    return not _onboard and berth_id != &"" and VALID_BERTH_IDS.has(berth_id) and dock_position.is_finite()
 func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if _onboard or berth_id == &"" or not VALID_BERTH_IDS.has(berth_id) or not dock_position.is_finite():
-        return false
+    if not _is_valid_boarding(berth_id, dock_position): return false
+    boarding_requested.emit(berth_id, dock_position)
+    return true
+func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
+    if not _is_valid_boarding(berth_id, dock_position): return false
     _onboard = true
     _active_berth_id = berth_id
     _last_dock_position = dock_position
     boarded.emit(berth_id, dock_position)
     return true
 func request_disembark() -> bool:
-    if not _onboard:
-        return false
+    if not _onboard: return false
+    disembark_requested.emit(_active_berth_id, _last_dock_position)
+    return true
+func confirm_disembark() -> bool:
+    if not _onboard: return false
     _onboard = false
     request_stop()
     _presentation.set_walk_input(Vector2.ZERO)
