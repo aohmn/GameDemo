@@ -7,6 +7,8 @@ uniform vec2 lagoon_center = vec2(145.0, 0.0);
 uniform vec2 abyss_center = vec2(-125.0, -125.0);
 uniform vec2 boat_center = vec2(99999.0, 99999.0);
 uniform vec2 boat_forward = vec2(0.0, 1.0);
+uniform float boat_flat_radius = 12.0;
+uniform float boat_swell_radius = 26.0;
 
 varying vec3 world_position;
 varying float slope_shade;
@@ -45,7 +47,8 @@ void vertex() {
     float p1x = VERTEX.x * 0.08 + TIME * 0.24;
     float p1z = VERTEX.z * 0.08 + TIME * 0.21;
     float p2 = VERTEX.x * 0.45 + VERTEX.z * 0.22 + TIME * 0.35;
-    VERTEX.y += sin(p1x) * cos(p1z) * 0.08 + sin(p2) * 0.12;
+    float boat_wave_factor = smoothstep(boat_flat_radius, boat_swell_radius, distance(world_position.xz, boat_center));
+    VERTEX.y += (sin(p1x) * cos(p1z) * 0.08 + sin(p2) * 0.12) * boat_wave_factor;
     float dx = cos(p1x) * cos(p1z) * 0.0064 + cos(p2) * 0.054;
     float dz = -sin(p1x) * sin(p1z) * 0.0064 + cos(p2) * 0.0264;
     vec3 wave_n = normalize(vec3(-dx, 1.0, -dz));
