@@ -58,9 +58,12 @@ func _add_face(a: Vector3, b: Vector3, c: Vector3, color: Color, vertices: Packe
 	vertices.append(a)
 	vertices.append(c)
 	vertices.append(b)
-	for unused_index in range(3):
-		normals.append(normal)
-		colors.append(color)
+	normals.append(normal)
+	normals.append(normal)
+	normals.append(normal)
+	colors.append(color)
+	colors.append(color)
+	colors.append(color)
 
 func _build_underwater_details() -> void:
 	var rocks := SphereMesh.new()
