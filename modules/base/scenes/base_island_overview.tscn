@@ -155,9 +155,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.41, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainPathPhysics" unique_id=145332231]
 shape = SubResource("MainPathCollision")
 
-[node name="AquariumPad" type="MeshInstance3D" parent="." unique_id=1743347604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
-
 [node name="AquariumPadPhysics" type="StaticBody3D" parent="." unique_id=1743347605]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
 
@@ -165,7 +162,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
 shape = SubResource("PadCollision")
 
 [node name="AquariumPad" type="MeshInstance3D" parent="." unique_id=1743347604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.19, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 

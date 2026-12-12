@@ -47,7 +47,7 @@ func _build_island_mesh() -> void:
 		var grass_tint: float = 0.94 + 0.06 * absf(sin(float(point_index) * 1.7))
 		var face_grass: Color = grass * grass_tint
 		_add_triangle(center, rings[0][next_index], rings[0][point_index], face_grass, face_grass, face_grass, vertices, normals, colors)
-		walkable_faces.append_array([center, rings[0][point_index], rings[0][next_index]])
+		_append_upward_face(walkable_faces, center, rings[0][next_index], rings[0][point_index])
 	var band_colors: Array[Color] = [
 		Color(0.45, 0.52, 0.28),
 		Color(0.80, 0.71, 0.49),
@@ -69,7 +69,8 @@ func _build_island_mesh() -> void:
 			_add_triangle(upper_a, upper_b, lower_a, face_color, face_color, face_color, vertices, normals, colors)
 			_add_triangle(upper_b, lower_b, lower_a, face_color, face_color, face_color, vertices, normals, colors)
 			if band_index < 4:
-				walkable_faces.append_array([upper_a, lower_a, upper_b, upper_b, lower_a, lower_b])
+				_append_upward_face(walkable_faces, upper_a, upper_b, lower_a)
+				_append_upward_face(walkable_faces, upper_b, lower_b, lower_a)
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -97,6 +98,12 @@ func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: 
 	colors.append(color_a)
 	colors.append(color_c)
 	colors.append(color_b)
+
+func _append_upward_face(faces: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3) -> void:
+	if (b - a).cross(c - a).y >= 0.0:
+		faces.append_array([a, b, c])
+	else:
+		faces.append_array([a, c, b])
 
 func _build_walkable_collision(faces: PackedVector3Array) -> void:
 	var body: StaticBody3D = StaticBody3D.new()
