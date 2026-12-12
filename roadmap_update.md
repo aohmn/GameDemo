@@ -148,3 +148,4 @@ Mỗi task Builder phải giới hạn trong một module; tích hợp liên mod
 - Chủ dự án chốt: câu cá được cả trên thuyền và trên bờ.
 - Chủ dự án chốt: câu cá trên bờ và trên thuyền dùng chung gameplay FISHING; khác nhau ở nguồn cung cấp vị trí/hướng người câu.
 - Thiết kế cũ về đi bộ trên boong, giữ hướng mặt khi dừng và quăng theo hướng mặt nhân vật tiếp tục được giữ trong phạm vi SHIP/FISHING.
+- Tiến độ UPDATE-01 (SHIP): thêm public API neo theo berth ID và transform do BASE cung cấp; SHIP khóa chuyển động DRIVE khi neo và có API nhả neo. Chưa tích hợp caller BASE nên chưa đạt spawn tại bến; UPDATE-01 tiếp tục ở trạng thái chưa hoàn tất.
