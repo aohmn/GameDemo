@@ -120,18 +120,20 @@ func _build_shore_boundary(shore_ring: PackedVector3Array) -> void:
 	var boundary: StaticBody3D = StaticBody3D.new()
 	boundary.name = "ShoreBoundary"
 	add_child(boundary)
-	var wall_shape: BoxShape3D = BoxShape3D.new()
-	wall_shape.size = Vector3(1.0, 4.0, 2.8)
-	for i in range(shore_ring.size()):
-		if i % 2 != 0:
+	var count: int = shore_ring.size()
+	for i in range(count):
+		var a: Vector3 = shore_ring[i]
+		var b: Vector3 = shore_ring[(i + 1) % count]
+		var mid: Vector3 = (a + b) * 0.5
+		if mid.x > 0.0 and absf(mid.z) < 2.8:
 			continue
-		var pos: Vector3 = shore_ring[i]
-		if pos.x > 0.0 and absf(pos.z) < 2.8:
+		if mid.z > 0.0 and absf(mid.x) < 4.2:
 			continue
-		if pos.z > 0.0 and absf(pos.x) < 4.2:
-			continue
+		var seg_len: float = Vector2(b.x - a.x, b.z - a.z).length() + 0.4
+		var wall_shape: BoxShape3D = BoxShape3D.new()
+		wall_shape.size = Vector3(1.0, 4.0, seg_len)
 		var col: CollisionShape3D = CollisionShape3D.new()
 		col.shape = wall_shape
-		col.position = Vector3(pos.x, pos.y + 1.5, pos.z)
-		col.rotation.y = -atan2(pos.z, pos.x)
+		col.position = Vector3(mid.x, mid.y + 1.5, mid.z)
+		col.rotation.y = -atan2(b.z - a.z, b.x - a.x) + PI * 0.5
 		boundary.add_child(col)
