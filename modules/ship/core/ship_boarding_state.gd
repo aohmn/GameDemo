@@ -52,3 +52,12 @@ func confirm_disembark() -> bool:
     pending = Pending.NONE
     onboard = false
     return true
+
+
+func cancel_pending_transition() -> bool:
+    if pending == Pending.NONE:
+        return false
+    pending = Pending.NONE
+    pending_berth_id = &""
+    pending_dock_position = Vector3.ZERO
+    return true

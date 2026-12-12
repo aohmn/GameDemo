@@ -115,6 +115,8 @@ func confirm_disembark() -> bool:
     _presentation.set_walk_input(Vector2.ZERO)
     disembarked.emit(_boarding.active_berth_id, _boarding.last_dock_position)
     return true
+func cancel_pending_transition() -> bool:
+    return _boarding.cancel_pending_transition()
 
 
 func _on_joystick_changed(value: Vector2) -> void:

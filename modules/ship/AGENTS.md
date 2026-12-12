@@ -30,6 +30,7 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi đang chờ boarding và khớp đúng `berth_id` + `dock_position`; xóa pending, đặt `onboard = true` và phát `boarded`.
 - `request_disembark() -> bool`: từ chối nếu chưa onboard hoặc có chuyển tiếp đang chờ; đặt pending disembark và phát `disembark_requested`.
 - `confirm_disembark() -> bool`: chỉ chấp nhận khi đang chờ disembark; xóa pending, đặt `onboard = false`, dừng ga/đi bộ và phát `disembarked`.
+- `cancel_pending_transition() -> bool`: hủy chuyển tiếp đang chờ (xóa pending, `pending_berth_id`, `pending_dock_position`), giữ nguyên trạng thái `onboard` và berth hiện tại; trả `false` nếu không có chuyển tiếp nào đang chờ.
 - Signals: `controls_enabled_changed(enabled: bool)`, `boarding_requested(berth_id, dock_position)`, `disembark_requested(berth_id, dock_position)`, `boarded(berth_id, dock_position)`, `disembarked(berth_id, dock_position)`.
 
 Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node con.
