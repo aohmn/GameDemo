@@ -11,8 +11,11 @@ signal warning_changed(active: bool)
 signal result_ready(caught: bool, title: String, size_cm: float)
 signal cast_reset
 var _controller: FishingController
-func initialize(fish_api: FishAPI, visual_root: Node3D) -> void:
-    if _controller != null: return
+func initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool:
+    if _controller != null: return true
+    if rod_api == null or not rod_api.is_initialized():
+        push_error("FishingAPI.initialize: RodAPI must be non-null and initialized.")
+        return false
     _controller = ControllerScript.new() as FishingController
     add_child(_controller)
     _controller.phase_changed.connect(func(p: int, label: String) -> void: phase_changed.emit(p, label))
@@ -24,7 +27,8 @@ func initialize(fish_api: FishAPI, visual_root: Node3D) -> void:
     _controller.warning_changed.connect(func(active: bool) -> void: warning_changed.emit(active))
     _controller.result_ready.connect(func(caught: bool, title: String, size: float) -> void: result_ready.emit(caught, title, size))
     _controller.cast_reset.connect(func() -> void: cast_reset.emit())
-    _controller.configure(fish_api, visual_root)
+    _controller.configure(fish_api, visual_root, rod_api.get_control_power())
+    return true
 func set_boat_position(position: Vector3) -> void:
     if _controller != null: _controller.set_boat_position(position)
 func cast_at(position: Vector3) -> void:

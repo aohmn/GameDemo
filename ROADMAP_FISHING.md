@@ -30,3 +30,4 @@
 - Toàn bộ tham số gameplay/physics được gom trong config/fishing_config.gd.
 - Sửa lỗi callback cast dùng biến target chưa khai báo: đồng bộ tham số _on_cast_started() với biến được sử dụng.
 - Static review; chưa chạy Godot/editor; checklist vẫn chờ xác nhận Android.
+- Tích hợp `RodAPI` vào `FishingAPI`, `FishingGame`, `FishingSession`, `FishingController` và `FishingFightPhysics`: nhân `control_power` vào lực kéo cá về thuyền. Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.

@@ -42,7 +42,7 @@ func start_fight(fish: Dictionary, size_cm: float, boat: Vector3, cast: Vector3)
     _grouper_dive = true
     _grouper_timer = Config.GROUPER_DIVE_SECONDS
 
-func simulate(delta: float, holding: bool, boat: Vector3, tension: float) -> Dictionary:
+func simulate(delta: float, holding: bool, boat: Vector3, tension: float, control_power: float = 1.0) -> Dictionary:
     _turn_elapsed += delta
     if _turn_elapsed >= Config.FISH_TURN_SECONDS:
         _turn_elapsed = 0.0
@@ -67,7 +67,7 @@ func simulate(delta: float, holding: bool, boat: Vector3, tension: float) -> Dic
         if _grouper_dive: thrust += Config.FISH_DIVE_SPEED
     _fish_velocity += _direction * thrust / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
     var toward_boat: Vector3 = (boat - _fish_position).normalized()
-    _fish_velocity += toward_boat * tension * Config.FISH_REEL_PULL / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
+    _fish_velocity += toward_boat * tension * Config.FISH_REEL_PULL * control_power / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
     _fish_velocity *= exp(-Config.FISH_WATER_DRAG * delta)
     _fish_position += _fish_velocity * delta
     var distance: float = _fish_position.distance_to(boat)

@@ -4,10 +4,12 @@ const WorldScript = preload("res://modules/fishing/presentation/fishing_world.gd
 const HudScript = preload("res://modules/fishing/presentation/fishing_hud.gd")
 const FishingApiScript = preload("res://modules/fishing/api/fishing_api.gd")
 const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
+const RodApiScript = preload("res://modules/rod/api/rod_api.gd")
 var _world: FishingWorld
 var _hud: FishingHUD
 var _fishing_api: FishingAPI
 var _fish_api: FishAPI
+var _rod_api: RodAPI
 func _ready() -> void:
     _world = WorldScript.new() as FishingWorld
     add_child(_world)
@@ -19,8 +21,12 @@ func _ready() -> void:
     add_child(_hud)
     _hud.build()
     _hud.set_fish_api(_fish_api)
+    _rod_api = RodApiScript.new() as RodAPI
+    if _rod_api == null or not _rod_api.initialize():
+        push_error("FishingGame: failed to initialize RodAPI.")
+        return
     _connect_gameplay()
-    _fishing_api.initialize(_fish_api, _world.fish_anchor)
+    _fishing_api.initialize(_fish_api, _rod_api, _world.fish_anchor)
 func _connect_gameplay() -> void:
     _world.water_point_selected.connect(_fishing_api.cast_at)
     _fishing_api.phase_changed.connect(_on_phase_changed)

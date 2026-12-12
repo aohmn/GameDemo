@@ -4,7 +4,7 @@
 Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và kết quả.
 
 ## API và signals
-- api/fishing_api.gd là facade: initialize(fish_api, visual_root), cast_at(position), action_tap(), set_reeling(active), set_boat_position(position), continue_after_result().
+- api/fishing_api.gd là facade: initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool, cast_at(position), action_tap(), set_reeling(active), set_boat_position(position), continue_after_result().
 - Public scene: api/fishing_session.tscn; FishingSession.setup(boat: ShipVessel), end_session().
 - Signals: phase_changed, cast_started(position), bite_signaled, fish_selected(fish_id), fish_position_changed(position), fight_values_changed(progress, force), warning_changed, result_ready, cast_reset.
 - fight_values_changed giữ hợp đồng: progress là % khoảng cách cá đã thu về; force là tension 0–100.
@@ -20,6 +20,7 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 - Cá có mass theo loài và kích thước, thrust, drag nước và đổi hướng. Cá thu burst; cá mú dive và kéo nặng.
 - Bắt khi cá cách thuyền dưới 2 m; không dùng progress tích lũy theo vùng PERFECT cũ.
 - Fish profile/model chỉ lấy qua FishAPI.
+- Thông số `control_power` của cần câu chỉ lấy qua public `RodAPI.get_control_power()` sau khi kiểm tra `RodAPI.is_initialized()`; `FishingFightPhysics` nhân `control_power` vào lực kéo cá về thuyền (`tension * FISH_REEL_PULL * control_power`).
 
 ## File
 - api/fishing_api.gd — facade gameplay.

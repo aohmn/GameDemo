@@ -2,6 +2,7 @@ extends Node3D
 class_name FishingSession
 const FishingApiScript = preload("res://modules/fishing/api/fishing_api.gd")
 const FishApiScript = preload("res://modules/fish/api/fish_api.gd")
+const RodApiScript = preload("res://modules/rod/api/rod_api.gd")
 const BuilderScript = preload("res://modules/fishing/presentation/fishing_session_builder.gd")
 const Config = preload("res://modules/fishing/config/fishing_config.gd")
 signal session_started
@@ -40,9 +41,11 @@ func setup(boat: ShipVessel) -> void:
 	_bobber.visible = false
 	_surface_shadow.visible = false
 	_fish_api = FishApiScript.new() as FishAPI
+	var rod_api := RodApiScript.new() as RodAPI
+	if rod_api == null or not rod_api.initialize(): return
 	_fishing_api = FishingApiScript.new() as FishingAPI
 	add_child(_fishing_api)
-	_fishing_api.initialize(_fish_api, _fish_anchor)
+	if not _fishing_api.initialize(_fish_api, rod_api, _fish_anchor): return
 	_hud.set_fish_api(_fish_api)
 	_connect_gameplay()
 	_active = true
