@@ -9,7 +9,7 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
 - Chưa triển khai gameplay câu cá, vật lý dây/cần, cửa hàng, UI hoặc chọn/lưu trang bị (`ROD-07`).
 
 ## Danh sách file
-- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`).
+- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
 - `data/rod_data.gd`: Resource `RodData` và hàm kiểm tra `is_valid()`.
 - `data/reel_data.gd`: Resource `ReelData` và hàm kiểm tra `is_valid()`.
 - `data/line_data.gd`: Resource `LineData`, `get_effective_break_threshold()` và `is_valid()`.
@@ -35,12 +35,14 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
 
 ## Ranh giới công khai hiện tại
 - `api/rod_api.gd` (`RodAPI`):
-  - `initialize() -> bool`: nạp và kiểm tra `res://modules/rod/data/rods/bamboo_rod.tres` (`RodData.is_valid()`), `res://modules/rod/data/reels/starter_reel.tres` (`ReelData.is_valid()`) và `res://modules/rod/data/lines/nylon_line.tres` (`LineData.is_valid()`). Chỉ đánh dấu đã khởi tạo khi cả ba hợp lệ; trả `false` nếu nạp/ép kiểu/kiểm tra thất bại; gọi lặp lại khi đã khởi tạo không tạo trạng thái trùng.
+  - `initialize() -> bool`: nạp và kiểm tra `res://modules/rod/data/rods/bamboo_rod.tres` (`RodData.is_valid()`), `res://modules/rod/data/reels/starter_reel.tres` (`ReelData.is_valid()`), `res://modules/rod/data/lines/nylon_line.tres` (`LineData.is_valid()`) và `res://modules/rod/data/baits/shrimp_bait.tres` (`BaitData.is_valid()`). Chỉ đánh dấu đã khởi tạo khi cả bốn hợp lệ; trả `false` nếu nạp/ép kiểu/kiểm tra thất bại; gọi lặp lại khi đã khởi tạo không tạo trạng thái trùng.
   - `is_initialized() -> bool`: kiểm tra trạng thái đã khởi tạo hợp lệ.
   - `get_control_power() -> float`: trả về `control_power` của cần đang hoạt động (không trả về Resource `RodData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
   - `get_drag_force() -> float`: trả về `drag_force` của máy câu đang hoạt động (không trả về Resource `ReelData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
   - `get_retrieve_speed() -> float`: trả về `retrieve_speed` của máy câu đang hoạt động (không trả về Resource `ReelData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
   - `get_effective_break_threshold() -> float`: trả về `LineData.get_effective_break_threshold()` của dây câu đang hoạt động (trả `0.0` nếu chưa khởi tạo). Caller phải kiểm tra `is_initialized()` trước khi gọi.
+  - `get_target_fish_groups() -> Array[StringName]`: trả về bản sao độc lập danh sách nhóm cá thu hút của mồi đang hoạt động (trả `[]` nếu chưa khởi tạo).
+  - `get_attraction_bonus() -> float`: trả về `attraction_bonus` của mồi đang hoạt động (trả `0.0` nếu chưa khởi tạo).
 - Chọn/trang bị/tháo trang bị và lưu trạng thái thuộc `ROD-07` (chưa triển khai).
 - Các module khác chỉ gọi `RodAPI`, không truy cập trực tiếp `data/` nội bộ của ROD.
 - Mỗi file GDScript tối đa 149 dòng vật lý, dùng 4 spaces indentation.
