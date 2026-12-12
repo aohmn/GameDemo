@@ -1,7 +1,7 @@
 # AGENTS — MAP
 
 ## Vai trò
-MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm câu. SHIP sở hữu thuyền và chuyển động; CONTROL sở hữu điều khiển cảm ứng và camera. Godot 4.7, Android landscape, touch-first, 3D Stud-Voxel.
+MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm câu. SHIP sở hữu thuyền và chuyển động; CONTROL sở hữu điều khiển cảm ứng và camera. Godot 4.8, Android landscape, touch-first, 3D Stud-Voxel.
 
 ## Phạm vi
 - Sở hữu vùng biển, dữ liệu vùng/địa danh, hiển thị bản đồ, trang trí địa danh và ranh giới vùng nước.

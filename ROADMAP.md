@@ -47,7 +47,7 @@
 
 ## 4. Quy tắc kỹ thuật chung
 
-- Godot 4.7, Android, màn hình ngang, touch-first.
+- Godot 4.8, Android, màn hình ngang, touch-first.
 - Câu cá là gameplay chính; các hệ thống khác phải phục vụ câu cá/khám phá/sưu tập/nâng cấp.
 - Tuân thủ kiến trúc module và giới hạn tối đa 149 dòng vật lý cho mỗi file GDScript theo AGENTS.md.
 - Không tuyên bố đã kiểm tra runtime hoặc hiệu năng Android nếu chưa có kết quả kiểm tra thực tế.

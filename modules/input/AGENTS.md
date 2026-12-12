@@ -1,7 +1,7 @@
 # AGENTS — INPUT
 
 ## Vai trò
-INPUT sở hữu các thành phần nhận đầu vào cảm ứng nguyên thủy có thể tái sử dụng giữa nhiều module. Godot 4.7, Android, touch-first.
+INPUT sở hữu các thành phần nhận đầu vào cảm ứng nguyên thủy có thể tái sử dụng giữa nhiều module. Godot 4.8, Android, touch-first.
 
 ## Phạm vi
 - Cung cấp component joystick cảm ứng dùng chung.

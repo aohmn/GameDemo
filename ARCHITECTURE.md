@@ -1,6 +1,6 @@
 # ARCHITECTURE — OCEAN ODYSSEY
 
-Godot 4.7 · GDScript · Android · Landscape · Touch-first.
+Godot 4.8 · GDScript · Android · Landscape · Touch-first.
 
 ## Quy tắc cốt lõi
 - **Modular Monolith**: một project, một tiến trình; module độc lập theo nghiệp vụ.

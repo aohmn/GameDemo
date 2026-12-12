@@ -1,7 +1,7 @@
 # AGENTS — BASE
 
 ## Vai trò
-BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa đại dương. Công nghệ Godot 4.7, GDScript, Android, 3D Stud-Voxel.
+BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa đại dương. Công nghệ Godot 4.8, GDScript, Android, 3D Stud-Voxel.
 
 ## Phạm vi
 - Sở hữu địa hình đảo, bờ biển, bãi cát, lối đi, khu vực ngoài trời và các điểm tương tác.

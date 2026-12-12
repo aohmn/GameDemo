@@ -1,7 +1,7 @@
 # AGENTS — SHIP
 
 ## Vai trò
-SHIP sở hữu phương tiện thuyền: scene 3D, chuyển động, trạng thái lái và API công khai. Godot 4.7, Android landscape, touch-first.
+SHIP sở hữu phương tiện thuyền: scene 3D, chuyển động, trạng thái lái và API công khai. Godot 4.8, Android landscape, touch-first.
 
 ## Phạm vi
 - SHIP sở hữu chuyển động thuyền; CONTROL cung cấp joystick, camera và camera yaw qua API.

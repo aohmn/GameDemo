@@ -5,7 +5,7 @@ Quy định cho AI Builder. Kiến trúc và giao tiếp module theo `ARCHITECTU
 ## 1. TẦM NHÌN
 
 - **Tên:** OCEAN ODYSSEY. **Thể loại:** 3D Ocean Fishing / Fish Collection / Island Hub.
-- **Nền tảng:** Godot 4.7, Android, màn hình ngang, touch-first.
+- **Nền tảng:** Godot 4.8, Android, màn hình ngang, touch-first.
 - Người chơi khám phá đại dương và ngư trường, câu cá thường, cá hiếm và cá khổng lồ.
 - Căn cứ trung tâm là một hòn đảo tự nhiên giữa đại dương; không còn thiết kế hình dáng tàu thám hiểm.
 - Người chơi đi bộ trên địa hình đảo, các lối đi ngoài trời và khu tiện ích.
@@ -68,3 +68,6 @@ Bắt chai hoặc rương bằng dây câu là nội dung sưu tập thuộc Col
 - Mỗi file `.gd` tối đa **149 dòng vật lý**, tính cả dòng trống và comment.
 - Không tạo, sửa hoặc commit file từ 150 dòng trở lên; nếu cần, tách script theo trách nhiệm trong phạm vi task.
 - Trước commit, đếm dòng tất cả file `.gd` được tạo/sửa; mỗi file phải <=149.
+- **Indentation:** Giữ nguyên kiểu thụt lề của từng file `.gd` hiện có. Các file sau dùng **tabs**: `modules/fishing/presentation/fishing_hud.gd`, `modules/fishing/presentation/fishing_catch_card_factory.gd`, `modules/fishing/presentation/fishing_surface_shadow.gd`, `modules/fishing/api/fishing_session.gd`, `modules/input/presentation/touch_joystick.gd`, `modules/map/presentation/map_world.gd`, `modules/base/presentation/terrain/island_terrain_builder.gd`, `modules/base/presentation/bridge/ocean_map_view.gd`, `modules/base/presentation/bridge/bridge_console.gd`, `modules/base/presentation/player/player_controller.gd`. Tất cả các file `.gd` khác dùng **4 spaces**. Không trộn tabs và spaces trong cùng một file. File `.gd` mới dùng **4 spaces**.
+- **File `.uid`:** Mọi file `.gd` đều có file `.gd.uid` tương ứng do editor commit. Không tự tạo file `.uid` cho script mới. Khi xóa, đổi tên hoặc tách script, xóa hoặc di chuyển file `.uid` tương ứng theo; giữ nguyên giá trị `uid` trong header và các dòng `ext_resource` của `.tscn` hiện có.
+- **Renderer:** `project.godot` hiện đặt `renderer/rendering_method` là `gl_compatibility`. Không thay đổi cấu hình này.
