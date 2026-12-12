@@ -90,7 +90,7 @@ func create_fishing_angler_source() -> FishingAnglerSource:
     var bridge: BasePlayerFishingBridge = _get_player_fishing_bridge()
     if bridge == null:
         return null
-    return BaseFishingAnglerSource.new(self, bridge)
+    return BaseFishingAnglerSource.new(bridge, Callable(self, "is_player_fishing_source_available"))
 
 
 func is_player_fishing_source_available() -> bool:
