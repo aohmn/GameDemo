@@ -200,7 +200,14 @@ size = Vector3(0.09, 0.12, 0.08)
 
 [node name="PlayerVisual" type="Node3D"]
 
-[node name="Head" type="Node3D" parent="."]
+[node name="TorsoPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="HeadPivot" type="Node3D" parent="TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+
+[node name="Head" type="Node3D" parent="TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.36, 0)
 
 [node name="Neck" type="MeshInstance3D" parent="Head"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0)
@@ -292,7 +299,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, -0.185)
 mesh = SubResource("CapAccentMesh")
 surface_material_override/0 = SubResource("VestMat")
 
-[node name="Torso" type="Node3D" parent="."]
+[node name="Torso" type="Node3D" parent="TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
 
 [node name="Jacket" type="MeshInstance3D" parent="Torso"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.09, 0)
@@ -384,34 +392,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 1.08, -0.205)
 mesh = SubResource("VestPocketFlapMesh")
 surface_material_override/0 = SubResource("VestMat")
 
-[node name="Arms" type="Node3D" parent="."]
+[node name="LeftArmPivot" type="Node3D" parent="TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 0.52, 0)
 
-[node name="LeftSleeve" type="MeshInstance3D" parent="Arms"]
+[node name="LeftArm" type="Node3D" parent="TorsoPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, -1.32, 0)
+
+[node name="LeftSleeve" type="MeshInstance3D" parent="TorsoPivot/LeftArmPivot/LeftArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 1.12, 0)
 mesh = SubResource("SleeveMesh")
 surface_material_override/0 = SubResource("JacketMat")
 
-[node name="RightSleeve" type="MeshInstance3D" parent="Arms"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1.12, 0)
-mesh = SubResource("SleeveMesh")
-surface_material_override/0 = SubResource("JacketMat")
-
-[node name="LeftCuff" type="MeshInstance3D" parent="Arms"]
+[node name="LeftCuff" type="MeshInstance3D" parent="TorsoPivot/LeftArmPivot/LeftArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 0.93, 0)
 mesh = SubResource("CuffMesh")
 surface_material_override/0 = SubResource("JacketTrimMat")
 
-[node name="RightCuff" type="MeshInstance3D" parent="Arms"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.93, 0)
-mesh = SubResource("CuffMesh")
-surface_material_override/0 = SubResource("JacketTrimMat")
-
-[node name="LeftGlove" type="MeshInstance3D" parent="Arms"]
+[node name="LeftGlove" type="MeshInstance3D" parent="TorsoPivot/LeftArmPivot/LeftArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, 0.84, 0)
 mesh = SubResource("GloveMesh")
 surface_material_override/0 = SubResource("GloveMat")
 
-[node name="RightGlove" type="MeshInstance3D" parent="Arms"]
+[node name="RightArmPivot" type="Node3D" parent="TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.52, 0)
+
+[node name="RightArm" type="Node3D" parent="TorsoPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37, -1.32, 0)
+
+[node name="RightSleeve" type="MeshInstance3D" parent="TorsoPivot/RightArmPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1.12, 0)
+mesh = SubResource("SleeveMesh")
+surface_material_override/0 = SubResource("JacketMat")
+
+[node name="RightCuff" type="MeshInstance3D" parent="TorsoPivot/RightArmPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.93, 0)
+mesh = SubResource("CuffMesh")
+surface_material_override/0 = SubResource("JacketTrimMat")
+
+[node name="RightGlove" type="MeshInstance3D" parent="TorsoPivot/RightArmPivot/RightArm"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 0.84, 0)
 mesh = SubResource("GloveMesh")
 surface_material_override/0 = SubResource("GloveMat")
@@ -423,57 +441,70 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 mesh = SubResource("PelvisMesh")
 surface_material_override/0 = SubResource("TrousersMat")
 
-[node name="LeftLeg" type="MeshInstance3D" parent="Legs"]
+[node name="LeftLegPivot" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.78, 0)
+
+[node name="LeftLegGroup" type="Node3D" parent="Legs/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.78, 0)
+
+[node name="LeftLeg" type="MeshInstance3D" parent="Legs/LeftLegPivot/LeftLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.5, 0)
 mesh = SubResource("LegMesh")
 surface_material_override/0 = SubResource("TrousersMat")
 
-[node name="RightLeg" type="MeshInstance3D" parent="Legs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.5, 0)
-mesh = SubResource("LegMesh")
-surface_material_override/0 = SubResource("TrousersMat")
-
-[node name="LeftCargoPocket" type="MeshInstance3D" parent="Legs"]
+[node name="LeftCargoPocket" type="MeshInstance3D" parent="Legs/LeftLegPivot/LeftLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.265, 0.48, 0)
 mesh = SubResource("CargoPocketMesh")
 surface_material_override/0 = SubResource("TrousersMat")
 
-[node name="RightCargoPocket" type="MeshInstance3D" parent="Legs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.265, 0.48, 0)
-mesh = SubResource("CargoPocketMesh")
-surface_material_override/0 = SubResource("TrousersMat")
-
-[node name="LeftKneePad" type="MeshInstance3D" parent="Legs"]
+[node name="LeftKneePad" type="MeshInstance3D" parent="Legs/LeftLegPivot/LeftLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.48, -0.125)
 mesh = SubResource("KneePadMesh")
 surface_material_override/0 = SubResource("KneePadMat")
 
-[node name="RightKneePad" type="MeshInstance3D" parent="Legs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.48, -0.125)
-mesh = SubResource("KneePadMesh")
-surface_material_override/0 = SubResource("KneePadMat")
-
-[node name="LeftBootUpper" type="MeshInstance3D" parent="Legs"]
+[node name="LeftBootUpper" type="MeshInstance3D" parent="Legs/LeftLegPivot/LeftLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.14, -0.03)
 mesh = SubResource("BootUpperMesh")
 surface_material_override/0 = SubResource("BootMat")
 
-[node name="RightBootUpper" type="MeshInstance3D" parent="Legs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.14, -0.03)
-mesh = SubResource("BootUpperMesh")
-surface_material_override/0 = SubResource("BootMat")
-
-[node name="LeftBootSole" type="MeshInstance3D" parent="Legs"]
+[node name="LeftBootSole" type="MeshInstance3D" parent="Legs/LeftLegPivot/LeftLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.03, -0.03)
 mesh = SubResource("BootSoleMesh")
 surface_material_override/0 = SubResource("StrapMat")
 
-[node name="RightBootSole" type="MeshInstance3D" parent="Legs"]
+[node name="RightLegPivot" type="Node3D" parent="Legs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.78, 0)
+
+[node name="RightLegGroup" type="Node3D" parent="Legs/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.78, 0)
+
+[node name="RightLeg" type="MeshInstance3D" parent="Legs/RightLegPivot/RightLegGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.5, 0)
+mesh = SubResource("LegMesh")
+surface_material_override/0 = SubResource("TrousersMat")
+
+[node name="RightCargoPocket" type="MeshInstance3D" parent="Legs/RightLegPivot/RightLegGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.265, 0.48, 0)
+mesh = SubResource("CargoPocketMesh")
+surface_material_override/0 = SubResource("TrousersMat")
+
+[node name="RightKneePad" type="MeshInstance3D" parent="Legs/RightLegPivot/RightLegGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.48, -0.125)
+mesh = SubResource("KneePadMesh")
+surface_material_override/0 = SubResource("KneePadMat")
+
+[node name="RightBootUpper" type="MeshInstance3D" parent="Legs/RightLegPivot/RightLegGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.14, -0.03)
+mesh = SubResource("BootUpperMesh")
+surface_material_override/0 = SubResource("BootMat")
+
+[node name="RightBootSole" type="MeshInstance3D" parent="Legs/RightLegPivot/RightLegGroup"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.03, -0.03)
 mesh = SubResource("BootSoleMesh")
 surface_material_override/0 = SubResource("StrapMat")
 
-[node name="Equipment" type="Node3D" parent="."]
+[node name="Equipment" type="Node3D" parent="TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
 
 [node name="BackpackBody" type="MeshInstance3D" parent="Equipment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.24)

@@ -32,6 +32,7 @@ File: `res://modules/player/api/player_visual.tscn`
 - Hướng mặt (forward): `-Z`.
 - Gốc tọa độ & căn mặt đất: `(0, 0, 0)` nằm tại tâm mặt đất dưới chân nhân vật (`y = 0.0` là mặt sàn, thân nhân vật hướng lên `+Y`).
 - Cách dùng: BASE instance trực tiếp `res://modules/player/api/player_visual.tscn` làm con của `CharacterBody3D` trong `modules/base/scenes/player_character.tscn`; không truy cập node con hoặc implementation nội bộ của PLAYER.
+- Phân cấp pivot chuẩn bị cho animation (Idle, Walking, Running, Fishing, Victory): `TorsoPivot` (gồm `HeadPivot`, `Torso`, `LeftArmPivot`, `RightArmPivot`, `Equipment`) và `Legs` (`LeftLegPivot`, `RightLegPivot`).
 
 ## Cấu trúc
 - `api/player_api.gd`: facade công khai.
