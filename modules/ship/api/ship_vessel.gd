@@ -75,33 +75,17 @@ func set_rod_tension(tension: float) -> void:
 
 
 func set_player_pose(pose: StringName) -> void:
-    if _presentation != null:
-        _presentation.set_player_pose(pose)
-
-
+    if _presentation != null: _presentation.set_player_pose(pose)
 func set_player_charge(ratio: float) -> void:
-    if _presentation != null:
-        _presentation.set_player_charge(ratio)
-
-
+    if _presentation != null: _presentation.set_player_charge(ratio)
 func set_player_tension(value: float) -> void:
-    if _presentation != null:
-        _presentation.set_player_tension(value)
-
-
+    if _presentation != null: _presentation.set_player_tension(value)
 func play_player_once(anim_name: StringName) -> void:
-    if _presentation != null:
-        _presentation.play_player_once(anim_name)
-
-
+    if _presentation != null: _presentation.play_player_once(anim_name)
 func set_player_look_at(world_point: Vector3) -> void:
-    if _presentation != null:
-        _presentation.set_player_look_at(world_point)
-
-
+    if _presentation != null: _presentation.set_player_look_at(world_point)
 func clear_player_look() -> void:
-    if _presentation != null:
-        _presentation.clear_player_look()
+    if _presentation != null: _presentation.clear_player_look()
 
 
 func is_onboard() -> bool:
