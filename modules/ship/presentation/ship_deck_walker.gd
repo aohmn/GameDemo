@@ -7,6 +7,7 @@ const ROD_VISUAL_SCENE: PackedScene = preload("res://modules/rod/api/rod_visual.
 const ROD_API_SCRIPT = preload("res://modules/rod/api/rod_api.gd")
 const GRIP_MARKER_PATH: String = "TorsoPivot/RightArmPivot/RightArm/RodGripMarker"
 const WALK_SPEED: float = 3.2
+const ANIMATION_FULL_SPEED: float = 4.2
 const TURN_SPEED: float = 10.0
 const DECK_MIN_Z: float = -2.0
 const DECK_MAX_Z: float = 6.2
@@ -16,14 +17,28 @@ const EXTRA_SAFETY_MARGIN: float = 0.075
 const RAIL_CENTER_CLEARANCE: float = PLAYER_HALF_WIDTH + RAIL_HALF_THICKNESS + EXTRA_SAFETY_MARGIN
 
 var _input_vector: Vector2 = Vector2.ZERO
+var _player_visual: Node3D = null
+var _prev_local_position: Vector3 = Vector3.ZERO
 var _rod_visual: RodVisual = null
 
 
 func _ready() -> void:
+    _prev_local_position = position
     var visual := PLAYER_VISUAL_SCENE.instantiate() as Node3D
     if visual != null:
+        _player_visual = visual
         add_child(visual)
         _attach_equipped_rod(visual)
+
+
+func _process(delta: float) -> void:
+    var speed: float = 0.0
+    if delta > 0.0:
+        speed = position.distance_to(_prev_local_position) / delta
+    _prev_local_position = position
+    var speed_ratio: float = clampf(speed / ANIMATION_FULL_SPEED, 0.0, 1.0)
+    if _player_visual != null and _player_visual.has_method("set_locomotion"):
+        _player_visual.call("set_locomotion", speed_ratio)
 
 
 func _attach_equipped_rod(visual: Node3D) -> void:
