@@ -4,11 +4,13 @@ const SHIP_SCENE: PackedScene = preload("res://modules/ship/api/ship_vessel.tscn
 const FISHING_SESSION_SCENE: PackedScene = preload("res://modules/fishing/api/fishing_session.tscn")
 const LANDMARK_BUILDER = preload("res://modules/map/presentation/map_landmark_builder.gd")
 const OCEAN_PRESENTATION = preload("res://modules/map/presentation/map_ocean_presentation.gd")
+const MAP_FISHING_POSE = preload("res://modules/map/presentation/map_fishing_pose.gd")
 var _map_api: MapAPI
 var _ship: ShipVessel
 var _status_label: Label
 var _return_button: Button
 var _fishing_session: FishingSession
+var _fishing_pose: MapFishingPose
 func _ready() -> void:
 	_map_api = MAP_API_SCRIPT.new()
 	_build_environment()
@@ -28,6 +30,8 @@ func _setup_fishing_session() -> void:
 	add_child(_fishing_session)
 	_fishing_session.session_started.connect(_on_fishing_session_started)
 	_fishing_session.session_ended.connect(_on_fishing_session_ended)
+	_fishing_pose = MAP_FISHING_POSE.new() as MapFishingPose
+	_fishing_pose.setup(_ship, _fishing_session)
 	_fishing_session.setup(_ship)
 func _on_fishing_session_started() -> void:
 	if is_instance_valid(_ship): _ship.set_controls_enabled(false)
@@ -37,6 +41,7 @@ func _on_fishing_session_ended() -> void:
 	if is_instance_valid(_return_button): _return_button.show()
 func _exit_tree() -> void:
 	if is_instance_valid(_fishing_session): _fishing_session.end_session()
+	if _fishing_pose != null: _fishing_pose.cleanup()
 func _build_environment() -> void:
 	var world_environment := WorldEnvironment.new()
 	var environment := Environment.new()
