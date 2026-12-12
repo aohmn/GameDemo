@@ -1,10 +1,12 @@
 extends CharacterBody3D
 class_name ShipVessel
+
 signal controls_enabled_changed(enabled: bool)
 signal boarding_requested(berth_id: StringName, dock_position: Vector3)
 signal disembark_requested(berth_id: StringName, dock_position: Vector3)
 signal boarded(berth_id: StringName, dock_position: Vector3)
 signal disembarked(berth_id: StringName, dock_position: Vector3)
+
 const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
 const BoardingStateScript = preload("res://modules/ship/core/ship_boarding_state.gd")
 const MooringStateScript = preload("res://modules/ship/core/ship_mooring_state.gd")
@@ -17,6 +19,7 @@ var _mode: ControlMode = ControlMode.DRIVE
 var _mode_hud: ShipModeHud
 var _boarding := BoardingStateScript.new() as ShipBoardingState
 var _mooring := MooringStateScript.new() as ShipMooringState
+
 func _ready() -> void:
     _control_rig.joystick_changed.connect(_on_joystick_changed)
     _control_rig.set_follow_position(global_position)
@@ -45,6 +48,7 @@ func set_controls_enabled(enabled: bool) -> void:
     controls_enabled_changed.emit(enabled)
 func request_stop() -> void:
     _input_vector = Vector2.ZERO
+
 func get_position_snapshot() -> Vector3:
     return global_position
 func get_boarding_world_position() -> Vector3:
@@ -68,6 +72,7 @@ func moor_at_berth(berth_id: StringName, world_position: Vector3, heading_degree
 func release_mooring() -> bool:
     if _boarding.pending != ShipBoardingState.Pending.NONE: return false
     return _mooring.release_mooring()
+
 func get_player_facing_direction() -> Vector3:
     if _presentation != null:
         return _presentation.get_player_facing_direction()
