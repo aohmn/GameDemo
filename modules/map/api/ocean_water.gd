@@ -34,3 +34,9 @@ func set_zone_centers(lagoon_center: Vector2, abyss_center: Vector2) -> void:
     _ensure_nodes()
     _material.set_shader_parameter("lagoon_center", lagoon_center)
     _material.set_shader_parameter("abyss_center", abyss_center)
+
+
+func set_boat_pose(center: Vector2, forward: Vector2) -> void:
+    _ensure_nodes()
+    _material.set_shader_parameter("boat_center", center)
+    _material.set_shader_parameter("boat_forward", forward)

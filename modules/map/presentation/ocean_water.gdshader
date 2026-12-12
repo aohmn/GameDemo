@@ -5,6 +5,8 @@ uniform float island_radius = 60.0;
 uniform vec2 island_center = vec2(0.0, 0.0);
 uniform vec2 lagoon_center = vec2(145.0, 0.0);
 uniform vec2 abyss_center = vec2(-125.0, -125.0);
+uniform vec2 boat_center = vec2(99999.0, 99999.0);
+uniform vec2 boat_forward = vec2(0.0, 1.0);
 
 varying vec3 world_position;
 varying float slope_shade;
@@ -116,6 +118,26 @@ void fragment() {
     float cell_wave = sin(TIME * 0.65 + hash21(ripple_cell) * 6.2831);
     water_color *= 1.0 + cell_wave * 0.08;
     water_color *= 1.0 + slope_shade;
+
+    vec2 boat_rel = world_xz - boat_center;
+    if (dot(boat_rel, boat_rel) < 81.0) {
+        vec2 fwd = normalize(boat_forward);
+        vec2 right = vec2(-fwd.y, fwd.x);
+        float lx = dot(boat_rel, right);
+        float lz = dot(boat_rel, fwd);
+        float bow_taper = mix(1.0, 0.35, smoothstep(2.0, 7.0, lz));
+        vec2 q = abs(vec2(lx, lz)) - vec2(2.3 * bow_taper - 0.8, 7.0 - 0.8);
+        float hull_dist = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.8;
+        if (hull_dist < 0.9) {
+            float shadow = (1.0 - smoothstep(0.0, 0.9, max(hull_dist, 0.0))) * 0.25;
+            water_color *= 1.0 - shadow;
+            float pulse = sin(TIME * 1.4) * 0.05 + 0.05;
+            float foam_band = (1.0 - smoothstep(0.0, 0.5 + pulse, max(hull_dist, 0.0))) * step(-0.2, hull_dist);
+            float grid_noise = hash21(floor(world_xz / 0.3));
+            float bow_boost = mix(0.55, 1.0, smoothstep(-2.0, 6.0, lz));
+            water_color = mix(water_color, vec3(0.88, 0.96, 0.98), foam_band * step(0.38, grid_noise) * bow_boost);
+        }
+    }
 
     vec2 glint_grid = world_xz * 0.34;
     vec2 glint_cell = floor(glint_grid);
