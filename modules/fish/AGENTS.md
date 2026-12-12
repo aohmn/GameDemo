@@ -4,7 +4,7 @@
 Sở hữu dữ liệu loài cá, tỷ lệ chọn cá và model voxel/animation. Không sở hữu luật đấu cá.
 
 ## Public API
-- `roll_fish() -> Dictionary`: snapshot ID, tên, HP, pull, behavior và khoảng kích thước.
+- `roll_fish(bait_target_groups: Array[StringName] = [], attraction_bonus: float = 1.0) -> Dictionary`: snapshot ID, tên, `group` (`&"coastal"`, `&"open_water"`, `&"reef"`), HP, pull, behavior và khoảng kích thước. Mặc định giữ tỷ lệ 60/30/10; khi có `bait_target_groups` hợp lệ, nhân trọng số loài khớp nhóm với `attraction_bonus` (0.5–2.0, mặc định 1.0 nếu không hợp lệ) và chọn ngẫu nhiên theo trọng số.
 - `get_profile(fish_id: String) -> Dictionary`: trả bản sao; ID không hợp lệ trả Dictionary rỗng.
 - `mount_visual(parent: Node3D, fish_id: String) -> bool`: tự tạo model tại điểm trình bày được inject.
 - `set_struggling(active: bool)`, `clear_visual()`: điều khiển/giải phóng model do Fish sở hữu.

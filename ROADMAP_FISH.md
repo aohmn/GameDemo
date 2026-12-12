@@ -50,3 +50,4 @@ Chỉ số cân theo cần cơ bản 10 HP/giây, dây chịu 100. "Kéo" là đ
 ## Nhật ký
 
 - Đã có FishAPI, tỷ lệ 60/30/10 và model voxel/animation cho cá cơm, cá thu, cá mú; chờ chủ dự án xác nhận Android. Checklist vẫn giữ [ ].
+- Hoàn thành ROD-06B: thêm `group` (`&"coastal"`, `&"open_water"`, `&"reef"`) vào profile cá và mở rộng `FishAPI.roll_fish(bait_target_groups, attraction_bonus)` để chọn cá theo trọng số mồi câu. Chưa kiểm tra trên Android; checklist vẫn giữ [ ].
