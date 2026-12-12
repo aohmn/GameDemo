@@ -12,7 +12,7 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 
 ## Luật gameplay
 - Camera luôn giữ góc mặt biển; không tạo camera/môi trường dưới nước.
-- Giữ nút ở READY để tích lực ném; thả nút mới cast. Khoảng ném 6–18 m theo hướng mũi thuyền local +Z; quỹ đạo chịu trọng lực.
+- Giữ nút ở READY để tích lực ném; thả nút mới cast. Khoảng ném 6–18 m theo hướng mặt world-space của nhân vật (`ShipVessel.get_player_facing_direction()`, không dùng hướng mũi thuyền local +Z); quỹ đạo chịu trọng lực.
 - Phao nổi bằng spring-damper; tín hiệu rung/chìm khi cá cắn.
 - Dây dùng Verlet 24 segments, có độ võng khi chùng và thẳng khi chịu lực.
 - Giữ nút FIGHT thu dây; thả nút cho drag nhả dây.

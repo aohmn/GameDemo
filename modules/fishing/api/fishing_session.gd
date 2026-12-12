@@ -92,11 +92,10 @@ func _cast_from_boat() -> void:
 	forward.y = 0.0
 	if forward.length_squared() <= 0.0001: return
 	_cast_origin = _boat.get_rod_tip_position()
-	_cast_target = _cast_origin + forward.normalized() * distance
 	var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
 	var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
 	_cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
-	_cast_target = _cast_origin + cast_dir * distance
+	_cast_target = _cast_origin + forward.normalized() * distance
 	_cast_target.y = Config.CAST_SURFACE_Y
 	_fishing_api.cast_at(_cast_target)
 func _on_cast_started(target: Vector3) -> void:
