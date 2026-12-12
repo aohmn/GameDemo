@@ -155,3 +155,6 @@ Mỗi task Builder phải giới hạn trong một module; tích hợp liên mod
 
 
 - Tích hợp GameRoot: project khởi chạy qua `scenes/game_root.tscn`; GameRoot nạp public scene BASE/SHIP, neo thuyền theo berth BASE, nối boarding/disembark và chuyển quyền camera/điều khiển qua public API. Chưa xác nhận luồng MAP quay về GameRoot và chưa kiểm tra Android; UPDATE-05 chưa hoàn tất.
+
+
+- Tiến độ UPDATE-06 (FISHING): thêm hợp đồng public `FishingAnglerSource` cho trạng thái sẵn sàng, đầu cần world-space, hướng mặt, tension và hook pose/animation; thêm `ShipFishingAnglerSource` adapter chỉ gọi public ShipVessel API. FishingSession nhận source qua `setup_with_source()`, giữ `setup(boat)` để tương thích; core đổi tên anchor từ boat sang source position. Chưa kiểm tra Android và chưa có adapter BASE; UPDATE-06 chưa đánh dấu hoàn tất.
