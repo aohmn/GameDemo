@@ -1,4 +1,4 @@
-shader_type spatial;\nrender_mode blend_mix;
+shader_type spatial;
 
 varying vec3 world_pos;
 
@@ -30,21 +30,24 @@ void fragment() {
     float n1 = value_noise(xz * 0.08 + vec2(TIME * 0.04, -TIME * 0.03));
     float n2 = value_noise(xz * 0.22 - vec2(TIME * 0.05, TIME * 0.04));
 
-    vec3 deep_col = vec3(0.018, 0.105, 0.165);
-    vec3 mid_col = vec3(0.025, 0.345, 0.385);
-    vec3 shallow_col = vec3(0.12, 0.62, 0.57);
+    vec3 deep_col = vec3(0.02, 0.14, 0.28);
+    vec3 mid_col = vec3(0.03, 0.36, 0.44);
+    vec3 shallow_col = vec3(0.11, 0.64, 0.58);
+    vec3 shore_sand_tint = vec3(0.22, 0.68, 0.56);
 
     float shallow_t = 1.0 - smoothstep(14.0, 34.0, dist + (n1 - 0.5) * 4.0);
     float mid_t = 1.0 - smoothstep(32.0, 85.0, dist);
     vec3 col = mix(deep_col, mid_col, mid_t);
-    col = mix(col, shallow_col, shallow_t * 0.78);
-    col *= 0.94 + n2 * 0.12;
+    col = mix(col, shallow_col, shallow_t * 0.85);
+    col = mix(col, shore_sand_tint, (1.0 - smoothstep(14.0, 22.0, dist)) * 0.35);
+    col *= 0.94 + n2 * 0.10;
 
-    float shore_band = smoothstep(16.5, 22.5, dist) * (1.0 - smoothstep(22.5, 29.0, dist));\n    float foam_band = smoothstep(0.62, 0.78, n1 * 0.55 + n2 * 0.45) * shore_band;
-    col = mix(col, vec3(0.78, 0.91, 0.93), foam_band * 0.32);
+    float shore_band = smoothstep(16.5, 20.5, dist) * (1.0 - smoothstep(20.5, 24.5, dist));
+    float foam_band = smoothstep(0.68, 0.82, n1 * 0.55 + n2 * 0.45) * shore_band;
+    col = mix(col, vec3(0.68, 0.88, 0.89), foam_band * 0.25);
 
-    ALBEDO = col;\n    ALPHA = mix(0.54, 0.91, smoothstep(18.0, 68.0, dist));
-    METALLIC = 0.10;
-    ROUGHNESS = 0.28;
-    SPECULAR = 0.45;
+    ALBEDO = col;
+    METALLIC = 0.06;
+    ROUGHNESS = 0.36;
+    SPECULAR = 0.32;
 }
