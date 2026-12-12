@@ -40,6 +40,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - `api/base_island_overview.tscn`: wrapper công khai của scene đảo.
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo mesh tam giác low-poly nhiều tầng cao độ, mặt cỏ đi bộ, sườn cát, vách đá phân lớp và nền đá ngập nước; lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy.
 - `presentation/terrain/island_terrain_builder.gd`: dựng mesh địa hình đảo procedural có đường viền bất quy tắc, các mặt tam giác phẳng và màu theo lớp địa chất.
+- `presentation/terrain/island_shallows_builder.gd`: dựng đáy biển nông-sâu, đá ngầm, cỏ biển và cụm cây ven đảo bằng mesh procedural.
 - `presentation/terrain/island_terrain_material.tres`: vật liệu màu đỉnh cho mesh địa hình. Địa hình đi bộ chính là đỉnh đảo phẳng; bến có collision riêng.
 - `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; chỉ hiện nút `RA KHƠI` khi PLAYER ở trong bán kính tương tác 8 m quanh bến.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
