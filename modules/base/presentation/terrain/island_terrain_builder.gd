@@ -6,7 +6,6 @@ const PLATEAU_HEIGHT: float = -3.35
 
 func _ready() -> void:
 	_build_island_mesh()
-	_build_shore_boundary()
 
 func _coast_shape(angle: float, ring_index: int, amplitude: float) -> float:
 	var phase: float = float(ring_index) * 0.22
@@ -20,6 +19,7 @@ func _build_island_mesh() -> void:
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
 	var colors: PackedColorArray = PackedColorArray()
+	var walkable_faces: PackedVector3Array = PackedVector3Array()
 	var rings: Array[PackedVector3Array] = []
 	var radii: Array[float] = [12.4, 14.0, 16.0, 18.2, 20.4, 22.8, 25.0, 27.2]
 	var heights: Array[float] = [PLATEAU_HEIGHT, -3.45, -3.65, -3.90, -4.15, -4.45, -4.95, -5.65]
@@ -47,6 +47,7 @@ func _build_island_mesh() -> void:
 		var grass_tint: float = 0.94 + 0.06 * absf(sin(float(point_index) * 1.7))
 		var face_grass: Color = grass * grass_tint
 		_add_triangle(center, rings[0][next_index], rings[0][point_index], face_grass, face_grass, face_grass, vertices, normals, colors)
+		walkable_faces.append_array([center, rings[0][point_index], rings[0][next_index]])
 	var band_colors: Array[Color] = [
 		Color(0.45, 0.52, 0.28),
 		Color(0.80, 0.71, 0.49),
@@ -67,6 +68,8 @@ func _build_island_mesh() -> void:
 			var face_color: Color = band_colors[band_index] * tint
 			_add_triangle(upper_a, upper_b, lower_a, face_color, face_color, face_color, vertices, normals, colors)
 			_add_triangle(upper_b, lower_b, lower_a, face_color, face_color, face_color, vertices, normals, colors)
+			if band_index < 4:
+				walkable_faces.append_array([upper_a, lower_a, upper_b, upper_b, lower_a, lower_b])
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
@@ -80,6 +83,8 @@ func _build_island_mesh() -> void:
 	terrain_instance.material_override = TERRAIN_MATERIAL
 	terrain_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	add_child(terrain_instance)
+	_build_walkable_collision(walkable_faces)
+	_build_shore_boundary(rings[4])
 
 func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: Color, color_c: Color, vertices: PackedVector3Array, normals: PackedVector3Array, colors: PackedColorArray) -> void:
 	var normal: Vector3 = (b - a).cross(c - a).normalized()
@@ -93,23 +98,32 @@ func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: 
 	colors.append(color_c)
 	colors.append(color_b)
 
-func _build_shore_boundary() -> void:
+func _build_walkable_collision(faces: PackedVector3Array) -> void:
+	var body: StaticBody3D = StaticBody3D.new()
+	body.name = "WalkableTerrainBody"
+	var shape: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
+	shape.set_faces(faces)
+	var col: CollisionShape3D = CollisionShape3D.new()
+	col.shape = shape
+	body.add_child(col)
+	add_child(body)
+
+func _build_shore_boundary(shore_ring: PackedVector3Array) -> void:
 	var boundary: StaticBody3D = StaticBody3D.new()
 	boundary.name = "ShoreBoundary"
 	add_child(boundary)
-	var wall_count: int = 24
-	var radius: float = 12.45
 	var wall_shape: BoxShape3D = BoxShape3D.new()
-	wall_shape.size = Vector3(1.0, 4.0, 3.6)
-	for i in range(wall_count):
-		var angle: float = TAU * float(i) / float(wall_count)
-		var pos: Vector3 = Vector3(cos(angle) * radius, PLATEAU_HEIGHT + 1.2, sin(angle) * radius)
-		if pos.x > 0.0 and absf(pos.z) < 2.4:
+	wall_shape.size = Vector3(1.0, 4.0, 2.8)
+	for i in range(shore_ring.size()):
+		if i % 2 != 0:
 			continue
-		if pos.z > 0.0 and absf(pos.x) < 4.0:
+		var pos: Vector3 = shore_ring[i]
+		if pos.x > 0.0 and absf(pos.z) < 2.8:
+			continue
+		if pos.z > 0.0 and absf(pos.x) < 4.2:
 			continue
 		var col: CollisionShape3D = CollisionShape3D.new()
 		col.shape = wall_shape
-		col.position = pos
-		col.rotation.y = -angle
+		col.position = Vector3(pos.x, pos.y + 1.5, pos.z)
+		col.rotation.y = -atan2(pos.z, pos.x)
 		boundary.add_child(col)
