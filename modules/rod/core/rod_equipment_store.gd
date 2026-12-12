@@ -24,10 +24,15 @@ static func load_loadout(rod_paths: Dictionary, reel_paths: Dictionary, line_pat
     var version_val: Variant = cfg.get_value(SECTION, "version", 0)
     if typeof(version_val) != TYPE_INT or int(version_val) != SAVE_VERSION:
         return {}
-    var rod_id := StringName(str(cfg.get_value(SECTION, "rod", "")))
-    var reel_id := StringName(str(cfg.get_value(SECTION, "reel", "")))
-    var line_id := StringName(str(cfg.get_value(SECTION, "line", "")))
-    var bait_id := StringName(str(cfg.get_value(SECTION, "bait", "")))
+    for key: String in ["rod", "reel", "line", "bait"]:
+        if not cfg.has_section_key(SECTION, key):
+            return {}
+        if typeof(cfg.get_value(SECTION, key)) != TYPE_STRING:
+            return {}
+    var rod_id := StringName(cfg.get_value(SECTION, "rod") as String)
+    var reel_id := StringName(cfg.get_value(SECTION, "reel") as String)
+    var line_id := StringName(cfg.get_value(SECTION, "line") as String)
+    var bait_id := StringName(cfg.get_value(SECTION, "bait") as String)
     var rod: RodData = null
     if rod_id != &"":
         rod = _load_valid(rod_paths, rod_id, RodData) as RodData
