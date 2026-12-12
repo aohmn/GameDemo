@@ -7,6 +7,7 @@ const CAMERA_HEIGHT: float = 34.0
 
 @onready var _joystick: TouchJoystick = $HUD/TouchJoystick
 @onready var _camera_pivot: Node3D = $CameraPivot
+@onready var _camera: Camera3D = $CameraPivot/Camera3D
 
 var _controls_enabled: bool = true
 
@@ -23,6 +24,11 @@ func set_follow_position(ship_position: Vector3) -> void:
 
 func get_camera_yaw() -> float:
     return _camera_pivot.global_rotation.y
+
+
+func set_camera_active(active: bool) -> void:
+    if _camera != null:
+        _camera.current = active
 
 
 func set_controls_enabled(enabled: bool) -> void:
