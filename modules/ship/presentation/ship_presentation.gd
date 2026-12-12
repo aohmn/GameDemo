@@ -1,14 +1,12 @@
 extends Node3D
 class_name ShipPresentation
 
-const RodScript = preload("res://modules/ship/presentation/ship_rod_presentation.gd")
 const WalkerScript = preload("res://modules/ship/presentation/ship_deck_walker.gd")
 const DECK_Y: float = ShipPalette.DECK_Y
 const ANGLER_PLACEHOLDER: bool = false
 
 var _clock: float = 0.0
 var _vessel: CharacterBody3D
-var _rod: ShipRodPresentation
 var _walker: ShipDeckWalker
 
 func _ready() -> void:
@@ -28,9 +26,6 @@ func _ready() -> void:
         _walker.position.x = clampf(_walker.position.x, -max_x, max_x)
         _walker.rotation = stand_point.rotation
     add_child(_walker)
-    _rod = RodScript.new() as ShipRodPresentation
-    _rod.position = Vector3(0.0, DECK_Y + 0.9, 7.25)
-    add_child(_rod)
 
 func _process(delta: float) -> void:
     _clock += delta
@@ -40,10 +35,13 @@ func _process(delta: float) -> void:
     rotation.x = -speed * deg_to_rad(1.1)
 
 func get_rod_tip_position() -> Vector3:
-    return _rod.get_tip_position()
+    if _walker != null:
+        return _walker.get_rod_tip_position()
+    return global_position
 
 func set_rod_tension(tension: float) -> void:
-    _rod.set_rod_tension(tension) if _rod.has_method("set_rod_tension") else _rod.set_tension(tension)
+    if _walker != null:
+        _walker.set_rod_tension(tension)
 
 
 func set_walk_input(value: Vector2) -> void:

@@ -31,8 +31,8 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 ## File sở hữu
 - api/ship_vessel.tscn: public CharacterBody3D, collision và CONTROL rig + presentation.
 - `api/ship_vessel.gd`: chuyển động, điều khiển 2 chế độ (`DRIVE` mặc định / `WALK` đi bộ trên boong) và public API vị trí/hướng/đầu cần/độ uốn cần.
-- `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, tích hợp cần câu, `ShipDeckWalker` và stand points.
-- `presentation/ship_deck_walker.gd`: điều khiển nhân vật đi bộ trên boong trong không gian local của thuyền với giới hạn boong tạm thời, instance `res://modules/player/api/player_visual.tscn`.
+- `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, `ShipDeckWalker` và stand points (đã bỏ cần câu gắn trên mũi tàu).
+- `presentation/ship_deck_walker.gd`: điều khiển nhân vật đi bộ trên boong trong không gian local của thuyền, instance `res://modules/player/api/player_visual.tscn` và gắn `res://modules/rod/api/rod_visual.tscn` vào `RodGripMarker` theo `RodAPI.get_equipped_rod_id()`.
 - `presentation/ship_mode_hud.gd`: nút chạm chuyển chế độ `ĐI BỘ` / `LÁI THUYỀN` thuộc SHIP.
 - presentation/ship_palette.gd: bảng màu và hằng số kích thước/cao độ boong (`DECK_Y`, `VOXEL`).
 - presentation/ship_mesh_emitter.gd: `SurfaceTool` dựng box mesh vertex-color.
@@ -47,5 +47,5 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 - CONTROL: public control_rig.tscn, joystick signal, camera yaw và follow position.
 - PLAYER: public `res://modules/player/api/player_visual.tscn` được instance trong `ShipDeckWalker` (khởi đầu tại vị trí `StandPoint_0`) để hiển thị nhân vật ngư dân trên boong; không truy cập node con hoặc implementation nội bộ của PLAYER.
 - MAP instances public ship_vessel.tscn.
-- FISHING chỉ gọi get_rod_tip_position() và set_rod_tension(); SHIP không phụ thuộc FISHING implementation.
+- ROD: dùng public `res://modules/rod/api/rod_api.gd` (`initialize()`, `load_equipment()`, `get_equipped_rod_id()`) và `res://modules/rod/api/rod_visual.tscn` (`setup()`, `get_tip_local_position()`) để hiển thị cần câu trên tay nhân vật và trả về vị trí đầu cần world-space.
 - ROADMAP_SHIP.md là checklist chính; mọi checklist chờ chủ dự án xác nhận Android.

@@ -3,6 +3,9 @@ extends Node3D
 ## Điều khiển nhân vật đi bộ trên boong thuyền trong không gian local của thuyền.
 
 const PLAYER_VISUAL_SCENE: PackedScene = preload("res://modules/player/api/player_visual.tscn")
+const ROD_VISUAL_SCENE: PackedScene = preload("res://modules/rod/api/rod_visual.tscn")
+const ROD_API_SCRIPT = preload("res://modules/rod/api/rod_api.gd")
+const GRIP_MARKER_PATH: String = "TorsoPivot/RightArmPivot/RightArm/RodGripMarker"
 const WALK_SPEED: float = 3.2
 const TURN_SPEED: float = 10.0
 const DECK_MIN_Z: float = -2.0
@@ -13,12 +16,41 @@ const EXTRA_SAFETY_MARGIN: float = 0.075
 const RAIL_CENTER_CLEARANCE: float = PLAYER_HALF_WIDTH + RAIL_HALF_THICKNESS + EXTRA_SAFETY_MARGIN
 
 var _input_vector: Vector2 = Vector2.ZERO
+var _rod_visual: RodVisual = null
 
 
 func _ready() -> void:
     var visual := PLAYER_VISUAL_SCENE.instantiate() as Node3D
     if visual != null:
         add_child(visual)
+        _attach_equipped_rod(visual)
+
+
+func _attach_equipped_rod(visual: Node3D) -> void:
+    var rod_api := ROD_API_SCRIPT.new() as RodAPI
+    if rod_api == null or not rod_api.initialize():
+        return
+    rod_api.load_equipment()
+    var grip := visual.get_node_or_null(GRIP_MARKER_PATH) as Marker3D
+    if grip == null:
+        return
+    var rod := ROD_VISUAL_SCENE.instantiate() as RodVisual
+    if rod == null:
+        return
+    grip.add_child(rod)
+    rod.setup(rod_api.get_equipped_rod_id())
+    _rod_visual = rod
+
+
+func get_rod_tip_position() -> Vector3:
+    if _rod_visual != null and is_instance_valid(_rod_visual) and _rod_visual.visible:
+        return _rod_visual.to_global(_rod_visual.get_tip_local_position())
+    return global_position
+
+
+func set_rod_tension(tension: float) -> void:
+    if _rod_visual != null and is_instance_valid(_rod_visual):
+        _rod_visual.rotation.x = -clampf(tension / 100.0, 0.0, 1.0) * 0.25
 
 
 func set_input(value: Vector2) -> void:
