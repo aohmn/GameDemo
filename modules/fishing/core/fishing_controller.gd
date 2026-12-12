@@ -17,6 +17,8 @@ const FightPhysicsScript = preload("res://modules/fishing/core/fishing_fight_phy
 var _fish_api: FishAPI
 var _visual_root: Node3D
 var _control_power: float = 1.0
+var _drag_force: float = 1.0
+var _retrieve_speed: float = 1.0
 var _fight_physics: FishingFightPhysics
 var _rng := RandomNumberGenerator.new()
 var _fish: Dictionary = {}
@@ -31,10 +33,18 @@ var _fight_elapsed: float = 0.0
 var _snap_elapsed: float = 0.0
 var _slip_elapsed: float = 0.0
 
-func configure(fish_api: FishAPI, visual_root: Node3D, control_power: float = 1.0) -> void:
+func configure(
+    fish_api: FishAPI,
+    visual_root: Node3D,
+    control_power: float = 1.0,
+    drag_force: float = 1.0,
+    retrieve_speed: float = 1.0
+) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
     _control_power = control_power
+    _drag_force = drag_force
+    _retrieve_speed = retrieve_speed
     _fight_physics = FightPhysicsScript.new() as FishingFightPhysics
     _rng.randomize()
     _set_phase(Phase.READY, "GIỮ ĐỂ NÉM")
@@ -98,7 +108,7 @@ func _hook_fish() -> void:
 func _physics_process(delta: float) -> void:
     if _phase != Phase.FIGHT: return
     _fight_elapsed += delta
-    var state: Dictionary = _fight_physics.simulate(delta, _holding, _boat_position, _force, _control_power)
+    var state: Dictionary = _fight_physics.simulate(delta, _holding, _boat_position, _force, _control_power, _drag_force, _retrieve_speed)
     _force = float(state["force"])
     _progress = float(state["progress"])
     fish_position_changed.emit(state["position"])

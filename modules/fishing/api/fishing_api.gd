@@ -27,7 +27,13 @@ func initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool
     _controller.warning_changed.connect(func(active: bool) -> void: warning_changed.emit(active))
     _controller.result_ready.connect(func(caught: bool, title: String, size: float) -> void: result_ready.emit(caught, title, size))
     _controller.cast_reset.connect(func() -> void: cast_reset.emit())
-    _controller.configure(fish_api, visual_root, rod_api.get_control_power())
+    _controller.configure(
+        fish_api,
+        visual_root,
+        rod_api.get_control_power(),
+        rod_api.get_drag_force(),
+        rod_api.get_retrieve_speed()
+    )
     return true
 func set_boat_position(position: Vector3) -> void:
     if _controller != null: _controller.set_boat_position(position)

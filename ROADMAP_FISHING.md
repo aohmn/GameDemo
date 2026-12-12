@@ -31,3 +31,4 @@
 - Sửa lỗi callback cast dùng biến target chưa khai báo: đồng bộ tham số _on_cast_started() với biến được sử dụng.
 - Static review; chưa chạy Godot/editor; checklist vẫn chờ xác nhận Android.
 - Tích hợp `RodAPI` vào `FishingAPI`, `FishingGame`, `FishingSession`, `FishingController` và `FishingFightPhysics`: nhân `control_power` vào lực kéo cá về thuyền. Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.
+- Tích hợp thông số máy câu (`drag_force`, `retrieve_speed`) từ `RodAPI` vào `FishingFightPhysics` (ROD-04B). Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.
