@@ -11,10 +11,10 @@ static func build(emitter: ShipMeshEmitter) -> void:
     for zi: int in range(steps):
         var z: float = ShipHullBuilder.Z_START + (float(zi) + 0.5) * v
         var hw: float = ShipHullBuilder.hull_half_width_at(z) - 0.08
-        var color: Color = ShipPalette.DECK_LIGHT if zi % 2 == 0 else ShipPalette.DECK_ALT
+        var color: Color = ShipPalette.DECK_LIGHT if (zi / 4) % 2 == 0 else ShipPalette.DECK_ALT
         emitter.add_box(
             Vector3(0.0, ShipPalette.DECK_Y - 0.04, z),
-            Vector3(maxf(hw * 2.0, 0.3), 0.08, v * 0.96),
+            Vector3(maxf(hw * 2.0, 0.3), 0.08, v),
             color
         )
     _build_rails(emitter)
