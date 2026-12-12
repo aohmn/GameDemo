@@ -9,6 +9,7 @@ var _left_arm: Node3D
 var _right_arm: Node3D
 var _left_leg: Node3D
 var _right_leg: Node3D
+var _rod_grip_marker: Marker3D
 var _torso_rest_y: float = 0.8
 var _root_rest_y: float = 0.0
 var _active: bool = false
@@ -30,9 +31,15 @@ func _ready() -> void:
     _right_arm = get_node_or_null("TorsoPivot/RightArmPivot")
     _left_leg = get_node_or_null("Legs/LeftLegPivot")
     _right_leg = get_node_or_null("Legs/RightLegPivot")
+    _rod_grip_marker = get_node_or_null("TorsoPivot/RightArmPivot/RightArm/RodGripMarker") as Marker3D
     if _torso != null:
         _torso_rest_y = _torso.position.y
     _root_rest_y = position.y
+
+func get_rod_grip_world_position() -> Vector3:
+    if _rod_grip_marker == null:
+        return global_position
+    return _rod_grip_marker.global_position
 
 func set_locomotion(speed_ratio: float) -> void:
     _active = true
