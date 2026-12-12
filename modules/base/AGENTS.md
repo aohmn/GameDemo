@@ -52,6 +52,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn player đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
 - BASE sử dụng hình ảnh nhân vật chính qua public scene `res://modules/player/api/player_visual.tscn`; không sở hữu mesh/material nhân vật và không truy cập implementation nội bộ PLAYER.
 - MAP có thể mở scene đảo qua public scene `res://modules/base/api/base_island_overview.tscn`; không preload implementation BASE.
+- BASE sử dụng môi trường bầu trời, sương mù, ánh sáng và mây voxel qua public scene `res://modules/world/api/sky_environment.tscn` của WORLD; không preload script hoặc truy cập node nội bộ WORLD.
 
 ## Roadmap
 - ROADMAP_BASE.md là nguồn checklist chính.
