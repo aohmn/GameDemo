@@ -25,3 +25,4 @@
 - Hoàn thành tích hợp ROD-05B vào `FISHING` (`FishingAPI` truyền `get_effective_break_threshold()` vào `FishingController` để kiểm tra ngưỡng đứt dây liên tục 0.6 s). Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.
 - Hoàn thành nền tảng API cho ROD-06A (`RodAPI` nạp/kiểm tra `shrimp_bait.tres` và mở `get_target_fish_groups()`, `get_attraction_bonus()`). Tích hợp mồi vào `FISH`/`FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
 - Hoàn thành ROD-07A: mở API chọn/tháo/truy vấn trang bị trong bộ nhớ (`equip_*`, `unequip_*`, `get_equipped_*_id`) trên `RodAPI` với giá trị an toàn khi tháo slot. Lưu/tải và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
+- Hoàn thành ROD-07B: thêm `save_equipment()` và `load_equipment()` trên `RodAPI` dùng `ConfigFile` (`user://rod_equipment.cfg`, `version = 1`), kiểm tra toàn vẹn trước khi áp dụng. Kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.

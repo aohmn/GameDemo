@@ -110,28 +110,34 @@ func get_equipped_bait_id() -> StringName:
 func get_control_power() -> float:
     if not _initialized: return 0.0
     return _active_rod.control_power if _active_rod != null else 1.0
-
-
 func get_drag_force() -> float:
     if not _initialized: return 0.0
     return _active_reel.drag_force if _active_reel != null else 1.0
-
-
 func get_retrieve_speed() -> float:
     if not _initialized: return 0.0
     return _active_reel.retrieve_speed if _active_reel != null else 1.0
-
-
 func get_effective_break_threshold() -> float:
     if not _initialized: return 0.0
     return _active_line.get_effective_break_threshold() if _active_line != null else UNEQUIPPED_LINE_BREAK_THRESHOLD
-
-
 func get_target_fish_groups() -> Array[StringName]:
     if not _initialized or _active_bait == null: return []
     return _active_bait.target_fish_groups.duplicate()
-
-
 func get_attraction_bonus() -> float:
     if not _initialized: return 0.0
     return _active_bait.attraction_bonus if _active_bait != null else 1.0
+
+
+func save_equipment() -> bool:
+    if not _initialized: return false
+    return RodEquipmentStore.save_loadout(get_equipped_rod_id(), get_equipped_reel_id(), get_equipped_line_id(), get_equipped_bait_id())
+
+
+func load_equipment() -> bool:
+    if not _initialized: return false
+    var loaded: Dictionary = RodEquipmentStore.load_loadout(ROD_PATHS, REEL_PATHS, LINE_PATHS, BAIT_PATHS)
+    if loaded.is_empty(): return false
+    _active_rod = loaded["rod"]
+    _active_reel = loaded["reel"]
+    _active_line = loaded["line"]
+    _active_bait = loaded["bait"]
+    return true

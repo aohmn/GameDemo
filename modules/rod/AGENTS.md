@@ -3,13 +3,14 @@
 ## Vai trò
 ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (cần câu, máy câu, dây câu, mồi). Godot 4.8, GDScript, Android landscape.
 
-## Phạm vi hiện tại (ROD-01..ROD-07A)
+## Phạm vi hiện tại (ROD-01..ROD-07B)
 - Chuẩn hóa lớp dữ liệu Resource và giới hạn chỉ số hợp lệ cho 4 nhóm trang bị: `RodData`, `ReelData`, `LineData`, `BaitData`.
-- Mở facade công khai `RodAPI` cung cấp thông số (`control_power`, `drag_force`, `retrieve_speed`, `effective_break_threshold`, `target_fish_groups`, `attraction_bonus`) và chọn/tháo/truy vấn trang bị trong bộ nhớ (`ROD-07A`).
-- Chưa triển khai lưu/tải trang bị (`ROD-07B`), cửa hàng hoặc UI.
+- Mở facade công khai `RodAPI` cung cấp thông số (`control_power`, `drag_force`, `retrieve_speed`, `effective_break_threshold`, `target_fish_groups`, `attraction_bonus`), chọn/tháo/truy vấn trang bị (`ROD-07A`) và lưu/tải trang bị (`ROD-07B`).
+- Chưa triển khai cửa hàng hoặc UI.
 
 ## Danh sách file
-- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `equip_*`, `unequip_*`, `get_equipped_*_id()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
+- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `equip_*`, `unequip_*`, `get_equipped_*_id()`, `save_equipment()`, `load_equipment()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
+- `core/rod_equipment_store.gd`: helper nội bộ lưu/tải loadout bằng `ConfigFile` (`user://rod_equipment.cfg`, `version = 1`).
 - `data/rod_data.gd`: Resource `RodData` và hàm kiểm tra `is_valid()`.
 - `data/reel_data.gd`: Resource `ReelData` và hàm kiểm tra `is_valid()`.
 - `data/line_data.gd`: Resource `LineData`, `get_effective_break_threshold()` và `is_valid()`.
@@ -44,7 +45,7 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
   - `get_target_fish_groups() -> Array[StringName]`: trả về bản sao độc lập danh sách nhóm cá thu hút của mồi đang hoạt động (trả `[]` nếu chưa khởi tạo hoặc đã tháo mồi).
   - `get_attraction_bonus() -> float`: trả về `attraction_bonus` của mồi đang hoạt động (trả `0.0` nếu chưa khởi tạo, `1.0` nếu đã tháo mồi).
   - Chọn/tháo trang bị trong bộ nhớ (ROD-07A): `equip_rod(id)`, `equip_reel(id)`, `equip_line(id)`, `equip_bait(id)` trả `bool` (từ chối ID rỗng/không hợp lệ và giữ nguyên loadout hiện tại); `unequip_rod()`, `unequip_reel()`, `unequip_line()`, `unequip_bait()`; `get_equipped_rod_id()`, `get_equipped_reel_id()`, `get_equipped_line_id()`, `get_equipped_bait_id()`. Khi đã khởi tạo nhưng tháo slot: cần/máy trả `1.0`, dây trả fallback an toàn `100.0`, mồi trả `[]` và `1.0`.
-- Lưu/tải trạng thái trang bị thuộc `ROD-07B` (chưa triển khai).
+- Lưu/tải trang bị (ROD-07B): `save_equipment() -> bool`, `load_equipment() -> bool` qua `user://rod_equipment.cfg` (section `equipment`, `version = 1`, các khóa `rod`, `reel`, `line`, `bait`). Khi tải, toàn bộ phiên bản, ID, đường dẫn, kiểu Resource và `is_valid()` được kiểm tra trước khi cập nhật loadout; nếu thiếu file hoặc lỗi dữ liệu thì trả `false` và giữ nguyên loadout hiện tại.
 - Các module khác chỉ gọi `RodAPI`, không truy cập trực tiếp `data/` nội bộ của ROD.
 - Mỗi file GDScript tối đa 149 dòng vật lý, dùng 4 spaces indentation.
 - Không tuyên bố kiểm tra runtime trước khi chủ dự án xác nhận trên Android.
