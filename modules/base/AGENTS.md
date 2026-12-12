@@ -48,7 +48,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - `presentation/terrain/island_terrain_builder.gd`: dựng mesh địa hình đảo procedural có đường viền bất quy tắc, các mặt tam giác phẳng và màu theo lớp địa chất.
 - `presentation/terrain/island_shallows_builder.gd`: dựng đáy biển nông-sâu, đá ngầm, cỏ biển và cụm cây ven đảo bằng mesh procedural.
 - `presentation/terrain/island_terrain_material.tres`: vật liệu màu đỉnh cho mesh địa hình. Địa hình đi bộ chính là đỉnh đảo phẳng; bến có collision riêng.
-- `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; chỉ hiện nút `RA KHƠI` khi PLAYER ở trong bán kính tương tác 8 m quanh bến.
+- `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; nút `RA KHƠI` và `LÊN THUYỀN` chỉ hiện khi `BaseAPI.is_player_near_berth()` xác nhận PLAYER trong vùng tương tác; thao tác lên thuyền lấy điểm cầu cảng từ `BaseAPI.get_disembark_position()` và gọi `BaseAPI.request_boarding()`, không hardcode tọa độ bến trong UI.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: `CharacterBody3D`, collision, camera bám theo, instance joystick từ public scene `res://modules/input/api/touch_joystick.tscn` và instance hình ảnh nhân vật từ public scene `res://modules/player/api/player_visual.tscn`.
 - `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera, theo dõi nhân vật và xoay camera bằng thao tác vuốt ở nửa phải màn hình.
