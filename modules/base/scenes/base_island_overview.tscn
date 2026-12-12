@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bvfmnnpf5yvww" path="res://modules/base/presentation/terrain/island_terrain_builder.gd" id="3_terrain"]
 [ext_resource type="PackedScene" path="res://modules/world/api/sky_environment.tscn" id="5_sky_env"]
 [ext_resource type="Shader" path="res://modules/base/presentation/terrain/island_ocean_water.gdshader" id="6_ocean_shader"]
+[ext_resource type="Script" path="res://modules/base/presentation/terrain/island_shallows_builder.gd" id="7_shallows"]
 
 [sub_resource type="PlaneMesh" id="OceanMesh"]
 size = Vector2(360, 360)
@@ -123,6 +124,9 @@ size = Vector3(2, 0.18, 0.55)
 
 [node name="BaseIslandOverview" type="Node3D" unique_id=1661323941]
 script = ExtResource("3_terrain")
+
+[node name="ShallowsBuilder" type="Node3D" parent="."]
+script = ExtResource("7_shallows")
 
 [node name="Ocean" type="MeshInstance3D" parent="." unique_id=484369541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, 0)
