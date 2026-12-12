@@ -17,7 +17,7 @@ var _grouper_dive: bool = true
 var _grouper_timer: float = 0.0
 var fight_duration: float = 0.0
 
-func start_fight(fish: Dictionary, size_cm: float, boat: Vector3, cast: Vector3) -> void:
+func start_fight(fish: Dictionary, size_cm: float, source_position: Vector3, cast: Vector3) -> void:
     _rng.randomize()
     _fish_id = str(fish.get("id", "anchovy"))
     var size_factor: float = clampf(size_cm / Config.FISH_SIZE_REFERENCE_CM, Config.FISH_SIZE_FACTOR_MIN, Config.FISH_SIZE_FACTOR_MAX)
@@ -34,8 +34,8 @@ func start_fight(fish: Dictionary, size_cm: float, boat: Vector3, cast: Vector3)
     _fish_position = cast + Vector3.DOWN * Config.FISH_HOOK_DEPTH
     _fish_velocity = Vector3.ZERO
     _direction = Vector3.RIGHT
-    _line_paid_out = _fish_position.distance_to(boat) + Config.FISH_LINE_INITIAL_SLACK
-    _initial_distance = _horizontal_distance(_fish_position, boat)
+    _line_paid_out = _fish_position.distance_to(source_position) + Config.FISH_LINE_INITIAL_SLACK
+    _initial_distance = _horizontal_distance(_fish_position, source_position)
     _turn_elapsed = 0.0
     _burst_elapsed = 0.0
     _burst_cooldown = Config.MACKEREL_BURST_START
@@ -45,7 +45,7 @@ func start_fight(fish: Dictionary, size_cm: float, boat: Vector3, cast: Vector3)
 func simulate(
     delta: float,
     holding: bool,
-    boat: Vector3,
+    source_position: Vector3,
     tension: float,
     control_power: float = 1.0,
     drag_force: float = 1.0,
@@ -74,12 +74,12 @@ func simulate(
         _direction.y = Config.FISH_DIVE_Y if _grouper_dive else Config.FISH_DIVE_RECOVERY_Y
         if _grouper_dive: thrust += Config.FISH_DIVE_SPEED
     _fish_velocity += _direction * thrust / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
-    var toward_boat: Vector3 = (boat - _fish_position).normalized()
-    _fish_velocity += toward_boat * tension * Config.FISH_REEL_PULL * control_power * drag_force / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
+    var toward_source: Vector3 = (source_position - _fish_position).normalized()
+    _fish_velocity += toward_source * tension * Config.FISH_REEL_PULL * control_power * drag_force / maxf(_mass, Config.FISH_MASS_FLOOR) * delta
     _fish_velocity *= exp(-Config.FISH_WATER_DRAG * delta)
     _fish_position += _fish_velocity * delta
-    var distance: float = _fish_position.distance_to(boat)
-    var horizontal_distance: float = _horizontal_distance(_fish_position, boat)
+    var distance: float = _fish_position.distance_to(source_position)
+    var horizontal_distance: float = _horizontal_distance(_fish_position, source_position)
     if holding:
         var reel_rate: float = Config.REEL_SPEED * retrieve_speed
         if tension < Config.IDEAL_FORCE_MIN or tension > Config.IDEAL_FORCE_MAX:
