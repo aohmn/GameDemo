@@ -8,6 +8,7 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
 - Chưa triển khai gameplay câu cá, vật lý dây/cần, cửa hàng, UI hoặc `RodAPI` (thuộc các task sau).
 
 ## Danh sách file
+- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `get_control_power()`).
 - `data/rod_data.gd`: Resource `RodData` và hàm kiểm tra `is_valid()`.
 - `data/reel_data.gd`: Resource `ReelData` và hàm kiểm tra `is_valid()`.
 - `data/line_data.gd`: Resource `LineData`, `get_effective_break_threshold()` và `is_valid()`.
@@ -32,6 +33,11 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
   - `attraction_bonus` (`0.5–2.0`, hệ số): mức độ thu hút đối với các nhóm cá tương thích.
 
 ## Ranh giới công khai hiện tại
-- Chưa mở `api/rod_api.gd`; các module khác không truy cập trực tiếp `data/` nội bộ của ROD.
+- `api/rod_api.gd` (`RodAPI`):
+  - `initialize() -> bool`: nạp và kiểm tra `res://modules/rod/data/rods/bamboo_rod.tres` bằng `RodData.is_valid()`. Trả `false` nếu nạp/ép kiểu/kiểm tra thất bại; gọi lặp lại khi đã khởi tạo không tạo trạng thái trùng.
+  - `is_initialized() -> bool`: kiểm tra trạng thái đã khởi tạo hợp lệ.
+  - `get_control_power() -> float`: trả về giá trị `control_power` của cần đang hoạt động (không trả về Resource `RodData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
+- Chọn/trang bị/tháo trang bị và lưu trạng thái thuộc `ROD-07` (chưa triển khai).
+- Các module khác chỉ gọi `RodAPI`, không truy cập trực tiếp `data/` nội bộ của ROD.
 - Mỗi file GDScript tối đa 149 dòng vật lý, dùng 4 spaces indentation.
 - Không tuyên bố kiểm tra runtime trước khi chủ dự án xác nhận trên Android.
