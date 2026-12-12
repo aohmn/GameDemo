@@ -19,5 +19,10 @@ Sở hữu dữ liệu loài cá, tỷ lệ chọn cá và model voxel/animation
 - `presentation/den_ma/lure.gd`: cần cong dạng vòm, 3 bóng cyan emissive và ánh sáng.
 - `presentation/den_ma/animator.gd`: trạng thái ngủ/thức và chuyển động.
 - `presentation/den_ma/den_ma.gd`: lắp ráp boss Đèn Ma, gai lưng và sinh trưởng rạn.
+- `presentation/mackerel/palette.gd`: bảng màu, material dùng chung và bake voxel thành ArrayMesh ẩn mặt trong.
+- `presentation/mackerel/shape.gd`: thân cá thu hình ngư lôi 20 cột, sọc gợn sóng, mắt vàng, miệng và mang.
+- `presentation/mackerel/fins.gd`: vây lưng 1-2, vây hậu môn, 5 cặp vây phụ, vây ngực/bụng và đuôi chẻ sâu.
+- `presentation/mackerel/animator.gd`: chuyển động bơi, vùng vẫy và blend 0.2s giữa hai trạng thái.
+- `presentation/mackerel/mackerel.gd`: lắp ráp các đốt thân/vây ngực Cá thu và điều khiển animator.
 
 Đèn Ma là model presentation nội bộ của Fish; viewer chỉ dùng để trưng bày. Fishing chỉ gọi FishAPI, không truy cập script/model nội bộ. Checklist roadmap chỉ hoàn tất sau xác nhận Android của chủ dự án.
