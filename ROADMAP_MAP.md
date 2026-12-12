@@ -44,3 +44,5 @@ Kiểu bản đồ: mỗi vùng là biển mở quanh một đảo, tự do lái
 - Thêm nút `VỀ ĐẢO` trong MAP, mở public scene BASE; hoàn thiện luồng scene hai chiều ở mức code. Chưa kiểm tra trên Android nên checklist giữ [ ].
 - Bổ sung trang trí procedural riêng cho 8 địa danh: bến gỗ, phá nước nông, cụm san hô, rừng tảo, bãi đá, vật trôi, xác tàu và vực sâu. MAP-04 vẫn chờ chủ dự án kiểm tra trên Android.
 - Nâng cấp shader đại dương: palette deep/mid/shallow mới, vùng nông 25 m có bờ nhiễu, cát/đá procedural, caustic chậm, hai dải foam và glint vuông. Chưa xác minh trên Android; các ripple rings theo vị trí boat/bobber/fish/cast đang chờ public position signals từ SHIP và FISHING, không dùng polling hoặc truy cập node tree liên module.
+
+- Nút `VỀ ĐẢO` chuyển về `res://scenes/game_root.tscn` thay vì mở trực tiếp BASE, giữ GameRoot làm composition root và tái lập trạng thái BASE/SHIP. Chưa kiểm tra runtime/Android.
