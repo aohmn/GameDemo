@@ -5,6 +5,7 @@ const FISHING_SESSION_SCENE: PackedScene = preload("res://modules/fishing/api/fi
 const LANDMARK_BUILDER = preload("res://modules/map/presentation/map_landmark_builder.gd")
 const OCEAN_PRESENTATION = preload("res://modules/map/presentation/map_ocean_presentation.gd")
 const MAP_FISHING_POSE = preload("res://modules/map/presentation/map_fishing_pose.gd")
+const SKY_ENVIRONMENT_SCENE: PackedScene = preload("res://modules/world/api/sky_environment.tscn")
 var _map_api: MapAPI
 var _ship: ShipVessel
 var _status_label: Label
@@ -43,19 +44,9 @@ func _exit_tree() -> void:
 	if is_instance_valid(_fishing_session): _fishing_session.end_session()
 	if _fishing_pose != null: _fishing_pose.cleanup()
 func _build_environment() -> void:
-	var world_environment := WorldEnvironment.new()
-	var environment := Environment.new()
-	var sky := Sky.new()
-	sky.sky_material = ProceduralSkyMaterial.new()
-	environment.background_mode = Environment.BG_SKY
-	environment.sky = sky
-	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	world_environment.environment = environment
-	add_child(world_environment)
-	var sunlight := DirectionalLight3D.new()
-	sunlight.rotation_degrees = Vector3(-50.0, -30.0, 0.0)
-	sunlight.shadow_enabled = true
-	add_child(sunlight)
+	var sky_env := SKY_ENVIRONMENT_SCENE.instantiate()
+	if sky_env != null:
+		add_child(sky_env)
 func _build_ocean() -> void:
 	var ocean: MapOceanPresentation = OCEAN_PRESENTATION.new()
 	add_child(ocean)
