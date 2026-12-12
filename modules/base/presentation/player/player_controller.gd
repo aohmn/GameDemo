@@ -6,6 +6,7 @@ const CAMERA_OFFSET: Vector3 = Vector3(0.0, 13.0, 12.0)
 const CAMERA_DRAG_SENSITIVITY: float = 0.006
 const CAMERA_MIN_PITCH: float = 0.2
 const CAMERA_MAX_PITCH: float = 1.25
+const FALL_RECOVERY_Y: float = -6.0
 
 var move_input: Vector2 = Vector2.ZERO
 var gravity: float = 9.8
@@ -13,6 +14,7 @@ var camera_yaw: float = 0.0
 var camera_pitch: float = 0.825
 var camera_touch_index: int = -1
 var _handoff_active: bool = false
+var _spawn_position: Vector3 = Vector3(0.0, 1.63, -9.0)
 
 @onready var joystick: TouchJoystick = $Hud/MoveJoystick
 @onready var follow_camera: Camera3D = $FollowCamera
@@ -21,6 +23,10 @@ var _handoff_active: bool = false
 
 
 func _ready() -> void:
+	_spawn_position = global_position
+	motion_mode = CharacterBody3D.MOTION_MODE_GROUNDED
+	floor_snap_length = 0.35
+	floor_max_angle = deg_to_rad(50.0)
 	gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 	joystick.vector_changed.connect(_on_vector_changed)
 	follow_camera.top_level = true
@@ -79,6 +85,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, MOVE_SPEED * 4.0 * delta)
 
 	move_and_slide()
+	if global_position.y < FALL_RECOVERY_Y:
+		global_position = _spawn_position
+		velocity = Vector3.ZERO
 	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
 	_set_locomotion(clampf(horizontal_speed / MOVE_SPEED, 0.0, 1.0))
 	_update_camera(delta)

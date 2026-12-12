@@ -6,6 +6,7 @@ const PLATEAU_HEIGHT: float = 1.6
 
 func _ready() -> void:
 	_build_island_mesh()
+	_build_shore_boundary()
 
 func _coast_shape(angle: float, ring_index: int, amplitude: float) -> float:
 	var phase: float = float(ring_index) * 0.22
@@ -91,3 +92,24 @@ func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: 
 	colors.append(color_a)
 	colors.append(color_c)
 	colors.append(color_b)
+
+func _build_shore_boundary() -> void:
+	var boundary: StaticBody3D = StaticBody3D.new()
+	boundary.name = "ShoreBoundary"
+	add_child(boundary)
+	var wall_count: int = 24
+	var radius: float = 12.45
+	var wall_shape: BoxShape3D = BoxShape3D.new()
+	wall_shape.size = Vector3(1.0, 4.0, 3.6)
+	for i in range(wall_count):
+		var angle: float = TAU * float(i) / float(wall_count)
+		var pos: Vector3 = Vector3(cos(angle) * radius, PLATEAU_HEIGHT + 1.2, sin(angle) * radius)
+		if pos.x > 0.0 and absf(pos.z) < 2.4:
+			continue
+		if pos.z > 0.0 and absf(pos.x) < 4.0:
+			continue
+		var col: CollisionShape3D = CollisionShape3D.new()
+		col.shape = wall_shape
+		col.position = pos
+		col.rotation.y = -angle
+		boundary.add_child(col)
