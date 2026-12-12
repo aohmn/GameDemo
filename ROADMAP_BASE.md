@@ -61,4 +61,5 @@
 - Bổ sung camera orbit cho PLAYER trên đảo: vuốt nửa phải màn hình để xoay ngang/dọc, joystick nửa trái tiếp tục điều khiển di chuyển. Chờ chủ dự án xác nhận trên Android; BASE-04 vẫn chưa hoàn tất.
 - Đảo chiều xử lý vuốt ngang camera (`camera_yaw -= drag.relative.x`) để camera quay theo hướng kéo tay; giữ nguyên trục vuốt dọc.
 - Tách quyền sở hữu hình ảnh nhân vật chính sang PLAYER (`res://modules/player/api/player_visual.tscn`); BASE giữ `CharacterBody3D`, collision, vị trí, di chuyển và camera bám theo. Chưa kiểm tra trên Android.
+- Thiết kế lại địa hình đảo BASE (Phần 1): tăng độ bất quy tắc tự nhiên của đường bờ biển (60 phân đoạn, nhiều tần số sóng), phân tầng rõ mặt cỏ phẳng đi bộ (`y = 3.82`, bán kính tối thiểu `12.25` khớp `IslandPhysics`), sườn đất/đá chuyển tiếp, bãi cát sáng rộng, cát ướt ngang mực nước (`y ~ -3.95`) và nền đá ngập nước (`y = -4.85` đến `-6.4`). Giữ nguyên collision, bến, sàn câu cá và các khu chức năng. Chưa kiểm tra trên Android.
 

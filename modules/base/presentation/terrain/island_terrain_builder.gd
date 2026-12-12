@@ -1,49 +1,59 @@
 extends Node3D
 
-const SEGMENTS: int = 48
+const SEGMENTS: int = 60
 const TERRAIN_MATERIAL: StandardMaterial3D = preload("res://modules/base/presentation/terrain/island_terrain_material.tres")
+const PLATEAU_HEIGHT: float = 3.82
 
 func _ready() -> void:
 	_build_island_mesh()
+
+func _coast_shape(angle: float, ring_index: int, amplitude: float) -> float:
+	var phase: float = float(ring_index) * 0.22
+	var shape: float = sin(angle * 2.0 + 0.55) * amplitude
+	shape += cos(angle * 3.0 - 0.85 + phase) * amplitude * 0.62
+	shape += sin(angle * 5.0 + 1.15 - phase) * amplitude * 0.36
+	shape += cos(angle * 7.0 + phase * 1.4) * amplitude * 0.18
+	return shape
 
 func _build_island_mesh() -> void:
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
 	var colors: PackedColorArray = PackedColorArray()
 	var rings: Array[PackedVector3Array] = []
-	var radii: Array[float] = [11.9, 12.8, 14.1, 15.4, 16.5, 17.6, 19.0, 20.2]
-	var heights: Array[float] = [3.82, 3.62, 2.9, 1.65, 0.65, 0.0, -2.2, -4.45]
-	var amplitudes: Array[float] = [0.018, 0.045, 0.075, 0.105, 0.095, 0.075, 0.055, 0.035]
+	var radii: Array[float] = [12.5, 13.7, 15.2, 16.9, 19.6, 21.8, 23.8, 25.8]
+	var heights: Array[float] = [PLATEAU_HEIGHT, 3.45, 2.25, 0.45, -2.55, -3.95, -4.85, -6.4]
+	var amplitudes: Array[float] = [0.025, 0.065, 0.11, 0.145, 0.175, 0.19, 0.16, 0.12]
 	for ring_index in range(radii.size()):
 		var ring: PackedVector3Array = PackedVector3Array()
 		for point_index in range(SEGMENTS):
 			var angle: float = TAU * float(point_index) / float(SEGMENTS)
-			var amplitude: float = amplitudes[ring_index]
-			var shape: float = sin(angle * 2.0 + 0.6) * amplitude
-			shape += cos(angle * 5.0 - 0.8 + float(ring_index) * 0.3) * amplitude * 0.52
-			shape += sin(angle * 9.0 + float(ring_index)) * amplitude * 0.2
+			var shape: float = _coast_shape(angle, ring_index, amplitudes[ring_index])
 			var radius: float = radii[ring_index] * (1.0 + shape)
-			var x_scale: float = 1.0 + sin(angle * 2.0 + 0.9) * 0.035
-			var z_scale: float = 1.0 + cos(angle * 3.0 - 0.4) * 0.025
+			if ring_index == 0:
+				radius = maxf(radius, 12.25)
+			var x_scale: float = 1.08 + sin(angle * 2.0 + 0.7) * 0.05
+			var z_scale: float = 0.94 + cos(angle * 3.0 - 0.5) * 0.04
 			var y: float = heights[ring_index]
 			if ring_index > 0:
-				y += sin(angle * 3.0 + float(ring_index) * 1.2) * (0.08 + float(ring_index) * 0.045)
-				y += cos(angle * 7.0 - float(ring_index)) * 0.055
+				y += sin(angle * 3.0 + float(ring_index) * 1.1) * (0.07 + float(ring_index) * 0.04)
+				y += cos(angle * 6.0 - float(ring_index)) * 0.05
 			ring.append(Vector3(cos(angle) * radius * x_scale, y, sin(angle) * radius * z_scale))
 		rings.append(ring)
-	var center: Vector3 = Vector3(0.0, 3.82, 0.0)
-	var grass: Color = Color(0.25, 0.43, 0.20)
+	var center: Vector3 = Vector3(0.0, PLATEAU_HEIGHT, 0.0)
+	var grass: Color = Color(0.24, 0.45, 0.19)
 	for point_index in range(SEGMENTS):
 		var next_index: int = (point_index + 1) % SEGMENTS
-		_add_triangle(center, rings[0][next_index], rings[0][point_index], grass, grass, grass, vertices, normals, colors)
+		var grass_tint: float = 0.94 + 0.06 * absf(sin(float(point_index) * 1.7))
+		var face_grass: Color = grass * grass_tint
+		_add_triangle(center, rings[0][next_index], rings[0][point_index], face_grass, face_grass, face_grass, vertices, normals, colors)
 	var band_colors: Array[Color] = [
-		Color(0.31, 0.46, 0.22),
-		Color(0.48, 0.34, 0.20),
-		Color(0.59, 0.43, 0.26),
-		Color(0.78, 0.67, 0.47),
-		Color(0.67, 0.61, 0.46),
-		Color(0.36, 0.38, 0.34),
-		Color(0.15, 0.25, 0.27)
+		Color(0.32, 0.46, 0.21),
+		Color(0.49, 0.36, 0.21),
+		Color(0.56, 0.48, 0.34),
+		Color(0.84, 0.74, 0.52),
+		Color(0.64, 0.55, 0.39),
+		Color(0.26, 0.34, 0.35),
+		Color(0.13, 0.22, 0.25)
 	]
 	for band_index in range(rings.size() - 1):
 		for point_index in range(SEGMENTS):
