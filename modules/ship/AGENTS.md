@@ -37,9 +37,9 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - `clear_player_look()`: xóa mục tiêu nhìn của `PlayerVisual` trên boong.
 - `is_onboard() -> bool`: kiểm tra trạng thái người chơi đang ở trên thuyền (`SHIP` sở hữu trạng thái onboard/ashore).
 - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi thuyền đang neo đúng `berth_id`; từ chối nếu đang onboard, có chuyển tiếp đang chờ hoặc vị trí bến không hợp lệ; lưu `pending` và phát `boarding_requested`.
-- `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi vẫn đang neo đúng berth, đang chờ boarding và khớp đúng `berth_id` + `dock_position`; xóa pending, đặt `onboard = true` và phát `boarded`.
+- `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi vẫn đang neo đúng berth, đang chờ boarding và khớp đúng `berth_id` + `dock_position`; xóa pending, đặt `onboard = true`, chuyển SHIP sang WALK và phát `boarded`.
 - `request_disembark() -> bool`: chỉ chấp nhận khi đang onboard và thuyền vẫn neo đúng berth đã boarding; từ chối khi đang ngoài biển hoặc có chuyển tiếp đang chờ; đặt pending disembark và phát `disembark_requested`.
-- `confirm_disembark() -> bool`: chỉ chấp nhận khi vẫn neo đúng berth đã boarding và đang chờ disembark; xóa pending, đặt `onboard = false`, dừng ga/đi bộ và phát `disembarked`.
+- `confirm_disembark() -> bool`: chỉ chấp nhận khi vẫn neo đúng berth đã boarding và đang chờ disembark; xóa pending, đặt `onboard = false`, dừng ga/đi bộ, chuyển SHIP về DRIVE và phát `disembarked`.
 - `cancel_pending_transition() -> bool`: hủy chuyển tiếp đang chờ (xóa pending, `pending_berth_id`, `pending_dock_position`), giữ nguyên trạng thái `onboard` và berth hiện tại; trả `false` nếu không có chuyển tiếp nào đang chờ.
 - Signals: `controls_enabled_changed(enabled: bool)`, `boarding_requested(berth_id, dock_position)`, `disembark_requested(berth_id, dock_position)`, `boarded(berth_id, dock_position)`, `disembarked(berth_id, dock_position)`.
 
