@@ -12,11 +12,6 @@ const BoardingStateScript = preload("res://modules/ship/core/ship_boarding_state
 
 enum ControlMode { DRIVE, WALK }
 
-const MAX_SPEED: float = 8.0
-const ACCELERATION: float = 4.2
-const COAST_DECELERATION: float = 1.6
-const TURN_RATE: float = 2.4
-
 @onready var _control_rig: ControlRig = $ControlRig
 @onready var _presentation: ShipPresentation = $Presentation
 
@@ -36,23 +31,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     _control_rig.set_follow_position(global_position)
 func _physics_process(delta: float) -> void:
-    var local_direction: Vector3 = Vector3(-_input_vector.x, 0.0, -_input_vector.y)
-    var direction: Vector3 = local_direction.rotated(
-        Vector3.UP,
-        _control_rig.get_camera_yaw()
-    )
-    var strength: float = minf(direction.length(), 1.0)
-    var target_velocity: Vector3 = Vector3.ZERO
-    if strength > 0.01:
-        target_velocity = direction.normalized() * MAX_SPEED * strength
-    var rate: float = ACCELERATION if strength > 0.01 else COAST_DECELERATION
-    velocity = velocity.move_toward(target_velocity, rate * delta)
-    velocity.y = 0.0
-    move_and_slide()
-    var facing: Vector2 = Vector2(velocity.x, velocity.z)
-    if facing.length_squared() > 0.04:
-        var target_angle: float = atan2(facing.x, facing.y)
-        rotation.y = lerp_angle(rotation.y, target_angle, minf(TURN_RATE * delta, 1.0))
+    ShipDrivePhysics.step_drive(self, _input_vector, _control_rig.get_camera_yaw(), delta)
     if _controls_enabled and _mode == ControlMode.WALK:
         _presentation.step_walker(delta, _control_rig.get_camera_yaw(), global_basis)
 func set_controls_enabled(enabled: bool) -> void:
@@ -93,6 +72,36 @@ func get_rod_tip_position() -> Vector3:
 
 func set_rod_tension(tension: float) -> void:
     _presentation.set_rod_tension(tension)
+
+
+func set_player_pose(pose: StringName) -> void:
+    if _presentation != null:
+        _presentation.set_player_pose(pose)
+
+
+func set_player_charge(ratio: float) -> void:
+    if _presentation != null:
+        _presentation.set_player_charge(ratio)
+
+
+func set_player_tension(value: float) -> void:
+    if _presentation != null:
+        _presentation.set_player_tension(value)
+
+
+func play_player_once(anim_name: StringName) -> void:
+    if _presentation != null:
+        _presentation.play_player_once(anim_name)
+
+
+func set_player_look_at(world_point: Vector3) -> void:
+    if _presentation != null:
+        _presentation.set_player_look_at(world_point)
+
+
+func clear_player_look() -> void:
+    if _presentation != null:
+        _presentation.clear_player_look()
 
 
 func is_onboard() -> bool:

@@ -49,6 +49,36 @@ func set_rod_tension(tension: float) -> void:
         _walker.set_rod_tension(tension)
 
 
+func set_player_pose(pose: StringName) -> void:
+    if _walker != null:
+        _walker.set_player_pose(pose)
+
+
+func set_player_charge(ratio: float) -> void:
+    if _walker != null:
+        _walker.set_player_charge(ratio)
+
+
+func set_player_tension(value: float) -> void:
+    if _walker != null:
+        _walker.set_player_tension(value)
+
+
+func play_player_once(anim_name: StringName) -> void:
+    if _walker != null:
+        _walker.play_player_once(anim_name)
+
+
+func set_player_look_at(world_point: Vector3) -> void:
+    if _walker != null:
+        _walker.set_player_look_at(world_point)
+
+
+func clear_player_look() -> void:
+    if _walker != null:
+        _walker.clear_player_look()
+
+
 func set_walk_input(value: Vector2) -> void:
     if _walker != null:
         _walker.set_input(value)

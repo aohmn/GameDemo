@@ -73,6 +73,36 @@ func set_rod_tension(tension: float) -> void:
         _rod_visual.rotation.x = -clampf(tension / 100.0, 0.0, 1.0) * 0.25
 
 
+func set_player_pose(pose: StringName) -> void:
+    if _player_visual != null and _player_visual.has_method("set_pose"):
+        _player_visual.call("set_pose", pose)
+
+
+func set_player_charge(ratio: float) -> void:
+    if _player_visual != null and _player_visual.has_method("set_charge"):
+        _player_visual.call("set_charge", ratio)
+
+
+func set_player_tension(value: float) -> void:
+    if _player_visual != null and _player_visual.has_method("set_tension"):
+        _player_visual.call("set_tension", value)
+
+
+func play_player_once(anim_name: StringName) -> void:
+    if _player_visual != null and _player_visual.has_method("play_once"):
+        _player_visual.call("play_once", anim_name)
+
+
+func set_player_look_at(world_point: Vector3) -> void:
+    if _player_visual != null and _player_visual.has_method("look_at_world"):
+        _player_visual.call("look_at_world", world_point)
+
+
+func clear_player_look() -> void:
+    if _player_visual != null and _player_visual.has_method("clear_look"):
+        _player_visual.call("clear_look")
+
+
 func set_input(value: Vector2) -> void:
     _input_vector = value.limit_length(1.0)
 

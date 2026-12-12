@@ -25,6 +25,12 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - `has_rod_tip() -> bool`: kiểm tra cần câu trên tay nhân vật đã sẵn sàng và đang hiển thị hay chưa.
 - `get_rod_tip_position() -> Vector3`: đầu cần world-space thực tế trên tay nhân vật (báo lỗi qua `push_error` và trả `Vector3.ZERO` nếu chưa sẵn sàng).
 - set_rod_tension(tension: float): điều khiển độ uốn cần, nhận tension 0–100 từ consumer.
+- `set_player_pose(pose: StringName)`: chuyển tiếp tư thế câu cá (`&"idle"`, `&"charge"`, `&"wait"`, `&"reel"`) tới `PlayerVisual` trên boong.
+- `set_player_charge(ratio: float)`: chuyển tiếp tỉ lệ gồng cần (`0..1`) tới `PlayerVisual` trên boong.
+- `set_player_tension(value: float)`: chuyển tiếp lực căng dây (`0..100`) tới `PlayerVisual` trên boong.
+- `play_player_once(anim_name: StringName)`: chuyển tiếp animation một lần (`&"cast"`, `&"bite"`, `&"victory"`, `&"fail"`) tới `PlayerVisual` trên boong.
+- `set_player_look_at(world_point: Vector3)`: chuyển tiếp điểm nhìn world-space tới `PlayerVisual` trên boong.
+- `clear_player_look()`: xóa mục tiêu nhìn của `PlayerVisual` trên boong.
 - `is_onboard() -> bool`: kiểm tra trạng thái người chơi đang ở trên thuyền (`SHIP` sở hữu trạng thái onboard/ashore).
 - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: từ chối nếu đang onboard hoặc có chuyển tiếp đang chờ; lưu trạng thái chờ (`pending`) và phát `boarding_requested`.
 - `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi đang chờ boarding và khớp đúng `berth_id` + `dock_position`; xóa pending, đặt `onboard = true` và phát `boarded`.
@@ -38,6 +44,7 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 ## File sở hữu
 - api/ship_vessel.tscn: public CharacterBody3D, collision và CONTROL rig + presentation.
 - `api/ship_vessel.gd`: chuyển động, điều khiển 2 chế độ (`DRIVE` mặc định / `WALK` đi bộ trên boong) và public API vị trí/hướng/đầu cần/độ uốn cần.
+- `core/ship_drive_physics.gd`: helper tính vận tốc, gia tốc/quán tính và góc xoay khi lái thuyền.
 - `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, `ShipDeckWalker` và stand points (đã bỏ cần câu gắn trên mũi tàu).
 - `presentation/ship_deck_walker.gd`: điều khiển nhân vật đi bộ trên boong trong không gian local của thuyền, instance `res://modules/player/api/player_visual.tscn` và gắn `res://modules/rod/api/rod_visual.tscn` vào `RodGripMarker` theo `RodAPI.get_equipped_rod_id()`.
 - `presentation/ship_mode_hud.gd`: nút chạm chuyển chế độ `ĐI BỘ` / `LÁI THUYỀN` thuộc SHIP.
