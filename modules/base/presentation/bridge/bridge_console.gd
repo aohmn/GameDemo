@@ -3,21 +3,17 @@ extends CanvasLayer
 const MapAPIClass = preload("res://modules/map/api/map_api.gd")
 const OceanMapView = preload("res://modules/base/presentation/bridge/ocean_map_view.gd")
 const DEFAULT_BERTH_ID: StringName = &"marina_berth_0"
-const DOCK_POSITION: Vector3 = Vector3(29.0, -3.35, 0.0)
-const DOCK_INTERACTION_RADIUS: float = 8.0
 
 var _map_api: MapAPI = MapAPIClass.new()
 var _map_view: BaseOceanMapView
 var _selected_label: Label
 var _description_label: Label
 var _status_label: Label
-var _player: Node3D
 var _base_api: BaseAPI
 var _dock_button: Button
 var _board_button: Button
 
 func _ready() -> void:
-    _player = get_parent().get_node_or_null("PlayerCharacter") as Node3D
     _base_api = get_parent().get_node_or_null("BaseAPI") as BaseAPI
     _build_console()
 
