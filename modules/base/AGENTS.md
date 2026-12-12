@@ -28,15 +28,21 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 ## Public API & Scene
 - `res://modules/base/api/base_island_overview.tscn`: điểm vào công khai để trở về đảo BASE.
 - `api/base_api.gd` (`BaseAPI`, node `BaseAPI` trên `res://modules/base/api/base_island_overview.tscn`):
-  - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến (`DEFAULT_BERTH_ID = &"marina_berth_0"`, `DEFAULT_DOCK_POSITION = Vector3(29.0, -3.35, 0.0)`), không gửi Node reference. Nút `LÊN THUYỀN` trong `BridgeConsole` gọi `BaseAPI.request_boarding()`.
-  - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`
-  - `get_dock_position(berth_id: StringName) -> Vector3`
+  - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến; payload chỉ chứa berth ID và điểm xuống thuyền an toàn, không gửi Node reference.
+  - `has_berth(berth_id: StringName) -> bool`: xác nhận berth có trong BASE.
+  - `get_berth_world_position(berth_id: StringName) -> Vector3`: vị trí world-space của Marker3D neo thuyền.
+  - `get_berth_heading_degrees(berth_id: StringName) -> float`: hướng world-space của berth.
+  - `get_disembark_position(berth_id: StringName) -> Vector3`: điểm an toàn trên cầu cảng để PLAYER xuống thuyền.
+  - `get_dock_position(berth_id: StringName) -> Vector3`: tương thích API cũ, trả điểm xuống thuyền.
+  - `is_player_near_berth(berth_id: StringName) -> bool`: kiểm tra PLAYER trong bán kính tương tác 8 m.
+  - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ phát signal nếu berth hợp lệ, dock position khớp điểm an toàn và PLAYER đang trong bán kính 8 m.
   - `set_player_handoff_active(active: bool) -> bool`: bật/tắt bàn giao nhân vật sang SHIP (dừng di chuyển, ẩn `PlayerVisual`, tắt collision và joystick khi active; khôi phục khi inactive).
   - `set_player_world_position(position: Vector3) -> bool`: đặt vị trí world-space cho `PlayerCharacter` và xóa vận tốc/input dư.
   - `get_player_world_position() -> Vector3`: lấy vị trí world-space hiện tại của `PlayerCharacter`. Module khác không được truy cập trực tiếp node `PlayerCharacter`.
 
 ## File sở hữu
-- `api/base_api.gd`: facade công khai `BaseAPI` phát tín hiệu yêu cầu lên thuyền tại bến.
+- `api/base_api.gd`: facade công khai `BaseAPI` cung cấp berth transform, điểm xuống an toàn, kiểm tra vùng tương tác và phát tín hiệu yêu cầu lên thuyền.
+- `MarinaBerth02Anchor` và `MarinaDisembarkPoint` trong `scenes/base_island_overview.tscn`: marker công khai nội bộ BASE xác định transform neo berth 02 và điểm đứng an toàn trên cầu cảng.
 - `api/base_island_overview.tscn`: wrapper công khai của scene đảo.
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo mesh tam giác low-poly nhiều tầng cao độ, mặt cỏ đi bộ, sườn cát, vách đá phân lớp và nền đá ngập nước; lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy.
 - `presentation/terrain/island_terrain_builder.gd`: dựng mesh địa hình đảo procedural có đường viền bất quy tắc, các mặt tam giác phẳng và màu theo lớp địa chất.
