@@ -4,10 +4,12 @@ extends RefCounted
 
 const DEFAULT_ROD_PATH: String = "res://modules/rod/data/rods/bamboo_rod.tres"
 const DEFAULT_REEL_PATH: String = "res://modules/rod/data/reels/starter_reel.tres"
+const DEFAULT_LINE_PATH: String = "res://modules/rod/data/lines/nylon_line.tres"
 
 var _initialized: bool = false
 var _active_rod: RodData = null
 var _active_reel: ReelData = null
+var _active_line: LineData = null
 
 
 func initialize() -> bool:
@@ -19,8 +21,12 @@ func initialize() -> bool:
     var reel: ReelData = ResourceLoader.load(DEFAULT_REEL_PATH) as ReelData
     if reel == null or not reel.is_valid():
         return false
+    var line: LineData = ResourceLoader.load(DEFAULT_LINE_PATH) as LineData
+    if line == null or not line.is_valid():
+        return false
     _active_rod = rod
     _active_reel = reel
+    _active_line = line
     _initialized = true
     return true
 
@@ -51,3 +57,11 @@ func get_retrieve_speed() -> float:
     if not _initialized or _active_reel == null:
         return 0.0
     return _active_reel.retrieve_speed
+
+
+## Trả về ngưỡng đứt dây hiệu dụng của dây câu đang hoạt động.
+## Caller phải kiểm tra is_initialized() trước khi gọi.
+func get_effective_break_threshold() -> float:
+    if not _initialized or _active_line == null:
+        return 0.0
+    return _active_line.get_effective_break_threshold()
