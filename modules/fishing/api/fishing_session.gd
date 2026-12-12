@@ -133,7 +133,8 @@ func _physics_process(delta: float) -> void:
 	if _rope.visible: _rope.simulate(rod_tip, _bobber.global_position, _tension, delta)
 func _process(_delta: float) -> void:
 	if is_instance_valid(_bobber):
-		_surface_shadow.follow_position(_bobber.global_position); _hud.update_bobber_marker(get_viewport().get_camera_3d(), _bobber)
+		var shadow_target: Vector3 = _fish_anchor.global_position if _phase == 4 and is_instance_valid(_fish_anchor) else _bobber.global_position
+		_surface_shadow.follow_position(shadow_target); _hud.update_bobber_marker(get_viewport().get_camera_3d(), _bobber)
 func end_session() -> void:
 	if not _active: return
 	_active = false; _rope.visible = false; _bobber.visible = false; _surface_shadow.visible = false
