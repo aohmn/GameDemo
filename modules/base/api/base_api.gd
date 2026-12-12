@@ -8,6 +8,8 @@ const DEFAULT_BERTH_ID: StringName = &"marina_berth_0"
 const DEFAULT_DOCK_POSITION: Vector3 = Vector3(29.0, -3.35, 0.0)
 const BOARDING_INTERACTION_RADIUS: float = 8.0
 
+var _player_handoff_active: bool = false
+
 
 func has_berth(berth_id: StringName) -> bool:
     return _get_berth_marker(berth_id) != null
@@ -35,7 +37,7 @@ func get_dock_position(berth_id: StringName = DEFAULT_BERTH_ID) -> Vector3:
 
 
 func is_player_near_berth(berth_id: StringName = DEFAULT_BERTH_ID) -> bool:
-    if not has_berth(berth_id):
+    if _player_handoff_active or not has_berth(berth_id):
         return false
     var player: Node3D = _get_player() as Node3D
     if player == null:
@@ -57,6 +59,7 @@ func set_player_handoff_active(active: bool) -> bool:
     if player == null or not player.has_method("set_handoff_active"):
         return false
     player.call("set_handoff_active", active)
+    _player_handoff_active = active
     return true
 
 
