@@ -30,7 +30,14 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 ## File sở hữu
 - api/ship_vessel.tscn: public CharacterBody3D, collision và CONTROL rig + presentation.
 - api/ship_vessel.gd: chuyển động, điều khiển và public API vị trí/hướng/đầu cần/độ uốn cần.
-- presentation/ship_presentation.gd: thân voxel vertex-color, bob/roll, tích hợp cần câu tách mesh.
+- presentation/ship_presentation.gd: điều phối dựng tàu voxel, bob/roll, tích hợp cần câu và stand points.
+- presentation/ship_palette.gd: bảng màu và hằng số kích thước/cao độ boong (`DECK_Y`, `VOXEL`).
+- presentation/ship_mesh_emitter.gd: `SurfaceTool` dựng box mesh vertex-color.
+- presentation/ship_hull_builder.gd: thân tàu 4.6 x 14 m, mũi nhọn và viền xanh.
+- presentation/ship_deck_builder.gd: boong phẳng mở rộng và lan can quanh mũi.
+- presentation/ship_cabin_builder.gd: cabin 2 tầng ở đuôi tàu, mái xanh, cột radar.
+- presentation/ship_props_builder.gd: placeholder người câu (`ANGLER_PLACEHOLDER`) và phao cứu sinh.
+- presentation/ship_stand_points.gd: 6 `Marker3D` (`StandPoint_0`..`StandPoint_5`) dọc lan can boong trước.
 - presentation/ship_rod_presentation.gd: mesh cần câu riêng, uốn theo tension và cung cấp vị trí đầu cần.
 
 ## Phụ thuộc

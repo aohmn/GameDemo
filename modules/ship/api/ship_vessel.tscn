@@ -5,14 +5,14 @@
 [ext_resource type="Script" uid="uid://dgmk12j4nsykq" path="res://modules/ship/presentation/ship_presentation.gd" id="3_presentation"]
 
 [sub_resource type="BoxShape3D" id="ShipCollision"]
-size = Vector3(2.4, 1, 5.8)
+size = Vector3(4.6, 1.2, 14)
 
 [node name="ShipVessel" type="CharacterBody3D" unique_id=1144394748]
 collision_layer = 4
 script = ExtResource("1_ship")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2066415301]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0.5)
 shape = SubResource("ShipCollision")
 
 [node name="ControlRig" parent="." unique_id=255105615 instance=ExtResource("2_control")]
