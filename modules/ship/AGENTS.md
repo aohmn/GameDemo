@@ -18,6 +18,7 @@ SHIP sở hữu phương tiện thuyền: scene 3D, chuyển động, trạng th
 ## Public API
 Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - set_controls_enabled(enabled: bool): bật/tắt lái.
+- `set_camera_active(active: bool) -> void`: chuyển tiếp yêu cầu bật/tắt camera rig CONTROL qua public API.
 - request_stop(): bỏ ga, thuyền giảm tốc theo quán tính.
 - get_position_snapshot() -> Vector3: vị trí world.
 - `get_heading_degrees() -> float`: hướng mũi thuyền.
@@ -48,7 +49,7 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 
 ## File sở hữu
 - api/ship_vessel.tscn: public CharacterBody3D, collision và CONTROL rig + presentation.
-- `api/ship_vessel.gd`: chuyển động, điều khiển 2 chế độ (`DRIVE` mặc định / `WALK` đi bộ trên boong) và public API vị trí/hướng/đầu cần/độ uốn cần.
+- `api/ship_vessel.gd`: chuyển động, API camera handoff, điều khiển 2 chế độ (`DRIVE` mặc định / `WALK` đi bộ trên boong) và public API vị trí/hướng/đầu cần/độ uốn cần.
 - `core/ship_drive_physics.gd`: helper tính vận tốc, gia tốc/quán tính và góc xoay khi lái thuyền.
 - `core/ship_mooring_state.gd`: lưu trạng thái neo, berth ID và xác thực berth ID theo danh sách công khai nội bộ của SHIP.
 - `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, `ShipDeckWalker` và stand points; cung cấp vị trí world-space của nhân vật trên boong qua API nội bộ cho `ShipVessel` (đã bỏ cần câu gắn trên mũi tàu).
