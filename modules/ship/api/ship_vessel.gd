@@ -48,7 +48,8 @@ func set_controls_enabled(enabled: bool) -> void:
     controls_enabled_changed.emit(enabled)
 func request_stop() -> void:
     _input_vector = Vector2.ZERO
-
+func set_camera_active(active: bool) -> void:
+    _control_rig.set_camera_active(active)
 func get_position_snapshot() -> Vector3:
     return global_position
 func get_boarding_world_position() -> Vector3:
@@ -72,7 +73,6 @@ func moor_at_berth(berth_id: StringName, world_position: Vector3, heading_degree
 func release_mooring() -> bool:
     if _boarding.pending != ShipBoardingState.Pending.NONE: return false
     return _mooring.release_mooring()
-
 func get_player_facing_direction() -> Vector3:
     if _presentation != null:
         return _presentation.get_player_facing_direction()
