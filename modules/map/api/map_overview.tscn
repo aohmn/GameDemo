@@ -1,5 +1,5 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://w6am76ilwc8m"]
 
 [ext_resource type="PackedScene" path="res://modules/map/scenes/map_overview.tscn" id="1_map"]
 
-[node name="MapOverview" instance=ExtResource("1_map")]
+[node name="MapOverview" unique_id=1868965444 instance=ExtResource("1_map")]

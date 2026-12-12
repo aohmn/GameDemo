@@ -1,9 +1,6 @@
-[gd_resource type="Resource" script_class="PlayerConfig" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="PlayerConfig" format=3 uid="uid://dbdmkoaml7mqg"]
 
-[ext_resource type="Script" path="res://modules/player/data/player_config.gd" id="1"]
+[ext_resource type="Script" uid="uid://iexxgchm5d3r" path="res://modules/player/data/player_config.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
-default_display_name = "Angler"
-starting_currency_id = &"gold"
-starting_currency_amount = 0

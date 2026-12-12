@@ -18,74 +18,74 @@ var camera_touch_index: int = -1
 
 
 func _ready() -> void:
-    gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
-    joystick.vector_changed.connect(_on_vector_changed)
-    follow_camera.top_level = true
-    follow_camera.current = true
-    camera_pitch = atan2(CAMERA_OFFSET.y, CAMERA_OFFSET.z)
-    _update_camera(1.0)
+	gravity = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
+	joystick.vector_changed.connect(_on_vector_changed)
+	follow_camera.top_level = true
+	follow_camera.current = true
+	camera_pitch = atan2(CAMERA_OFFSET.y, CAMERA_OFFSET.z)
+	_update_camera(1.0)
 
 
 func _input(event: InputEvent) -> void:
-    if event is InputEventScreenTouch:
-        var touch: InputEventScreenTouch = event as InputEventScreenTouch
-        if touch.pressed and camera_touch_index == -1:
-            if touch.position.x >= get_viewport().get_visible_rect().size.x * 0.42:
-                camera_touch_index = touch.index
-        elif not touch.pressed and touch.index == camera_touch_index:
-            camera_touch_index = -1
-    elif event is InputEventScreenDrag:
-        var drag: InputEventScreenDrag = event as InputEventScreenDrag
-        if drag.index == camera_touch_index:
-            camera_yaw -= drag.relative.x * CAMERA_DRAG_SENSITIVITY
-            camera_pitch = clampf(
-                camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
-                CAMERA_MIN_PITCH,
-                CAMERA_MAX_PITCH
-            )
+	if event is InputEventScreenTouch:
+		var touch: InputEventScreenTouch = event as InputEventScreenTouch
+		if touch.pressed and camera_touch_index == -1:
+			if touch.position.x >= get_viewport().get_visible_rect().size.x * 0.42:
+				camera_touch_index = touch.index
+		elif not touch.pressed and touch.index == camera_touch_index:
+			camera_touch_index = -1
+	elif event is InputEventScreenDrag:
+		var drag: InputEventScreenDrag = event as InputEventScreenDrag
+		if drag.index == camera_touch_index:
+			camera_yaw -= drag.relative.x * CAMERA_DRAG_SENSITIVITY
+			camera_pitch = clampf(
+				camera_pitch + drag.relative.y * CAMERA_DRAG_SENSITIVITY,
+				CAMERA_MIN_PITCH,
+				CAMERA_MAX_PITCH
+			)
 
 
 func _physics_process(delta: float) -> void:
-    if not is_on_floor():
-        velocity.y -= gravity * delta
-    else:
-        velocity.y = 0.0
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	else:
+		velocity.y = 0.0
 
-    var direction: Vector3 = Vector3.ZERO
-    if move_input.length() > 0.08:
-        var camera_right: Vector3 = follow_camera.global_basis.x
-        var camera_forward: Vector3 = -follow_camera.global_basis.z
-        camera_right.y = 0.0
-        camera_forward.y = 0.0
-        direction = (camera_right.normalized() * move_input.x
-            + camera_forward.normalized() * -move_input.y).normalized()
+	var direction: Vector3 = Vector3.ZERO
+	if move_input.length() > 0.08:
+		var camera_right: Vector3 = follow_camera.global_basis.x
+		var camera_forward: Vector3 = -follow_camera.global_basis.z
+		camera_right.y = 0.0
+		camera_forward.y = 0.0
+		direction = (camera_right.normalized() * move_input.x
+			+ camera_forward.normalized() * -move_input.y).normalized()
 
-    if direction.length_squared() > 0.001:
-        velocity.x = direction.x * MOVE_SPEED
-        velocity.z = direction.z * MOVE_SPEED
-        var target_yaw: float = atan2(-direction.x, -direction.z)
-        rotation.y = lerp_angle(rotation.y, target_yaw, TURN_SPEED * delta)
-    else:
-        velocity.x = move_toward(velocity.x, 0.0, MOVE_SPEED * 4.0 * delta)
-        velocity.z = move_toward(velocity.z, 0.0, MOVE_SPEED * 4.0 * delta)
+	if direction.length_squared() > 0.001:
+		velocity.x = direction.x * MOVE_SPEED
+		velocity.z = direction.z * MOVE_SPEED
+		var target_yaw: float = atan2(-direction.x, -direction.z)
+		rotation.y = lerp_angle(rotation.y, target_yaw, TURN_SPEED * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, MOVE_SPEED * 4.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, MOVE_SPEED * 4.0 * delta)
 
-    move_and_slide()
-    _update_camera(delta)
+	move_and_slide()
+	_update_camera(delta)
 
 
 func _update_camera(delta: float) -> void:
-    var horizontal_distance: float = CAMERA_OFFSET.length() * cos(camera_pitch)
-    var camera_offset: Vector3 = Vector3(
-        sin(camera_yaw) * horizontal_distance,
-        sin(camera_pitch) * CAMERA_OFFSET.length(),
-        cos(camera_yaw) * horizontal_distance
-    )
-    var target_position: Vector3 = global_position + camera_offset
-    follow_camera.global_position = follow_camera.global_position.lerp(
-        target_position, clampf(delta * 8.0, 0.0, 1.0)
-    )
-    follow_camera.look_at(global_position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
+	var horizontal_distance: float = CAMERA_OFFSET.length() * cos(camera_pitch)
+	var camera_offset: Vector3 = Vector3(
+		sin(camera_yaw) * horizontal_distance,
+		sin(camera_pitch) * CAMERA_OFFSET.length(),
+		cos(camera_yaw) * horizontal_distance
+	)
+	var target_position: Vector3 = global_position + camera_offset
+	follow_camera.global_position = follow_camera.global_position.lerp(
+		target_position, clampf(delta * 8.0, 0.0, 1.0)
+	)
+	follow_camera.look_at(global_position + Vector3(0.0, 1.0, 0.0), Vector3.UP)
 
 
 func _on_vector_changed(value: Vector2) -> void:
-    move_input = value
+	move_input = value

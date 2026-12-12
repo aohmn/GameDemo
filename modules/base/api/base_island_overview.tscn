@@ -1,5 +1,198 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://6jbi8b0ywqs7"]
 
 [ext_resource type="PackedScene" path="res://modules/base/scenes/base_island_overview.tscn" id="1_base"]
 
-[node name="BaseIslandOverview" instance=ExtResource("1_base")]
+[node name="BaseIslandOverview" unique_id=1504973608 instance=ExtResource("1_base")]
+
+[node name="Ocean" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, 0)
+
+[node name="IslandPhysics" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.69, 0)
+
+[node name="PlayerCharacter" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -9)
+
+[node name="MainPath" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.94, 0)
+
+[node name="AquariumPad" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.98, 1)
+
+[node name="AquariumStation" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.8, 1)
+
+[node name="WorkshopPad" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.98, 1)
+
+[node name="WorkshopStation" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.8, 1)
+
+[node name="CommandPad" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 3.98, -8)
+
+[node name="CommandStation" parent="." index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -8)
+
+[node name="LivingPad" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.98, 8)
+
+[node name="LivingStation" parent="." index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 8)
+
+[node name="AquariumMarker" parent="." index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 6, 1)
+
+[node name="WorkshopMarker" parent="." index="13"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, 1)
+
+[node name="CommandMarker" parent="." index="14"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -8)
+
+[node name="LivingMarker" parent="." index="15"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 8)
+
+[node name="PalmTreeWest" parent="." index="16"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.85, -7)
+
+[node name="Trunk" parent="PalmTreeWest" index="0"]
+transform = Transform3D(0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Canopy" parent="PalmTreeWest" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+
+[node name="PalmTreeEast" parent="." index="17"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.85, 7)
+
+[node name="Trunk" parent="PalmTreeEast" index="0"]
+transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Canopy" parent="PalmTreeEast" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+
+[node name="DockApproachLanding" parent="." index="18"]
+transform = Transform3D(0.36, 0, 0, 0, 1, 0, 0, 0, 0.88, 12.3, 3.68, 0)
+
+[node name="DockRamp" parent="." index="19"]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.1, 0)
+
+[node name="DockRampPhysics" parent="." index="20"]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.1, 0)
+
+[node name="DockDeck" parent="." index="21"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
+
+[node name="DockDeckPhysics" parent="." index="22"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
+
+[node name="DockRampRailNorth" parent="." index="23"]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.72, -2.18)
+
+[node name="DockRampRailSouth" parent="." index="24"]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.72, 2.18)
+
+[node name="DockDeckRailNorth" parent="." index="25"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, -2.5)
+
+[node name="DockDeckRailSouth" parent="." index="26"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, 2.5)
+
+[node name="DockPostNorthA" parent="." index="27"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.72, -2.5)
+
+[node name="DockPostNorthB" parent="." index="28"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, -2.5)
+
+[node name="DockPostNorthC" parent="." index="29"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.72, -2.5)
+
+[node name="DockPostSouthA" parent="." index="30"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.72, 2.5)
+
+[node name="DockPostSouthB" parent="." index="31"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, 2.5)
+
+[node name="DockPostSouthC" parent="." index="32"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.72, 2.5)
+
+[node name="Berth01NorthBollard" parent="." index="33"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -3, -1.9)
+
+[node name="Berth01SouthBollard" parent="." index="34"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -3, 1.9)
+
+[node name="Berth02NorthBollard" parent="." index="35"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3, -1.9)
+
+[node name="Berth02SouthBollard" parent="." index="36"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3, 1.9)
+
+[node name="Berth03NorthBollard" parent="." index="37"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -3, -1.9)
+
+[node name="Berth03SouthBollard" parent="." index="38"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -3, 1.9)
+
+[node name="Berth01Marker" parent="." index="39"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.35, 0)
+
+[node name="Berth02Marker" parent="." index="40"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.35, 0)
+
+[node name="Berth03Marker" parent="." index="41"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.35, 0)
+
+[node name="DockLampWest" parent="." index="42"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -2, -2)
+
+[node name="DockLampEast" parent="." index="43"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, -2, -2)
+
+[node name="AquariumConsole" parent="." index="44"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.55, 3.1)
+
+[node name="AquariumScreen" parent="." index="45"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5.02, 3.1)
+
+[node name="WorkshopConsole" parent="." index="46"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.55, 3.1)
+
+[node name="WorkshopScreen" parent="." index="47"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 5.02, 3.1)
+
+[node name="CommandConsole" parent="." index="48"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.55, -8)
+
+[node name="CommandScreen" parent="." index="49"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.02, -8)
+
+[node name="HubBenchA" parent="." index="50"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 4.2, 8)
+
+[node name="HubBenchB" parent="." index="51"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 4.2, 8)
+
+[node name="DockTitle" parent="." index="52"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -1, 0)
+
+[node name="FishingLookoutDeck" parent="." index="53"]
+transform = Transform3D(0.64, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 3.85, 13)
+
+[node name="FishingLookoutPhysics" parent="." index="54"]
+transform = Transform3D(0.64, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 3.85, 13)
+
+[node name="FishingRailWest" parent="." index="55"]
+transform = Transform3D(-1.1583968e-06, 0, 1, 0, 1, 0, -0.32, 0, -3.6199901e-06, -3.85, 4.48, 13)
+
+[node name="FishingRailEast" parent="." index="56"]
+transform = Transform3D(-1.1583968e-06, 0, 1, 0, 1, 0, -0.32, 0, -3.6199901e-06, 3.85, 4.48, 13)
+
+[node name="FishingDeckSign" parent="." index="57"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 14.6)
+
+[node name="KeyLight" parent="." index="58"]
+transform = Transform3D(0.8253356, 0.3848822, -0.41314262, 0, 0.73168886, 0.6816388, 0.5646425, -0.56258076, 0.60388887, 0, 0, 0)
+
+[node name="FillLight" parent="." index="59"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+omni_range = 45.0

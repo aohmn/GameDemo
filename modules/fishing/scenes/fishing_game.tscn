@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cq8xrij8euqfp"]
 
-[ext_resource type="Script" path="res://modules/fishing/presentation/fishing_game.gd" id="1_game"]
+[ext_resource type="Script" uid="uid://cv1vuw4t1t68e" path="res://modules/fishing/presentation/fishing_game.gd" id="1_game"]
 
-[node name="FishingGame" type="Node3D"]
+[node name="FishingGame" type="Node3D" unique_id=1624210970]
 script = ExtResource("1_game")

@@ -1,10 +1,8 @@
-[gd_resource type="Resource" script_class="MapRegionData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="MapRegionData" format=3 uid="uid://ddggxmxt1npps"]
 
-[ext_resource type="Script" path="res://modules/map/data/map_region_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://17ouc2wln8iw" path="res://modules/map/data/map_region_data.gd" id="1"]
 
 [resource]
 script = ExtResource("1")
 id = "sun_island"
 display_name = "Đảo Nắng"
-world_size = Vector2(400, 400)
-island_radius = 60.0

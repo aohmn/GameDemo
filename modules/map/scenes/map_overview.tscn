@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://ywrkgwy57isy"]
 
-[ext_resource type="Script" path="res://modules/map/presentation/map_world.gd" id="1"]
+[ext_resource type="Script" uid="uid://bm47uj8k1chl2" path="res://modules/map/presentation/map_world.gd" id="1"]
 
-[node name="MapOverview" type="Node3D"]
+[node name="MapOverview" type="Node3D" unique_id=1476970052]
 script = ExtResource("1")

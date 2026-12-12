@@ -1,46 +1,42 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene format=3 uid="uid://80j4nhxpdlei"]
 
-[ext_resource type="Script" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
+[ext_resource type="Script" uid="uid://kx8gje2xh7u5" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
 [ext_resource type="PackedScene" path="res://modules/base/scenes/player_character.tscn" id="2_player"]
-[ext_resource type="Script" path="res://modules/base/presentation/terrain/island_terrain_builder.gd" id="3_terrain"]
+[ext_resource type="Script" uid="uid://bvfmnnpf5yvww" path="res://modules/base/presentation/terrain/island_terrain_builder.gd" id="3_terrain"]
 
-[sub_resource type="StandardMaterial3D" id="GrassMat"]
-albedo_color = Color(0.16, 0.34, 0.19, 1)
-roughness = 0.95
-
-[sub_resource type="StandardMaterial3D" id="SandMat"]
-albedo_color = Color(0.72, 0.58, 0.36, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="RockMat"]
-albedo_color = Color(0.22, 0.27, 0.28, 1)
-roughness = 0.92
+[sub_resource type="PlaneMesh" id="OceanMesh"]
+size = Vector2(180, 180)
 
 [sub_resource type="StandardMaterial3D" id="WaterMat"]
-albedo_color = Color(0.018, 0.15, 0.20, 1)
+albedo_color = Color(0.018, 0.15, 0.2, 1)
 metallic = 0.12
 roughness = 0.34
+
+[sub_resource type="CylinderShape3D" id="IslandCollision"]
+height = 0.26
+radius = 12.15
+
+[sub_resource type="BoxMesh" id="PathMesh"]
+size = Vector3(3.2, 0.12, 24)
 
 [sub_resource type="StandardMaterial3D" id="PathMat"]
 albedo_color = Color(0.52, 0.43, 0.29, 1)
 roughness = 0.95
+
+[sub_resource type="BoxMesh" id="PadMesh"]
+size = Vector3(7, 0.28, 6)
 
 [sub_resource type="StandardMaterial3D" id="AccentMat"]
 albedo_color = Color(0.12, 0.68, 0.72, 1)
 emission_enabled = true
 emission = Color(0.025, 0.22, 0.25, 1)
 
-[sub_resource type="PlaneMesh" id="OceanMesh"]
-size = Vector2(180, 180)
-
-[sub_resource type="BoxMesh" id="PathMesh"]
-size = Vector3(3.2, 0.12, 24.0)
-
-[sub_resource type="BoxMesh" id="PadMesh"]
-size = Vector3(7.0, 0.28, 6.0)
-
 [sub_resource type="BoxMesh" id="UtilityMesh"]
 size = Vector3(2.4, 1.4, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="RockMat"]
+albedo_color = Color(0.22, 0.27, 0.28, 1)
+roughness = 0.92
 
 [sub_resource type="CylinderMesh" id="PalmTrunkMesh"]
 top_radius = 0.16
@@ -54,46 +50,36 @@ height = 1.2
 radial_segments = 7
 rings = 4
 
-[sub_resource type="CylinderShape3D" id="IslandCollision"]
-radius = 12.15
-height = 0.26
+[sub_resource type="StandardMaterial3D" id="GrassMat"]
+albedo_color = Color(0.16, 0.34, 0.19, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="DockDeckMesh"]
+size = Vector3(12.5, 0.34, 5.2)
 
 [sub_resource type="StandardMaterial3D" id="DockWoodMat"]
 albedo_color = Color(0.31, 0.19, 0.11, 1)
 roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DockRampMesh"]
+size = Vector3(12.5, 0.34, 4.6)
+
+[sub_resource type="BoxShape3D" id="DockRampCollision"]
+size = Vector3(12.5, 0.34, 4.6)
+
+[sub_resource type="BoxShape3D" id="DockDeckCollision"]
+size = Vector3(12.5, 0.34, 5.2)
+
+[sub_resource type="BoxMesh" id="DockRailMesh"]
+size = Vector3(12.5, 0.18, 0.18)
 
 [sub_resource type="StandardMaterial3D" id="DockMetalMat"]
 albedo_color = Color(0.13, 0.2, 0.22, 1)
 metallic = 0.72
 roughness = 0.38
 
-[sub_resource type="StandardMaterial3D" id="DockLightMat"]
-albedo_color = Color(1, 0.68, 0.28, 1)
-emission_enabled = true
-emission = Color(1, 0.32, 0.06, 1)
-
-[sub_resource type="StandardMaterial3D" id="StationMat"]
-albedo_color = Color(0.08, 0.23, 0.27, 1)
-metallic = 0.35
-roughness = 0.55
-
-[sub_resource type="BoxMesh" id="DockDeckMesh"]
-size = Vector3(12.5, 0.34, 5.2)
-
-[sub_resource type="BoxMesh" id="DockRampMesh"]
-size = Vector3(12.5, 0.34, 4.6)
-
-[sub_resource type="BoxMesh" id="DockRailMesh"]
-size = Vector3(12.5, 0.18, 0.18)
-
 [sub_resource type="BoxMesh" id="DockPostMesh"]
 size = Vector3(0.24, 1.1, 0.24)
-
-[sub_resource type="CylinderMesh" id="DockLampMesh"]
-top_radius = 0.08
-bottom_radius = 0.12
-height = 2.5
-radial_segments = 6
 
 [sub_resource type="CylinderMesh" id="DockBollardMesh"]
 top_radius = 0.13
@@ -101,379 +87,370 @@ bottom_radius = 0.18
 height = 0.62
 radial_segments = 8
 
+[sub_resource type="CylinderMesh" id="DockLampMesh"]
+top_radius = 0.08
+bottom_radius = 0.12
+height = 2.5
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="DockLightMat"]
+albedo_color = Color(1, 0.68, 0.28, 1)
+emission_enabled = true
+emission = Color(1, 0.32, 0.06, 1)
+
 [sub_resource type="BoxMesh" id="StationConsoleMesh"]
 size = Vector3(1.5, 0.82, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="StationMat"]
+albedo_color = Color(0.08, 0.23, 0.27, 1)
+metallic = 0.35
+roughness = 0.55
 
 [sub_resource type="BoxMesh" id="StationScreenMesh"]
 size = Vector3(1.25, 0.08, 0.52)
 
 [sub_resource type="BoxMesh" id="BenchMesh"]
-size = Vector3(2.0, 0.18, 0.55)
+size = Vector3(2, 0.18, 0.55)
 
-[sub_resource type="BoxShape3D" id="DockDeckCollision"]
-size = Vector3(12.5, 0.34, 5.2)
-
-[sub_resource type="BoxShape3D" id="DockRampCollision"]
-size = Vector3(12.5, 0.34, 4.6)
-
-[node name="BaseIslandOverview" type="Node3D"]
+[node name="BaseIslandOverview" type="Node3D" unique_id=1661323941]
 script = ExtResource("3_terrain")
 
-[node name="Ocean" type="MeshInstance3D" parent="."]
-position = Vector3(0, -4.2, 0)
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=484369541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.2, 0)
 mesh = SubResource("OceanMesh")
 surface_material_override/0 = SubResource("WaterMat")
 
-[node name="IslandPhysics" type="StaticBody3D" parent="."]
-position = Vector3(0, 3.69, 0)
+[node name="IslandPhysics" type="StaticBody3D" parent="." unique_id=1740000187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.69, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="IslandPhysics"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="IslandPhysics" unique_id=96908760]
 shape = SubResource("IslandCollision")
 
+[node name="PlayerCharacter" parent="." unique_id=373109222 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -9)
 
-[node name="PlayerCharacter" parent="." instance=ExtResource("2_player")]
-
-[node name="MainPath" type="MeshInstance3D" parent="."]
-position = Vector3(0, 3.94, 0)
+[node name="MainPath" type="MeshInstance3D" parent="." unique_id=145332229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.94, 0)
 mesh = SubResource("PathMesh")
 surface_material_override/0 = SubResource("PathMat")
 
-[node name="AquariumPad" type="MeshInstance3D" parent="."]
-position = Vector3(-7, 3.98, 1)
+[node name="AquariumPad" type="MeshInstance3D" parent="." unique_id=1743347604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.98, 1)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="AquariumStation" type="MeshInstance3D" parent="."]
-position = Vector3(-7, 4.8, 1)
+[node name="AquariumStation" type="MeshInstance3D" parent="." unique_id=1955389784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.8, 1)
 mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
-[node name="WorkshopPad" type="MeshInstance3D" parent="."]
-position = Vector3(7, 3.98, 1)
+[node name="WorkshopPad" type="MeshInstance3D" parent="." unique_id=796034197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.98, 1)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="WorkshopStation" type="MeshInstance3D" parent="."]
-position = Vector3(7, 4.8, 1)
+[node name="WorkshopStation" type="MeshInstance3D" parent="." unique_id=1335524196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.8, 1)
 mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
-[node name="CommandPad" type="MeshInstance3D" parent="."]
-position = Vector3(0, 3.98, -8)
-scale = Vector3(1.0, 1.0, 0.72)
+[node name="CommandPad" type="MeshInstance3D" parent="." unique_id=879744186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, 3.98, -8)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="CommandStation" type="MeshInstance3D" parent="."]
-position = Vector3(0, 4.8, -8)
+[node name="CommandStation" type="MeshInstance3D" parent="." unique_id=2119013910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -8)
 mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
-[node name="LivingPad" type="MeshInstance3D" parent="."]
-position = Vector3(0, 3.98, 8)
+[node name="LivingPad" type="MeshInstance3D" parent="." unique_id=2106669289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.98, 8)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("PathMat")
 
-[node name="LivingStation" type="MeshInstance3D" parent="."]
-position = Vector3(0, 4.8, 8)
+[node name="LivingStation" type="MeshInstance3D" parent="." unique_id=1038676431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, 8)
 mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
-[node name="AquariumMarker" type="Label3D" parent="."]
-position = Vector3(-7, 6.0, 1)
+[node name="AquariumMarker" type="Label3D" parent="." unique_id=380927301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 6, 1)
+pixel_size = 0.012
+modulate = Color(0.65, 0.95, 1, 1)
 text = "AQUARIUM"
 font_size = 28
-pixel_size = 0.012
-modulate = Color(0.65, 0.95, 1, 1)
 
-[node name="WorkshopMarker" type="Label3D" parent="."]
-position = Vector3(7, 6.0, 1)
+[node name="WorkshopMarker" type="Label3D" parent="." unique_id=1251371813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 6, 1)
+pixel_size = 0.012
+modulate = Color(1, 0.82, 0.48, 1)
 text = "WORKSHOP"
 font_size = 28
-pixel_size = 0.012
-modulate = Color(1, 0.82, 0.48, 1)
 
-[node name="CommandMarker" type="Label3D" parent="."]
-position = Vector3(0, 6.0, -8)
-text = "OCEAN MAP"
-font_size = 28
+[node name="CommandMarker" type="Label3D" parent="." unique_id=913263982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -8)
 pixel_size = 0.012
 modulate = Color(0.65, 0.95, 1, 1)
-
-[node name="LivingMarker" type="Label3D" parent="."]
-position = Vector3(0, 6.0, 8)
-text = "HUB"
+text = "OCEAN MAP"
 font_size = 28
+
+[node name="LivingMarker" type="Label3D" parent="." unique_id=1146104130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 8)
 pixel_size = 0.012
 modulate = Color(1, 0.82, 0.48, 1)
+text = "HUB"
+font_size = 28
 
-[node name="PalmTreeWest" type="Node3D" parent="."]
-position = Vector3(-10, 3.85, -7)
+[node name="PalmTreeWest" type="Node3D" parent="." unique_id=1263328297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.85, -7)
 
-[node name="Trunk" type="MeshInstance3D" parent="PalmTreeWest"]
-position = Vector3(0, 1.6, 0)
-rotation = Vector3(0, 0, -0.12)
+[node name="Trunk" type="MeshInstance3D" parent="PalmTreeWest" unique_id=1493511744]
+transform = Transform3D(0.99280864, 0.119712204, 0, -0.119712204, 0.99280864, 0, 0, 0, 1, 0, 1.6, 0)
 mesh = SubResource("PalmTrunkMesh")
 surface_material_override/0 = SubResource("PathMat")
 
-[node name="Canopy" type="MeshInstance3D" parent="PalmTreeWest"]
-position = Vector3(0, 3.2, 0)
+[node name="Canopy" type="MeshInstance3D" parent="PalmTreeWest" unique_id=279959749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 mesh = SubResource("PalmCanopyMesh")
 surface_material_override/0 = SubResource("GrassMat")
 
-[node name="PalmTreeEast" type="Node3D" parent="."]
-position = Vector3(10, 3.85, 7)
+[node name="PalmTreeEast" type="Node3D" parent="." unique_id=1043105510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.85, 7)
 
-[node name="Trunk" type="MeshInstance3D" parent="PalmTreeEast"]
-position = Vector3(0, 1.6, 0)
-rotation = Vector3(0, 0, 0.12)
+[node name="Trunk" type="MeshInstance3D" parent="PalmTreeEast" unique_id=1914353109]
+transform = Transform3D(0.99280864, -0.119712204, 0, 0.119712204, 0.99280864, 0, 0, 0, 1, 0, 1.6, 0)
 mesh = SubResource("PalmTrunkMesh")
 surface_material_override/0 = SubResource("PathMat")
 
-[node name="Canopy" type="MeshInstance3D" parent="PalmTreeEast"]
-position = Vector3(0, 3.2, 0)
+[node name="Canopy" type="MeshInstance3D" parent="PalmTreeEast" unique_id=127809784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 mesh = SubResource("PalmCanopyMesh")
 surface_material_override/0 = SubResource("GrassMat")
 
-
-[node name="DockApproachLanding" type="MeshInstance3D" parent="."]
-position = Vector3(12.3, 3.68, 0)
+[node name="DockApproachLanding" type="MeshInstance3D" parent="." unique_id=244561423]
+transform = Transform3D(0.36, 0, 0, 0, 1, 0, 0, 0, 0.88, 12.3, 3.68, 0)
 mesh = SubResource("DockDeckMesh")
-scale = Vector3(0.36, 1.0, 0.88)
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="DockRamp" type="MeshInstance3D" parent="."]
-position = Vector3(18.7, 0.1, 0)
-rotation = Vector3(0, 0, -0.55)
+[node name="DockRamp" type="MeshInstance3D" parent="." unique_id=182774307]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.1, 0)
 mesh = SubResource("DockRampMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="DockRampPhysics" type="StaticBody3D" parent="."]
-position = Vector3(18.7, 0.1, 0)
-rotation = Vector3(0, 0, -0.55)
+[node name="DockRampPhysics" type="StaticBody3D" parent="." unique_id=1665620232]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DockRampPhysics"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockRampPhysics" unique_id=1429039054]
 shape = SubResource("DockRampCollision")
 
-[node name="DockDeck" type="MeshInstance3D" parent="."]
-position = Vector3(29.0, -3.35, 0)
+[node name="DockDeck" type="MeshInstance3D" parent="." unique_id=1048166742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
 mesh = SubResource("DockDeckMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="DockDeckPhysics" type="StaticBody3D" parent="."]
-position = Vector3(29.0, -3.35, 0)
+[node name="DockDeckPhysics" type="StaticBody3D" parent="." unique_id=81145004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DockDeckPhysics"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockDeckPhysics" unique_id=1843755700]
 shape = SubResource("DockDeckCollision")
 
-[node name="DockRampRailNorth" type="MeshInstance3D" parent="."]
-position = Vector3(18.7, 0.72, -2.18)
-rotation = Vector3(0, 0, -0.55)
+[node name="DockRampRailNorth" type="MeshInstance3D" parent="." unique_id=1810271899]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.72, -2.18)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockRampRailSouth" type="MeshInstance3D" parent="."]
-position = Vector3(18.7, 0.72, 2.18)
-rotation = Vector3(0, 0, -0.55)
+[node name="DockRampRailSouth" type="MeshInstance3D" parent="." unique_id=1854566925]
+transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.72, 2.18)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockDeckRailNorth" type="MeshInstance3D" parent="."]
-position = Vector3(29, -2.72, -2.5)
+[node name="DockDeckRailNorth" type="MeshInstance3D" parent="." unique_id=196017650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, -2.5)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockDeckRailSouth" type="MeshInstance3D" parent="."]
-position = Vector3(29, -2.72, 2.5)
+[node name="DockDeckRailSouth" type="MeshInstance3D" parent="." unique_id=1507660081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, 2.5)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostNorthA" type="MeshInstance3D" parent="."]
-position = Vector3(24, -2.72, -2.5)
+[node name="DockPostNorthA" type="MeshInstance3D" parent="." unique_id=938527538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.72, -2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostNorthB" type="MeshInstance3D" parent="."]
-position = Vector3(29, -2.72, -2.5)
+[node name="DockPostNorthB" type="MeshInstance3D" parent="." unique_id=1866700861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, -2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostNorthC" type="MeshInstance3D" parent="."]
-position = Vector3(34, -2.72, -2.5)
+[node name="DockPostNorthC" type="MeshInstance3D" parent="." unique_id=230681247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.72, -2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostSouthA" type="MeshInstance3D" parent="."]
-position = Vector3(24, -2.72, 2.5)
+[node name="DockPostSouthA" type="MeshInstance3D" parent="." unique_id=1375569885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.72, 2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostSouthB" type="MeshInstance3D" parent="."]
-position = Vector3(29, -2.72, 2.5)
+[node name="DockPostSouthB" type="MeshInstance3D" parent="." unique_id=838849657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.72, 2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="DockPostSouthC" type="MeshInstance3D" parent="."]
-position = Vector3(34, -2.72, 2.5)
+[node name="DockPostSouthC" type="MeshInstance3D" parent="." unique_id=121151245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.72, 2.5)
 mesh = SubResource("DockPostMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth01NorthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(24, -3.0, -1.9)
+[node name="Berth01NorthBollard" type="MeshInstance3D" parent="." unique_id=492534614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -3, -1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth01SouthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(24, -3.0, 1.9)
+[node name="Berth01SouthBollard" type="MeshInstance3D" parent="." unique_id=308713209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -3, 1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth02NorthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(29, -3.0, -1.9)
+[node name="Berth02NorthBollard" type="MeshInstance3D" parent="." unique_id=1562811794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3, -1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth02SouthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(29, -3.0, 1.9)
+[node name="Berth02SouthBollard" type="MeshInstance3D" parent="." unique_id=1727489969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3, 1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth03NorthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(34, -3.0, -1.9)
+[node name="Berth03NorthBollard" type="MeshInstance3D" parent="." unique_id=2062047209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -3, -1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth03SouthBollard" type="MeshInstance3D" parent="."]
-position = Vector3(34, -3.0, 1.9)
+[node name="Berth03SouthBollard" type="MeshInstance3D" parent="." unique_id=1160583549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -3, 1.9)
 mesh = SubResource("DockBollardMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="Berth01Marker" type="Label3D" parent="."]
-position = Vector3(24, -2.35, 0)
+[node name="Berth01Marker" type="Label3D" parent="." unique_id=885204793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -2.35, 0)
+pixel_size = 0.012
+modulate = Color(1, 0.78, 0.42, 1)
 text = "BERTH 01"
 font_size = 22
+
+[node name="Berth02Marker" type="Label3D" parent="." unique_id=631541056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -2.35, 0)
 pixel_size = 0.012
 modulate = Color(1, 0.78, 0.42, 1)
-
-[node name="Berth02Marker" type="Label3D" parent="."]
-position = Vector3(29, -2.35, 0)
 text = "BERTH 02"
 font_size = 22
+
+[node name="Berth03Marker" type="Label3D" parent="." unique_id=850243464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, -2.35, 0)
 pixel_size = 0.012
 modulate = Color(1, 0.78, 0.42, 1)
-
-[node name="Berth03Marker" type="Label3D" parent="."]
-position = Vector3(34, -2.35, 0)
 text = "BERTH 03"
 font_size = 22
-pixel_size = 0.012
-modulate = Color(1, 0.78, 0.42, 1)
 
-[node name="DockLampWest" type="MeshInstance3D" parent="."]
-position = Vector3(23.5, -2.0, -2.0)
+[node name="DockLampWest" type="MeshInstance3D" parent="." unique_id=150161987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, -2, -2)
 mesh = SubResource("DockLampMesh")
 surface_material_override/0 = SubResource("DockLightMat")
 
-[node name="DockLampEast" type="MeshInstance3D" parent="."]
-position = Vector3(34.5, -2.0, -2.0)
+[node name="DockLampEast" type="MeshInstance3D" parent="." unique_id=366799427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, -2, -2)
 mesh = SubResource("DockLampMesh")
 surface_material_override/0 = SubResource("DockLightMat")
 
-[node name="AquariumConsole" type="MeshInstance3D" parent="."]
-position = Vector3(-7, 4.55, 3.1)
+[node name="AquariumConsole" type="MeshInstance3D" parent="." unique_id=729514197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.55, 3.1)
 mesh = SubResource("StationConsoleMesh")
 surface_material_override/0 = SubResource("StationMat")
 
-[node name="AquariumScreen" type="MeshInstance3D" parent="."]
-position = Vector3(-7, 5.02, 3.1)
+[node name="AquariumScreen" type="MeshInstance3D" parent="." unique_id=919607656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5.02, 3.1)
 mesh = SubResource("StationScreenMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="WorkshopConsole" type="MeshInstance3D" parent="."]
-position = Vector3(7, 4.55, 3.1)
+[node name="WorkshopConsole" type="MeshInstance3D" parent="." unique_id=1097315165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.55, 3.1)
 mesh = SubResource("StationConsoleMesh")
 surface_material_override/0 = SubResource("StationMat")
 
-[node name="WorkshopScreen" type="MeshInstance3D" parent="."]
-position = Vector3(7, 5.02, 3.1)
+[node name="WorkshopScreen" type="MeshInstance3D" parent="." unique_id=211153078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 5.02, 3.1)
 mesh = SubResource("StationScreenMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="CommandConsole" type="MeshInstance3D" parent="."]
-position = Vector3(2.0, 4.55, -8)
+[node name="CommandConsole" type="MeshInstance3D" parent="." unique_id=1687731662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4.55, -8)
 mesh = SubResource("StationConsoleMesh")
 surface_material_override/0 = SubResource("StationMat")
 
-[node name="CommandScreen" type="MeshInstance3D" parent="."]
-position = Vector3(2.0, 5.02, -8)
+[node name="CommandScreen" type="MeshInstance3D" parent="." unique_id=37972080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 5.02, -8)
 mesh = SubResource("StationScreenMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
-[node name="HubBenchA" type="MeshInstance3D" parent="."]
-position = Vector3(-2.8, 4.2, 8.0)
+[node name="HubBenchA" type="MeshInstance3D" parent="." unique_id=789932761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 4.2, 8)
 mesh = SubResource("BenchMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="HubBenchB" type="MeshInstance3D" parent="."]
-position = Vector3(2.8, 4.2, 8.0)
+[node name="HubBenchB" type="MeshInstance3D" parent="." unique_id=1605574492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 4.2, 8)
 mesh = SubResource("BenchMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="DockTitle" type="Label3D" parent="."]
-position = Vector3(29, -1.0, 0)
-text = "MARINA"
-font_size = 34
+[node name="DockTitle" type="Label3D" parent="." unique_id=515338930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -1, 0)
 pixel_size = 0.014
 modulate = Color(0.65, 0.95, 1, 1)
+text = "MARINA"
+font_size = 34
 
-
-
-[node name="FishingLookoutDeck" type="MeshInstance3D" parent="."]
-position = Vector3(0, 3.85, 13.0)
-scale = Vector3(0.64, 1.0, 0.8)
+[node name="FishingLookoutDeck" type="MeshInstance3D" parent="." unique_id=1259201606]
+transform = Transform3D(0.64, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 3.85, 13)
 mesh = SubResource("DockDeckMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
-[node name="FishingLookoutPhysics" type="StaticBody3D" parent="."]
-position = Vector3(0, 3.85, 13.0)
-scale = Vector3(0.64, 1.0, 0.8)
+[node name="FishingLookoutPhysics" type="StaticBody3D" parent="." unique_id=357225557]
+transform = Transform3D(0.64, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, 3.85, 13)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLookoutPhysics"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingLookoutPhysics" unique_id=952574629]
 shape = SubResource("DockDeckCollision")
 
-[node name="FishingRailWest" type="MeshInstance3D" parent="."]
-position = Vector3(-3.85, 4.48, 13.0)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(0.32, 1.0, 1.0)
+[node name="FishingRailWest" type="MeshInstance3D" parent="." unique_id=1603191818]
+transform = Transform3D(-1.1583968e-06, 0, 1, 0, 1, 0, -0.32, 0, -3.6199901e-06, -3.85, 4.48, 13)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="FishingRailEast" type="MeshInstance3D" parent="."]
-position = Vector3(3.85, 4.48, 13.0)
-rotation = Vector3(0, 1.5708, 0)
-scale = Vector3(0.32, 1.0, 1.0)
+[node name="FishingRailEast" type="MeshInstance3D" parent="." unique_id=868033479]
+transform = Transform3D(-1.1583968e-06, 0, 1, 0, 1, 0, -0.32, 0, -3.6199901e-06, 3.85, 4.48, 13)
 mesh = SubResource("DockRailMesh")
 surface_material_override/0 = SubResource("DockMetalMat")
 
-[node name="FishingDeckSign" type="Label3D" parent="."]
-position = Vector3(0, 5.4, 14.6)
-text = "FISHING PIER"
-font_size = 28
+[node name="FishingDeckSign" type="Label3D" parent="." unique_id=139807513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 14.6)
 pixel_size = 0.012
 modulate = Color(1, 0.82, 0.48, 1)
+text = "FISHING PIER"
+font_size = 28
 
-
-[node name="KeyLight" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.75, -0.6, 0)
+[node name="KeyLight" type="DirectionalLight3D" parent="." unique_id=87315303]
+transform = Transform3D(0.8253356, 0.3848822, -0.41314262, 0, 0.73168886, 0.6816388, 0.5646425, -0.56258076, 0.60388887, 0, 0, 0)
 light_energy = 1.35
 shadow_enabled = true
 
-[node name="FillLight" type="OmniLight3D" parent="."]
-position = Vector3(0, 16, 0)
+[node name="FillLight" type="OmniLight3D" parent="." unique_id=584637230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
 light_color = Color(0.22, 0.72, 0.82, 1)
 light_energy = 1.2
-omni_range = 45
-shadow_enabled = false
+omni_range = 45.0
 
-[node name="BridgeConsole" type="CanvasLayer" parent="."]
+[node name="BridgeConsole" type="CanvasLayer" parent="." unique_id=1583218798]
 script = ExtResource("1_bridge_console")

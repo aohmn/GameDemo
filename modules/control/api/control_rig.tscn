@@ -1,27 +1,26 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://ck0qsj6k1glnt"]
 
-[ext_resource type="Script" path="res://modules/control/api/control_rig.gd" id="1_control"]
+[ext_resource type="Script" uid="uid://bobeoislq1dmk" path="res://modules/control/api/control_rig.gd" id="1_control"]
 [ext_resource type="PackedScene" path="res://modules/input/api/touch_joystick.tscn" id="2_joystick"]
 
-[node name="ControlRig" type="Node3D"]
+[node name="ControlRig" type="Node3D" unique_id=2023102978]
 script = ExtResource("1_control")
 
-[node name="CameraPivot" type="Node3D" parent="."]
-position = Vector3(0, 34, 0)
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1875448770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
-position = Vector3(0, 0, -18)
-rotation_degrees = Vector3(-62, 180, 0)
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=339148252]
+transform = Transform3D(-1, 7.7189725e-08, -4.104251e-08, 0, 0.4694716, 0.88294756, 8.742278e-08, 0.88294756, -0.4694716, 0, 0, -18)
 current = true
 fov = 45.0
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1248953374]
 layer = 10
 
-[node name="TouchJoystick" parent="HUD" instance=ExtResource("2_joystick")]
-anchors_preset = 12
+[node name="TouchJoystick" parent="HUD" unique_id=1387395822 instance=ExtResource("2_joystick")]
+layout_mode = 3
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 0.0
 anchor_bottom = 1.0
 offset_left = 48.0
 offset_top = -210.0

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://umw665wcubbt"]
 
-[ext_resource type="Script" path="res://modules/fishing/api/fishing_session.gd" id="1_session"]
+[ext_resource type="Script" uid="uid://mic282cgikch" path="res://modules/fishing/api/fishing_session.gd" id="1_session"]
 
-[node name="FishingSession" type="Node3D"]
+[node name="FishingSession" type="Node3D" unique_id=1042936091]
 script = ExtResource("1_session")
