@@ -1,7 +1,10 @@
 extends CanvasLayer
 
+signal boarding_requested(berth_id: StringName, dock_position: Vector3)
+
 const MapAPIClass = preload("res://modules/map/api/map_api.gd")
 const OceanMapView = preload("res://modules/base/presentation/bridge/ocean_map_view.gd")
+const DEFAULT_BERTH_ID: StringName = &"marina_berth_0"
 const DOCK_POSITION: Vector3 = Vector3(29.0, -3.35, 0.0)
 const DOCK_INTERACTION_RADIUS: float = 8.0
 
@@ -12,6 +15,7 @@ var _description_label: Label
 var _status_label: Label
 var _player: Node3D
 var _dock_button: Button
+var _board_button: Button
 
 func _ready() -> void:
 	_player = get_parent().get_node_or_null("PlayerCharacter") as Node3D
@@ -20,7 +24,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if _player == null or _dock_button == null:
 		return
-	_dock_button.visible = _player.global_position.distance_to(DOCK_POSITION) <= DOCK_INTERACTION_RADIUS
+	var in_dock_range: bool = _player.global_position.distance_to(DOCK_POSITION) <= DOCK_INTERACTION_RADIUS
+	_dock_button.visible = in_dock_range
+	if _board_button != null:
+		_board_button.visible = in_dock_range
 
 func _build_console() -> void:
 	var root := Control.new()
@@ -46,6 +53,14 @@ func _build_console() -> void:
 	_dock_button.visible = false
 	_dock_button.pressed.connect(_on_sail_pressed)
 	root.add_child(_dock_button)
+	_board_button = Button.new()
+	_board_button.text = "LÊN THUYỀN"
+	_board_button.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_board_button.position = Vector2(-220.0, -156.0)
+	_board_button.custom_minimum_size = Vector2(180.0, 56.0)
+	_board_button.visible = false
+	_board_button.pressed.connect(func() -> void: boarding_requested.emit(DEFAULT_BERTH_ID, DOCK_POSITION))
+	root.add_child(_board_button)
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 8)
 	panel.add_child(layout)
