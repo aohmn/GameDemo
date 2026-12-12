@@ -77,3 +77,4 @@
 - Đồng bộ collision theo thân thuyền: 2.4 × 1.0 × 5.8 m, tâm local y=-0.2; thân voxel chạm waterline local y=0. Chờ chủ dự án kiểm tra va chạm trên Android.
 
 - Tách cần câu khỏi mesh voxel gộp thành mesh riêng; set_rod_tension(0–100) uốn cần và get_rod_tip_position() trả về đầu cần đã uốn. Chờ chủ dự án kiểm tra trên Android.
+- Thay thế placeholder người câu trong `ShipPropsBuilder` bằng public scene `res://modules/player/api/player_visual.tscn` gắn vào `StandPoint_0`; MAP tự động hiển thị nhân vật qua `ShipVessel`. Chưa kiểm tra trên Android.

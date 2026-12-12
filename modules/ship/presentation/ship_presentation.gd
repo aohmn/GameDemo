@@ -2,8 +2,9 @@ extends Node3D
 class_name ShipPresentation
 
 const RodScript = preload("res://modules/ship/presentation/ship_rod_presentation.gd")
+const PLAYER_VISUAL_SCENE: PackedScene = preload("res://modules/player/api/player_visual.tscn")
 const DECK_Y: float = ShipPalette.DECK_Y
-const ANGLER_PLACEHOLDER: bool = true
+const ANGLER_PLACEHOLDER: bool = false
 
 var _clock: float = 0.0
 var _vessel: CharacterBody3D
@@ -18,6 +19,11 @@ func _ready() -> void:
     ShipPropsBuilder.build(emitter, ANGLER_PLACEHOLDER)
     emitter.commit_meshes(self)
     ShipStandPoints.create_markers(self)
+    var stand_point := get_node_or_null("StandPoint_0") as Marker3D
+    if stand_point != null:
+        var player_visual := PLAYER_VISUAL_SCENE.instantiate() as Node3D
+        if player_visual != null:
+            stand_point.add_child(player_visual)
     _rod = RodScript.new() as ShipRodPresentation
     _rod.position = Vector3(0.0, DECK_Y + 0.9, 7.25)
     add_child(_rod)

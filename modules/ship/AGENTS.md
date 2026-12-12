@@ -42,6 +42,7 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 
 ## Phụ thuộc
 - CONTROL: public control_rig.tscn, joystick signal, camera yaw và follow position.
+- PLAYER: public `res://modules/player/api/player_visual.tscn` được instance vào `StandPoint_0` để hiển thị nhân vật ngư dân trên boong; không truy cập node con hoặc implementation nội bộ của PLAYER.
 - MAP instances public ship_vessel.tscn.
 - FISHING chỉ gọi get_rod_tip_position() và set_rod_tension(); SHIP không phụ thuộc FISHING implementation.
 - ROADMAP_SHIP.md là checklist chính; mọi checklist chờ chủ dự án xác nhận Android.
