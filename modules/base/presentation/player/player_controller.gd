@@ -53,6 +53,7 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _handoff_active:
+		_set_locomotion(0.0)
 		return
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -78,7 +79,14 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, MOVE_SPEED * 4.0 * delta)
 
 	move_and_slide()
+	var horizontal_speed: float = Vector2(velocity.x, velocity.z).length()
+	_set_locomotion(clampf(horizontal_speed / MOVE_SPEED, 0.0, 1.0))
 	_update_camera(delta)
+
+
+func _set_locomotion(speed_ratio: float) -> void:
+	if _player_visual != null and _player_visual.has_method("set_locomotion"):
+		_player_visual.call("set_locomotion", speed_ratio)
 
 
 func _update_camera(delta: float) -> void:
