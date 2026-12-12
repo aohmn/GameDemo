@@ -109,7 +109,7 @@ func _build_touch_ui() -> void:
 	_return_button.pressed.connect(_on_return_pressed)
 	layer.add_child(_return_button)
 func _on_return_pressed() -> void:
-	var scene_error: Error = get_tree().change_scene_to_file("res://modules/base/api/base_island_overview.tscn")
+	var scene_error: Error = get_tree().change_scene_to_file("res://scenes/game_root.tscn")
 	if scene_error != OK:
 		_status_label.text = "Không thể về đảo. Lỗi: " + str(scene_error)
 func _add_cylinder(at: Vector3, dimensions: Vector3, color: Color) -> void:
