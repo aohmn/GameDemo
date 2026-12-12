@@ -1,6 +1,6 @@
 # ROADMAP_BASE — ĐẢO CĂN CỨ
 
-**Tầm nhìn:** Một hòn đảo tự nhiên giữa đại dương, là căn cứ cố định và trung tâm tiện ích của người chơi. BASE không còn mang hình dáng tàu thám hiểm.
+**Tầm nhìn:** Một hòn đảo tự nhiên giữa đại dương, là căn cứ cố định và trung tâm tiện ích của người chơi. BASE không còn mang hình dáng tàu.
 
 **Phạm vi BASE sở hữu:**
 - Địa hình tự nhiên, bờ biển, bãi cát, vách đá, lối đi và khu vực ngoài trời trên đảo.
@@ -63,7 +63,6 @@
 - Tách quyền sở hữu hình ảnh nhân vật chính sang PLAYER (`res://modules/player/api/player_visual.tscn`); BASE giữ `CharacterBody3D`, collision, vị trí, di chuyển và camera bám theo. Chưa kiểm tra trên Android.
 - Thiết kế lại địa hình đảo BASE (Phần 1): tăng độ bất quy tắc tự nhiên của đường bờ biển (60 phân đoạn, nhiều tần số sóng), phân tầng rõ mặt cỏ phẳng đi bộ (`y = 3.82`, bán kính tối thiểu `12.25` khớp `IslandPhysics`), sườn đất/đá chuyển tiếp, bãi cát sáng rộng, cát ướt ngang mực nước (`y ~ -3.95`) và nền đá ngập nước (`y = -4.85` đến `-6.4`). Giữ nguyên collision, bến, sàn câu cá và các khu chức năng. Chưa kiểm tra trên Android.
 
-
 - Bổ sung public berth contract cho MARINA berth 02: marker neo thuyền world-space (tọa độ `(29, -4.2, 4.7)`, hướng `90°`), marker điểm xuống an toàn trên cầu cảng `(29, -3.35, 0)`, kiểm tra vùng tương tác 8 m và xác thực yêu cầu boarding trước khi phát signal. BASE chỉ cung cấp dữ liệu/điểm tiếp cận; SHIP vẫn sở hữu trạng thái thuyền. Chờ tích hợp SHIP và xác nhận trên Android.
 
 - Hoàn thiện UI tương tác berth phía BASE: nút `RA KHƠI` và `LÊN THUYỀN` dùng `BaseAPI.is_player_near_berth()` để xác định vùng hiển thị; thao tác boarding lấy điểm an toàn từ `BaseAPI` và gọi `request_boarding()`, bỏ tọa độ kiểm tra hardcode trong UI. Chờ kết nối signal với SHIP và kiểm tra Android.
@@ -71,3 +70,5 @@
 - Bổ sung API bàn giao camera cho tích hợp BASE ↔ SHIP: `BaseAPI.set_player_camera_active(bool)` gọi public controller API để bật/tắt `FollowCamera.current`; không thay đổi quyền sở hữu camera hoặc logic của SHIP. Chờ GameRoot kết nối luồng boarding/disembark và kiểm tra trên Android.
 
 - Thêm public composition scene `base_root.tscn` và `BaseIslandRoot.get_public_api()` để GameRoot lấy facade BASE qua hợp đồng công khai; `BaseAPI` ghi nhận trạng thái handoff và ẩn tương tác bến khi người chơi đang ở trên thuyền. Chờ tích hợp GameRoot và kiểm tra Android.
+
+- UPDATE-07 (BASE, prerequisite): thêm `BasePlayerFishingBridge` trong scene `PlayerCharacter` và adapter `BaseFishingAnglerSource` triển khai hợp đồng `FishingAnglerSource`. `BaseAPI.create_fishing_angler_source()` tạo nguồn câu bờ; adapter cung cấp vị trí `RodGripMarker` world-space, hướng mặt world-space và chuyển tiếp tension/pose/charge/look/one-shot qua public methods của `PlayerVisual`. Nguồn báo unavailable khi PLAYER đang handoff. Chưa kết nối luồng bắt đầu/kết thúc phiên câu và chưa kiểm tra Android; UPDATE-07 chưa hoàn tất.
