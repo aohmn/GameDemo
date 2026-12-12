@@ -24,6 +24,7 @@ Script công khai: `ControlRig`.
 - `set_follow_position(ship_position: Vector3) -> void`: đặt camera pivot ở mục tiêu +34 m; camera cách pivot 18 m theo world -Z, yaw cố định, pitch -62°, FOV 45°.
 - `get_camera_yaw() -> float`: góc yaw world-space để consumer quy chiếu hướng joystick.
 - `set_controls_enabled(enabled: bool) -> void`: bật/tắt nhận input và hiển thị joystick.
+- `set_camera_active(active: bool) -> void`: bật/tắt Camera3D của rig; GameRoot dùng để chuyển quyền camera giữa BASE và SHIP.
 
 ## File sở hữu
 - `api/control_rig.gd`: public API, joystick relay và camera cố định.
