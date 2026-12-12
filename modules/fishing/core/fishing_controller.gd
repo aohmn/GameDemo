@@ -31,7 +31,7 @@ var _progress: float = 0.0
 var _fish_size: float = 0.0
 var _holding: bool = false
 var _cast_position := Vector3.ZERO
-var _boat_position := Vector3.ZERO
+var _source_position := Vector3.ZERO
 var _fight_elapsed: float = 0.0
 var _snap_elapsed: float = 0.0
 var _slip_elapsed: float = 0.0
@@ -58,8 +58,8 @@ func configure(
     _rng.randomize()
     _set_phase(Phase.READY, "GIỮ ĐỂ NÉM")
 
-func set_boat_position(position: Vector3) -> void:
-    _boat_position = position
+func set_source_position(position: Vector3) -> void:
+    _source_position = position
 
 func action_tap() -> void:
     if _phase == Phase.BITE: _hook_fish()
@@ -103,7 +103,7 @@ func _cast_sequence() -> void:
 
 func _hook_fish() -> void:
     _fish_size = _rng.randf_range(float(_fish.get("min_cm", Config.FISH_SIZE_FALLBACK_MIN)), float(_fish.get("max_cm", Config.FISH_SIZE_FALLBACK_MAX)))
-    _fight_physics.start_fight(_fish, _fish_size, _boat_position, _cast_position)
+    _fight_physics.start_fight(_fish, _fish_size, _source_position, _cast_position)
     _force = Config.FIGHT_START_TENSION
     _progress = Config.FISH_TIMER_ZERO
     _holding = false
@@ -117,7 +117,7 @@ func _hook_fish() -> void:
 func _physics_process(delta: float) -> void:
     if _phase != Phase.FIGHT: return
     _fight_elapsed += delta
-    var state: Dictionary = _fight_physics.simulate(delta, _holding, _boat_position, _force, _control_power, _drag_force, _retrieve_speed)
+    var state: Dictionary = _fight_physics.simulate(delta, _holding, _source_position, _force, _control_power, _drag_force, _retrieve_speed)
     _force = float(state["force"])
     _progress = float(state["progress"])
     fish_position_changed.emit(state["position"])
