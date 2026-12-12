@@ -80,6 +80,12 @@ size = Vector3(6.0, 0.34, 4.6)
 [sub_resource type="BoxShape3D" id="DockRampCollision"]
 size = Vector3(6.0, 0.34, 4.6)
 
+[sub_resource type="BoxMesh" id="DockApproachRampMesh"]
+size = Vector3(1.6, 0.34, 4.576)
+
+[sub_resource type="BoxShape3D" id="DockApproachRampCollision"]
+size = Vector3(1.6, 0.34, 4.576)
+
 [sub_resource type="BoxShape3D" id="DockDeckCollision"]
 size = Vector3(12.5, 0.34, 5.2)
 
@@ -149,21 +155,21 @@ shape = SubResource("IslandCollision")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.32, -9)
 
 [node name="MainPath" type="MeshInstance3D" parent="." unique_id=145332229]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.23, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.41, 0)
 mesh = SubResource("PathMesh")
 surface_material_override/0 = SubResource("PathMat")
 
 [node name="MainPathPhysics" type="StaticBody3D" parent="." unique_id=145332230]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.23, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.41, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MainPathPhysics" unique_id=145332231]
 shape = SubResource("MainPathCollision")
 
 [node name="AquariumPad" type="MeshInstance3D" parent="." unique_id=1743347604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.19, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
 
 [node name="AquariumPadPhysics" type="StaticBody3D" parent="." unique_id=1743347605]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.19, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3.43, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AquariumPadPhysics" unique_id=1743347606]
 shape = SubResource("PadCollision")
@@ -179,13 +185,13 @@ mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
 [node name="WorkshopPadPhysics" type="StaticBody3D" parent="." unique_id=796034198]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -3.19, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -3.43, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorkshopPadPhysics" unique_id=796034199]
 shape = SubResource("PadCollision")
 
 [node name="WorkshopPad" type="MeshInstance3D" parent="." unique_id=796034197]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -3.19, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, -3.43, 1)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
@@ -195,13 +201,13 @@ mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
 [node name="CommandPadPhysics" type="StaticBody3D" parent="." unique_id=879744187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, -3.19, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, -3.43, -8)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CommandPadPhysics" unique_id=879744188]
 shape = SubResource("PadCollision")
 
 [node name="CommandPad" type="MeshInstance3D" parent="." unique_id=879744186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, -3.19, -8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.72, 0, -3.43, -8)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("AccentMat")
 
@@ -211,13 +217,13 @@ mesh = SubResource("UtilityMesh")
 surface_material_override/0 = SubResource("RockMat")
 
 [node name="LivingPadPhysics" type="StaticBody3D" parent="." unique_id=2106669290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.19, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.43, 8)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LivingPadPhysics" unique_id=2106669291]
 shape = SubResource("PadCollision")
 
 [node name="LivingPad" type="MeshInstance3D" parent="." unique_id=2106669289]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.19, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.43, 8)
 mesh = SubResource("PadMesh")
 surface_material_override/0 = SubResource("PathMat")
 
@@ -279,6 +285,17 @@ surface_material_override/0 = SubResource("PathMat")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
 mesh = SubResource("PalmCanopyMesh")
 surface_material_override/0 = SubResource("GrassMat")
+
+[node name="DockApproachRamp" type="MeshInstance3D" parent="." unique_id=244561426]
+transform = Transform3D(0.9943, -0.1063, 0, 0.1063, 0.9943, 0, 0, 0, 1, 9.4, -3.435, 0)
+mesh = SubResource("DockApproachRampMesh")
+surface_material_override/0 = SubResource("DockWoodMat")
+
+[node name="DockApproachRampPhysics" type="StaticBody3D" parent="." unique_id=244561427]
+transform = Transform3D(0.9943, -0.1063, 0, 0.1063, 0.9943, 0, 0, 0, 1, 9.4, -3.435, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DockApproachRampPhysics" unique_id=244561428]
+shape = SubResource("DockApproachRampCollision")
 
 [node name="DockApproachLanding" type="MeshInstance3D" parent="." unique_id=244561423]
 transform = Transform3D(0.36, 0, 0, 0, 1, 0, 0, 0, 0.88, 12.3, -3.35, 0)
