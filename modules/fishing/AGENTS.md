@@ -8,7 +8,7 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 - Public scene: api/fishing_session.tscn; FishingSession.setup(boat: ShipVessel), end_session().
 - Signals: phase_changed, cast_started(position), bite_signaled, fish_selected(fish_id), fish_position_changed(position), fight_values_changed(progress, force), warning_changed, result_ready, cast_reset.
 - fight_values_changed giữ hợp đồng: progress là % khoảng cách cá đã thu về; force là tension 0–100.
-- FishingSession lấy gốc dây qua ShipVessel.get_rod_tip_position() và gửi tension qua ShipVessel.set_rod_tension(); chỉ gọi public API SHIP.
+- FishingSession kiểm tra `ShipVessel.has_rod_tip()` trước khi lấy gốc dây qua `ShipVessel.get_rod_tip_position()`, lấy hướng ném từ `ShipVessel.get_player_facing_direction()` (chiếu phẳng ngang và chuẩn hóa), và gửi tension qua `ShipVessel.set_rod_tension()`; chỉ gọi public API SHIP.
 
 ## Luật gameplay
 - Camera luôn giữ góc mặt biển; không tạo camera/môi trường dưới nước.

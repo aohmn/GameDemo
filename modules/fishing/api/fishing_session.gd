@@ -87,9 +87,12 @@ func _on_action_up() -> void:
 	elif _phase == 4:
 		_fishing_api.set_reeling(false)
 func _cast_from_boat() -> void:
+	if _boat == null or not _boat.has_rod_tip(): return
+	var raw_dir: Vector3 = _boat.get_player_facing_direction()
+	var forward := Vector3(raw_dir.x, 0.0, raw_dir.z)
+	if forward.length_squared() <= 0.0001: return
+	forward = forward.normalized()
 	_cast_origin = _boat.get_rod_tip_position()
-	var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
-	forward = Vector3(forward.x, 0.0, forward.z).normalized()
 	var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
 	var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
 	_cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
@@ -128,6 +131,7 @@ func _physics_process(delta: float) -> void:
 		_bobber_velocity.y += displacement * Config.BOBBER_SPRING * delta
 		_bobber_velocity.y *= exp(-Config.BOBBER_DAMPING * delta)
 		_bobber.global_position.y += _bobber_velocity.y * delta
+	if _boat == null or not _boat.has_rod_tip(): return
 	var rod_tip: Vector3 = _boat.get_rod_tip_position()
 	_fishing_api.set_boat_position(Vector3(rod_tip.x, Config.CAST_SURFACE_Y, rod_tip.z))
 	if _rope.visible: _rope.simulate(rod_tip, _bobber.global_position, _tension, delta)
