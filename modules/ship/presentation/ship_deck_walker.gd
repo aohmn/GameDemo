@@ -42,10 +42,15 @@ func _attach_equipped_rod(visual: Node3D) -> void:
     _rod_visual = rod
 
 
+func has_rod_tip() -> bool:
+    return _rod_visual != null and is_instance_valid(_rod_visual) and _rod_visual.visible
+
+
 func get_rod_tip_position() -> Vector3:
-    if _rod_visual != null and is_instance_valid(_rod_visual) and _rod_visual.visible:
+    if has_rod_tip():
         return _rod_visual.to_global(_rod_visual.get_tip_local_position())
-    return global_position
+    push_error("ShipDeckWalker: rod visual unavailable for get_rod_tip_position().")
+    return Vector3.ZERO
 
 
 func set_rod_tension(tension: float) -> void:

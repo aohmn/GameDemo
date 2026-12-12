@@ -34,10 +34,15 @@ func _process(delta: float) -> void:
     rotation.z = sin(_clock * 1.05) * deg_to_rad(1.4)
     rotation.x = -speed * deg_to_rad(1.1)
 
+func has_rod_tip() -> bool:
+    return _walker != null and _walker.has_rod_tip()
+
+
 func get_rod_tip_position() -> Vector3:
-    if _walker != null:
+    if _walker != null and _walker.has_rod_tip():
         return _walker.get_rod_tip_position()
-    return global_position
+    push_error("ShipPresentation: walker or rod visual unavailable for get_rod_tip_position().")
+    return Vector3.ZERO
 
 func set_rod_tension(tension: float) -> void:
     if _walker != null:

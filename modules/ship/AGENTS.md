@@ -22,7 +22,8 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - get_position_snapshot() -> Vector3: vị trí world.
 - `get_heading_degrees() -> float`: hướng mũi thuyền.
 - `get_player_facing_direction() -> Vector3`: hướng mặt world-space đã chuẩn hóa của nhân vật trên boong (`PlayerVisual` hướng `-Z`).
-- get_rod_tip_position() -> Vector3: đầu cần sau chuyển động trình diễn và uốn.
+- `has_rod_tip() -> bool`: kiểm tra cần câu trên tay nhân vật đã sẵn sàng và đang hiển thị hay chưa.
+- `get_rod_tip_position() -> Vector3`: đầu cần world-space thực tế trên tay nhân vật (báo lỗi qua `push_error` và trả `Vector3.ZERO` nếu chưa sẵn sàng).
 - set_rod_tension(tension: float): điều khiển độ uốn cần, nhận tension 0–100 từ consumer.
 - Signal controls_enabled_changed(enabled: bool).
 
@@ -40,8 +41,7 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 - presentation/ship_deck_builder.gd: boong phẳng mở rộng và lan can quanh mũi.
 - presentation/ship_cabin_builder.gd: cabin 2 tầng ở đuôi tàu, mái xanh, cột radar.
 - presentation/ship_props_builder.gd: placeholder người câu (`ANGLER_PLACEHOLDER`) và phao cứu sinh.
-- presentation/ship_stand_points.gd: 6 `Marker3D` (`StandPoint_0`..`StandPoint_5`) dọc lan can boong trước.
-- presentation/ship_rod_presentation.gd: mesh cần câu riêng, uốn theo tension và cung cấp vị trí đầu cần.
+- `presentation/ship_stand_points.gd`: 6 `Marker3D` (`StandPoint_0`..`StandPoint_5`) dọc lan can boong trước.
 
 ## Phụ thuộc
 - CONTROL: public control_rig.tscn, joystick signal, camera yaw và follow position.

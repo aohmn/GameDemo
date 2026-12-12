@@ -87,8 +87,15 @@ func get_player_facing_direction() -> Vector3:
     return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
 
 
+func has_rod_tip() -> bool:
+    return _presentation != null and _presentation.has_rod_tip()
+
+
 func get_rod_tip_position() -> Vector3:
-    return _presentation.get_rod_tip_position()
+    if _presentation != null:
+        return _presentation.get_rod_tip_position()
+    push_error("ShipVessel: presentation unavailable for get_rod_tip_position().")
+    return Vector3.ZERO
 
 func set_rod_tension(tension: float) -> void:
     _presentation.set_rod_tension(tension)
