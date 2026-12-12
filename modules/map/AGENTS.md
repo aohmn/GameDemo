@@ -48,7 +48,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 - SHIP: instance `res://modules/ship/api/ship_vessel.tscn` và dùng kiểu `ShipVessel`; gọi `set_controls_enabled(enabled: bool)`; không truy cập node con hoặc script nội bộ.
 - FISHING: instance `res://modules/fishing/api/fishing_session.tscn`; kết nối `session_started` / `session_ended` trước khi gọi `setup(_ship)`; gọi `end_session()` khi MAP thoát.
 - MAP không gửi input hoặc cập nhật vị trí thuyền; SHIP nhận input từ CONTROL và tự xử lý chuyển động.
-- BASE: dùng public scene `res://modules/base/api/base_island_overview.tscn` để quay về đảo; không preload implementation BASE.
+- Quay về đảo: mở composition entry scene `res://scenes/game_root.tscn` để GameRoot lắp ghép lại BASE + SHIP; MAP không preload hoặc điều khiển implementation BASE.
 
 ## Roadmap
 Nguồn checklist: `ROADMAP_MAP.md`. MAP-01/MAP-02 chưa được xác nhận hoàn thành trên Android.
