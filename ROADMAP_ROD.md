@@ -20,3 +20,4 @@
 - Hoàn thành lớp dữ liệu nền tảng ROD-01 (`RodData`, `ReelData`, `LineData`, `BaitData`), các file mẫu `.tres` và tài liệu `modules/rod/AGENTS.md`. Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.
 - Hoàn thành ROD-02: định nghĩa giới hạn chỉ số hợp lệ (`@export_range`), hàm `is_valid()` chặn ID/tên rỗng, giá trị ngoài dải, `NaN`/`INF`, và công thức `LineData.get_effective_break_threshold()`. Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.
 - Hoàn thành nền tảng API cho ROD-03 (`api/rod_api.gd` với `initialize()`, `is_initialized()`, `get_control_power()`). Tích hợp vào `FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
+- Hoàn thành nền tảng API cho ROD-04A (`RodAPI` nạp/kiểm tra `starter_reel.tres` và mở `get_drag_force()`, `get_retrieve_speed()`). Tích hợp máy câu vào `FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.

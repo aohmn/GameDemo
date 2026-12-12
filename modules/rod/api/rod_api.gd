@@ -3,19 +3,24 @@ extends RefCounted
 ## Facade công khai của module ROD cung cấp thông số trang bị đã kiểm tra hợp lệ.
 
 const DEFAULT_ROD_PATH: String = "res://modules/rod/data/rods/bamboo_rod.tres"
+const DEFAULT_REEL_PATH: String = "res://modules/rod/data/reels/starter_reel.tres"
 
 var _initialized: bool = false
 var _active_rod: RodData = null
+var _active_reel: ReelData = null
 
 
 func initialize() -> bool:
     if _initialized:
         return true
-    var loaded: Resource = ResourceLoader.load(DEFAULT_ROD_PATH)
-    var rod: RodData = loaded as RodData
+    var rod: RodData = ResourceLoader.load(DEFAULT_ROD_PATH) as RodData
     if rod == null or not rod.is_valid():
         return false
+    var reel: ReelData = ResourceLoader.load(DEFAULT_REEL_PATH) as ReelData
+    if reel == null or not reel.is_valid():
+        return false
     _active_rod = rod
+    _active_reel = reel
     _initialized = true
     return true
 
@@ -30,3 +35,19 @@ func get_control_power() -> float:
     if not _initialized or _active_rod == null:
         return 0.0
     return _active_rod.control_power
+
+
+## Trả về drag_force của máy câu đang hoạt động.
+## Caller phải kiểm tra is_initialized() trước khi gọi.
+func get_drag_force() -> float:
+    if not _initialized or _active_reel == null:
+        return 0.0
+    return _active_reel.drag_force
+
+
+## Trả về retrieve_speed của máy câu đang hoạt động.
+## Caller phải kiểm tra is_initialized() trước khi gọi.
+func get_retrieve_speed() -> float:
+    if not _initialized or _active_reel == null:
+        return 0.0
+    return _active_reel.retrieve_speed
