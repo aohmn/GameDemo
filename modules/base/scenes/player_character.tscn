@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfr6hoh0ugaky" path="res://modules/base/presentation/player/player_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://modules/input/api/touch_joystick.tscn" id="2_joystick"]
 [ext_resource type="PackedScene" path="res://modules/player/api/player_visual.tscn" id="3_player_visual"]
+[ext_resource type="Script" path="res://modules/base/presentation/player/base_player_fishing_bridge.gd" id="4_fishing_bridge"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerCollision"]
 radius = 0.36
@@ -34,3 +35,6 @@ offset_top = -204.0
 offset_right = 204.0
 offset_bottom = -24.0
 mouse_filter = 0
+
+[node name="FishingBridge" type="Node" parent="."]
+script = ExtResource("4_fishing_bridge")
