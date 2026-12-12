@@ -1,24 +1,55 @@
 class_name BaseAPI
 extends Node
-## Facade công khai của module BASE cho tương tác bến tàu phía đảo.
+## Public facade for BASE marina interaction and safe player handoff points.
 
 signal boarding_requested(berth_id: StringName, dock_position: Vector3)
 
 const DEFAULT_BERTH_ID: StringName = &"marina_berth_0"
 const DEFAULT_DOCK_POSITION: Vector3 = Vector3(29.0, -3.35, 0.0)
+const BOARDING_INTERACTION_RADIUS: float = 8.0
 
 
-func request_boarding(berth_id: StringName = DEFAULT_BERTH_ID, dock_position: Vector3 = DEFAULT_DOCK_POSITION) -> bool:
-    if berth_id == &"" or not dock_position.is_finite():
-        return false
-    boarding_requested.emit(berth_id, dock_position)
-    return true
+func has_berth(berth_id: StringName) -> bool:
+    return _get_berth_marker(berth_id) != null
+
+
+func get_berth_world_position(berth_id: StringName = DEFAULT_BERTH_ID) -> Vector3:
+    var marker: Marker3D = _get_berth_marker(berth_id)
+    return marker.global_position if marker != null else Vector3.ZERO
+
+
+func get_berth_heading_degrees(berth_id: StringName = DEFAULT_BERTH_ID) -> float:
+    var marker: Marker3D = _get_berth_marker(berth_id)
+    return rad_to_deg(marker.global_rotation.y) if marker != null else 0.0
+
+
+func get_disembark_position(berth_id: StringName = DEFAULT_BERTH_ID) -> Vector3:
+    if not has_berth(berth_id):
+        return Vector3.ZERO
+    var marker: Marker3D = get_parent().get_node_or_null("MarinaDisembarkPoint") as Marker3D
+    return marker.global_position if marker != null else DEFAULT_DOCK_POSITION
 
 
 func get_dock_position(berth_id: StringName = DEFAULT_BERTH_ID) -> Vector3:
-    if berth_id == DEFAULT_BERTH_ID:
-        return DEFAULT_DOCK_POSITION
-    return Vector3.ZERO
+    return get_disembark_position(berth_id)
+
+
+func is_player_near_berth(berth_id: StringName = DEFAULT_BERTH_ID) -> bool:
+    if not has_berth(berth_id):
+        return false
+    var player: Node3D = _get_player() as Node3D
+    if player == null:
+        return false
+    return player.global_position.distance_to(get_disembark_position(berth_id)) <= BOARDING_INTERACTION_RADIUS
+
+
+func request_boarding(berth_id: StringName = DEFAULT_BERTH_ID, dock_position: Vector3 = DEFAULT_DOCK_POSITION) -> bool:
+    if not has_berth(berth_id) or not dock_position.is_finite():
+        return false
+    if not dock_position.is_equal_approx(get_disembark_position(berth_id)) or not is_player_near_berth(berth_id):
+        return false
+    boarding_requested.emit(berth_id, get_disembark_position(berth_id))
+    return true
 
 
 func set_player_handoff_active(active: bool) -> bool:
@@ -41,9 +72,13 @@ func set_player_world_position(position: Vector3) -> bool:
 
 func get_player_world_position() -> Vector3:
     var player: Node3D = _get_player() as Node3D
-    if player == null:
-        return Vector3.ZERO
-    return player.global_position
+    return player.global_position if player != null else Vector3.ZERO
+
+
+func _get_berth_marker(berth_id: StringName) -> Marker3D:
+    if berth_id != DEFAULT_BERTH_ID or get_parent() == null:
+        return null
+    return get_parent().get_node_or_null("MarinaBerth02Anchor") as Marker3D
 
 
 func _get_player() -> Node:
