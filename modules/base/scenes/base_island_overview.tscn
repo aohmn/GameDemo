@@ -60,6 +60,9 @@ roughness = 0.95
 [sub_resource type="BoxMesh" id="DockDeckMesh"]
 size = Vector3(12.5, 0.34, 5.2)
 
+[sub_resource type="BoxMesh" id="MarinaDockDeckMesh"]
+size = Vector3(18, 0.34, 6.4)
+
 [sub_resource type="StandardMaterial3D" id="DockWoodMat"]
 albedo_color = Color(0.31, 0.19, 0.11, 1)
 roughness = 0.88
@@ -72,6 +75,9 @@ size = Vector3(12.5, 0.34, 4.6)
 
 [sub_resource type="BoxShape3D" id="DockDeckCollision"]
 size = Vector3(12.5, 0.34, 5.2)
+
+[sub_resource type="BoxShape3D" id="MarinaDockDeckCollision"]
+size = Vector3(18, 0.34, 6.4)
 
 [sub_resource type="BoxMesh" id="DockRailMesh"]
 size = Vector3(12.5, 0.18, 0.18)
@@ -248,15 +254,15 @@ transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 
 shape = SubResource("DockRampCollision")
 
 [node name="DockDeck" type="MeshInstance3D" parent="." unique_id=1048166742]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
-mesh = SubResource("DockDeckMesh")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, -3.35, 0)
+mesh = SubResource("MarinaDockDeckMesh")
 surface_material_override/0 = SubResource("DockWoodMat")
 
 [node name="DockDeckPhysics" type="StaticBody3D" parent="." unique_id=81145004]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, -3.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.75, -3.35, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DockDeckPhysics" unique_id=1843755700]
-shape = SubResource("DockDeckCollision")
+shape = SubResource("MarinaDockDeckCollision")
 
 [node name="DockRampRailNorth" type="MeshInstance3D" parent="." unique_id=1810271899]
 transform = Transform3D(0.8525245, 0.52268726, 0, -0.52268726, 0.8525245, 0, 0, 0, 1, 18.7, 0.72, -2.18)
