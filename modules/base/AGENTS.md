@@ -26,7 +26,8 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - Không tuyên bố runtime đã kiểm tra. Chủ dự án xác nhận trên Android.
 
 ## Public API & Scene
-- `res://modules/base/api/base_island_overview.tscn`: điểm vào công khai để trở về đảo BASE.
+- `res://modules/base/api/base_island_overview.tscn`: public scene đảo BASE.
+- `res://modules/base/api/base_root.tscn`: public composition scene; root `BaseIslandRoot.get_public_api() -> BaseAPI` cung cấp facade cho GameRoot mà không truy cập node tree nội bộ.
 - `api/base_api.gd` (`BaseAPI`, node `BaseAPI` trên `res://modules/base/api/base_island_overview.tscn`):
   - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến; payload chỉ chứa berth ID và điểm xuống thuyền an toàn, không gửi Node reference.
   - `has_berth(berth_id: StringName) -> bool`: xác nhận berth có trong BASE.
@@ -42,7 +43,8 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
   - `set_player_camera_active(active: bool) -> bool`: bật/tắt camera theo dõi của PLAYER để GameRoot bàn giao quyền camera giữa BASE và SHIP; trả `false` nếu player/controller chưa sẵn sàng.
 
 ## File sở hữu
-- `api/base_api.gd`: facade công khai `BaseAPI` cung cấp berth transform, điểm xuống an toàn, kiểm tra vùng tương tác và phát tín hiệu yêu cầu lên thuyền.
+- `api/base_api.gd`: facade công khai `BaseAPI` cung cấp berth transform, điểm xuống an toàn, kiểm tra vùng tương tác và phát tín hiệu yêu cầu lên thuyền; khóa tương tác bến khi player đang handoff.
+- `api/base_root.gd`, `api/base_root.tscn`: composition wrapper công khai, trả `BaseAPI` qua `get_public_api()`.
 - `MarinaBerth02Anchor` và `MarinaDisembarkPoint` trong `scenes/base_island_overview.tscn`: marker công khai nội bộ BASE xác định transform neo berth 02 và điểm đứng an toàn trên cầu cảng.
 - `api/base_island_overview.tscn`: wrapper công khai của scene đảo.
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo mesh tam giác low-poly nhiều tầng cao độ, mặt cỏ đi bộ, sườn cát, vách đá phân lớp và nền đá ngập nước; lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy.
