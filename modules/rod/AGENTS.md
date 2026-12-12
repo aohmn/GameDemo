@@ -34,6 +34,13 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
   - `target_fish_groups` (`Array[StringName]`): danh sách ID nhóm cá thu hút; mỗi phần tử phải là `StringName` hợp lệ, khác rỗng.
   - `attraction_bonus` (`0.5–2.0`, hệ số): mức độ thu hút đối với các nhóm cá tương thích.
 
+## Bảng cân bằng trang bị (ROD-08)
+| Bộ trang bị | Nhóm cá mục tiêu | Cần (`control_power` / `max_cast_distance`) | Máy (`drag_force` / `retrieve_speed`) | Dây (`max_tension` × `break_tolerance` -> ngưỡng) | Mồi (`target_fish_groups` / `attraction_bonus`) | Điểm mạnh / Điểm yếu |
+|---|---|---|---|---|---|---|
+| Coastal Starter | `coastal` (Cá cơm: HP 20, pull 12) | `bamboo_rod` (1.0 / 12.0 m) | `starter_reel` (1.0 / 1.0) | `nylon_line` (100.0 × 1.0 -> 100.0) | `shrimp_bait` (`coastal`, `reef` / 1.15) | Cân bằng cơ bản, dễ dùng; thiếu lực kéo/kiểm soát khi gặp cá nặng. |
+| Open-Water Specialist | `open_water` (Cá thu: HP 60, pull 25) | `carbon_rod` (1.15 / 17.5 m) | `swift_reel` (1.1 / 1.65) | `braid_line` (75.0 × 1.2 -> 90.0) | `minnow_bait` (`open_water` / 1.6) | Quăng xa, thu dây rất nhanh bắt kịp cá lao; ngưỡng đứt dây thấp hơn và kéo cá nặng kém hơn bộ Reef. |
+| Reef Specialist | `reef` (Cá mú: HP 120, pull 32) | `reef_rod` (1.65 / 10.0 m) | `heavy_reel` (1.65 / 0.85) | `fluoro_line` (90.0 × 1.1 -> 99.0) | `crab_bait` (`reef` / 1.7) | Kiểm soát và kéo cá nặng vượt trội; tầm quăng ngắn và thu dây chậm. |
+
 ## Ranh giới công khai hiện tại
 - `api/rod_api.gd` (`RodAPI`):
   - `initialize() -> bool`: nạp và kiểm tra `res://modules/rod/data/rods/bamboo_rod.tres` (`RodData.is_valid()`), `res://modules/rod/data/reels/starter_reel.tres` (`ReelData.is_valid()`), `res://modules/rod/data/lines/nylon_line.tres` (`LineData.is_valid()`) và `res://modules/rod/data/baits/shrimp_bait.tres` (`BaitData.is_valid()`). Chỉ đánh dấu đã khởi tạo khi cả bốn hợp lệ; trả `false` nếu nạp/ép kiểu/kiểm tra thất bại; gọi lặp lại khi đã khởi tạo không tạo trạng thái trùng.

@@ -8,10 +8,10 @@ const DEFAULT_LINE_PATH: String = "res://modules/rod/data/lines/nylon_line.tres"
 const DEFAULT_BAIT_PATH: String = "res://modules/rod/data/baits/shrimp_bait.tres"
 const UNEQUIPPED_LINE_BREAK_THRESHOLD: float = 100.0
 
-const ROD_PATHS: Dictionary = {&"bamboo_rod": DEFAULT_ROD_PATH}
-const REEL_PATHS: Dictionary = {&"starter_reel": DEFAULT_REEL_PATH}
-const LINE_PATHS: Dictionary = {&"nylon_line": DEFAULT_LINE_PATH}
-const BAIT_PATHS: Dictionary = {&"shrimp_bait": DEFAULT_BAIT_PATH}
+const ROD_PATHS: Dictionary = {&"bamboo_rod": DEFAULT_ROD_PATH, &"carbon_rod": "res://modules/rod/data/rods/carbon_rod.tres", &"reef_rod": "res://modules/rod/data/rods/reef_rod.tres"}
+const REEL_PATHS: Dictionary = {&"starter_reel": DEFAULT_REEL_PATH, &"swift_reel": "res://modules/rod/data/reels/swift_reel.tres", &"heavy_reel": "res://modules/rod/data/reels/heavy_reel.tres"}
+const LINE_PATHS: Dictionary = {&"nylon_line": DEFAULT_LINE_PATH, &"braid_line": "res://modules/rod/data/lines/braid_line.tres", &"fluoro_line": "res://modules/rod/data/lines/fluoro_line.tres"}
+const BAIT_PATHS: Dictionary = {&"shrimp_bait": DEFAULT_BAIT_PATH, &"minnow_bait": "res://modules/rod/data/baits/minnow_bait.tres", &"crab_bait": "res://modules/rod/data/baits/crab_bait.tres"}
 
 var _initialized: bool = false
 var _active_rod: RodData = null

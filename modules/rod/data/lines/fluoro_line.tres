@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LineData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/line_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fluoro_line"
+display_name = "Dây Fluoro Rạn Đá"
+description = "Dây chịu tải cao dành cho cá nặng vùng rạn."
+max_tension = 90.0
+break_tolerance = 1.1

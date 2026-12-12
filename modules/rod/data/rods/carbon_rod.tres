@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RodData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/rod_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"carbon_rod"
+display_name = "Cần Carbon Biển Khơi"
+description = "Cần nhẹ tầm quăng xa, phù hợp săn cá vùng nước mở."
+control_power = 1.15
+max_cast_distance = 17.5

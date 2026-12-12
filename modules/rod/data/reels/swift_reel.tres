@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ReelData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/reel_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"swift_reel"
+display_name = "Máy Câu Tốc Độ"
+description = "Thu dây nhanh để bám cá chạy nước rút."
+drag_force = 1.1
+retrieve_speed = 1.65

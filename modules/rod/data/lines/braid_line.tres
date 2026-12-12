@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LineData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/line_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"braid_line"
+display_name = "Dây Dù Biển Khơi"
+description = "Chịu sốc tốt khi cá lao nhanh, tải trọng vừa phải."
+max_tension = 75.0
+break_tolerance = 1.2

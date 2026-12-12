@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/bait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crab_bait"
+display_name = "Mồi Cua Rạn"
+description = "Thu hút mạnh các loài cá nặng sống ở rạn đá."
+target_fish_groups = Array[StringName]([&"reef"])
+attraction_bonus = 1.7

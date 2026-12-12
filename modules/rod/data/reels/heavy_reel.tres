@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ReelData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/reel_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"heavy_reel"
+display_name = "Máy Câu Hạng Nặng"
+description = "Lực kéo mạnh cho cá lớn, tốc độ thu dây chậm."
+drag_force = 1.65
+retrieve_speed = 0.85
