@@ -100,7 +100,7 @@ func _add_triangle(a: Vector3, b: Vector3, c: Vector3, color_a: Color, color_b: 
 	colors.append(color_b)
 
 func _append_upward_face(faces: PackedVector3Array, a: Vector3, b: Vector3, c: Vector3) -> void:
-	if (b - a).cross(c - a).y >= 0.0:
+	if (c - a).cross(b - a).y >= 0.0:
 		faces.append_array([a, b, c])
 	else:
 		faces.append_array([a, c, b])
@@ -109,6 +109,7 @@ func _build_walkable_collision(faces: PackedVector3Array) -> void:
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "WalkableTerrainBody"
 	var shape: ConcavePolygonShape3D = ConcavePolygonShape3D.new()
+	shape.backface_collision = true
 	shape.set_faces(faces)
 	var col: CollisionShape3D = CollisionShape3D.new()
 	col.shape = shape
