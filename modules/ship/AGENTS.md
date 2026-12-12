@@ -21,6 +21,7 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - request_stop(): bỏ ga, thuyền giảm tốc theo quán tính.
 - get_position_snapshot() -> Vector3: vị trí world.
 - `get_heading_degrees() -> float`: hướng mũi thuyền.
+- `get_boarding_world_position() -> Vector3`: vị trí world-space an toàn của nhân vật trên boong để consumer BASE dùng khi handoff; trả `Vector3.ZERO` nếu thuyền chưa neo hoặc đã onboard.
 - `moor_at_berth(berth_id: StringName, world_position: Vector3, heading_degrees: float) -> bool`: nhận berth ID và transform world-space từ BASE, đưa thuyền tới vị trí neo và khóa chuyển động DRIVE; từ chối berth ID không hợp lệ, dữ liệu không hữu hạn hoặc khi đang có chuyển tiếp boarding.
 - `release_mooring() -> bool`: nhả neo để thuyền có thể di chuyển; trả `false` nếu thuyền không ở trạng thái neo.
 - `is_moored() -> bool`: kiểm tra trạng thái neo.
@@ -50,7 +51,7 @@ Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node 
 - `api/ship_vessel.gd`: chuyển động, điều khiển 2 chế độ (`DRIVE` mặc định / `WALK` đi bộ trên boong) và public API vị trí/hướng/đầu cần/độ uốn cần.
 - `core/ship_drive_physics.gd`: helper tính vận tốc, gia tốc/quán tính và góc xoay khi lái thuyền.
 - `core/ship_mooring_state.gd`: lưu trạng thái neo, berth ID và xác thực berth ID theo danh sách công khai nội bộ của SHIP.
-- `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, `ShipDeckWalker` và stand points (đã bỏ cần câu gắn trên mũi tàu).
+- `presentation/ship_presentation.gd`: điều phối dựng tàu voxel, bob/roll, `ShipDeckWalker` và stand points; cung cấp vị trí world-space của nhân vật trên boong qua API nội bộ cho `ShipVessel` (đã bỏ cần câu gắn trên mũi tàu).
 - `presentation/ship_deck_walker.gd`: điều khiển nhân vật đi bộ trên boong trong không gian local của thuyền, instance `res://modules/player/api/player_visual.tscn` và gắn `res://modules/rod/api/rod_visual.tscn` vào `RodGripMarker` theo `RodAPI.get_equipped_rod_id()`.
 - `presentation/ship_mode_hud.gd`: nút chạm chuyển chế độ `ĐI BỘ` / `LÁI THUYỀN` thuộc SHIP.
 - presentation/ship_palette.gd: bảng màu và hằng số kích thước/cao độ boong (`DECK_Y`, `VOXEL`).
