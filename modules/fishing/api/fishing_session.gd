@@ -89,10 +89,11 @@ func _on_action_up() -> void:
 func _cast_from_boat() -> void:
 	_cast_origin = _boat.get_rod_tip_position()
 	var forward: Vector3 = _boat.global_basis * Vector3(0.0, 0.0, 1.0)
+	forward = Vector3(forward.x, 0.0, forward.z).normalized()
 	var ratio: float = clampf(_charge_time / Config.CAST_CHARGE_SECONDS, Config.CAST_CHARGE_MIN_RATIO, Config.CAST_CHARGE_MAX_RATIO)
 	var distance: float = lerpf(Config.CAST_MIN_DISTANCE, Config.CAST_MAX_DISTANCE, ratio)
 	_cast_speed = lerpf(Config.CAST_MIN_SPEED, Config.CAST_MAX_SPEED, ratio)
-	_cast_target = _boat.global_position + forward.normalized() * distance
+	_cast_target = _cast_origin + forward * distance
 	_cast_target.y = Config.CAST_SURFACE_Y
 	_fishing_api.cast_at(_cast_target)
 func _on_cast_started(target: Vector3) -> void:
@@ -127,8 +128,9 @@ func _physics_process(delta: float) -> void:
 		_bobber_velocity.y += displacement * Config.BOBBER_SPRING * delta
 		_bobber_velocity.y *= exp(-Config.BOBBER_DAMPING * delta)
 		_bobber.global_position.y += _bobber_velocity.y * delta
-	_fishing_api.set_boat_position(_boat.get_position_snapshot())
-	if _rope.visible: _rope.simulate(_boat.get_rod_tip_position(), _bobber.global_position, _tension, delta)
+	var rod_tip: Vector3 = _boat.get_rod_tip_position()
+	_fishing_api.set_boat_position(Vector3(rod_tip.x, Config.CAST_SURFACE_Y, rod_tip.z))
+	if _rope.visible: _rope.simulate(rod_tip, _bobber.global_position, _tension, delta)
 func _process(_delta: float) -> void:
 	if is_instance_valid(_bobber):
 		_surface_shadow.follow_position(_bobber.global_position); _hud.update_bobber_marker(get_viewport().get_camera_3d(), _bobber)

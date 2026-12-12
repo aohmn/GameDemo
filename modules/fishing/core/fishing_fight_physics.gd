@@ -35,7 +35,7 @@ func start_fight(fish: Dictionary, size_cm: float, boat: Vector3, cast: Vector3)
     _fish_velocity = Vector3.ZERO
     _direction = Vector3.RIGHT
     _line_paid_out = _fish_position.distance_to(boat) + Config.FISH_LINE_INITIAL_SLACK
-    _initial_distance = _fish_position.distance_to(boat)
+    _initial_distance = _horizontal_distance(_fish_position, boat)
     _turn_elapsed = 0.0
     _burst_elapsed = 0.0
     _burst_cooldown = Config.MACKEREL_BURST_START
@@ -71,6 +71,7 @@ func simulate(delta: float, holding: bool, boat: Vector3, tension: float) -> Dic
     _fish_velocity *= exp(-Config.FISH_WATER_DRAG * delta)
     _fish_position += _fish_velocity * delta
     var distance: float = _fish_position.distance_to(boat)
+    var horizontal_distance: float = _horizontal_distance(_fish_position, boat)
     if holding:
         var reel_rate: float = Config.REEL_SPEED
         if tension < Config.IDEAL_FORCE_MIN or tension > Config.IDEAL_FORCE_MAX:
@@ -80,5 +81,8 @@ func simulate(delta: float, holding: bool, boat: Vector3, tension: float) -> Dic
         _line_paid_out += Config.DRAG_PAYOUT_SPEED * delta
     var stretch: float = maxf(Config.FISH_TIMER_ZERO, distance - _line_paid_out)
     var force: float = clampf(stretch * Config.LINE_STRETCH_GAIN + _fish_velocity.length() * _mass * Config.FISH_VELOCITY_PULL, Config.FORCE_MIN, Config.FORCE_MAX)
-    var progress: float = clampf(1.0 - distance / maxf(_initial_distance, Config.FISH_DISTANCE_EPSILON), Config.FISH_TIMER_ZERO, Config.CAST_CHARGE_MAX_RATIO) * Config.FORCE_MAX
-    return {"position": _fish_position, "distance": distance, "force": force, "progress": progress}
+    var progress: float = clampf(1.0 - horizontal_distance / maxf(_initial_distance, Config.FISH_DISTANCE_EPSILON), Config.FISH_TIMER_ZERO, Config.CAST_CHARGE_MAX_RATIO) * Config.FORCE_MAX
+    return {"position": _fish_position, "distance": horizontal_distance, "force": force, "progress": progress}
+
+func _horizontal_distance(a: Vector3, b: Vector3) -> float:
+    return Vector2(a.x - b.x, a.z - b.z).length()
