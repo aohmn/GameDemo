@@ -8,7 +8,7 @@ signal boarded(berth_id: StringName, dock_position: Vector3)
 signal disembarked(berth_id: StringName, dock_position: Vector3)
 
 const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
-const VALID_BERTH_IDS: Array[StringName] = [&"marina_berth_0"]
+const BoardingStateScript = preload("res://modules/ship/core/ship_boarding_state.gd")
 
 enum ControlMode { DRIVE, WALK }
 
@@ -24,9 +24,7 @@ var _input_vector: Vector2 = Vector2.ZERO
 var _controls_enabled: bool = true
 var _mode: ControlMode = ControlMode.DRIVE
 var _mode_hud: ShipModeHud
-var _onboard: bool = false
-var _active_berth_id: StringName = &""
-var _last_dock_position: Vector3 = Vector3.ZERO
+var _boarding := BoardingStateScript.new() as ShipBoardingState
 
 
 func _ready() -> void:
@@ -98,30 +96,24 @@ func set_rod_tension(tension: float) -> void:
 
 
 func is_onboard() -> bool:
-    return _onboard
-func _is_valid_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    return not _onboard and berth_id != &"" and VALID_BERTH_IDS.has(berth_id) and dock_position.is_finite()
+    return _boarding.onboard
 func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if not _is_valid_boarding(berth_id, dock_position): return false
+    if not _boarding.request_boarding(berth_id, dock_position): return false
     boarding_requested.emit(berth_id, dock_position)
     return true
 func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if not _is_valid_boarding(berth_id, dock_position): return false
-    _onboard = true
-    _active_berth_id = berth_id
-    _last_dock_position = dock_position
+    if not _boarding.confirm_boarding(berth_id, dock_position): return false
     boarded.emit(berth_id, dock_position)
     return true
 func request_disembark() -> bool:
-    if not _onboard: return false
-    disembark_requested.emit(_active_berth_id, _last_dock_position)
+    if not _boarding.request_disembark(): return false
+    disembark_requested.emit(_boarding.active_berth_id, _boarding.last_dock_position)
     return true
 func confirm_disembark() -> bool:
-    if not _onboard: return false
-    _onboard = false
+    if not _boarding.confirm_disembark(): return false
     request_stop()
     _presentation.set_walk_input(Vector2.ZERO)
-    disembarked.emit(_active_berth_id, _last_dock_position)
+    disembarked.emit(_boarding.active_berth_id, _boarding.last_dock_position)
     return true
 
 

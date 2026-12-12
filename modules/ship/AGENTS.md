@@ -26,10 +26,10 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - `get_rod_tip_position() -> Vector3`: đầu cần world-space thực tế trên tay nhân vật (báo lỗi qua `push_error` và trả `Vector3.ZERO` nếu chưa sẵn sàng).
 - set_rod_tension(tension: float): điều khiển độ uốn cần, nhận tension 0–100 từ consumer.
 - `is_onboard() -> bool`: kiểm tra trạng thái người chơi đang ở trên thuyền (`SHIP` sở hữu trạng thái onboard/ashore).
-- `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: kiểm tra hợp lệ và phát `boarding_requested` (chưa đổi trạng thái onboard).
-- `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: xác nhận sau khi chuyển cảnh/vị trí thành công, cập nhật `onboard = true` và phát `boarded`.
-- `request_disembark() -> bool`: kiểm tra đang onboard và phát `disembark_requested` (chưa đổi trạng thái ashore).
-- `confirm_disembark() -> bool`: xác nhận sau khi đưa người chơi về bến, dừng ga/đi bộ, cập nhật `onboard = false` và phát `disembarked`.
+- `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: từ chối nếu đang onboard hoặc có chuyển tiếp đang chờ; lưu trạng thái chờ (`pending`) và phát `boarding_requested`.
+- `confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool`: chỉ chấp nhận khi đang chờ boarding và khớp đúng `berth_id` + `dock_position`; xóa pending, đặt `onboard = true` và phát `boarded`.
+- `request_disembark() -> bool`: từ chối nếu chưa onboard hoặc có chuyển tiếp đang chờ; đặt pending disembark và phát `disembark_requested`.
+- `confirm_disembark() -> bool`: chỉ chấp nhận khi đang chờ disembark; xóa pending, đặt `onboard = false`, dừng ga/đi bộ và phát `disembarked`.
 - Signals: `controls_enabled_changed(enabled: bool)`, `boarding_requested(berth_id, dock_position)`, `disembark_requested(berth_id, dock_position)`, `boarded(berth_id, dock_position)`, `disembarked(berth_id, dock_position)`.
 
 Consumer chỉ gọi method public; không đọc biến nội bộ hoặc node con.
