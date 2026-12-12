@@ -6,6 +6,8 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 ## API và signals
 - api/fishing_api.gd là facade: initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool, cast_at(position), action_tap(), set_reeling(active), set_boat_position(position), continue_after_result().
 - Public scene: api/fishing_session.tscn; FishingSession.setup(boat: ShipVessel), end_session().
+- `FishingSession.setup_with_source(source: FishingAnglerSource)` nhận mọi nguồn người câu; `setup(boat: ShipVessel)` giữ tương thích và tạo ShipFishingAnglerSource.
+- `FishingAnglerSource` là hợp đồng public của FISHING; nguồn khác kế thừa và triển khai API, không cần FISHING truy cập node tree.
 - `FishingSession` public signals: `session_started`, `session_ended`, `phase_changed(phase: int, action_label: String)`, `cast_started(position: Vector3)`, `bite_signaled`, `fish_selected(fish_id: String)`, `fish_position_changed(position: Vector3)`, `fight_values_changed(progress: float, force: float)`, `warning_changed(active: bool)`, `result_ready(caught: bool, title: String, size_cm: float)`, `cast_reset`, `cast_charge_changed(ratio: float)` (chuẩn hóa 0.0–1.0 khi đang tích lực và phát giá trị cuối khi thả), `bobber_landed(position: Vector3)` (phát một lần khi phao chuyển từ bay sang chạm mặt nước).
 - Signals: phase_changed, cast_started(position), bite_signaled, fish_selected(fish_id), fish_position_changed(position), fight_values_changed(progress, force), warning_changed, result_ready, cast_reset.
 - fight_values_changed giữ hợp đồng: progress là % khoảng cách cá đã thu về; force là tension 0–100.
@@ -25,7 +27,9 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 
 ## File
 - api/fishing_api.gd — facade gameplay.
-- api/fishing_session.gd — tích lực cast, quỹ đạo phao, nổi phao và kết nối gameplay.
+- api/fishing_session.gd — tích lực cast, quỹ đạo phao, nổi phao và kết nối gameplay qua FishingAnglerSource.
+- api/fishing_angler_source.gd — hợp đồng nguồn người câu: trạng thái sẵn sàng, đầu cần, hướng mặt, tension và hook pose/animation.
+- api/ship_fishing_angler_source.gd — adapter tương thích SHIP, chỉ gọi public ShipVessel API.
 - api/fishing_session.tscn
 - config/fishing_config.gd — thông số cast, rope, bobber, fish physics, tension và fight duration.
 - core/fishing_controller.gd — trạng thái và điều phối vật lý cá.
