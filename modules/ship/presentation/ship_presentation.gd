@@ -2,13 +2,14 @@ extends Node3D
 class_name ShipPresentation
 
 const RodScript = preload("res://modules/ship/presentation/ship_rod_presentation.gd")
-const PLAYER_VISUAL_SCENE: PackedScene = preload("res://modules/player/api/player_visual.tscn")
+const WalkerScript = preload("res://modules/ship/presentation/ship_deck_walker.gd")
 const DECK_Y: float = ShipPalette.DECK_Y
 const ANGLER_PLACEHOLDER: bool = false
 
 var _clock: float = 0.0
 var _vessel: CharacterBody3D
 var _rod: ShipRodPresentation
+var _walker: ShipDeckWalker
 
 func _ready() -> void:
     _vessel = get_parent() as CharacterBody3D
@@ -19,11 +20,12 @@ func _ready() -> void:
     ShipPropsBuilder.build(emitter, ANGLER_PLACEHOLDER)
     emitter.commit_meshes(self)
     ShipStandPoints.create_markers(self)
+    _walker = WalkerScript.new() as ShipDeckWalker
     var stand_point := get_node_or_null("StandPoint_0") as Marker3D
     if stand_point != null:
-        var player_visual := PLAYER_VISUAL_SCENE.instantiate() as Node3D
-        if player_visual != null:
-            stand_point.add_child(player_visual)
+        _walker.position = stand_point.position
+        _walker.rotation = stand_point.rotation
+    add_child(_walker)
     _rod = RodScript.new() as ShipRodPresentation
     _rod.position = Vector3(0.0, DECK_Y + 0.9, 7.25)
     add_child(_rod)
@@ -39,4 +41,14 @@ func get_rod_tip_position() -> Vector3:
     return _rod.get_tip_position()
 
 func set_rod_tension(tension: float) -> void:
-    _rod.set_tension(tension)
+    _rod.set_rod_tension(tension) if _rod.has_method("set_rod_tension") else _rod.set_tension(tension)
+
+
+func set_walk_input(value: Vector2) -> void:
+    if _walker != null:
+        _walker.set_input(value)
+
+
+func step_walker(delta: float, camera_yaw: float, boat_basis: Basis) -> void:
+    if _walker != null:
+        _walker.step(delta, camera_yaw, boat_basis)

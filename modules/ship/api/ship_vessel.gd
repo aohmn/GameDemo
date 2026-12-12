@@ -3,6 +3,10 @@ class_name ShipVessel
 
 signal controls_enabled_changed(enabled: bool)
 
+const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
+
+enum ControlMode { DRIVE, WALK }
+
 const MAX_SPEED: float = 8.0
 const ACCELERATION: float = 4.2
 const COAST_DECELERATION: float = 1.6
@@ -13,11 +17,16 @@ const TURN_RATE: float = 2.4
 
 var _input_vector: Vector2 = Vector2.ZERO
 var _controls_enabled: bool = true
+var _mode: ControlMode = ControlMode.DRIVE
+var _mode_hud: ShipModeHud
 
 
 func _ready() -> void:
     _control_rig.joystick_changed.connect(_on_joystick_changed)
     _control_rig.set_follow_position(global_position)
+    _mode_hud = ModeHudScript.new() as ShipModeHud
+    _mode_hud.mode_toggled.connect(_on_mode_toggled)
+    add_child(_mode_hud)
 
 
 func _process(_delta: float) -> void:
@@ -42,6 +51,8 @@ func _physics_process(delta: float) -> void:
     if facing.length_squared() > 0.04:
         var target_angle: float = atan2(facing.x, facing.y)
         rotation.y = lerp_angle(rotation.y, target_angle, minf(TURN_RATE * delta, 1.0))
+    if _mode == ControlMode.WALK:
+        _presentation.step_walker(delta, _control_rig.get_camera_yaw(), global_basis)
 
 
 func set_controls_enabled(enabled: bool) -> void:
@@ -74,5 +85,21 @@ func set_rod_tension(tension: float) -> void:
 
 
 func _on_joystick_changed(value: Vector2) -> void:
-    if _controls_enabled:
-        _input_vector = value.limit_length(1.0)
+    if not _controls_enabled:
+        return
+    var clamped: Vector2 = value.limit_length(1.0)
+    if _mode == ControlMode.DRIVE:
+        _input_vector = clamped
+    else:
+        _presentation.set_walk_input(clamped)
+
+
+func _on_mode_toggled() -> void:
+    if _mode == ControlMode.DRIVE:
+        _mode = ControlMode.WALK
+        request_stop()
+        _mode_hud.set_walk_mode(true)
+    else:
+        _mode = ControlMode.DRIVE
+        _presentation.set_walk_input(Vector2.ZERO)
+        _mode_hud.set_walk_mode(false)

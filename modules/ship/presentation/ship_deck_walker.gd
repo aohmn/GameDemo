@@ -1,0 +1,39 @@
+class_name ShipDeckWalker
+extends Node3D
+## Điều khiển nhân vật đi bộ trên boong thuyền trong không gian local của thuyền.
+
+const PLAYER_VISUAL_SCENE: PackedScene = preload("res://modules/player/api/player_visual.tscn")
+const WALK_SPEED: float = 3.2
+const TURN_SPEED: float = 10.0
+const DECK_MIN_X: float = -1.85
+const DECK_MAX_X: float = 1.85
+const DECK_MIN_Z: float = -1.0
+const DECK_MAX_Z: float = 5.2
+
+var _input_vector: Vector2 = Vector2.ZERO
+
+
+func _ready() -> void:
+    var visual := PLAYER_VISUAL_SCENE.instantiate() as Node3D
+    if visual != null:
+        add_child(visual)
+
+
+func set_input(value: Vector2) -> void:
+    _input_vector = value.limit_length(1.0)
+
+
+func step(delta: float, camera_yaw: float, boat_basis: Basis) -> void:
+    if _input_vector.length_squared() <= 0.0064:
+        return
+    var world_dir: Vector3 = Vector3(-_input_vector.x, 0.0, -_input_vector.y).rotated(Vector3.UP, camera_yaw)
+    var local_dir: Vector3 = boat_basis.inverse() * world_dir
+    local_dir.y = 0.0
+    if local_dir.length_squared() <= 0.001:
+        return
+    var move_dir: Vector3 = local_dir.normalized()
+    position += move_dir * WALK_SPEED * _input_vector.length() * delta
+    position.x = clampf(position.x, DECK_MIN_X, DECK_MAX_X)
+    position.z = clampf(position.z, DECK_MIN_Z, DECK_MAX_Z)
+    var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
+    rotation.y = lerp_angle(rotation.y, target_yaw, clampf(TURN_SPEED * delta, 0.0, 1.0))
