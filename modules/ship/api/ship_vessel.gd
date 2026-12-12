@@ -1,28 +1,22 @@
 extends CharacterBody3D
 class_name ShipVessel
-
 signal controls_enabled_changed(enabled: bool)
 signal boarding_requested(berth_id: StringName, dock_position: Vector3)
 signal disembark_requested(berth_id: StringName, dock_position: Vector3)
 signal boarded(berth_id: StringName, dock_position: Vector3)
 signal disembarked(berth_id: StringName, dock_position: Vector3)
-
 const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
 const BoardingStateScript = preload("res://modules/ship/core/ship_boarding_state.gd")
 const MooringStateScript = preload("res://modules/ship/core/ship_mooring_state.gd")
-
 enum ControlMode { DRIVE, WALK }
-
 @onready var _control_rig: ControlRig = $ControlRig
 @onready var _presentation: ShipPresentation = $Presentation
-
 var _input_vector: Vector2 = Vector2.ZERO
 var _controls_enabled: bool = true
 var _mode: ControlMode = ControlMode.DRIVE
 var _mode_hud: ShipModeHud
 var _boarding := BoardingStateScript.new() as ShipBoardingState
 var _mooring := MooringStateScript.new() as ShipMooringState
-
 func _ready() -> void:
     _control_rig.joystick_changed.connect(_on_joystick_changed)
     _control_rig.set_follow_position(global_position)
@@ -53,6 +47,9 @@ func request_stop() -> void:
     _input_vector = Vector2.ZERO
 func get_position_snapshot() -> Vector3:
     return global_position
+func get_boarding_world_position() -> Vector3:
+    if not is_moored() or _boarding.onboard or _presentation == null: return Vector3.ZERO
+    return _presentation.get_boarding_world_position()
 func get_heading_degrees() -> float:
     return rad_to_deg(rotation.y)
 func is_moored() -> bool:
@@ -76,19 +73,15 @@ func get_player_facing_direction() -> Vector3:
         return _presentation.get_player_facing_direction()
     var fallback: Vector3 = -global_basis.z
     return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
-
 func has_rod_tip() -> bool:
     return _presentation != null and _presentation.has_rod_tip()
-
 func get_rod_tip_position() -> Vector3:
     if _presentation != null:
         return _presentation.get_rod_tip_position()
     push_error("ShipVessel: presentation unavailable for get_rod_tip_position().")
     return Vector3.ZERO
-
 func set_rod_tension(tension: float) -> void:
     _presentation.set_rod_tension(tension)
-
 func set_player_pose(pose: StringName) -> void:
     if _presentation != null: _presentation.set_player_pose(pose)
 func set_player_charge(ratio: float) -> void:
@@ -101,7 +94,6 @@ func set_player_look_at(world_point: Vector3) -> void:
     if _presentation != null: _presentation.set_player_look_at(world_point)
 func clear_player_look() -> void:
     if _presentation != null: _presentation.clear_player_look()
-
 func is_onboard() -> bool:
     return _boarding.onboard
 func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
@@ -110,6 +102,9 @@ func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
     return true
 func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
     if not _boarding.confirm_boarding(berth_id, dock_position, get_moored_berth_id()): return false
+    _mode = ControlMode.WALK
+    request_stop()
+    _mode_hud.set_walk_mode(true)
     boarded.emit(berth_id, dock_position)
     return true
 func request_disembark() -> bool:
@@ -120,11 +115,12 @@ func confirm_disembark() -> bool:
     if not _boarding.confirm_disembark(get_moored_berth_id()): return false
     request_stop()
     _presentation.set_walk_input(Vector2.ZERO)
+    _mode = ControlMode.DRIVE
+    _mode_hud.set_walk_mode(false)
     disembarked.emit(_boarding.active_berth_id, _boarding.last_dock_position)
     return true
 func cancel_pending_transition() -> bool:
     return _boarding.cancel_pending_transition()
-
 func _on_joystick_changed(value: Vector2) -> void:
     if not _controls_enabled:
         return
@@ -134,7 +130,6 @@ func _on_joystick_changed(value: Vector2) -> void:
         _input_vector = clamped
     else:
         _presentation.set_walk_input(clamped)
-
 func _on_mode_toggled() -> void:
     if not _controls_enabled:
         return
