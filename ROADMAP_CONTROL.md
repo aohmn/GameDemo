@@ -22,3 +22,5 @@
 
 - CONTROL-01 cập nhật theo yêu cầu: bỏ gesture orbit, camera cố định cao 34 m và lùi 18 m, pitch -62°, FOV 45°; joystick giữ nguyên. Chờ chủ dự án kiểm tra trên Android.
 - Rig camera dùng top-level world-space để không tạo vòng lặp yaw với điều khiển lái; camera theo vị trí thuyền, hướng nhìn cố định, không swipe.
+
+- Bổ sung `ControlRig.set_camera_active(bool)` để GameRoot chuyển quyền camera BASE ↔ SHIP qua public API; CONTROL không phụ thuộc module gameplay. Chờ kiểm tra camera trên Android.
