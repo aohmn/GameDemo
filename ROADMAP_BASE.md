@@ -69,3 +69,5 @@
 - Hoàn thiện UI tương tác berth phía BASE: nút `RA KHƠI` và `LÊN THUYỀN` dùng `BaseAPI.is_player_near_berth()` để xác định vùng hiển thị; thao tác boarding lấy điểm an toàn từ `BaseAPI` và gọi `request_boarding()`, bỏ tọa độ kiểm tra hardcode trong UI. Chờ kết nối signal với SHIP và kiểm tra Android.
 
 - Bổ sung API bàn giao camera cho tích hợp BASE ↔ SHIP: `BaseAPI.set_player_camera_active(bool)` gọi public controller API để bật/tắt `FollowCamera.current`; không thay đổi quyền sở hữu camera hoặc logic của SHIP. Chờ GameRoot kết nối luồng boarding/disembark và kiểm tra trên Android.
+
+- Thêm public composition scene `base_root.tscn` và `BaseIslandRoot.get_public_api()` để GameRoot lấy facade BASE qua hợp đồng công khai; `BaseAPI` ghi nhận trạng thái handoff và ẩn tương tác bến khi người chơi đang ở trên thuyền. Chờ tích hợp GameRoot và kiểm tra Android.
