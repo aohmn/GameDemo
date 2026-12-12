@@ -514,5 +514,12 @@ omni_range = 45.0
 [node name="BridgeConsole" type="CanvasLayer" parent="." unique_id=1583218798]
 script = ExtResource("1_bridge_console")
 
+[node name="MarinaBerth02Anchor" type="Marker3D" parent="."]
+position = Vector3(29, -4.2, 4.7)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="MarinaDisembarkPoint" type="Marker3D" parent="."]
+position = Vector3(29, -3.35, 0)
+
 [node name="BaseAPI" type="Node" parent="."]
 script = ExtResource("4_base_api")
