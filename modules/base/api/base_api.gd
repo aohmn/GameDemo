@@ -86,6 +86,27 @@ func set_player_camera_active(active: bool) -> bool:
     return true
 
 
+func create_fishing_angler_source() -> FishingAnglerSource:
+    var bridge: BasePlayerFishingBridge = _get_player_fishing_bridge()
+    if bridge == null:
+        return null
+    return BaseFishingAnglerSource.new(self, bridge)
+
+
+func is_player_fishing_source_available() -> bool:
+    if _player_handoff_active:
+        return false
+    var bridge: BasePlayerFishingBridge = _get_player_fishing_bridge()
+    return bridge != null and bridge.is_available()
+
+
+func _get_player_fishing_bridge() -> BasePlayerFishingBridge:
+    var player: Node = _get_player()
+    if player == null:
+        return null
+    return player.get_node_or_null("FishingBridge") as BasePlayerFishingBridge
+
+
 func _get_berth_marker(berth_id: StringName) -> Marker3D:
     if berth_id != DEFAULT_BERTH_ID or get_parent() == null:
         return null
