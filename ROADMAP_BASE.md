@@ -65,3 +65,5 @@
 
 
 - Bổ sung public berth contract cho MARINA berth 02: marker neo thuyền world-space (tọa độ `(29, -4.2, 4.7)`, hướng `90°`), marker điểm xuống an toàn trên cầu cảng `(29, -3.35, 0)`, kiểm tra vùng tương tác 8 m và xác thực yêu cầu boarding trước khi phát signal. BASE chỉ cung cấp dữ liệu/điểm tiếp cận; SHIP vẫn sở hữu trạng thái thuyền. Chờ tích hợp SHIP và xác nhận trên Android.
+
+- Hoàn thiện UI tương tác berth phía BASE: nút `RA KHƠI` và `LÊN THUYỀN` dùng `BaseAPI.is_player_near_berth()` để xác định vùng hiển thị; thao tác boarding lấy điểm an toàn từ `BaseAPI` và gọi `request_boarding()`, bỏ tọa độ kiểm tra hardcode trong UI. Chờ kết nối signal với SHIP và kiểm tra Android.
