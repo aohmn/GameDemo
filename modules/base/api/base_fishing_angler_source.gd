@@ -11,7 +11,12 @@ func _init(base_api: BaseAPI, bridge: BasePlayerFishingBridge) -> void:
 
 
 func is_available() -> bool:
-    return _base_api != null and _bridge != null         and _base_api.is_player_fishing_source_available() and _bridge.is_available()
+    return (
+        _base_api != null
+        and _bridge != null
+        and _base_api.is_player_fishing_source_available()
+        and _bridge.is_available()
+    )
 
 
 func get_rod_tip_position() -> Vector3:
