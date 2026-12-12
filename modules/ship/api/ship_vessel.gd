@@ -105,19 +105,19 @@ func clear_player_look() -> void:
 func is_onboard() -> bool:
     return _boarding.onboard
 func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if not _boarding.request_boarding(berth_id, dock_position): return false
+    if not _boarding.request_boarding(berth_id, dock_position, get_moored_berth_id()): return false
     boarding_requested.emit(berth_id, dock_position)
     return true
 func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if not _boarding.confirm_boarding(berth_id, dock_position): return false
+    if not _boarding.confirm_boarding(berth_id, dock_position, get_moored_berth_id()): return false
     boarded.emit(berth_id, dock_position)
     return true
 func request_disembark() -> bool:
-    if not _boarding.request_disembark(): return false
+    if not _boarding.request_disembark(get_moored_berth_id()): return false
     disembark_requested.emit(_boarding.active_berth_id, _boarding.last_dock_position)
     return true
 func confirm_disembark() -> bool:
-    if not _boarding.confirm_disembark(): return false
+    if not _boarding.confirm_disembark(get_moored_berth_id()): return false
     request_stop()
     _presentation.set_walk_input(Vector2.ZERO)
     disembarked.emit(_boarding.active_berth_id, _boarding.last_dock_position)
