@@ -19,7 +19,7 @@ INPUT sở hữu các thành phần nhận đầu vào cảm ứng nguyên thủ
 
 ## File sở hữu
 - `api/touch_joystick.tscn`: scene công khai để module khác tạo joystick.
-- `presentation/touch_joystick.gd`: xử lý cảm ứng và vẽ joystick procedural.
+- `presentation/touch_joystick.gd`: xử lý cảm ứng và vẽ joystick procedural; cung cấp public API `reset() -> void` để xóa trạng thái chạm và phát `vector_changed(Vector2.ZERO)`.
 
 ## Roadmap
 - ROADMAP_INPUT.md là nguồn checklist chính.

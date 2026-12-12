@@ -34,6 +34,10 @@ func _update_stick(touch_position: Vector2) -> void:
 	queue_redraw()
 
 
+func reset() -> void:
+	_reset_stick()
+
+
 func _reset_stick() -> void:
 	_touching = false
 	_active_touch_index = -1
