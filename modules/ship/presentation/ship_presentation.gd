@@ -24,6 +24,8 @@ func _ready() -> void:
     var stand_point := get_node_or_null("StandPoint_0") as Marker3D
     if stand_point != null:
         _walker.position = stand_point.position
+        var max_x: float = _walker.safe_half_width_at(_walker.position.z)
+        _walker.position.x = clampf(_walker.position.x, -max_x, max_x)
         _walker.rotation = stand_point.rotation
     add_child(_walker)
     _rod = RodScript.new() as ShipRodPresentation

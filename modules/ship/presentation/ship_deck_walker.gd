@@ -6,8 +6,11 @@ const PLAYER_VISUAL_SCENE: PackedScene = preload("res://modules/player/api/playe
 const WALK_SPEED: float = 3.2
 const TURN_SPEED: float = 10.0
 const DECK_MIN_Z: float = -2.0
-const DECK_MAX_Z: float = 6.6
-const RAIL_SAFETY_MARGIN: float = 0.31
+const DECK_MAX_Z: float = 6.2
+const PLAYER_HALF_WIDTH: float = 0.465
+const RAIL_HALF_THICKNESS: float = 0.04
+const EXTRA_SAFETY_MARGIN: float = 0.075
+const RAIL_CENTER_CLEARANCE: float = PLAYER_HALF_WIDTH + RAIL_HALF_THICKNESS + EXTRA_SAFETY_MARGIN
 
 var _input_vector: Vector2 = Vector2.ZERO
 
@@ -33,11 +36,11 @@ func step(delta: float, camera_yaw: float, boat_basis: Basis) -> void:
     var move_dir: Vector3 = local_dir.normalized()
     position += move_dir * WALK_SPEED * _input_vector.length() * delta
     position.z = clampf(position.z, DECK_MIN_Z, DECK_MAX_Z)
-    var max_x: float = _safe_half_width_at(position.z)
+    var max_x: float = safe_half_width_at(position.z)
     position.x = clampf(position.x, -max_x, max_x)
     var target_yaw: float = atan2(-move_dir.x, -move_dir.z)
     rotation.y = lerp_angle(rotation.y, target_yaw, clampf(TURN_SPEED * delta, 0.0, 1.0))
 
 
-func _safe_half_width_at(z: float) -> float:
-    return maxf(0.0, ShipHullBuilder.hull_half_width_at(z) - ShipDeckBuilder.RAIL_INSET - RAIL_SAFETY_MARGIN)
+func safe_half_width_at(z: float) -> float:
+    return maxf(0.0, ShipHullBuilder.hull_half_width_at(z) - ShipDeckBuilder.RAIL_INSET - RAIL_CENTER_CLEARANCE)
