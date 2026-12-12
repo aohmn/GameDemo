@@ -1,20 +1,26 @@
 extends Node3D
 
 const SEGMENTS: int = 64
-const RADII: Array[float] = [17.8, 21.0, 27.0, 38.0, 58.0, 92.0]
-const DEPTHS: Array[float] = [-4.48, -4.72, -5.35, -6.8, -9.2, -13.5]
+const RADII: Array[float] = [18.5, 24.0, 32.0, 44.0, 62.0, 92.0]
+const DEPTHS: Array[float] = [-4.45, -4.85, -5.65, -7.10, -9.80, -14.2]
 const COLORS: Array[Color] = [
-	Color(0.72, 0.63, 0.43),
-	Color(0.58, 0.62, 0.49),
-	Color(0.31, 0.48, 0.43),
-	Color(0.15, 0.34, 0.36),
-	Color(0.075, 0.22, 0.29)
+	Color(0.78, 0.69, 0.48),
+	Color(0.56, 0.60, 0.46),
+	Color(0.28, 0.44, 0.40),
+	Color(0.12, 0.26, 0.32),
+	Color(0.06, 0.16, 0.24)
 ]
+
+const FISH_SHADOWS_SCRIPT: Script = preload("res://modules/base/presentation/terrain/seabed_fish_shadows.gd")
 
 func _ready() -> void:
 	_build_seabed()
 	_build_underwater_details()
 	_build_shore_trees()
+	var shadows := Node3D.new()
+	shadows.name = "SeabedFishShadows"
+	shadows.set_script(FISH_SHADOWS_SCRIPT)
+	add_child(shadows)
 
 func _build_seabed() -> void:
 	var vertices := PackedVector3Array()
@@ -28,7 +34,8 @@ func _build_seabed() -> void:
 			var wave := sin(angle * 3.0 + float(ring_index)) * 0.035
 			wave += cos(angle * 7.0 - float(ring_index)) * 0.018
 			var radius := RADII[ring_index] * (1.0 + wave)
-			var depth := DEPTHS[ring_index] + sin(angle * 4.0 + float(ring_index)) * 0.09
+			var ripple := sin(radius * 1.3 + angle * 3.0) * (0.06 if ring_index < 3 else 0.12)
+			var depth := DEPTHS[ring_index] + ripple + sin(angle * 4.0 + float(ring_index)) * 0.08
 			ring.append(Vector3(cos(angle) * radius, depth, sin(angle) * radius))
 		rings.append(ring)
 	for band in range(rings.size() - 1):

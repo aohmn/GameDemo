@@ -1,4 +1,5 @@
 shader_type spatial;
+render_mode blend_mix;
 
 varying vec3 world_pos;
 
@@ -47,7 +48,8 @@ void fragment() {
     col = mix(col, vec3(0.68, 0.88, 0.89), foam_band * 0.25);
 
     ALBEDO = col;
+    ALPHA = mix(0.34, 0.88, smoothstep(18.0, 68.0, dist));
     METALLIC = 0.06;
     ROUGHNESS = 0.36;
-    SPECULAR = 0.32;
+    SPECULAR = 0.28;
 }
