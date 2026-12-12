@@ -2,44 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cfr6hoh0ugaky" path="res://modules/base/presentation/player/player_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://modules/input/api/touch_joystick.tscn" id="2_joystick"]
+[ext_resource type="PackedScene" path="res://modules/player/api/player_visual.tscn" id="3_player_visual"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerCollision"]
 radius = 0.36
 height = 1.8
-
-[sub_resource type="BoxMesh" id="TorsoMesh"]
-size = Vector3(0.68, 0.82, 0.38)
-
-[sub_resource type="StandardMaterial3D" id="JacketMat"]
-albedo_color = Color(0.035, 0.42, 0.48, 1)
-roughness = 0.8
-
-[sub_resource type="BoxMesh" id="VestMesh"]
-size = Vector3(0.76, 0.42, 0.43)
-
-[sub_resource type="StandardMaterial3D" id="VestMat"]
-albedo_color = Color(0.95, 0.38, 0.08, 1)
-roughness = 0.75
-
-[sub_resource type="SphereMesh" id="HeadMesh"]
-radius = 0.24
-height = 0.48
-radial_segments = 8
-rings = 4
-
-[sub_resource type="StandardMaterial3D" id="SkinMat"]
-albedo_color = Color(0.72, 0.48, 0.32, 1)
-roughness = 0.9
-
-[sub_resource type="BoxMesh" id="LimbMesh"]
-size = Vector3(0.23, 0.72, 0.25)
-
-[sub_resource type="StandardMaterial3D" id="BootMat"]
-albedo_color = Color(0.035, 0.07, 0.09, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="BootMesh"]
-size = Vector3(0.28, 0.18, 0.4)
 
 [node name="PlayerCharacter" type="CharacterBody3D" unique_id=1125608889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, -9)
@@ -49,50 +16,7 @@ script = ExtResource("1_controller")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("PlayerCollision")
 
-[node name="Torso" type="MeshInstance3D" parent="." unique_id=935309595]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
-mesh = SubResource("TorsoMesh")
-surface_material_override/0 = SubResource("JacketMat")
-
-[node name="LifeVest" type="MeshInstance3D" parent="." unique_id=29039233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -0.015)
-mesh = SubResource("VestMesh")
-surface_material_override/0 = SubResource("VestMat")
-
-[node name="Head" type="MeshInstance3D" parent="." unique_id=1449434009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, 0)
-mesh = SubResource("HeadMesh")
-surface_material_override/0 = SubResource("SkinMat")
-
-[node name="LeftArm" type="MeshInstance3D" parent="." unique_id=807699559]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.1, 0)
-mesh = SubResource("LimbMesh")
-surface_material_override/0 = SubResource("JacketMat")
-
-[node name="RightArm" type="MeshInstance3D" parent="." unique_id=1583899691]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1.1, 0)
-mesh = SubResource("LimbMesh")
-surface_material_override/0 = SubResource("JacketMat")
-
-[node name="LeftLeg" type="MeshInstance3D" parent="." unique_id=398815765]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.42, 0)
-mesh = SubResource("LimbMesh")
-surface_material_override/0 = SubResource("BootMat")
-
-[node name="RightLeg" type="MeshInstance3D" parent="." unique_id=1834847091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.42, 0)
-mesh = SubResource("LimbMesh")
-surface_material_override/0 = SubResource("BootMat")
-
-[node name="LeftBoot" type="MeshInstance3D" parent="." unique_id=339726599]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.12, -0.06)
-mesh = SubResource("BootMesh")
-surface_material_override/0 = SubResource("BootMat")
-
-[node name="RightBoot" type="MeshInstance3D" parent="." unique_id=1767597496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.12, -0.06)
-mesh = SubResource("BootMesh")
-surface_material_override/0 = SubResource("BootMat")
+[node name="PlayerVisual" parent="." instance=ExtResource("3_player_visual")]
 
 [node name="FollowCamera" type="Camera3D" parent="." unique_id=1556041641]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 12)

@@ -19,7 +19,7 @@
 - **INPUT:** cung cấp joystick cảm ứng qua public scene/API; BASE chỉ nhận vector để điều khiển nhân vật.
 - **SHIP:** sở hữu thuyền, trạng thái lên/xuống thuyền và chuyển động phương tiện trên mặt nước.
 - **MAP:** bản đồ đại dương, vùng biển, ngư trường và lựa chọn điểm câu. Không điều khiển di chuyển hòn đảo.
-- **PLAYER:** tiền tệ, cấp độ, tiến trình, cửa hàng và chi phí nâng cấp.
+- **PLAYER:** tiền tệ, cấp độ, tiến trình, cửa hàng, chi phí nâng cấp và hình ảnh nhân vật chính (`res://modules/player/api/player_visual.tscn`).
 - **COLLECTION:** dữ liệu cá đã bắt và bộ sưu tập; BASE chỉ trình bày dữ liệu qua API công khai.
 - BASE không đọc implementation hoặc node tree nội bộ của module khác; tích hợp qua public API/signals theo kiến trúc chung.
 
@@ -58,4 +58,5 @@
 - Thêm nút `RA KHƠI` chỉ hiện khi PLAYER cách bến tối đa 8 m; nút mở public scene MAP. BASE có public scene để MAP quay về đảo. Thuyền hiện xuất hiện tại Bến Cảng của MAP, chưa có thuyền neo vật lý ở berth BASE hoặc berth ID. Chưa kiểm tra Android.
 - Bổ sung camera orbit cho PLAYER trên đảo: vuốt nửa phải màn hình để xoay ngang/dọc, joystick nửa trái tiếp tục điều khiển di chuyển. Chờ chủ dự án xác nhận trên Android; BASE-04 vẫn chưa hoàn tất.
 - Đảo chiều xử lý vuốt ngang camera (`camera_yaw -= drag.relative.x`) để camera quay theo hướng kéo tay; giữ nguyên trục vuốt dọc.
+- Tách quyền sở hữu hình ảnh nhân vật chính sang PLAYER (`res://modules/player/api/player_visual.tscn`); BASE giữ `CharacterBody3D`, collision, vị trí, di chuyển và camera bám theo. Chưa kiểm tra trên Android.
 

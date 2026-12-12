@@ -3,12 +3,13 @@
 ## Trách nhiệm
 - Sở hữu hồ sơ hiển thị của người chơi.
 - Sở hữu ví và các đơn vị tiền tệ.
+- Sở hữu thiết kế hình ảnh nhân vật chính: lưới thân, trang phục, phân cấp node hiển thị và public visual scene.
 - Các giai đoạn sau mở rộng XP, cấp độ, phần thưởng, giao dịch và cửa hàng.
 - Cung cấp snapshot dữ liệu qua PlayerAPI để SaveService điều phối lưu/tải.
 
 ## Không phụ trách
-- Vị trí, transform, di chuyển và spawn nhân vật trên đảo: BASE sở hữu.
-- Điều khiển nhân vật: CONTROL sở hữu.
+- `CharacterBody3D`, `CollisionShape3D`, vị trí thế giới, transform, di chuyển, camera bám theo và spawn nhân vật trên đảo: BASE sở hữu.
+- Điều khiển nhân vật: CONTROL / BASE sở hữu.
 - Trang bị câu cá: ROD sở hữu.
 - Bộ sưu tập cá: COLLECTION sở hữu.
 - Ghi file save trực tiếp: SaveService sở hữu IO.
@@ -25,8 +26,16 @@ File: `api/player_api.gd`
 - `get_wallet_snapshot() -> Dictionary`
 - Signals: `profile_changed(display_name)`, `wallet_changed(currency_id, new_balance)`
 
+## Public Visual Scene & Hợp đồng tích hợp (BASE <-> PLAYER)
+File: `res://modules/player/api/player_visual.tscn`
+- Root node: `Node3D` (`PlayerVisual`) ổn định; không gắn script nội bộ ra ngoài.
+- Hướng mặt (forward): `-Z`.
+- Gốc tọa độ & căn mặt đất: `(0, 0, 0)` nằm tại tâm mặt đất dưới chân nhân vật (`y = 0.0` là mặt sàn, thân nhân vật hướng lên `+Y`).
+- Cách dùng: BASE instance trực tiếp `res://modules/player/api/player_visual.tscn` làm con của `CharacterBody3D` trong `modules/base/scenes/player_character.tscn`; không truy cập node con hoặc implementation nội bộ của PLAYER.
+
 ## Cấu trúc
 - `api/player_api.gd`: facade công khai.
+- `api/player_visual.tscn`: scene hiển thị nhân vật chính công khai.
 - `core/player_profile.gd`: dữ liệu hồ sơ.
 - `core/wallet.gd`: số dư và giao dịch cộng/trừ cơ bản.
 - `data/player_config.gd`, `data/player_config.tres`: cấu hình mặc định.
