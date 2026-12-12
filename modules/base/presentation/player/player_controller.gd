@@ -137,6 +137,11 @@ func set_handoff_active(active: bool) -> void:
 		joystick.vector_changed.emit(Vector2.ZERO)
 
 
+func set_camera_active(active: bool) -> void:
+	if follow_camera != null:
+		follow_camera.current = active
+
+
 func set_world_position(pos: Vector3) -> void:
 	global_position = pos
 	move_input = Vector2.ZERO
