@@ -75,6 +75,14 @@ func get_player_world_position() -> Vector3:
     return player.global_position if player != null else Vector3.ZERO
 
 
+func set_player_camera_active(active: bool) -> bool:
+    var player: Node = _get_player()
+    if player == null or not player.has_method("set_camera_active"):
+        return false
+    player.call("set_camera_active", active)
+    return true
+
+
 func _get_berth_marker(berth_id: StringName) -> Marker3D:
     if berth_id != DEFAULT_BERTH_ID or get_parent() == null:
         return null
