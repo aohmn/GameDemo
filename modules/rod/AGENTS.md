@@ -10,6 +10,7 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
 
 ## Danh sách file
 - `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `equip_*`, `unequip_*`, `get_equipped_*_id()`, `save_equipment()`, `load_equipment()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
+- `api/rod_visual.tscn`, `api/rod_visual.gd`: scene hiển thị cần câu công khai (`RodVisual`, gốc tay cầm tại `(0, 0, 0)`, thân hướng `-Z`, `setup(rod_id: StringName)`, phân biệt `bamboo_rod`, `carbon_rod`, `reef_rod`).
 - `core/rod_equipment_store.gd`: helper nội bộ lưu/tải loadout bằng `ConfigFile` (`user://rod_equipment.cfg`, `version = 1`).
 - `data/rod_data.gd`: Resource `RodData` và hàm kiểm tra `is_valid()`.
 - `data/reel_data.gd`: Resource `ReelData` và hàm kiểm tra `is_valid()`.
