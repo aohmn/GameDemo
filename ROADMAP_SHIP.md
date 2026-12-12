@@ -83,3 +83,5 @@
 - Hoàn thiện guard boarding/disembark trong SHIP: yêu cầu lên thuyền và xác nhận lên thuyền phải khớp berth đang neo; yêu cầu/xác nhận xuống thuyền bị từ chối nếu thuyền không còn neo đúng berth đã boarding. Checklist tích hợp vẫn chờ BASE cung cấp berth và chủ dự án kiểm tra Android.
 
 - Bổ sung API phía SHIP phục vụ handoff: `get_boarding_world_position()` trả vị trí nhân vật đứng trên boong; `confirm_boarding()` chuyển SHIP sang WALK sau khi xác nhận đúng berth; `confirm_disembark()` dừng đi bộ và trả SHIP về DRIVE. Đây là phần hợp đồng SHIP, chưa có consumer nối signal BASE hoặc thao tác bàn giao PlayerCharacter; tích hợp liên module vẫn đang chờ.
+
+- Bổ sung `ShipVessel.set_camera_active(bool)` chuyển tiếp qua public API CONTROL để GameRoot chuyển quyền camera khi lên/xuống thuyền; SHIP không truy cập node camera nội bộ. Chờ kiểm tra Android.
