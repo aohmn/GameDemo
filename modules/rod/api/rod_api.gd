@@ -1,11 +1,17 @@
 class_name RodAPI
 extends RefCounted
-## Facade công khai của module ROD cung cấp thông số trang bị đã kiểm tra hợp lệ.
+## Facade công khai của module ROD quản lý trang bị đang chọn và thông số đã kiểm tra.
 
 const DEFAULT_ROD_PATH: String = "res://modules/rod/data/rods/bamboo_rod.tres"
 const DEFAULT_REEL_PATH: String = "res://modules/rod/data/reels/starter_reel.tres"
 const DEFAULT_LINE_PATH: String = "res://modules/rod/data/lines/nylon_line.tres"
 const DEFAULT_BAIT_PATH: String = "res://modules/rod/data/baits/shrimp_bait.tres"
+const UNEQUIPPED_LINE_BREAK_THRESHOLD: float = 100.0
+
+const ROD_PATHS: Dictionary = {&"bamboo_rod": DEFAULT_ROD_PATH}
+const REEL_PATHS: Dictionary = {&"starter_reel": DEFAULT_REEL_PATH}
+const LINE_PATHS: Dictionary = {&"nylon_line": DEFAULT_LINE_PATH}
+const BAIT_PATHS: Dictionary = {&"shrimp_bait": DEFAULT_BAIT_PATH}
 
 var _initialized: bool = false
 var _active_rod: RodData = null
@@ -41,49 +47,103 @@ func is_initialized() -> bool:
     return _initialized
 
 
-## Trả về control_power của cần câu đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
+func equip_rod(rod_id: StringName) -> bool:
+    if not _initialized or rod_id == &"" or not ROD_PATHS.has(rod_id):
+        return false
+    var rod: RodData = ResourceLoader.load(str(ROD_PATHS[rod_id])) as RodData
+    if rod == null or not rod.is_valid() or rod.id != rod_id:
+        return false
+    _active_rod = rod
+    return true
+
+
+func equip_reel(reel_id: StringName) -> bool:
+    if not _initialized or reel_id == &"" or not REEL_PATHS.has(reel_id):
+        return false
+    var reel: ReelData = ResourceLoader.load(str(REEL_PATHS[reel_id])) as ReelData
+    if reel == null or not reel.is_valid() or reel.id != reel_id:
+        return false
+    _active_reel = reel
+    return true
+
+
+func equip_line(line_id: StringName) -> bool:
+    if not _initialized or line_id == &"" or not LINE_PATHS.has(line_id):
+        return false
+    var line: LineData = ResourceLoader.load(str(LINE_PATHS[line_id])) as LineData
+    if line == null or not line.is_valid() or line.id != line_id:
+        return false
+    _active_line = line
+    return true
+
+
+func equip_bait(bait_id: StringName) -> bool:
+    if not _initialized or bait_id == &"" or not BAIT_PATHS.has(bait_id):
+        return false
+    var bait: BaitData = ResourceLoader.load(str(BAIT_PATHS[bait_id])) as BaitData
+    if bait == null or not bait.is_valid() or bait.id != bait_id:
+        return false
+    _active_bait = bait
+    return true
+
+
+func unequip_rod() -> void:
+    if _initialized: _active_rod = null
+
+
+func unequip_reel() -> void:
+    if _initialized: _active_reel = null
+
+
+func unequip_line() -> void:
+    if _initialized: _active_line = null
+
+
+func unequip_bait() -> void:
+    if _initialized: _active_bait = null
+
+
+func get_equipped_rod_id() -> StringName:
+    return _active_rod.id if _initialized and _active_rod != null else &""
+
+
+func get_equipped_reel_id() -> StringName:
+    return _active_reel.id if _initialized and _active_reel != null else &""
+
+
+func get_equipped_line_id() -> StringName:
+    return _active_line.id if _initialized and _active_line != null else &""
+
+
+func get_equipped_bait_id() -> StringName:
+    return _active_bait.id if _initialized and _active_bait != null else &""
+
+
 func get_control_power() -> float:
-    if not _initialized or _active_rod == null:
-        return 0.0
-    return _active_rod.control_power
+    if not _initialized: return 0.0
+    return _active_rod.control_power if _active_rod != null else 1.0
 
 
-## Trả về drag_force của máy câu đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
 func get_drag_force() -> float:
-    if not _initialized or _active_reel == null:
-        return 0.0
-    return _active_reel.drag_force
+    if not _initialized: return 0.0
+    return _active_reel.drag_force if _active_reel != null else 1.0
 
 
-## Trả về retrieve_speed của máy câu đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
 func get_retrieve_speed() -> float:
-    if not _initialized or _active_reel == null:
-        return 0.0
-    return _active_reel.retrieve_speed
+    if not _initialized: return 0.0
+    return _active_reel.retrieve_speed if _active_reel != null else 1.0
 
 
-## Trả về ngưỡng đứt dây hiệu dụng của dây câu đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
 func get_effective_break_threshold() -> float:
-    if not _initialized or _active_line == null:
-        return 0.0
-    return _active_line.get_effective_break_threshold()
+    if not _initialized: return 0.0
+    return _active_line.get_effective_break_threshold() if _active_line != null else UNEQUIPPED_LINE_BREAK_THRESHOLD
 
 
-## Trả về bản sao độc lập danh sách nhóm cá thu hút của mồi đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
 func get_target_fish_groups() -> Array[StringName]:
-    if not _initialized or _active_bait == null:
-        return []
+    if not _initialized or _active_bait == null: return []
     return _active_bait.target_fish_groups.duplicate()
 
 
-## Trả về attraction_bonus của mồi đang hoạt động.
-## Caller phải kiểm tra is_initialized() trước khi gọi.
 func get_attraction_bonus() -> float:
-    if not _initialized or _active_bait == null:
-        return 0.0
-    return _active_bait.attraction_bonus
+    if not _initialized: return 0.0
+    return _active_bait.attraction_bonus if _active_bait != null else 1.0

@@ -41,9 +41,10 @@ ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (c�
   - `get_drag_force() -> float`: trả về `drag_force` của máy câu đang hoạt động (không trả về Resource `ReelData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
   - `get_retrieve_speed() -> float`: trả về `retrieve_speed` của máy câu đang hoạt động (không trả về Resource `ReelData`). Caller phải kiểm tra `is_initialized()` trước khi gọi.
   - `get_effective_break_threshold() -> float`: trả về `LineData.get_effective_break_threshold()` của dây câu đang hoạt động (trả `0.0` nếu chưa khởi tạo). Caller phải kiểm tra `is_initialized()` trước khi gọi.
-  - `get_target_fish_groups() -> Array[StringName]`: trả về bản sao độc lập danh sách nhóm cá thu hút của mồi đang hoạt động (trả `[]` nếu chưa khởi tạo).
-  - `get_attraction_bonus() -> float`: trả về `attraction_bonus` của mồi đang hoạt động (trả `0.0` nếu chưa khởi tạo).
-- Chọn/trang bị/tháo trang bị và lưu trạng thái thuộc `ROD-07` (chưa triển khai).
+  - `get_target_fish_groups() -> Array[StringName]`: trả về bản sao độc lập danh sách nhóm cá thu hút của mồi đang hoạt động (trả `[]` nếu chưa khởi tạo hoặc đã tháo mồi).
+  - `get_attraction_bonus() -> float`: trả về `attraction_bonus` của mồi đang hoạt động (trả `0.0` nếu chưa khởi tạo, `1.0` nếu đã tháo mồi).
+  - Chọn/tháo trang bị trong bộ nhớ (ROD-07A): `equip_rod(id)`, `equip_reel(id)`, `equip_line(id)`, `equip_bait(id)` trả `bool` (từ chối ID rỗng/không hợp lệ và giữ nguyên loadout hiện tại); `unequip_rod()`, `unequip_reel()`, `unequip_line()`, `unequip_bait()`; `get_equipped_rod_id()`, `get_equipped_reel_id()`, `get_equipped_line_id()`, `get_equipped_bait_id()`. Khi đã khởi tạo nhưng tháo slot: cần/máy trả `1.0`, dây trả fallback an toàn `100.0`, mồi trả `[]` và `1.0`.
+- Lưu/tải trạng thái trang bị thuộc `ROD-07B` (chưa triển khai).
 - Các module khác chỉ gọi `RodAPI`, không truy cập trực tiếp `data/` nội bộ của ROD.
 - Mỗi file GDScript tối đa 149 dòng vật lý, dùng 4 spaces indentation.
 - Không tuyên bố kiểm tra runtime trước khi chủ dự án xác nhận trên Android.
