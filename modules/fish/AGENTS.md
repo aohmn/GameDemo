@@ -29,5 +29,10 @@ Sở hữu dữ liệu loài cá, tỷ lệ chọn cá và model voxel/animation
 - `presentation/grouper/fins.gd`: vây lưng rộng, vây hậu môn, vây ngực và đuôi quạt tròn.
 - `presentation/grouper/animator.gd`: chuyển động bơi chậm nặng, vùng vẫy mạnh và blend 0.2s.
 - `presentation/grouper/grouper.gd`: lắp ráp các đốt thân/vây ngực Cá mú và điều khiển animator.
+- `presentation/anchovy/palette.gd`: bảng màu bạc-xanh, material dùng chung và bake voxel cho Cá cơm.
+- `presentation/anchovy/shape.gd`: thân cá cơm thon dài 18 cột, đầu nhọn, sọc bạc và mắt lớn hai bên.
+- `presentation/anchovy/fins.gd`: vây lưng nhỏ, vây hậu môn, vây ngực và đuôi chẻ.
+- `presentation/anchovy/animator.gd`: chuyển động bơi nhanh nhẹn, vùng vẫy mạnh và blend 0.2s.
+- `presentation/anchovy/anchovy.gd`: lắp ráp các đốt thân/vây ngực Cá cơm và điều khiển animator.
 
 Đèn Ma là model presentation nội bộ của Fish; viewer chỉ dùng để trưng bày. Fishing chỉ gọi FishAPI, không truy cập script/model nội bộ. Checklist roadmap chỉ hoàn tất sau xác nhận Android của chủ dự án.

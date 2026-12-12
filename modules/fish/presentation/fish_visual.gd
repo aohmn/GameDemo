@@ -5,6 +5,7 @@ var _fish_id: String = "anchovy"
 var _tail: Node3D
 var _mackerel: MackerelModel
 var _grouper: GrouperModel
+var _anchovy: AnchovyModel
 var _time: float = 0.0
 var _struggling: bool = false
 
@@ -18,6 +19,8 @@ func set_struggling(active: bool) -> void:
         _mackerel.set_struggling(active)
     if _grouper != null:
         _grouper.set_struggling(active)
+    if _anchovy != null:
+        _anchovy.set_struggling(active)
 
 func _ready() -> void:
     if get_child_count() == 0:
@@ -29,6 +32,12 @@ func _build_model() -> void:
     _tail = null
     _mackerel = null
     _grouper = null
+    _anchovy = null
+    if _fish_id == "anchovy":
+        _anchovy = AnchovyModel.new()
+        _anchovy.set_struggling(_struggling)
+        add_child(_anchovy)
+        return
     if _fish_id == "mackerel":
         _mackerel = MackerelModel.new()
         _mackerel.set_struggling(_struggling)
