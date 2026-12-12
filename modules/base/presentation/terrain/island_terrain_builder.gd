@@ -2,7 +2,7 @@ extends Node3D
 
 const SEGMENTS: int = 60
 const TERRAIN_MATERIAL: StandardMaterial3D = preload("res://modules/base/presentation/terrain/island_terrain_material.tres")
-const PLATEAU_HEIGHT: float = 2.6
+const PLATEAU_HEIGHT: float = 1.6
 
 func _ready() -> void:
 	_build_island_mesh()
@@ -21,7 +21,7 @@ func _build_island_mesh() -> void:
 	var colors: PackedColorArray = PackedColorArray()
 	var rings: Array[PackedVector3Array] = []
 	var radii: Array[float] = [12.5, 13.7, 15.2, 16.9, 19.6, 21.8, 23.8, 25.8]
-	var heights: Array[float] = [PLATEAU_HEIGHT, 2.3, 1.35, -0.1, -2.65, -3.95, -4.85, -6.4]
+	var heights: Array[float] = [PLATEAU_HEIGHT, 1.3, 0.45, -0.8, -2.85, -3.95, -4.85, -6.4]
 	var amplitudes: Array[float] = [0.025, 0.065, 0.11, 0.145, 0.175, 0.19, 0.16, 0.12]
 	for ring_index in range(radii.size()):
 		var ring: PackedVector3Array = PackedVector3Array()
