@@ -48,6 +48,8 @@
 
 ## Nhật ký
 
+- Làm mới vùng nước ven đảo: thêm đáy biển procedural chuyển màu từ cát nông sang xanh lục lam và xanh sâu, cụm đá ngầm/cỏ biển, tăng cụm cây tán rộng trên đảo; shader nước xanh ngọc có độ trong cao ở vùng gần bờ và giảm dần ở vùng sâu. Chờ chủ dự án kiểm tra hình ảnh, độ trong và hiệu năng trên Android; không đánh dấu checklist khi chưa xác nhận.
+
 - Đã mở rộng `base_island_overview.tscn`: đảo tự nhiên, bờ cát/vách đá, lối đi và bốn khu tiện ích; bổ sung cầu dẫn có collision xuống bến MARINA với ba vị trí neo trực quan, đèn bến, console cho các khu chức năng, ghế khu sinh hoạt và sàn câu cá FISHING PIER. Các hạng mục checklist vẫn chờ chủ dự án kiểm tra trên Android; berth ID/API và tương tác gameplay chưa được triển khai.
 - Chuyển joystick đi bộ sang scene công khai của INPUT; BASE chỉ nhận tín hiệu vector từ component dùng chung. Chưa xác nhận trên Android.
 - Thay địa hình trụ và các khối cầu trang trí không đạt yêu cầu bằng mesh địa hình tam giác procedural: mặt đảo phẳng để đi bộ, sườn cát chuyển tiếp, vách đá nhiều lớp và chân đảo chìm; giữ nguyên bố cục tiện ích, bến và sàn câu cá. Chưa xác nhận hình ảnh/collision trên Android.
