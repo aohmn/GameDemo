@@ -103,33 +103,34 @@ func _floor_depth(radius: float) -> float:
 
 func _build_shore_trees() -> void:
 	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.2
-	trunk_mesh.bottom_radius = 0.34
-	trunk_mesh.height = 2.8
+	trunk_mesh.top_radius = 0.15
+	trunk_mesh.bottom_radius = 0.26
+	trunk_mesh.height = 2.1
 	trunk_mesh.radial_segments = 6
 	var crown_mesh := SphereMesh.new()
-	crown_mesh.radius = 1.35
-	crown_mesh.height = 1.45
+	crown_mesh.radius = 0.88
+	crown_mesh.height = 0.94
 	crown_mesh.radial_segments = 7
 	crown_mesh.rings = 4
 	var trunk_mat := StandardMaterial3D.new()
 	trunk_mat.albedo_color = Color(0.34, 0.23, 0.14)
 	var leaf_mat := StandardMaterial3D.new()
-	leaf_mat.albedo_color = Color(0.19, 0.39, 0.17)
-	for i in range(5):
-		var angle := 0.45 + float(i) * 1.22
+	leaf_mat.albedo_color = Color(0.22, 0.44, 0.19)
+	var tree_angles: Array[float] = [2.25, 3.65, 5.15]
+	for i in range(tree_angles.size()):
+		var angle := tree_angles[i]
 		var tree := Node3D.new()
-		tree.position = Vector3(cos(angle) * 9.8, 3.85, sin(angle) * 9.8)
+		tree.position = Vector3(cos(angle) * 10.6, -3.35, sin(angle) * 10.6)
 		var trunk := MeshInstance3D.new()
 		trunk.mesh = trunk_mesh
 		trunk.material_override = trunk_mat
-		trunk.position.y = 1.35
+		trunk.position.y = 1.05
 		tree.add_child(trunk)
-		for lobe in range(4):
+		for lobe in range(3):
 			var crown := MeshInstance3D.new()
 			crown.mesh = crown_mesh
 			crown.material_override = leaf_mat
-			var offset := Vector3(cos(float(lobe) * TAU / 4.0) * 0.72, 2.65 + float(lobe % 2) * 0.22, sin(float(lobe) * TAU / 4.0) * 0.72)
+			var offset := Vector3(cos(float(lobe) * TAU / 3.0) * 0.48, 2.0 + float(lobe % 2) * 0.16, sin(float(lobe) * TAU / 3.0) * 0.48)
 			crown.position = offset
 			tree.add_child(crown)
 		add_child(tree)
