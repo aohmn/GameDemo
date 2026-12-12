@@ -96,3 +96,6 @@ func get_player_facing_direction() -> Vector3:
             return forward.normalized()
     var fallback: Vector3 = -global_basis.z
     return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
+
+func get_boarding_world_position() -> Vector3:
+    return _walker.global_position if _walker != null and is_instance_valid(_walker) else Vector3.ZERO
