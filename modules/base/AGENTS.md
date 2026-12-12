@@ -39,6 +39,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
   - `set_player_handoff_active(active: bool) -> bool`: bật/tắt bàn giao nhân vật sang SHIP (dừng di chuyển, ẩn `PlayerVisual`, tắt collision và joystick khi active; khôi phục khi inactive).
   - `set_player_world_position(position: Vector3) -> bool`: đặt vị trí world-space cho `PlayerCharacter` và xóa vận tốc/input dư.
   - `get_player_world_position() -> Vector3`: lấy vị trí world-space hiện tại của `PlayerCharacter`. Module khác không được truy cập trực tiếp node `PlayerCharacter`.
+  - `set_player_camera_active(active: bool) -> bool`: bật/tắt camera theo dõi của PLAYER để GameRoot bàn giao quyền camera giữa BASE và SHIP; trả `false` nếu player/controller chưa sẵn sàng.
 
 ## File sở hữu
 - `api/base_api.gd`: facade công khai `BaseAPI` cung cấp berth transform, điểm xuống an toàn, kiểm tra vùng tương tác và phát tín hiệu yêu cầu lên thuyền.
@@ -51,7 +52,7 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; nút `RA KHƠI` và `LÊN THUYỀN` chỉ hiện khi `BaseAPI.is_player_near_berth()` xác nhận PLAYER trong vùng tương tác; thao tác lên thuyền lấy điểm cầu cảng từ `BaseAPI.get_disembark_position()` và gọi `BaseAPI.request_boarding()`, không hardcode tọa độ bến trong UI.
 - `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
 - `scenes/player_character.tscn`: `CharacterBody3D`, collision, camera bám theo, instance joystick từ public scene `res://modules/input/api/touch_joystick.tscn` và instance hình ảnh nhân vật từ public scene `res://modules/player/api/player_visual.tscn`.
-- `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera, theo dõi nhân vật và xoay camera bằng thao tác vuốt ở nửa phải màn hình.
+- `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera, theo dõi nhân vật và xoay camera bằng thao tác vuốt ở nửa phải màn hình. Public `set_camera_active(bool)` chỉ bật/tắt `FollowCamera.current`, không thay đổi trạng thái di chuyển.
 
 ## Phụ thuộc
 - BASE sử dụng joystick qua scene/API công khai của INPUT; không preload script hoặc truy cập implementation nội bộ INPUT.
