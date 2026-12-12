@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaitData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/bait_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shrimp_bait"
+display_name = "Mồi Tôm Tươi"
+description = "Thu hút các loài cá ven bờ và cá rạn."
+target_fish_groups = Array[StringName]([&"coastal", &"reef"])
+attraction_bonus = 1.15

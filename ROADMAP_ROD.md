@@ -17,4 +17,4 @@
 **Điều kiện hoàn tất:** Thay đổi trang bị tạo khác biệt đo được; lựa chọn trang bị được lưu và tải đúng.
 
 ## Nhật ký
-- Chưa có task nào được xác nhận hoàn thành.
+- Hoàn thành lớp dữ liệu nền tảng ROD-01 (`RodData`, `ReelData`, `LineData`, `BaitData`), các file mẫu `.tres` và tài liệu `modules/rod/AGENTS.md`. Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.

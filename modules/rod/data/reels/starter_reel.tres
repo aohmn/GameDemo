@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ReelData" format=3]
+
+[ext_resource type="Script" path="res://modules/rod/data/reel_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"starter_reel"
+display_name = "Máy Câu Khởi Đầu"
+description = "Máy câu đơn giản với lực kéo ổn định."
+drag_force = 1.0
+retrieve_speed = 1.0
