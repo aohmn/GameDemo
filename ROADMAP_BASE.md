@@ -63,3 +63,5 @@
 - Tách quyền sở hữu hình ảnh nhân vật chính sang PLAYER (`res://modules/player/api/player_visual.tscn`); BASE giữ `CharacterBody3D`, collision, vị trí, di chuyển và camera bám theo. Chưa kiểm tra trên Android.
 - Thiết kế lại địa hình đảo BASE (Phần 1): tăng độ bất quy tắc tự nhiên của đường bờ biển (60 phân đoạn, nhiều tần số sóng), phân tầng rõ mặt cỏ phẳng đi bộ (`y = 3.82`, bán kính tối thiểu `12.25` khớp `IslandPhysics`), sườn đất/đá chuyển tiếp, bãi cát sáng rộng, cát ướt ngang mực nước (`y ~ -3.95`) và nền đá ngập nước (`y = -4.85` đến `-6.4`). Giữ nguyên collision, bến, sàn câu cá và các khu chức năng. Chưa kiểm tra trên Android.
 
+
+- Bổ sung public berth contract cho MARINA berth 02: marker neo thuyền world-space (tọa độ `(29, -4.2, 4.7)`, hướng `90°`), marker điểm xuống an toàn trên cầu cảng `(29, -3.35, 0)`, kiểm tra vùng tương tác 8 m và xác thực yêu cầu boarding trước khi phát signal. BASE chỉ cung cấp dữ liệu/điểm tiếp cận; SHIP vẫn sở hữu trạng thái thuyền. Chờ tích hợp SHIP và xác nhận trên Android.
