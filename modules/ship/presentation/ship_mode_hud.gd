@@ -28,3 +28,8 @@ func _ready() -> void:
 func set_walk_mode(walk_mode: bool) -> void:
     if _button != null:
         _button.text = "LÁI THUYỀN" if walk_mode else "ĐI BỘ"
+
+
+func set_controls_enabled(enabled: bool) -> void:
+    if _button != null:
+        _button.disabled = not enabled

@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
     if facing.length_squared() > 0.04:
         var target_angle: float = atan2(facing.x, facing.y)
         rotation.y = lerp_angle(rotation.y, target_angle, minf(TURN_RATE * delta, 1.0))
-    if _mode == ControlMode.WALK:
+    if _controls_enabled and _mode == ControlMode.WALK:
         _presentation.step_walker(delta, _control_rig.get_camera_yaw(), global_basis)
 
 
@@ -60,8 +60,11 @@ func set_controls_enabled(enabled: bool) -> void:
         return
     _controls_enabled = enabled
     _control_rig.set_controls_enabled(enabled)
+    if _mode_hud != null:
+        _mode_hud.set_controls_enabled(enabled)
     if not enabled:
         request_stop()
+        _presentation.set_walk_input(Vector2.ZERO)
     controls_enabled_changed.emit(enabled)
 
 
@@ -95,6 +98,8 @@ func _on_joystick_changed(value: Vector2) -> void:
 
 
 func _on_mode_toggled() -> void:
+    if not _controls_enabled:
+        return
     if _mode == ControlMode.DRIVE:
         _mode = ControlMode.WALK
         request_stop()
