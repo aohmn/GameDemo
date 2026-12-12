@@ -3,13 +3,13 @@
 ## Vai trò
 ROD sở hữu dữ liệu cấu hình và trạng thái trang bị câu cá (cần câu, máy câu, dây câu, mồi). Godot 4.8, GDScript, Android landscape.
 
-## Phạm vi hiện tại (ROD-01, ROD-02, ROD-03A, ROD-04A)
+## Phạm vi hiện tại (ROD-01..ROD-07A)
 - Chuẩn hóa lớp dữ liệu Resource và giới hạn chỉ số hợp lệ cho 4 nhóm trang bị: `RodData`, `ReelData`, `LineData`, `BaitData`.
-- Mở facade công khai `RodAPI` cung cấp `control_power` (cần câu) và `drag_force`, `retrieve_speed` (máy câu).
-- Chưa triển khai gameplay câu cá, vật lý dây/cần, cửa hàng, UI hoặc chọn/lưu trang bị (`ROD-07`).
+- Mở facade công khai `RodAPI` cung cấp thông số (`control_power`, `drag_force`, `retrieve_speed`, `effective_break_threshold`, `target_fish_groups`, `attraction_bonus`) và chọn/tháo/truy vấn trang bị trong bộ nhớ (`ROD-07A`).
+- Chưa triển khai lưu/tải trang bị (`ROD-07B`), cửa hàng hoặc UI.
 
 ## Danh sách file
-- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
+- `api/rod_api.gd`: facade công khai `RodAPI` (`initialize()`, `is_initialized()`, `equip_*`, `unequip_*`, `get_equipped_*_id()`, `get_control_power()`, `get_drag_force()`, `get_retrieve_speed()`, `get_effective_break_threshold()`, `get_target_fish_groups()`, `get_attraction_bonus()`).
 - `data/rod_data.gd`: Resource `RodData` và hàm kiểm tra `is_valid()`.
 - `data/reel_data.gd`: Resource `ReelData` và hàm kiểm tra `is_valid()`.
 - `data/line_data.gd`: Resource `LineData`, `get_effective_break_threshold()` và `is_valid()`.

@@ -89,32 +89,20 @@ func equip_bait(bait_id: StringName) -> bool:
 
 func unequip_rod() -> void:
     if _initialized: _active_rod = null
-
-
 func unequip_reel() -> void:
     if _initialized: _active_reel = null
-
-
 func unequip_line() -> void:
     if _initialized: _active_line = null
-
-
 func unequip_bait() -> void:
     if _initialized: _active_bait = null
 
 
 func get_equipped_rod_id() -> StringName:
     return _active_rod.id if _initialized and _active_rod != null else &""
-
-
 func get_equipped_reel_id() -> StringName:
     return _active_reel.id if _initialized and _active_reel != null else &""
-
-
 func get_equipped_line_id() -> StringName:
     return _active_line.id if _initialized and _active_line != null else &""
-
-
 func get_equipped_bait_id() -> StringName:
     return _active_bait.id if _initialized and _active_bait != null else &""
 
