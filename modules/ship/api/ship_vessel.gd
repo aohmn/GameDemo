@@ -9,6 +9,7 @@ signal disembarked(berth_id: StringName, dock_position: Vector3)
 
 const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
 const BoardingStateScript = preload("res://modules/ship/core/ship_boarding_state.gd")
+const MooringStateScript = preload("res://modules/ship/core/ship_mooring_state.gd")
 
 enum ControlMode { DRIVE, WALK }
 
@@ -20,7 +21,7 @@ var _controls_enabled: bool = true
 var _mode: ControlMode = ControlMode.DRIVE
 var _mode_hud: ShipModeHud
 var _boarding := BoardingStateScript.new() as ShipBoardingState
-
+var _mooring := MooringStateScript.new() as ShipMooringState
 
 func _ready() -> void:
     _control_rig.joystick_changed.connect(_on_joystick_changed)
@@ -31,7 +32,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     _control_rig.set_follow_position(global_position)
 func _physics_process(delta: float) -> void:
-    ShipDrivePhysics.step_drive(self, _input_vector, _control_rig.get_camera_yaw(), delta)
+    if _mooring.is_moored:
+        velocity = Vector3.ZERO
+    else:
+        ShipDrivePhysics.step_drive(self, _input_vector, _control_rig.get_camera_yaw(), delta)
     if _controls_enabled and _mode == ControlMode.WALK:
         _presentation.step_walker(delta, _control_rig.get_camera_yaw(), global_basis)
 func set_controls_enabled(enabled: bool) -> void:
@@ -51,7 +55,21 @@ func get_position_snapshot() -> Vector3:
     return global_position
 func get_heading_degrees() -> float:
     return rad_to_deg(rotation.y)
-
+func is_moored() -> bool:
+    return _mooring.is_moored
+func get_moored_berth_id() -> StringName:
+    return _mooring.berth_id
+func moor_at_berth(berth_id: StringName, world_position: Vector3, heading_degrees: float) -> bool:
+    if _boarding.onboard or _boarding.pending != ShipBoardingState.Pending.NONE: return false
+    if not _mooring.moor_at_berth(berth_id, world_position, heading_degrees): return false
+    global_position = world_position
+    rotation.y = deg_to_rad(heading_degrees)
+    velocity = Vector3.ZERO
+    request_stop()
+    _presentation.set_walk_input(Vector2.ZERO)
+    return true
+func release_mooring() -> bool:
+    return _mooring.release_mooring()
 
 func get_player_facing_direction() -> Vector3:
     if _presentation != null:
@@ -59,10 +77,8 @@ func get_player_facing_direction() -> Vector3:
     var fallback: Vector3 = -global_basis.z
     return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
 
-
 func has_rod_tip() -> bool:
     return _presentation != null and _presentation.has_rod_tip()
-
 
 func get_rod_tip_position() -> Vector3:
     if _presentation != null:
@@ -72,7 +88,6 @@ func get_rod_tip_position() -> Vector3:
 
 func set_rod_tension(tension: float) -> void:
     _presentation.set_rod_tension(tension)
-
 
 func set_player_pose(pose: StringName) -> void:
     if _presentation != null: _presentation.set_player_pose(pose)
@@ -86,7 +101,6 @@ func set_player_look_at(world_point: Vector3) -> void:
     if _presentation != null: _presentation.set_player_look_at(world_point)
 func clear_player_look() -> void:
     if _presentation != null: _presentation.clear_player_look()
-
 
 func is_onboard() -> bool:
     return _boarding.onboard
@@ -111,16 +125,15 @@ func confirm_disembark() -> bool:
 func cancel_pending_transition() -> bool:
     return _boarding.cancel_pending_transition()
 
-
 func _on_joystick_changed(value: Vector2) -> void:
     if not _controls_enabled:
         return
     var clamped: Vector2 = value.limit_length(1.0)
     if _mode == ControlMode.DRIVE:
+        if _mooring.is_moored: return
         _input_vector = clamped
     else:
         _presentation.set_walk_input(clamped)
-
 
 func _on_mode_toggled() -> void:
     if not _controls_enabled:
