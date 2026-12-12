@@ -4,6 +4,7 @@ class_name FishVisual
 var _fish_id: String = "anchovy"
 var _tail: Node3D
 var _mackerel: MackerelModel
+var _grouper: GrouperModel
 var _time: float = 0.0
 var _struggling: bool = false
 
@@ -15,6 +16,8 @@ func set_struggling(active: bool) -> void:
     _struggling = active
     if _mackerel != null:
         _mackerel.set_struggling(active)
+    if _grouper != null:
+        _grouper.set_struggling(active)
 
 func _ready() -> void:
     if get_child_count() == 0:
@@ -25,10 +28,16 @@ func _build_model() -> void:
         child.queue_free()
     _tail = null
     _mackerel = null
+    _grouper = null
     if _fish_id == "mackerel":
         _mackerel = MackerelModel.new()
         _mackerel.set_struggling(_struggling)
         add_child(_mackerel)
+        return
+    if _fish_id == "grouper":
+        _grouper = GrouperModel.new()
+        _grouper.set_struggling(_struggling)
+        add_child(_grouper)
         return
     var body_color: Color = Color(0.48, 0.68, 0.72)
     var dark_color: Color = Color(0.12, 0.28, 0.38)
