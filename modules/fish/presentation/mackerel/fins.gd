@@ -42,6 +42,9 @@ static func add_tail_fins(voxels: Dictionary) -> void:
         var y_off: int = step + 1
         voxels[Vector3i(cx, y_off, 0)] = MackerelPalette.FIN
         voxels[Vector3i(cx, -y_off - 1, 0)] = MackerelPalette.FIN
+        if step > 0:
+            voxels[Vector3i(cx, y_off - 1, 0)] = MackerelPalette.FIN
+            voxels[Vector3i(cx, -y_off, 0)] = MackerelPalette.FIN
         if step == 0:
             voxels[Vector3i(cx, 0, 0)] = MackerelPalette.FIN
             voxels[Vector3i(cx, -1, 0)] = MackerelPalette.FIN
