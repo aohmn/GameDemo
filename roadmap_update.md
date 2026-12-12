@@ -152,3 +152,6 @@ Mỗi task Builder phải giới hạn trong một module; tích hợp liên mod
 
 
 - Tiến độ UPDATE-04 (BASE): UI `RA KHƠI`/`LÊN THUYỀN` lấy vùng tương tác và điểm cầu cảng từ BaseAPI thay vì tự tính bằng tọa độ hardcode; thao tác nút gọi `BaseAPI.request_boarding()`. Chưa nối consumer SHIP và chưa xác nhận Android; UPDATE-04 chưa đánh dấu hoàn tất.
+
+
+- Tích hợp GameRoot: project khởi chạy qua `scenes/game_root.tscn`; GameRoot nạp public scene BASE/SHIP, neo thuyền theo berth BASE, nối boarding/disembark và chuyển quyền camera/điều khiển qua public API. Chưa xác nhận luồng MAP quay về GameRoot và chưa kiểm tra Android; UPDATE-05 chưa hoàn tất.
