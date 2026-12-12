@@ -33,3 +33,4 @@
 - Tích hợp `RodAPI` vào `FishingAPI`, `FishingGame`, `FishingSession`, `FishingController` và `FishingFightPhysics`: nhân `control_power` vào lực kéo cá về thuyền. Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.
 - Tích hợp thông số máy câu (`drag_force`, `retrieve_speed`) từ `RodAPI` vào `FishingFightPhysics` (ROD-04B). Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.
 - Tích hợp ngưỡng đứt dây hiệu dụng (`get_effective_break_threshold()`) từ `RodAPI` vào `FishingController` (ROD-05B), giữ nguyên bộ đếm 0.6 s và fallback `Config.SNAP_TENSION`. Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.
+- Tích hợp dữ liệu mồi câu (`get_target_fish_groups()`, `get_attraction_bonus()`) từ `RodAPI` qua `FishingAPI`/`FishingController` vào `FishAPI.roll_fish()` (ROD-06C). Chưa kiểm tra trên Android; `FISHING-09` vẫn chờ xác nhận Android.

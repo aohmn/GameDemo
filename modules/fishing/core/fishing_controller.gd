@@ -20,6 +20,8 @@ var _control_power: float = 1.0
 var _drag_force: float = 1.0
 var _retrieve_speed: float = 1.0
 var _break_threshold: float = Config.SNAP_TENSION
+var _bait_target_groups: Array[StringName] = []
+var _attraction_bonus: float = 1.0
 var _fight_physics: FishingFightPhysics
 var _rng := RandomNumberGenerator.new()
 var _fish: Dictionary = {}
@@ -40,7 +42,9 @@ func configure(
     control_power: float = 1.0,
     drag_force: float = 1.0,
     retrieve_speed: float = 1.0,
-    break_threshold: float = Config.SNAP_TENSION
+    break_threshold: float = Config.SNAP_TENSION,
+    bait_target_groups: Array[StringName] = [],
+    attraction_bonus: float = 1.0
 ) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
@@ -48,6 +52,8 @@ func configure(
     _drag_force = drag_force
     _retrieve_speed = retrieve_speed
     _break_threshold = break_threshold if is_finite(break_threshold) and break_threshold > 0.0 else Config.SNAP_TENSION
+    _bait_target_groups = bait_target_groups.duplicate()
+    _attraction_bonus = attraction_bonus
     _fight_physics = FightPhysicsScript.new() as FishingFightPhysics
     _rng.randomize()
     _set_phase(Phase.READY, "GIỮ ĐỂ NÉM")
@@ -86,7 +92,7 @@ func _cast_sequence() -> void:
     _set_phase(Phase.WAITING, "Chờ phao chìm")
     await get_tree().create_timer(_rng.randf_range(Config.BITE_WAIT_MIN, Config.BITE_WAIT_MAX)).timeout
     if _phase != Phase.WAITING: return
-    _fish = _fish_api.roll_fish()
+    _fish = _fish_api.roll_fish(_bait_target_groups, _attraction_bonus)
     _fish_api.mount_visual(_visual_root, str(_fish.get("id", "")))
     fish_selected.emit(str(_fish.get("id", "")))
     bite_signaled.emit()
