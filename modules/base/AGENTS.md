@@ -41,19 +41,15 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
   - `set_player_world_position(position: Vector3) -> bool`: đặt vị trí world-space cho `PlayerCharacter` và xóa vận tốc/input dư.
   - `get_player_world_position() -> Vector3`: lấy vị trí world-space hiện tại của `PlayerCharacter`. Module khác không được truy cập trực tiếp node `PlayerCharacter`.
   - `set_player_camera_active(active: bool) -> bool`: bật/tắt camera theo dõi của PLAYER để GameRoot bàn giao quyền camera giữa BASE và SHIP; trả `false` nếu player/controller chưa sẵn sàng.
-
-## File sở hữu
-- `api/base_api.gd`: facade công khai `BaseAPI` cung cấp berth transform, điểm xuống an toàn, kiểm tra vùng tương tác và phát tín hiệu yêu cầu lên thuyền; khóa tương tác bến khi player đang handoff.
-- `api/base_root.gd`, `api/base_root.tscn`: composition wrapper công khai, trả `BaseAPI` qua `get_public_api()`.
+  - `create_fishing_angler_source() -> FishingAnglerSource`: tạo adapter nguồn câu cá trên bờ theo hợp đồng public của FISHING; trả `null` nếu bridge chưa sẵn sàng.
+  - `is_player_fishing_source_available() -> bool`: kiểm tra nguồn câu cá trên bờ sẵn sàng và PLAYER không ở trạng thái handoff.
+- `api/base_fishing_angler_source.gd`: adapter BASE triển khai `FishingAnglerSource`, chuyển tiếp đầu cần world-space, hướng mặt và feedback câu cá qua bridge nội bộ BASE.
+- `presentation/player/base_player_fishing_bridge.gd`: bridge nội bộ BASE đọc transform `PlayerCharacter` và chỉ gọi public methods của `PlayerVisual`; không để module khác truy cập node tree PLAYER.
 - `MarinaBerth02Anchor` và `MarinaDisembarkPoint` trong `scenes/base_island_overview.tscn`: marker công khai nội bộ BASE xác định transform neo berth 02 và điểm đứng an toàn trên cầu cảng.
+- `api/base_root.gd`, `api/base_root.tscn`: composition wrapper công khai, trả `BaseAPI` qua `get_public_api()`.
 - `api/base_island_overview.tscn`: wrapper công khai của scene đảo.
 - `scenes/base_island_overview.tscn`: scene chính BASE, gồm địa hình đảo mesh tam giác low-poly nhiều tầng cao độ, mặt cỏ đi bộ, sườn cát, vách đá phân lớp và nền đá ngập nước; lối đi trung tâm, bốn khu tiện ích ngoài trời, cầu dẫn xuống bến MARINA có ba vị trí neo trực quan, sàn câu cá FISHING PIER, cây trang trí, console và giao diện đài chỉ huy.
-- `presentation/terrain/island_terrain_builder.gd`: dựng mesh địa hình đảo procedural có đường viền bất quy tắc, các mặt tam giác phẳng và màu theo lớp địa chất.
-- `presentation/terrain/island_shallows_builder.gd`: dựng đáy biển nông-sâu, đá ngầm, cỏ biển và cụm cây ven đảo bằng mesh procedural.
-- `presentation/terrain/island_terrain_material.tres`: vật liệu màu đỉnh cho mesh địa hình. Địa hình đi bộ chính là đỉnh đảo phẳng; bến có collision riêng.
-- `presentation/bridge/bridge_console.gd`: giao diện chọn ngư trường qua public `MapAPI`; nút `RA KHƠI` và `LÊN THUYỀN` chỉ hiện khi `BaseAPI.is_player_near_berth()` xác nhận PLAYER trong vùng tương tác; thao tác lên thuyền lấy điểm cầu cảng từ `BaseAPI.get_disembark_position()` và gọi `BaseAPI.request_boarding()`, không hardcode tọa độ bến trong UI.
-- `presentation/bridge/ocean_map_view.gd`: bản đồ đại dương vẽ procedural, hiển thị địa hình và điểm ngư trường, hỗ trợ chạm chọn.
-- `scenes/player_character.tscn`: `CharacterBody3D`, collision, camera bám theo, instance joystick từ public scene `res://modules/input/api/touch_joystick.tscn` và instance hình ảnh nhân vật từ public scene `res://modules/player/api/player_visual.tscn`.
+- `scenes/player_character.tscn`: `CharacterBody3D`, collision, camera bám theo, joystick và `PlayerVisual`; gắn thêm `FishingBridge` nội bộ để cung cấp dữ liệu nguồn câu trên bờ.
 - `presentation/player/player_controller.gd`: điều khiển CharacterBody3D, nhận vector từ `TouchJoystick`, di chuyển theo hướng camera, theo dõi nhân vật và xoay camera bằng thao tác vuốt ở nửa phải màn hình. Public `set_camera_active(bool)` chỉ bật/tắt `FollowCamera.current`, không thay đổi trạng thái di chuyển.
 
 ## Phụ thuộc
@@ -61,9 +57,11 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 - BASE chịu trách nhiệm camera khám phá khi PLAYER đi bộ trên đảo; vuốt nửa phải màn hình xoay camera, joystick bên trái vẫn dành cho di chuyển.
 - BASE chịu trách nhiệm mặt đất và ranh giới collision ngăn player đi xuống nước. SHIP sở hữu phương tiện và chuyển động trên nước; tích hợp qua public API.
 - BASE sử dụng hình ảnh nhân vật chính qua public scene `res://modules/player/api/player_visual.tscn`; không sở hữu mesh/material nhân vật và không truy cập implementation nội bộ PLAYER.
+- BASE gọi các public methods được tài liệu hóa của `PlayerVisual` qua bridge do BASE sở hữu; không để FISHING truy cập trực tiếp PlayerVisual.
+- FISHING cung cấp hợp đồng public `FishingAnglerSource`; BASE triển khai adapter riêng, không tạo dependency ngược từ FISHING sang BASE.
 - MAP có thể mở scene đảo qua public scene `res://modules/base/api/base_island_overview.tscn`; không preload implementation BASE.
 - BASE sử dụng môi trường bầu trời, sương mù, ánh sáng và mây voxel qua public scene `res://modules/world/api/sky_environment.tscn` của WORLD; không preload script hoặc truy cập node nội bộ WORLD.
 
 ## Roadmap
-- ROADMAP_BASE.md là nguồn checklist chính.
+- `ROADMAP_BASE.md` là nguồn checklist chính.
 - BASE-01, BASE-02 và BASE-03 chỉ được đánh dấu [x] sau khi chủ dự án xác nhận kết quả trên Android.
