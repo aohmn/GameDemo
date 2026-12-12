@@ -80,6 +80,13 @@ func get_heading_degrees() -> float:
     return rad_to_deg(rotation.y)
 
 
+func get_player_facing_direction() -> Vector3:
+    if _presentation != null:
+        return _presentation.get_player_facing_direction()
+    var fallback: Vector3 = -global_basis.z
+    return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
+
+
 func get_rod_tip_position() -> Vector3:
     return _presentation.get_rod_tip_position()
 

@@ -20,7 +20,8 @@ Scene: res://modules/ship/api/ship_vessel.tscn; root script: ShipVessel.
 - set_controls_enabled(enabled: bool): bật/tắt lái.
 - request_stop(): bỏ ga, thuyền giảm tốc theo quán tính.
 - get_position_snapshot() -> Vector3: vị trí world.
-- get_heading_degrees() -> float: hướng mũi thuyền.
+- `get_heading_degrees() -> float`: hướng mũi thuyền.
+- `get_player_facing_direction() -> Vector3`: hướng mặt world-space đã chuẩn hóa của nhân vật trên boong (`PlayerVisual` hướng `-Z`).
 - get_rod_tip_position() -> Vector3: đầu cần sau chuyển động trình diễn và uốn.
 - set_rod_tension(tension: float): điều khiển độ uốn cần, nhận tension 0–100 từ consumer.
 - Signal controls_enabled_changed(enabled: bool).

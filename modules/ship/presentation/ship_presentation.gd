@@ -54,3 +54,12 @@ func set_walk_input(value: Vector2) -> void:
 func step_walker(delta: float, camera_yaw: float, boat_basis: Basis) -> void:
     if _walker != null:
         _walker.step(delta, camera_yaw, boat_basis)
+
+
+func get_player_facing_direction() -> Vector3:
+    if _walker != null and is_instance_valid(_walker):
+        var forward: Vector3 = -_walker.global_basis.z
+        if forward.length_squared() > 0.0001:
+            return forward.normalized()
+    var fallback: Vector3 = -global_basis.z
+    return fallback.normalized() if fallback.length_squared() > 0.0001 else Vector3.FORWARD
