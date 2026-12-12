@@ -17,4 +17,5 @@
 **Điều kiện hoàn tất:** Thời gian/thời tiết thay đổi diện mạo đại dương và tác động có chủ đích đến cơ hội câu cá.
 
 ## Nhật ký
+- 2026-12-12: Khởi tạo module `modules/world/` với `api/sky_environment.tscn` (bầu trời ban ngày, mặt trời, ambient, sương mù, 14 đám mây voxel). Chưa kiểm tra trên Android.
 - Chưa có task nào được xác nhận hoàn thành.
