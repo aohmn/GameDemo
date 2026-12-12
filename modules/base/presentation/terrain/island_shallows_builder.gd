@@ -54,10 +54,10 @@ func _build_seabed() -> void:
 	add_child(floor)
 
 func _add_face(a: Vector3, b: Vector3, c: Vector3, color: Color, vertices: PackedVector3Array, normals: PackedVector3Array, colors: PackedColorArray) -> void:
-	var normal := (b - a).cross(c - a).normalized()
+	var normal := (c - a).cross(b - a).normalized()
 	vertices.append(a)
-	vertices.append(b)
 	vertices.append(c)
+	vertices.append(b)
 	for unused_index in range(3):
 		normals.append(normal)
 		colors.append(color)
