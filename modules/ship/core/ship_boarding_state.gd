@@ -14,8 +14,8 @@ var pending_berth_id: StringName = &""
 var pending_dock_position: Vector3 = Vector3.ZERO
 
 
-func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if onboard or pending != Pending.NONE:
+func request_boarding(berth_id: StringName, dock_position: Vector3, moored_berth_id: StringName) -> bool:
+    if onboard or pending != Pending.NONE or berth_id != moored_berth_id:
         return false
     if berth_id == &"" or not VALID_BERTH_IDS.has(berth_id) or not dock_position.is_finite():
         return false
@@ -25,8 +25,8 @@ func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
     return true
 
 
-func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
-    if pending != Pending.BOARDING or onboard:
+func confirm_boarding(berth_id: StringName, dock_position: Vector3, moored_berth_id: StringName) -> bool:
+    if pending != Pending.BOARDING or onboard or berth_id != moored_berth_id:
         return false
     if berth_id != pending_berth_id or not dock_position.is_equal_approx(pending_dock_position):
         return false
@@ -39,15 +39,15 @@ func confirm_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
     return true
 
 
-func request_disembark() -> bool:
-    if not onboard or pending != Pending.NONE:
+func request_disembark(moored_berth_id: StringName) -> bool:
+    if not onboard or pending != Pending.NONE or moored_berth_id == &"" or moored_berth_id != active_berth_id:
         return false
     pending = Pending.DISEMBARKING
     return true
 
 
-func confirm_disembark() -> bool:
-    if pending != Pending.DISEMBARKING or not onboard:
+func confirm_disembark(moored_berth_id: StringName) -> bool:
+    if pending != Pending.DISEMBARKING or not onboard or moored_berth_id != active_berth_id:
         return false
     pending = Pending.NONE
     onboard = false
