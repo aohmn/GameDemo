@@ -22,6 +22,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 ## File sở hữu
 - `api/map_api.gd`: facade truy vấn vùng/địa danh và chọn địa danh.
 - `api/map_location_snapshot.gd`: snapshot độc lập cho consumer.
+- `api/ocean_water.tscn`, `api/ocean_water.gd`: public scene mặt biển dùng chung (`configure(size, island_radius, island_center)`).
 - `data/map_location_data.gd`, `data/map_region_data.gd`: Resource cấu hình.
 - `data/locations/*.tres`, `data/regions/region_1.tres`: dữ liệu vùng 1 Đảo Nắng.
 - `presentation/map_world.gd`: tạo cảnh đảo, ranh giới nước và marker; instance thuyền qua public API SHIP; kết nối FishingSession và khóa/mở điều khiển theo lifecycle phiên câu.
@@ -32,6 +33,7 @@ MAP sở hữu bản đồ đại dương, vùng biển, địa danh và điểm
 
 ## Public API
 - Public scene `res://modules/map/api/map_overview.tscn`: điểm vào để mở bản đồ đại dương.
+- Public scene `res://modules/map/api/ocean_water.tscn`: mặt biển tái sử dụng; gọi `configure(size: Vector2, island_radius: float, island_center: Vector2 = Vector2.ZERO)`.
 - `MapAPI.get_region_id() -> String`
 - `MapAPI.get_region_name() -> String`
 - `MapAPI.get_region_size() -> Vector2`

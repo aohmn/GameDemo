@@ -1,7 +1,7 @@
 extends Node3D
 class_name MapOceanPresentation
 
-const WATER_SHADER: Shader = preload("res://modules/map/presentation/ocean_water.gdshader")
+const WATER_SCENE: PackedScene = preload("res://modules/map/api/ocean_water.tscn")
 const EFFECTS_SCRIPT = preload("res://modules/map/presentation/map_ocean_effects.gd")
 
 
@@ -13,24 +13,14 @@ func setup(map_api: MapAPI, ship: ShipVessel) -> void:
 
 
 func _build_water(map_api: MapAPI) -> void:
-    var sea := MeshInstance3D.new()
-    var mesh := PlaneMesh.new()
-    mesh.size = map_api.get_region_size()
-    mesh.subdivide_width = 64
-    mesh.subdivide_depth = 64
-    sea.mesh = mesh
-    sea.position.y = -1.0
-    var material := ShaderMaterial.new()
-    material.shader = WATER_SHADER
-    material.set_shader_parameter("island_radius", map_api.get_island_radius())
+    var water := WATER_SCENE.instantiate() as OceanWater
+    add_child(water)
+    water.configure(map_api.get_region_size(), map_api.get_island_radius())
+    var lagoon := Vector2(145.0, 0.0)
+    var abyss := Vector2(-125.0, -125.0)
     for location: MapLocationSnapshot in map_api.get_locations():
         if location.id == "lagoon":
-            material.set_shader_parameter(
-                "lagoon_center", Vector2(location.world_position.x, location.world_position.z)
-            )
+            lagoon = Vector2(location.world_position.x, location.world_position.z)
         elif location.id == "abyss":
-            material.set_shader_parameter(
-                "abyss_center", Vector2(location.world_position.x, location.world_position.z)
-            )
-    sea.material_override = material
-    add_child(sea)
+            abyss = Vector2(location.world_position.x, location.world_position.z)
+    water.set_zone_centers(lagoon, abyss)
