@@ -69,8 +69,8 @@ func moor_at_berth(berth_id: StringName, world_position: Vector3, heading_degree
     _presentation.set_walk_input(Vector2.ZERO)
     return true
 func release_mooring() -> bool:
+    if _boarding.pending != ShipBoardingState.Pending.NONE: return false
     return _mooring.release_mooring()
-
 func get_player_facing_direction() -> Vector3:
     if _presentation != null:
         return _presentation.get_player_facing_direction()
