@@ -27,8 +27,8 @@ BASE quản lý căn cứ là một hòn đảo tự nhiên cố định giữa 
 
 ## Public API & Scene
 - `res://modules/base/api/base_island_overview.tscn`: điểm vào công khai để trở về đảo BASE.
-- `api/base_api.gd` (`BaseAPI`):
-  - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến (`DEFAULT_BERTH_ID = &"marina_berth_0"`, `DEFAULT_DOCK_POSITION = Vector3(29.0, -3.35, 0.0)`), không gửi Node reference.
+- `api/base_api.gd` (`BaseAPI`, node `BaseAPI` trên `res://modules/base/api/base_island_overview.tscn`):
+  - `signal boarding_requested(berth_id: StringName, dock_position: Vector3)`: phát yêu cầu lên thuyền tại bến (`DEFAULT_BERTH_ID = &"marina_berth_0"`, `DEFAULT_DOCK_POSITION = Vector3(29.0, -3.35, 0.0)`), không gửi Node reference. Nút `LÊN THUYỀN` trong `BridgeConsole` gọi `BaseAPI.request_boarding()`.
   - `request_boarding(berth_id: StringName, dock_position: Vector3) -> bool`
   - `get_dock_position(berth_id: StringName) -> Vector3`
 

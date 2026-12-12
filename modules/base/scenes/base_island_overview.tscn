@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://80j4nhxpdlei"]
 
 [ext_resource type="Script" uid="uid://kx8gje2xh7u5" path="res://modules/base/presentation/bridge/bridge_console.gd" id="1_bridge_console"]
+[ext_resource type="Script" path="res://modules/base/api/base_api.gd" id="4_base_api"]
 [ext_resource type="PackedScene" path="res://modules/base/scenes/player_character.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bvfmnnpf5yvww" path="res://modules/base/presentation/terrain/island_terrain_builder.gd" id="3_terrain"]
 
@@ -454,3 +455,6 @@ omni_range = 45.0
 
 [node name="BridgeConsole" type="CanvasLayer" parent="." unique_id=1583218798]
 script = ExtResource("1_bridge_console")
+
+[node name="BaseAPI" type="Node" parent="."]
+script = ExtResource("4_base_api")

@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-signal boarding_requested(berth_id: StringName, dock_position: Vector3)
-
 const MapAPIClass = preload("res://modules/map/api/map_api.gd")
 const OceanMapView = preload("res://modules/base/presentation/bridge/ocean_map_view.gd")
 const DEFAULT_BERTH_ID: StringName = &"marina_berth_0"
@@ -14,11 +12,13 @@ var _selected_label: Label
 var _description_label: Label
 var _status_label: Label
 var _player: Node3D
+var _base_api: BaseAPI
 var _dock_button: Button
 var _board_button: Button
 
 func _ready() -> void:
 	_player = get_parent().get_node_or_null("PlayerCharacter") as Node3D
+	_base_api = get_parent().get_node_or_null("BaseAPI") as BaseAPI
 	_build_console()
 
 func _process(_delta: float) -> void:
@@ -59,7 +59,10 @@ func _build_console() -> void:
 	_board_button.position = Vector2(-220.0, -156.0)
 	_board_button.custom_minimum_size = Vector2(180.0, 56.0)
 	_board_button.visible = false
-	_board_button.pressed.connect(func() -> void: boarding_requested.emit(DEFAULT_BERTH_ID, DOCK_POSITION))
+	_board_button.pressed.connect(func() -> void:
+		if _base_api != null:
+			_base_api.request_boarding(DEFAULT_BERTH_ID, DOCK_POSITION)
+	)
 	root.add_child(_board_button)
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 8)
