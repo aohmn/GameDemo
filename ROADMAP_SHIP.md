@@ -69,6 +69,7 @@
 - Prototype SHIP đầu tiên: scene thuyền 3D công khai, gia tốc, giảm tốc quán tính và API snapshot vị trí/hướng; chưa có berth ID, neo đậu tại bến, lên/xuống thuyền, dữ liệu sở hữu hoặc chọn thuyền.
 - Trước đây SHIP tự xử lý joystick và camera orbit; đã chuyển trách nhiệm đó sang CONTROL.
 - SHIP hiện chỉ nhận vector joystick và camera yaw qua public API CONTROL, đồng thời gửi vị trí thuyền để camera bám theo. Chưa kiểm tra runtime Android.
+- Bổ sung nền tảng neo đậu trong SHIP: `ShipVessel.moor_at_berth()` nhận berth ID + vị trí/hướng world-space từ BASE, khóa chuyển động DRIVE khi neo; `release_mooring()` nhả neo. Hiện chỉ chấp nhận `marina_berth_0`. Đây mới là public API/state phía SHIP, chưa có caller BASE truyền tọa độ nên thuyền chưa tự xuất hiện tại bến MARINA. SHIP-04 vẫn chờ tích hợp BASE và xác nhận Android.
 - Thay placeholder bằng thuyền voxel 5.8 m theo local +Z, rộng 2.4 m; collision đồng bộ kích thước, thêm API vị trí đầu cần câu. Chờ kiểm tra hướng mũi, va chạm và chuyển động trình diễn trên Android.
 - Sửa SHIP: đảo dấu hai trục vector để khớp hướng joystick với góc nhìn camera; lấy camera yaw trực tiếp mỗi physics frame để hướng lái theo camera khi đang di chuyển. Chờ xác nhận trên Android.
 
