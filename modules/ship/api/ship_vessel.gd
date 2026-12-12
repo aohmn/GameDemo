@@ -2,8 +2,11 @@ extends CharacterBody3D
 class_name ShipVessel
 
 signal controls_enabled_changed(enabled: bool)
+signal boarded(berth_id: StringName, dock_position: Vector3)
+signal disembarked(berth_id: StringName, dock_position: Vector3)
 
 const ModeHudScript = preload("res://modules/ship/presentation/ship_mode_hud.gd")
+const VALID_BERTH_IDS: Array[StringName] = [&"marina_berth_0"]
 
 enum ControlMode { DRIVE, WALK }
 
@@ -19,6 +22,9 @@ var _input_vector: Vector2 = Vector2.ZERO
 var _controls_enabled: bool = true
 var _mode: ControlMode = ControlMode.DRIVE
 var _mode_hud: ShipModeHud
+var _onboard: bool = false
+var _active_berth_id: StringName = &""
+var _last_dock_position: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -70,12 +76,8 @@ func set_controls_enabled(enabled: bool) -> void:
 
 func request_stop() -> void:
     _input_vector = Vector2.ZERO
-
-
 func get_position_snapshot() -> Vector3:
     return global_position
-
-
 func get_heading_degrees() -> float:
     return rad_to_deg(rotation.y)
 
@@ -99,6 +101,26 @@ func get_rod_tip_position() -> Vector3:
 
 func set_rod_tension(tension: float) -> void:
     _presentation.set_rod_tension(tension)
+
+
+func is_onboard() -> bool:
+    return _onboard
+func request_boarding(berth_id: StringName, dock_position: Vector3) -> bool:
+    if _onboard or berth_id == &"" or not VALID_BERTH_IDS.has(berth_id) or not dock_position.is_finite():
+        return false
+    _onboard = true
+    _active_berth_id = berth_id
+    _last_dock_position = dock_position
+    boarded.emit(berth_id, dock_position)
+    return true
+func request_disembark() -> bool:
+    if not _onboard:
+        return false
+    _onboard = false
+    request_stop()
+    _presentation.set_walk_input(Vector2.ZERO)
+    disembarked.emit(_active_berth_id, _last_dock_position)
+    return true
 
 
 func _on_joystick_changed(value: Vector2) -> void:
