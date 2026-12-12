@@ -22,3 +22,4 @@
 - Hoàn thành nền tảng API cho ROD-03 (`api/rod_api.gd` với `initialize()`, `is_initialized()`, `get_control_power()`). Tích hợp vào `FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
 - Hoàn thành nền tảng API cho ROD-04A (`RodAPI` nạp/kiểm tra `starter_reel.tres` và mở `get_drag_force()`, `get_retrieve_speed()`). Tích hợp máy câu vào `FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
 - Hoàn thành nền tảng API cho ROD-05A (`RodAPI` nạp/kiểm tra `nylon_line.tres` và mở `get_effective_break_threshold()`). Tích hợp dây câu vào `FISHING` và kiểm tra trên Android vẫn chưa thực hiện; giữ nguyên checklist `[ ]`.
+- Hoàn thành tích hợp ROD-05B vào `FISHING` (`FishingAPI` truyền `get_effective_break_threshold()` vào `FishingController` để kiểm tra ngưỡng đứt dây liên tục 0.6 s). Chưa kiểm tra trên Android; giữ nguyên checklist `[ ]`.

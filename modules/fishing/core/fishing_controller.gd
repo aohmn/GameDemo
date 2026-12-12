@@ -19,6 +19,7 @@ var _visual_root: Node3D
 var _control_power: float = 1.0
 var _drag_force: float = 1.0
 var _retrieve_speed: float = 1.0
+var _break_threshold: float = Config.SNAP_TENSION
 var _fight_physics: FishingFightPhysics
 var _rng := RandomNumberGenerator.new()
 var _fish: Dictionary = {}
@@ -38,13 +39,15 @@ func configure(
     visual_root: Node3D,
     control_power: float = 1.0,
     drag_force: float = 1.0,
-    retrieve_speed: float = 1.0
+    retrieve_speed: float = 1.0,
+    break_threshold: float = Config.SNAP_TENSION
 ) -> void:
     _fish_api = fish_api
     _visual_root = visual_root
     _control_power = control_power
     _drag_force = drag_force
     _retrieve_speed = retrieve_speed
+    _break_threshold = break_threshold if is_finite(break_threshold) and break_threshold > 0.0 else Config.SNAP_TENSION
     _fight_physics = FightPhysicsScript.new() as FishingFightPhysics
     _rng.randomize()
     _set_phase(Phase.READY, "GIỮ ĐỂ NÉM")
@@ -113,7 +116,7 @@ func _physics_process(delta: float) -> void:
     _progress = float(state["progress"])
     fish_position_changed.emit(state["position"])
     fight_values_changed.emit(_progress, _force)
-    _snap_elapsed = _snap_elapsed + delta if _force >= Config.SNAP_TENSION else Config.FISH_TIMER_ZERO
+    _snap_elapsed = _snap_elapsed + delta if _force >= _break_threshold else Config.FISH_TIMER_ZERO
     _slip_elapsed = _slip_elapsed + delta if _force < Config.SLIP_TENSION else Config.FISH_TIMER_ZERO
     if float(state["distance"]) <= Config.CATCH_DISTANCE:
         _finish(true, str(_fish.get("name", "Cá")), _fish_size)

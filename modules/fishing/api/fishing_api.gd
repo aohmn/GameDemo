@@ -32,7 +32,8 @@ func initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool
         visual_root,
         rod_api.get_control_power(),
         rod_api.get_drag_force(),
-        rod_api.get_retrieve_speed()
+        rod_api.get_retrieve_speed(),
+        rod_api.get_effective_break_threshold()
     )
     return true
 func set_boat_position(position: Vector3) -> void:

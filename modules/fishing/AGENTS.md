@@ -20,7 +20,7 @@ Sở hữu lượt câu, ném phao, dây Verlet, vật lý cá, lực căng và 
 - Cá có mass theo loài và kích thước, thrust, drag nước và đổi hướng. Cá thu burst; cá mú dive và kéo nặng.
 - Bắt khi cá cách thuyền dưới 2 m; không dùng progress tích lũy theo vùng PERFECT cũ.
 - Fish profile/model chỉ lấy qua FishAPI.
-- Thông số trang bị (`control_power`, `drag_force`, `retrieve_speed`) chỉ lấy qua public `RodAPI` sau khi kiểm tra `RodAPI.is_initialized()`; `FishingFightPhysics` nhân `control_power * drag_force` vào lực kéo cá về thuyền và nhân `retrieve_speed` vào tốc độ thu dây khi đang giữ nút.
+- Thông số trang bị (`control_power`, `drag_force`, `retrieve_speed`, `effective_break_threshold`) chỉ lấy qua public `RodAPI` sau khi kiểm tra `RodAPI.is_initialized()`; `FishingFightPhysics` nhân `control_power * drag_force` vào lực kéo cá về thuyền và nhân `retrieve_speed` vào tốc độ thu dây khi đang giữ nút; `FishingController` dùng ngưỡng đứt dây hiệu dụng (fallback `Config.SNAP_TENSION` nếu giá trị không hợp lệ) với bộ đếm quá tải 0.6 s.
 
 ## File
 - api/fishing_api.gd — facade gameplay.
