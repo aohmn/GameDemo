@@ -5,14 +5,15 @@
 [ext_resource type="PackedScene" path="res://modules/base/scenes/player_character.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://bvfmnnpf5yvww" path="res://modules/base/presentation/terrain/island_terrain_builder.gd" id="3_terrain"]
 [ext_resource type="PackedScene" path="res://modules/world/api/sky_environment.tscn" id="5_sky_env"]
+[ext_resource type="Shader" path="res://modules/base/presentation/terrain/island_ocean_water.gdshader" id="6_ocean_shader"]
 
 [sub_resource type="PlaneMesh" id="OceanMesh"]
-size = Vector2(180, 180)
+size = Vector2(360, 360)
+subdivide_width = 48
+subdivide_depth = 48
 
-[sub_resource type="StandardMaterial3D" id="WaterMat"]
-albedo_color = Color(0.018, 0.15, 0.2, 1)
-metallic = 0.12
-roughness = 0.34
+[sub_resource type="ShaderMaterial" id="WaterMat"]
+shader = ExtResource("6_ocean_shader")
 
 [sub_resource type="CylinderShape3D" id="IslandCollision"]
 height = 0.26
