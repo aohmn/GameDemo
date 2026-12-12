@@ -38,8 +38,10 @@ func initialize(fish_api: FishAPI, rod_api: RodAPI, visual_root: Node3D) -> bool
         rod_api.get_attraction_bonus()
     )
     return true
+func set_source_position(position: Vector3) -> void:
+    if _controller != null: _controller.set_source_position(position)
 func set_boat_position(position: Vector3) -> void:
-    if _controller != null: _controller.set_boat_position(position)
+    set_source_position(position)
 func cast_at(position: Vector3) -> void:
     if _controller != null: _controller.cast_at(position)
 func action_tap() -> void:
