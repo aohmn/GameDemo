@@ -22,7 +22,7 @@ Vòng chơi chính: đi quanh bản đồ → tìm điểm câu → chọn cần
 - Dựng map runtime bằng mesh và shader; không dùng texture/hình asset cho địa hình, mặt nước, công trình, đạo cụ hoặc NPC map. Chỉ player, động vật và UI mới dùng sprite/texture asset pixel art 2D, đặt theo billboard hoặc lớp giao diện sao cho luôn rõ hướng và không bị che bất ngờ. Hiệu ứng môi trường của map dựng bằng mesh hoặc shader.
 - Giữ một lưới pixel, tỉ lệ nhân vật và hướng sáng nhất quán. Texture pixel art phải dùng lọc nearest, không làm nhòe hoặc nội suy mềm. Tránh dịch sprite theo tọa độ lẻ gây rung hình; nếu camera hoặc vật thể chuyển động, giữ chuyển động ổn định theo lưới đã chọn.
 - “HD pixel art” nghĩa là pixel art có cụm màu và đường nét được chăm chút, không phải ảnh mờ hoặc phóng to bằng lọc làm nhòe. Dùng bảng màu ấm, dịu; dành màu sáng và tương phản cao cho phao, cá đang cắn, điểm tương tác và vật phẩm quan trọng.
-- Khi tạo hoặc thay pixel art cho player, động vật hay UI, dùng `Sprite Studio/Sprite-Studio-2_2.html`; giữ source JSON, PNG runtime và metadata trong module sở hữu asset. Dùng lọc nearest khi hiển thị trong game.
+- Khi tạo hoặc thay pixel art cho player, động vật hay UI, dùng `Sprite Studio/Sprite-Studio-2_5.html`; giữ source JSON, PNG runtime và metadata trong module sở hữu asset. Dùng lọc nearest khi hiển thị trong game.
 - Có thể thêm gợn nước, phản chiếu cách điệu, lá lay, sương nhẹ, đom đóm, bóng đổ và hạt bụi. Hiệu ứng phải hỗ trợ không khí, không che phao, cá hay lối đi.
 - Trang trí bản đồ nhiều lớp: tiền cảnh, khu vực người chơi đi lại, mặt nước và hậu cảnh. Không đặt chi tiết trang trí lên trên điểm câu, lối đi, nhân vật hoặc vật tương tác.
 

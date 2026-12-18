@@ -122,7 +122,7 @@ res://
 | `input` | Chuyển chạm màn hình và vector joystick ảo thành signal gameplay | Đọc thiết bị bàn phím, chuột hoặc tay cầm; quy tắc di chuyển/câu cá |
 | `interaction` | Nhận biết mục tiêu gần player và gửi yêu cầu tương tác | Hành vi cụ thể của map, player hoặc fishing |
 | `progression` | Nhiệm vụ, điều kiện mở map và phần thưởng | Thực hiện câu cá hoặc dựng map |
-| `ui` | HUD, joystick ảo, nút hành động và các màn hình túi đồ/sổ cá; phát lệnh UI qua signal/API | Là nguồn dữ liệu gốc cho gameplay |
+| `ui` | HUD, joystick ảo, nút hành động và hub Sổ tay (sổ cá, túi đồ, bản đồ, nhiệm vụ); phát lệnh UI qua signal/API | Là nguồn dữ liệu gốc cho gameplay |
 | `save` | Ghi/đọc snapshot có phiên bản | Giữ tham chiếu tới node đang chạy hoặc tự điều khiển gameplay |
 
 ### Quy tắc quyền sở hữu trang bị
@@ -143,8 +143,8 @@ Mỗi module công khai một façade `api.gd`. Chỉ gọi API công khai; khô
 | Fishing | `start_cast(request)`, `set_reel_input(is_pressed)`, `cancel_fishing()` | `bite_detected`, `catch_completed(catch_record)`, `fishing_failed(reason)` |
 | Player | `set_move_input(vector)`, `set_fishing_state(state)`, `set_appearance(appearance)`, `get_public_state()` | `position_changed`, `interaction_requested(target_id)`, `appearance_changed` |
 | Input | `set_ui_movement_input(vector)` | `world_tap(screen_position)`, `movement_input_changed(vector)` |
-| UI | `set_near_fishing_spot(bool)`, `set_fishing_state(state, message)` | `action_pressed`, `movement_input_changed(vector)` |
-| Fish | `get_definition(fish_id)`, `choose_fish(fishing_context)` | `fish_choice_ready(fish_id)` nếu chọn bất đồng bộ |
+| UI | `set_near_fishing_spot(bool)`, `set_fishing_state(state, message)`, `set_hub_context(map_info, fishing_spot, fish_catalog)` | `action_pressed`, `movement_input_changed(vector)` |
+| Fish | `get_fish_for_spot(spot_id)`, `choose_fish(spot_id)` | `fish_choice_ready(fish_id)` nếu chọn bất đồng bộ |
 | Inventory | `has_item(item_id, count)`, `consume_item(item_id, count)`, `add_catch(record)` | `inventory_changed`, `item_consumption_failed(item_id)` |
 | Progression | `record_event(event)` | `quest_updated`, `map_unlocked(map_id)`, `reward_granted(reward)` |
 

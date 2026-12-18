@@ -8,10 +8,15 @@ Prototype game câu cá mobile trên Godot 4.8, khóa ở hướng ngang và h�
 2. Chạy project bằng F5. Game hiển thị màn hình tải rồi tự vào map `map_tan_thu`.
 3. Dùng joystick ảo bên trái hoặc chạm vào mặt đất để di chuyển.
 4. Nút cảm ứng dưới bên phải sẽ đưa nhân vật tới bến đò. Khi tới gần, chạm **QUĂNG CẦN**; chờ phao chìm rồi chạm **KÉO CẦN!**.
+5. Chạm **SỔ TAY** ở góc trên bên phải để mở sổ cá, túi đồ, bản đồ và mục tiêu.
 
 ## Player
 
 Player có idle, walk và fishing theo bốn hướng (`south`, `east`, `north`, `west`). Sprite sheet 36 frame được vẽ trong `Sprite Studio/`; source, PNG runtime và metadata nằm trong `module/player/assets/`. Khi đang chờ phao hoặc cá cắn, player giữ dáng câu; joystick vẫn ưu tiên dáng đi. Chi tiết pipeline nằm trong [module/player/README.md](module/player/README.md).
+
+## Sổ tay trong game
+
+Nút **SỔ TAY** mở bảng hub gồm sổ cá theo điểm câu, túi đồ, thông tin map và hướng dẫn nhiệm vụ. Danh sách cá lấy từ dữ liệu điểm câu hiện tại. Túi đồ có trạng thái trống cho tới khi module inventory được triển khai. Icon pixel art và metadata thuộc `module/ui/assets/`.
 
 ## Phạm vi prototype
 

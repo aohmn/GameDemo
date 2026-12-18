@@ -70,6 +70,10 @@ func _load_modules() -> void:
 	add_child(_hud_api)
 	_hud_api.action_pressed.connect(_on_action_pressed)
 	_hud_api.movement_input_changed.connect(_input_api.set_ui_movement_input)
+	var map_info: Dictionary = _map_api.get_map_info()
+	var primary_spot: Dictionary = _map_api.get_primary_fishing_spot()
+	var fish_catalog: Array = fish_api.call("get_fish_for_spot", str(primary_spot["id"]))
+	_hud_api.set_hub_context(map_info, primary_spot, fish_catalog)
 
 
 func _update_camera_layout() -> void:

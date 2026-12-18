@@ -1,10 +1,10 @@
 # Vẽ sprite pixel art bằng JSON (Sprite Studio)
 
-Folder này có: `Sprite-Studio-2_3.html` (tool vẽ, đừng sửa), `sprite-check.mjs` (kiểm tra JSON, đừng sửa).
+Folder này có: `Sprite-Studio-2_5.html` (tool vẽ, đừng sửa), `sprite-check.mjs` (kiểm tra JSON, đừng sửa).
 
 ## Quy trình bắt buộc
 1. Viết MỘT file JSON `sprite-agent` vào `out/<tên>.json` (tạo folder `out` nếu chưa có). Không viết giải thích vào file.
-2. Chạy: `node sprite-check.mjs out/<tên>.json --ascii 1`
+2. Chạy: `node sprite-check.mjs out/<tên>.json --ascii 1 --html Sprite-Studio-2_5.html`
 3. Nếu có dòng `LỖI`: sửa đúng lệnh được nêu (có ghi Frame, lớp, Lệnh #n) rồi chạy lại. Tối đa 5 vòng.
 4. Xem bản ASCII: hình có đúng dáng không, có sát mép canvas không, màu có quá nhiều không. Chưa ổn thì sửa và chạy lại.
 5. Khi in `OK, không có lỗi`: báo người dùng đường dẫn file. Họ mở bằng nút "Mở" hoặc dán JSON trong Sprite Studio.

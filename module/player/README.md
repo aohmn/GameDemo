@@ -18,7 +18,7 @@ Khi trạng thái fishing là `waiting` hoặc `bite`, player giữ tư thế c�
 
 ## Sprite Studio
 
-Dùng `Sprite Studio/Sprite-Studio-2_2.html` để mở `assets/player_farmer_sprite_studio.json` và chỉnh source. Xuất toàn bộ frame thành PNG với **Scale 1x, 6 cột**; giữ kích thước mỗi ô `128×160`, alpha trong suốt và điểm neo `(64,158)`. PNG runtime và metadata xuất từ Studio là:
+Dùng `Sprite Studio/Sprite-Studio-2_5.html` để mở `assets/player_farmer_sprite_studio.json` và chỉnh source. Xuất toàn bộ frame thành PNG với **Scale 1x, 6 cột**; giữ kích thước mỗi ô `128×160`, alpha trong suốt và điểm neo `(64,158)`. PNG runtime và metadata xuất từ Studio là:
 
 - `assets/player_farmer_spritesheet.png`
 - `assets/player_farmer_spritesheet.meta.json`

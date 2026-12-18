@@ -1,0 +1,141 @@
+{
+  "format": "sprite-sheet-meta",
+  "version": 1,
+  "image": "hub_icons.png",
+  "scale": 1,
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "columns": 6,
+  "rows": 1,
+  "anchor": {
+    "x": 16,
+    "y": 16
+  },
+  "fps": 1,
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "map"
+    },
+    {
+      "index": 1,
+      "x": 32,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "fish_book"
+    },
+    {
+      "index": 2,
+      "x": 64,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "bag"
+    },
+    {
+      "index": 3,
+      "x": 96,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "quest"
+    },
+    {
+      "index": 4,
+      "x": 128,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "menu"
+    },
+    {
+      "index": 5,
+      "x": 160,
+      "y": 0,
+      "w": 32,
+      "h": 32,
+      "clip": "fish"
+    }
+  ],
+  "clips": {
+    "map": {
+      "from": 0,
+      "to": 0,
+      "fps": 1
+    },
+    "fish_book": {
+      "from": 1,
+      "to": 1,
+      "fps": 1
+    },
+    "bag": {
+      "from": 2,
+      "to": 2,
+      "fps": 1
+    },
+    "quest": {
+      "from": 3,
+      "to": 3,
+      "fps": 1
+    },
+    "menu": {
+      "from": 4,
+      "to": 4,
+      "fps": 1
+    },
+    "fish": {
+      "from": 5,
+      "to": 5,
+      "fps": 1
+    }
+  },
+  "animations": {
+    "map": {
+      "frames": [
+        0
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "fish_book": {
+      "frames": [
+        1
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "bag": {
+      "frames": [
+        2
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "quest": {
+      "frames": [
+        3
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "menu": {
+      "frames": [
+        4
+      ],
+      "fps": 1,
+      "loop": true
+    },
+    "fish": {
+      "frames": [
+        5
+      ],
+      "fps": 1,
+      "loop": true
+    }
+  }
+}
