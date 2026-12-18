@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://app/game_root.gd" id="1_root"]
+
+[node name="GameRoot" type="Node3D"]
+script = ExtResource("1_root")
+
+[node name="WorldRoot" type="Node3D" parent="."]
+
+[node name="PlayerRoot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+projection = 1
+size = 18.0
+current = true

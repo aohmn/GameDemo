@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="128" viewBox="0 0 96 128" shape-rendering="crispEdges">
+  <!-- nón lá -->
+  <path d="M12 29 L45 7 L82 29 L73 35 L20 35Z" fill="#d7bd7e" stroke="#684d35" stroke-width="4"/>
+  <path d="M24 29 L45 16 L70 29Z" fill="#ead49a"/>
+  <rect x="20" y="34" width="56" height="5" fill="#594833"/>
+  <!-- tóc và mặt -->
+  <rect x="28" y="39" width="36" height="30" fill="#d99d70"/>
+  <rect x="27" y="39" width="8" height="19" fill="#382f27"/>
+  <rect x="58" y="39" width="8" height="19" fill="#382f27"/>
+  <rect x="37" y="49" width="5" height="5" fill="#2e302b"/>
+  <rect x="52" y="49" width="5" height="5" fill="#2e302b"/>
+  <rect x="42" y="60" width="12" height="4" fill="#8a4e3a"/>
+  <!-- áo chàm -->
+  <path d="M27 69 L39 65 L53 65 L68 70 L76 99 L64 105 L30 105 L20 98Z" fill="#385b58" stroke="#263f3d" stroke-width="4"/>
+  <rect x="43" y="70" width="6" height="28" fill="#d7bd7e"/>
+  <rect x="30" y="92" width="35" height="7" fill="#a8543d"/>
+  <rect x="18" y="75" width="13" height="22" fill="#d99d70"/>
+  <rect x="66" y="74" width="13" height="20" fill="#d99d70"/>
+  <!-- quần nâu và dép -->
+  <path d="M30 104 L47 104 L45 120 L34 121Z" fill="#594735"/>
+  <path d="M50 104 L65 104 L65 120 L53 121Z" fill="#594735"/>
+  <rect x="30" y="119" width="18" height="6" fill="#382f27"/>
+  <rect x="51" y="119" width="18" height="6" fill="#382f27"/>
+  <!-- cần câu gỗ -->
+  <path d="M76 72 L88 17" stroke="#684832" stroke-width="4"/>
+  <path d="M88 17 Q83 35 92 45" fill="none" stroke="#f0e1b9" stroke-width="2"/>
+</svg>

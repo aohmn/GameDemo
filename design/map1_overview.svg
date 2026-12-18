@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7edce"/><stop offset="1" stop-color="#e9d9ad"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#78b3a2"/><stop offset="1" stop-color="#337c78"/>
+    </linearGradient>
+    <pattern id="field" width="28" height="22" patternUnits="userSpaceOnUse">
+      <rect width="28" height="22" fill="#b6b66f"/><path d="M0 16 H28" stroke="#cfca7c" stroke-width="4"/>
+      <rect x="8" y="4" width="4" height="4" fill="#8e9d5c"/>
+    </pattern>
+    <pattern id="tiles" width="16" height="10" patternUnits="userSpaceOnUse">
+      <rect width="16" height="10" fill="#a8503f"/><path d="M0 9 H16 M8 0 V9" stroke="#d08b62" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#paper)"/>
+  <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#34584c" stroke-width="8"/>
+  <rect x="43" y="43" width="1514" height="914" fill="none" stroke="#ad8353" stroke-width="3"/>
+  <text x="78" y="100" fill="#28483e" font-family="monospace" font-size="35" font-weight="bold" letter-spacing="2">MAP 1 · BẾN ĐÒ CÂY GẠO</text>
+  <text x="80" y="137" fill="#6a6550" font-family="sans-serif" font-size="19">Làng quê đồng bằng Bắc Bộ ven sông · góc nhìn 3D xiên</text>
+  <rect x="1190" y="63" width="330" height="72" fill="#31594f"/>
+  <text x="1218" y="92" fill="#f3e3b8" font-family="monospace" font-size="17" font-weight="bold">MAP TÂN THỦ</text>
+  <text x="1218" y="119" fill="#cfdaa9" font-family="sans-serif" font-size="16">Điểm câu đầu tiên: Bến Đò</text>
+  <!-- map ground diamond -->
+  <path d="M658 178 L1146 402 L671 803 L173 524Z" fill="#8eaa70" stroke="#735c42" stroke-width="8"/>
+  <path d="M658 178 L1146 402 L671 803 L173 524Z" fill="none" stroke="#d9c18b" stroke-width="4" stroke-dasharray="10 10"/>
+  <!-- rice paddies in upper left -->
+  <path d="M267 405 L473 294 L602 353 L397 463Z" fill="url(#field)" stroke="#7d8055" stroke-width="5"/>
+  <path d="M282 449 L485 339 L606 394 L405 505Z" fill="url(#field)" stroke="#7d8055" stroke-width="5"/>
+  <path d="M295 493 L497 382 L615 436 L419 549Z" fill="url(#field)" stroke="#7d8055" stroke-width="5"/>
+  <!-- river and sand/grass banks -->
+  <path d="M480 195 C651 223 781 218 909 268 C1004 306 1086 340 1140 386 L1084 438 C1004 390 936 363 864 340 C729 297 612 296 495 267Z" fill="url(#water)" stroke="#527d68" stroke-width="7"/>
+  <path d="M498 267 C642 292 742 292 857 332 C946 360 1009 389 1084 438" fill="none" stroke="#d2c58c" stroke-width="15"/>
+  <g fill="#b4d3b4" opacity=".75">
+    <rect x="602" y="244" width="70" height="7"/><rect x="718" y="270" width="48" height="7"/>
+    <rect x="858" y="307" width="84" height="7"/><rect x="981" y="354" width="53" height="7"/>
+  </g>
+  <!-- village road -->
+  <path d="M287 665 C382 592 451 569 528 532 C610 492 676 477 762 469 C843 461 885 423 957 391" fill="none" stroke="#72583f" stroke-width="34"/>
+  <path d="M287 665 C382 592 451 569 528 532 C610 492 676 477 762 469 C843 461 885 423 957 391" fill="none" stroke="#c4a16a" stroke-width="22"/>
+  <path d="M710 473 C758 525 798 567 847 590" fill="none" stroke="#72583f" stroke-width="28"/>
+  <path d="M710 473 C758 525 798 567 847 590" fill="none" stroke="#c4a16a" stroke-width="17"/>
+  <path d="M700 493 C685 558 676 621 713 661 C725 674 737 679 752 686" fill="none" stroke="#72583f" stroke-width="25"/>
+  <path d="M700 493 C685 558 676 621 713 661 C725 674 737 679 752 686" fill="none" stroke="#c4a16a" stroke-width="15"/>
+  <!-- bamboo hedge -->
+  <g fill="#315c45">
+    <rect x="365" y="352" width="16" height="91"/><rect x="388" y="340" width="17" height="91"/>
+    <rect x="414" y="346" width="16" height="85"/><rect x="439" y="329" width="17" height="94"/>
+    <rect x="462" y="335" width="16" height="86"/><rect x="486" y="326" width="16" height="89"/>
+  </g>
+  <g fill="#70975d">
+    <rect x="353" y="339" width="34" height="17"/><rect x="383" y="327" width="36" height="17"/>
+    <rect x="410" y="333" width="36" height="17"/><rect x="435" y="316" width="37" height="18"/>
+    <rect x="459" y="322" width="34" height="18"/><rect x="482" y="313" width="35" height="18"/>
+  </g>
+  <!-- village gate -->
+  <g>
+    <path d="M253 636 L312 599 L370 634 L360 647 L312 620 L263 651Z" fill="#a74f3e" stroke="#6f4938" stroke-width="4"/>
+    <rect x="269" y="638" width="15" height="48" fill="#895b43"/><rect x="342" y="633" width="15" height="48" fill="#895b43"/>
+    <rect x="284" y="645" width="58" height="36" fill="#4c3b30"/>
+    <text x="277" y="708" fill="#354f3f" font-family="sans-serif" font-size="16" font-weight="bold">CỔNG LÀNG</text>
+  </g>
+  <!-- well -->
+  <g>
+    <ellipse cx="520" cy="577" rx="37" ry="17" fill="#7e8c74"/>
+    <path d="M483 577 L492 608 L548 608 L557 577Z" fill="#a99d79" stroke="#5f624f" stroke-width="4"/>
+    <ellipse cx="520" cy="577" rx="28" ry="10" fill="#345c59"/>
+    <path d="M490 585 H550 M493 596 H547" stroke="#d0bd8f" stroke-width="3"/>
+    <text x="476" y="636" fill="#354f3f" font-family="sans-serif" font-size="15" font-weight="bold">GIẾNG LÀNG</text>
+  </g>
+  <!-- communal house -->
+  <g>
+    <path d="M557 463 L623 424 L697 459 L686 474 L624 444 L567 479Z" fill="url(#tiles)" stroke="#704438" stroke-width="4"/>
+    <path d="M570 470 L624 442 L684 471 L676 519 L578 519Z" fill="#dbc89b" stroke="#755b43" stroke-width="4"/>
+    <rect x="613" y="478" width="24" height="41" fill="#594537"/>
+    <rect x="588" y="481" width="15" height="14" fill="#6f9381"/><rect x="648" y="481" width="15" height="14" fill="#6f9381"/>
+    <path d="M568 521 H687" stroke="#765a40" stroke-width="8"/>
+    <text x="571" y="551" fill="#354f3f" font-family="sans-serif" font-size="16" font-weight="bold">SÂN ĐÌNH</text>
+  </g>
+  <!-- cotton tree with red blossoms by the dock -->
+  <g>
+    <path d="M952 374 L960 265 L979 265 L988 374Z" fill="#684d36"/>
+    <path d="M967 298 L926 263 L934 252 L972 281 L1011 241 L1022 252 L980 303Z" fill="#684d36"/>
+    <g fill="#507b4d">
+      <rect x="906" y="229" width="51" height="29"/><rect x="928" y="208" width="49" height="29"/>
+      <rect x="969" y="202" width="49" height="31"/><rect x="1008" y="217" width="43" height="26"/>
+      <rect x="945" y="244" width="73" height="25"/>
+    </g>
+    <g fill="#c45643">
+      <rect x="923" y="217" width="12" height="12"/><rect x="954" y="206" width="12" height="12"/>
+      <rect x="988" y="210" width="13" height="13"/><rect x="1021" y="223" width="12" height="12"/>
+      <rect x="972" y="241" width="12" height="12"/><rect x="939" y="248" width="11" height="11"/>
+    </g>
+  </g>
+  <!-- pier and sampan -->
+  <g>
+    <path d="M824 378 L957 348 L984 441 L852 468Z" fill="#946744" stroke="#e0b87c" stroke-width="7"/>
+    <path d="M834 402 L966 372 M840 424 L972 394 M846 447 L978 417" stroke="#c49660" stroke-width="6"/>
+    <rect x="839" y="385" width="12" height="54" fill="#604734"/><rect x="953" y="360" width="12" height="49" fill="#604734"/>
+    <path d="M708 364 L797 354 L777 382 L725 389Z" fill="#a86f42" stroke="#e0b87c" stroke-width="4"/>
+    <path d="M724 364 L791 357 L779 373 L729 379Z" fill="#514236"/>
+    <text x="824" y="486" fill="#354f3f" font-family="sans-serif" font-size="15" font-weight="bold">BẾN ĐÒ</text>
+  </g>
+  <!-- lotus pond -->
+  <g>
+    <path d="M668 588 L724 560 L800 590 L849 646 L785 681 L704 657Z" fill="#578d7d" stroke="#d5c690" stroke-width="8"/>
+    <g fill="#60905c">
+      <path d="M695 602 h28 v8 h-10 v8 h-18z"/><path d="M748 593 h34 v8 h-11 v8 h-23z"/>
+      <path d="M790 626 h30 v8 h-11 v8 h-19z"/><path d="M730 642 h33 v8 h-11 v8 h-22z"/>
+    </g>
+    <g fill="#d88991"><rect x="764" y="610" width="8" height="15"/><rect x="758" y="616" width="20" height="7"/></g>
+    <text x="695" y="704" fill="#354f3f" font-family="sans-serif" font-size="16" font-weight="bold">AO SEN · P2</text>
+  </g>
+  <!-- scarecrow and crops -->
+  <g>
+    <path d="M493 725 L509 680 L526 725Z" fill="#c39c51"/><rect x="506" y="683" width="7" height="58" fill="#685139"/>
+    <path d="M484 699 H535 M494 692 L486 683 M526 692 L535 683" stroke="#705539" stroke-width="6"/>
+    <g fill="#c3b36a"><rect x="465" y="746" width="26" height="12"/><rect x="500" y="760" width="30" height="12"/><rect x="534" y="742" width="28" height="12"/></g>
+  </g>
+  <!-- fishing markers -->
+  <g font-family="monospace" font-weight="bold" text-anchor="middle">
+    <circle cx="811" cy="346" r="22" fill="#f2d58c" stroke="#6d4838" stroke-width="5"/><text x="811" y="354" font-size="21" fill="#375247">1</text>
+    <circle cx="832" cy="595" r="22" fill="#f2d58c" stroke="#6d4838" stroke-width="5"/><text x="832" y="603" font-size="21" fill="#375247">2</text>
+    <circle cx="752" cy="686" r="22" fill="#c8a66a" stroke="#6d4838" stroke-width="5"/><text x="752" y="694" font-size="21" fill="#375247">3</text>
+  </g>
+  <text x="677" y="731" fill="#354f3f" font-family="sans-serif" font-size="15" font-weight="bold">BỜ ĐÊ · P3</text>
+  <!-- direction compass -->
+  <g transform="translate(1077 193)">
+    <circle r="31" fill="#f2e4bd" stroke="#34584c" stroke-width="4"/>
+    <path d="M0 -22 L8 4 L0 0 L-8 4Z" fill="#a64f3e"/><text x="0" y="-39" text-anchor="middle" fill="#34584c" font-family="sans-serif" font-size="17" font-weight="bold">BẮC</text>
+  </g>
+  <!-- legend panel -->
+  <rect x="1190" y="174" width="326" height="590" fill="#f6ebcc" stroke="#34584c" stroke-width="6"/>
+  <text x="1220" y="218" fill="#28483e" font-family="monospace" font-size="22" font-weight="bold">ĐIỂM TRÊN MAP</text>
+  <g font-family="sans-serif" font-size="18" fill="#455548">
+    <circle cx="1228" cy="265" r="17" fill="#c45643"/><text x="1228" y="272" text-anchor="middle" fill="#fff3d1" font-family="monospace" font-size="18" font-weight="bold">S</text>
+    <text x="1260" y="271" font-weight="bold">Cổng làng · xuất hiện</text>
+    <circle cx="1228" cy="320" r="17" fill="#f2d58c"/><text x="1228" y="327" text-anchor="middle" fill="#375247" font-family="monospace" font-size="18" font-weight="bold">1</text>
+    <text x="1260" y="326" font-weight="bold">Bến đò · câu đầu</text>
+    <circle cx="1228" cy="375" r="17" fill="#f2d58c"/><text x="1228" y="382" text-anchor="middle" fill="#375247" font-family="monospace" font-size="18" font-weight="bold">2</text>
+    <text x="1260" y="381" font-weight="bold">Ao sen · mở sau</text>
+    <circle cx="1228" cy="430" r="17" fill="#c8a66a"/><text x="1228" y="437" text-anchor="middle" fill="#375247" font-family="monospace" font-size="18" font-weight="bold">3</text>
+    <text x="1260" y="436" font-weight="bold">Bờ đê · mục tiêu</text>
+    <rect x="1211" y="479" width="36" height="12" fill="#b39a68"/><text x="1260" y="492">Đường đất</text>
+    <rect x="1211" y="516" width="36" height="12" fill="#4a958b"/><text x="1260" y="529">Sông / ao</text>
+    <rect x="1211" y="553" width="36" height="12" fill="url(#field)"/><text x="1260" y="566">Ruộng lúa</text>
+  </g>
+  <rect x="1214" y="605" width="278" height="126" fill="#e2d3a7"/>
+  <text x="1231" y="638" fill="#5f624f" font-family="monospace" font-size="16" font-weight="bold">ĐIỂM CÂU ĐẦU TIÊN</text>
+  <text x="1231" y="673" fill="#28483e" font-family="sans-serif" font-size="19" font-weight="bold">Bến Đò Cây Gạo</text>
+  <text x="1231" y="704" fill="#6a6550" font-family="sans-serif" font-size="16">Cá rô đồng · cá diếc</text>
+  <!-- title strip / authenticity notes -->
+  <rect x="76" y="842" width="1440" height="84" fill="#31594f"/>
+  <text x="101" y="876" fill="#f2e4bd" font-family="monospace" font-size="18" font-weight="bold">LỐI CHƠI</text>
+  <text x="101" y="906" fill="#d4dcb7" font-family="sans-serif" font-size="17">Cổng làng → giếng nước → sân đình → bến đò · đường vòng mở sang ao sen và bờ đê</text>
+  <text x="1470" y="884" text-anchor="end" fill="#f2d58c" font-family="sans-serif" font-size="16">Map thiết kế · chưa phải scene gameplay</text>
+</svg>

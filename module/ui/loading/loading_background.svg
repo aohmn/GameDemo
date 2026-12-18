@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#91bcb1"/>
+      <stop offset="0.62" stop-color="#d6cda4"/>
+      <stop offset="1" stop-color="#f0d890"/>
+    </linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b9a91"/>
+      <stop offset="1" stop-color="#174f58"/>
+    </linearGradient>
+    <pattern id="paper" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#f2e4bd"/>
+      <rect x="2" y="3" width="2" height="2" fill="#e3d2a8" opacity=".55"/>
+      <rect x="11" y="10" width="2" height="2" fill="#fff4d7" opacity=".65"/>
+    </pattern>
+  </defs>
+  <!-- dawn sky -->
+  <rect width="900" height="1600" fill="url(#sky)"/>
+  <rect x="0" y="0" width="900" height="18" fill="#6b9690" opacity=".65"/>
+  <rect x="42" y="38" width="24" height="8" fill="#f5e7b4" opacity=".7"/>
+  <rect x="82" y="38" width="10" height="8" fill="#f5e7b4" opacity=".7"/>
+  <g fill="#f7dfa0">
+    <rect x="697" y="178" width="70" height="70"/>
+    <rect x="681" y="194" width="102" height="38"/>
+    <rect x="713" y="162" width="38" height="102"/>
+  </g>
+  <g fill="#f1c96f" opacity=".55">
+    <rect x="649" y="219" width="24" height="8"/><rect x="794" y="203" width="34" height="8"/>
+    <rect x="741" y="282" width="42" height="8"/><rect x="629" y="266" width="30" height="8"/>
+  </g>
+  <g fill="#d8ded0" opacity=".78">
+    <rect x="96" y="168" width="118" height="12"/><rect x="74" y="180" width="171" height="14"/>
+    <rect x="121" y="154" width="72" height="12"/><rect x="750" y="344" width="84" height="10"/>
+    <rect x="728" y="354" width="130" height="12"/><rect x="775" y="332" width="55" height="12"/>
+  </g>
+  <!-- distant fields and far bank -->
+  <path d="M0 475 L142 428 L248 454 L360 405 L502 454 L623 411 L758 448 L900 409 L900 752 L0 752Z" fill="#789c78"/>
+  <path d="M0 533 L153 493 L267 525 L390 476 L540 523 L678 483 L817 519 L900 492 L900 783 L0 783Z" fill="#62856a"/>
+  <g fill="#a1a86e">
+    <rect x="0" y="555" width="180" height="18"/><rect x="42" y="578" width="130" height="11"/>
+    <rect x="700" y="536" width="200" height="16"/><rect x="724" y="558" width="176" height="10"/>
+  </g>
+  <!-- rice paddies -->
+  <g opacity=".88">
+    <path d="M0 640 L185 585 L255 615 L74 681Z" fill="#8eaa69"/>
+    <path d="M5 665 L191 610 L205 619 L22 675Z" fill="#b5b66d"/>
+    <path d="M12 691 L222 627 L238 636 L28 702Z" fill="#a6ad66"/>
+    <path d="M660 618 L900 549 L900 638 L696 691Z" fill="#a8b06d"/>
+    <path d="M681 644 L900 582 L900 598 L677 661Z" fill="#c0bc70"/>
+    <path d="M700 675 L900 618 L900 634 L700 691Z" fill="#c0bc70"/>
+  </g>
+  <!-- village bamboo line -->
+  <g fill="#315e4c">
+    <rect x="21" y="470" width="18" height="158"/><rect x="46" y="450" width="16" height="171"/>
+    <rect x="73" y="463" width="22" height="159"/><rect x="105" y="438" width="17" height="182"/>
+    <rect x="132" y="458" width="21" height="167"/><rect x="164" y="445" width="18" height="175"/>
+    <rect x="841" y="439" width="17" height="163"/><rect x="866" y="455" width="19" height="154"/>
+  </g>
+  <g fill="#6a925b">
+    <rect x="14" y="452" width="37" height="22"/><rect x="44" y="430" width="34" height="25"/>
+    <rect x="71" y="446" width="38" height="21"/><rect x="103" y="421" width="39" height="22"/>
+    <rect x="130" y="441" width="41" height="21"/><rect x="160" y="427" width="38" height="24"/>
+    <rect x="831" y="420" width="37" height="23"/><rect x="858" y="436" width="39" height="24"/>
+  </g>
+  <!-- village communal house -->
+  <g>
+    <rect x="145" y="538" width="234" height="160" fill="#d2bd8b"/>
+    <rect x="164" y="552" width="193" height="145" fill="#e2cf9e"/>
+    <path d="M119 553 L250 465 L402 550 L377 569 L250 501 L144 572Z" fill="#6d3932"/>
+    <path d="M144 552 L249 492 L377 552 L358 569 L251 520 L159 572Z" fill="#9f4a3c"/>
+    <path d="M126 552 L250 478 L394 551" fill="none" stroke="#d18a57" stroke-width="8"/>
+    <g stroke="#cf8060" stroke-width="4" opacity=".9">
+      <path d="M157 544 L354 545"/><path d="M176 531 L365 553"/><path d="M198 518 L376 562"/>
+    </g>
+    <rect x="224" y="587" width="55" height="110" fill="#4d3730"/>
+    <rect x="188" y="582" width="22" height="35" fill="#648875"/>
+    <rect x="293" y="582" width="22" height="35" fill="#648875"/>
+    <rect x="218" y="695" width="69" height="8" fill="#a4875c"/>
+    <rect x="135" y="698" width="260" height="13" fill="#80664a"/>
+  </g>
+  <!-- rice field path and village gate -->
+  <g>
+    <rect x="467" y="527" width="118" height="151" fill="#986b4d"/>
+    <rect x="486" y="546" width="80" height="132" fill="#d4bc83"/>
+    <rect x="479" y="523" width="18" height="155" fill="#79543e"/>
+    <rect x="565" y="523" width="18" height="155" fill="#79543e"/>
+    <path d="M458 535 L526 489 L594 535 L583 549 L526 514 L469 549Z" fill="#a64e3d"/>
+    <rect x="511" y="572" width="31" height="57" fill="#55402d"/>
+  </g>
+  <!-- river -->
+  <path d="M0 737 C165 684 286 730 427 708 C580 684 695 692 900 627 L900 1300 L0 1300Z" fill="url(#river)"/>
+  <path d="M0 752 C174 700 292 748 424 725 C572 700 704 711 900 648" fill="none" stroke="#c2ba79" stroke-width="24"/>
+  <path d="M0 772 C160 724 294 765 424 743 C581 718 716 735 900 671" fill="none" stroke="#688b69" stroke-width="16"/>
+  <g fill="#91c4ad" opacity=".65">
+    <rect x="88" y="835" width="72" height="8"/><rect x="181" y="853" width="28" height="7"/>
+    <rect x="328" y="809" width="89" height="8"/><rect x="768" y="784" width="58" height="8"/>
+    <rect x="709" y="952" width="112" height="8"/><rect x="100" y="1054" width="94" height="8"/>
+    <rect x="376" y="1108" width="52" height="7"/><rect x="744" y="1163" width="82" height="8"/>
+  </g>
+  <!-- lotus leaves -->
+  <g fill="#55865b">
+    <path d="M48 903 h42 v12 h-14 v9 h-28z"/><path d="M98 925 h46 v11 h-14 v10 h-32z"/>
+    <path d="M763 875 h48 v12 h-16 v9 h-32z"/><path d="M814 904 h36 v11 h-10 v9 h-26z"/>
+    <path d="M270 1084 h43 v12 h-13 v10 h-30z"/><path d="M583 1011 h50 v11 h-16 v10 h-34z"/>
+  </g>
+  <!-- flowering cotton tree at the river landing -->
+  <g>
+    <path d="M601 746 L613 573 L640 573 L651 746Z" fill="#644b35"/>
+    <path d="M624 611 L567 552 L579 541 L637 587 L692 528 L706 541 L648 610Z" fill="#644b35"/>
+    <path d="M611 661 L555 615 L566 603 L623 638 L674 594 L686 608 L637 666Z" fill="#644b35"/>
+    <g fill="#527b4e">
+      <rect x="519" y="511" width="72" height="34"/><rect x="548" y="485" width="70" height="40"/>
+      <rect x="600" y="470" width="75" height="44"/><rect x="661" y="489" width="72" height="36"/>
+      <rect x="696" y="516" width="52" height="33"/><rect x="572" y="535" width="115" height="31"/>
+      <rect x="544" y="566" width="64" height="24"/><rect x="665" y="560" width="63" height="23"/>
+    </g>
+    <g fill="#bd5942">
+      <rect x="549" y="499" width="14" height="14"/><rect x="588" y="479" width="14" height="14"/>
+      <rect x="630" y="486" width="14" height="14"/><rect x="679" y="502" width="14" height="14"/>
+      <rect x="714" y="525" width="12" height="12"/><rect x="578" y="540" width="13" height="13"/>
+      <rect x="653" y="546" width="14" height="14"/><rect x="604" y="518" width="11" height="11"/>
+    </g>
+  </g>
+  <!-- wooden landing -->
+  <g>
+    <path d="M510 744 L681 710 L744 924 L566 965Z" fill="#8d6040" stroke="#d3a365" stroke-width="10"/>
+    <path d="M525 771 L691 736 M538 806 L703 770 M550 843 L714 806 M560 879 L726 841 M570 918 L738 878" stroke="#b98759" stroke-width="8"/>
+    <rect x="533" y="741" width="16" height="82" fill="#533f30"/>
+    <rect x="680" y="711" width="16" height="79" fill="#533f30"/>
+  </g>
+  <!-- tied sampan -->
+  <g>
+    <path d="M231 988 L395 968 L365 1020 L266 1030Z" fill="#b77a47" stroke="#e1b270" stroke-width="6"/>
+    <path d="M253 989 L363 980 L344 1002 L270 1009Z" fill="#533f30"/>
+    <path d="M312 975 L316 920" stroke="#785437" stroke-width="7"/>
+    <path d="M317 931 L363 952 L318 954Z" fill="#d8c08d"/>
+    <path d="M214 948 L392 1030" stroke="#c8ae7c" stroke-width="5"/>
+  </g>
+  <!-- pixel fisher in conical hat -->
+  <g>
+    <rect x="628" y="778" width="25" height="43" fill="#e6c291"/>
+    <rect x="620" y="815" width="40" height="54" fill="#365d52"/>
+    <rect x="621" y="865" width="16" height="38" fill="#453a32"/>
+    <rect x="646" y="865" width="15" height="38" fill="#453a32"/>
+    <rect x="628" y="786" width="9" height="12" fill="#463b31"/>
+    <path d="M600 783 L639 756 L678 783 L669 790 L608 790Z" fill="#d9bd80" stroke="#5a4b35" stroke-width="4"/>
+    <path d="M651 814 L705 776" stroke="#684832" stroke-width="5"/>
+    <path d="M704 776 Q722 832 717 870" fill="none" stroke="#e8d8ad" stroke-width="3"/>
+    <path d="M710 872 L723 872 L717 884Z" fill="#e8d8ad"/>
+  </g>
+  <!-- little basket and fish ripple -->
+  <g>
+    <path d="M696 894 L738 894 L730 926 L704 926Z" fill="#b27a48" stroke="#704d34" stroke-width="4"/>
+    <path d="M701 901 L733 901 M704 911 L731 911 M708 920 L728 920" stroke="#d6a36a" stroke-width="3"/>
+    <ellipse cx="718" cy="926" rx="23" ry="8" fill="none" stroke="#b2d6bf" stroke-width="4"/>
+    <ellipse cx="718" cy="926" rx="40" ry="13" fill="none" stroke="#83b9ac" stroke-width="3" opacity=".75"/>
+  </g>
+  <!-- decorative pixel border -->
+  <rect x="30" y="30" width="840" height="1538" fill="none" stroke="#31584f" stroke-width="8"/>
+  <rect x="42" y="42" width="816" height="1514" fill="none" stroke="#e4d4a8" stroke-width="3"/>
+  <rect x="42" y="1178" width="816" height="350" fill="#173f43" opacity=".95"/>
+  <rect x="54" y="1190" width="792" height="326" fill="none" stroke="#d8bc7e" stroke-width="4"/>
+</svg>
