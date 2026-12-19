@@ -202,7 +202,8 @@ Mỗi thư mục map là một gói độc lập và triển khai `map_contract.
 6. Module báo lỗi qua kết quả hoặc signal có lý do; không âm thầm sửa trạng thái module khác.
 7. Data resource có ID ổn định như `map.map_tan_thu`, `spot.map_tan_thu.pier`, `fish.ro_dong`, `rod.bamboo_basic`.
 8. Ví dụ phụ thuộc qua API: `shop` không preload script trang bị của `fishing`; `GameRoot` inject `fishing/api.gd` vào shop qua `set_fishing_api(api)` và shop chỉ đọc danh mục qua `get_equipment_catalog()`/`find_equipment()`.
-9. Thêm nội dung mới vào module sở hữu nó: loài mới vào `fish`, cần mới vào `fishing/equipment/rods`, map mới thành thư mục riêng dưới `maps/`.
+9. `map_tan_thu` không preload asset của `fish`; `GameRoot` lấy texture qua `Fish API.get_species_sheet("fish.ro_dong")` rồi inject vào map bằng `set_ambient_fish_texture(texture)`.
+10. Thêm nội dung mới vào module sở hữu nó: loài mới vào `fish`, cần mới vào `fishing/equipment/rods`, map mới thành thư mục riêng dưới `maps/`.
 
 ## Quy ước tên file
 

@@ -42,6 +42,16 @@ func get_all_species() -> Array:
 	return _get_all_species()
 
 
+func get_species_sheet(species_id: String) -> Texture2D:
+	if not _species_registry.has(species_id):
+		return null
+	var data: Dictionary = _species_registry[species_id]
+	var sheet_path: String = str(data.get("sprite_sheet_path", ""))
+	if sheet_path.is_empty() or not ResourceLoader.exists(sheet_path):
+		return null
+	return load(sheet_path) as Texture2D
+
+
 func _get_species_for_spot(spot_id: String) -> Array[Dictionary]:
 	var matched: Array[Dictionary] = []
 	for species_id in _species_registry.keys():

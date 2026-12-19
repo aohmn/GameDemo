@@ -43,9 +43,13 @@ func _on_world_tap(screen_position: Vector2) -> void:
 
 
 func _load_modules() -> void:
+	var fish_api: RefCounted = FISH_API_SCRIPT.new()
 	_map_api = MAP_SCENE.instantiate()
 	_map_api.name = "MapTanThu"
 	_world_root.add_child(_map_api)
+	var map_fish_texture = fish_api.call("get_species_sheet", "fish.ro_dong")
+	if map_fish_texture is Texture2D:
+		_map_api.set_ambient_fish_texture(map_fish_texture)
 
 	_player_api = PLAYER_SCENE.instantiate()
 	_player_api.name = "Player"
@@ -61,7 +65,6 @@ func _load_modules() -> void:
 	_fishing_api = FISHING_SCENE.instantiate()
 	_fishing_api.name = "Fishing"
 	add_child(_fishing_api)
-	var fish_api: RefCounted = FISH_API_SCRIPT.new()
 	_fishing_api.set_fish_api(fish_api)
 	_fishing_api.state_changed.connect(_on_fishing_state_changed)
 	_fishing_api.catch_completed.connect(_on_catch_completed)
