@@ -76,6 +76,7 @@ Chi tiết nền không được cạnh tranh với mục tiêu chơi. Dùng hì
 ## Cấu trúc kỹ thuật
 
 - Chia scene theo chức năng và khả năng tái sử dụng: thế giới/khu vực, người chơi, điểm tương tác, hệ thống câu cá, HUD, túi đồ và sổ cá.
+- Bắt buộc mỗi file giữ dưới 150 dòng; nếu vượt quá phải tách nhỏ thành các module hoặc file con rõ ràng.
 - Giữ logic di chuyển, câu cá, quản lý tiến trình và giao diện tách biệt. Dùng signal hoặc giao diện rõ ràng giữa các hệ thống thay vì để các scene tìm và sửa sâu trạng thái của nhau.
 - Ưu tiên tài nguyên dữ liệu của Godot cho danh sách cá, mồi, dụng cụ, nhiệm vụ và điểm câu. Tránh mã hóa cùng một thông tin ở nhiều nơi.
 - Tổ chức thư mục nhất quán khi tạo nội dung mới. Gợi ý: `scenes/`, `scripts/`, `assets/2d/`, `assets/3d/`, `assets/audio/`, `data/`.
