@@ -1,21 +1,21 @@
 # Vẽ sprite & asset game bằng JSON (`sprite-agent`) — Sprite Studio 3.0
 
 Folder gồm 3 file:
-- `AGENTS_86080e5c.md` (hướng dẫn chuẩn để AI vẽ đúng & đẹp)
-- `Sprite-Studio-2_5_1587cbc6.html` (**Sprite Studio 3.0** — tool nhập JSON, xem rig/pose với bóng mờ & hitbox, neo đầu xương `"@bone.tip"`, gộp/tách viền `outlineGroup`, vạch tỉ lệ người 3/4/6 đầu, đổi skin 1 chạm, tốc độ 0.25×–1.5×, lưới 16px·32px, lặp Tile 3×3, co giãn UI 9-slice, auto-trim, xuất PNG / Sprite Sheet / **Slots·Layers ZIP** / GIF động & chia sẻ về điện thoại)
-- `sprite-check_a69d9ef8.mjs` (CLI kiểm tra cấu trúc, bộ xương `skeleton`, neo chân nhân vật, tương phản màu `ΔL*`, pixel rác 1–2px, khớp mép tile alpha+RGB, so sánh nhiều file & xuất trực tiếp ảnh PNG contact sheet `--png` + xem trước ASCII)
+- `AGENTS.md` (hướng dẫn chuẩn để AI vẽ đúng & đẹp)
+- `Sprite-Studio-3_0.html` (**Sprite Studio 3.0** — tool nhập JSON, xem rig/pose với bóng mờ & hitbox, neo đầu xương `"@bone.tip"`, gộp/tách viền `outlineGroup`, vạch tỉ lệ người 3/4/6 đầu, đổi skin 1 chạm, tốc độ 0.25×–1.5×, lưới 16px·32px, lặp Tile 3×3, co giãn UI 9-slice, auto-trim, xuất PNG / Sprite Sheet / **Slots·Layers ZIP** / GIF động & chia sẻ về điện thoại)
+- `sprite-check.mjs` (CLI kiểm tra cấu trúc, bộ xương `skeleton`, neo chân nhân vật, tương phản màu `ΔL*`, pixel rác 1–2px, khớp mép tile alpha+RGB, so sánh nhiều file & xuất trực tiếp ảnh PNG contact sheet `--png` + xem trước ASCII)
 
 ## Quy trình làm việc cho AI
 1. Đọc 3 file này để nắm chuẩn JSON `sprite-agent`, bộ lệnh `/*RS*/.../*RE*/` và quy tắc kiểm tra.
 2. Viết **MỘT** JSON `sprite-agent` hoàn chỉnh. Không chèn giải thích bên trong JSON.
 3. Chạy kiểm tra:
-   `node sprite-check_a69d9ef8.mjs <file.json> --ascii 1 --png`
+   `node sprite-check.mjs <file.json> --ascii 1 --png`
    - `--png [out.png]` (tuỳ chọn `--cols N`, `--scale N` — tool tự giảm `--scale` hoặc gợi ý mức hợp lý nếu ảnh quá lớn/nhỏ): xuất bảng contact sheet PNG nền caro + vạch neo chân bằng chính renderer của tool để AI soi chi tiết mặt, mắt, cổ, tóc (đặc biệt với asset `96×96`–`256×256`).
    - `--all-skins`: xuất **tất cả** biến thể trong `skins` (kèm bản `default`) vào chung 1 contact sheet PNG (mỗi skin 1 hàng có nhãn tên) để soi ám màu & tương phản mọi skin cùng lúc chỉ trong 1 vòng kiểm tra.
-   - So sánh đồng bộ nhiều file (ví dụ `idle` vs `walk` vs `fishing`): `node sprite-check_a69d9ef8.mjs idle.json walk.json --compare fishing.json --png`.
+   - So sánh đồng bộ nhiều file (ví dụ `idle` vs `walk` vs `fishing`): `node sprite-check.mjs idle.json walk.json --compare fishing.json --png`.
    - Thêm `--post` nếu muốn ép bật hậu kỳ mặc định; `--raw` để tắt hậu kỳ; `--skin <tên>` để test riêng 1 skin. (Mặc định CLI vẫn **tự động** kiểm tra `ΔL* >= 8` & thứ tự sáng tối của mọi `skins` và `designSpec.materials`.)
 4. Đọc ảnh PNG / bản ASCII + cảnh báo: nếu có `LỖI` hoặc dáng/lề/neo chân/tương phản màu `ΔL*`/pixel rác/mép tile chưa đạt thì sửa JSON rồi chạy lại (tối đa 5 vòng).
-5. Khi `OK, không có lỗi`: đưa nội dung JSON sạch cho người dùng để họ dán vào ô **Nhập JSON** trong **Sprite Studio 3.0** (`Sprite-Studio-2_5_1587cbc6.html`) rồi bấm **Xuất Asset Pack (ZIP)** để lấy đủ bộ file chuẩn cho engine / Map Studio (các nút xuất lẻ nằm trong mục *Xuất lẻ*).
+5. Khi `OK, không có lỗi`: đưa nội dung JSON sạch cho người dùng để họ dán vào ô **Nhập JSON** trong **Sprite Studio 3.0** (`Sprite-Studio-3_0.html`) rồi bấm **Xuất Asset Pack (ZIP)** để lấy đủ bộ file chuẩn cho engine / Map Studio (các nút xuất lẻ nằm trong mục *Xuất lẻ*).
 
 ## Khung JSON chuẩn
 ```json
@@ -210,4 +210,14 @@ Khi nhập JSON, Sprite Studio hiện bảng danh sách cảnh báo ngay dưới
 - **Tilemap**: `tileable: true`, phủ 100% canvas, không đường nối gãy khi lặp 3×3.
 - **Luôn đóng đủ ngoặc JSON** và không để dư dấu phẩy cuối mảng/object.
 
-
+## Xuất thẳng cho Godot 4 (Gamedemo HD-2D)
+- **Headless CLI (không cần mở trình duyệt)**:
+  - Xuất trọn gói Asset Pack + Godot 4 `SpriteFrames` (`.tres`) + sheet trong suốt:
+    `node sprite-check.mjs <file.json> --export-pack <thư-mục-assets> [--cols N] [--scale N] [--pad 1]`
+    Tạo ra: `<name>_sheet.png`, `<name>.asset.json`, `<name>.tres`, `<name>.source.json`, và `<name>_assetpack.zip`.
+  - Xuất từng frame PNG trong suốt rời (không nhãn, không nền caro — thay thế hoàn toàn script cắt frame thủ công):
+    `node sprite-check.mjs <file.json> --export-frames <thư-mục-đích> [--scale N]`
+- **Đệm ô / Edge-extrude (`--pad 1` hoặc ô *Đệm ô / Extrude* trong HTML)**: chèn viền đệm 1px và copy pixel mép ra rìa ô để chống lem viền khi camera orthographic 3D (GL Compatibility) di chuyển trên mobile. Mặc định `0` để khớp lưới cố định (`player_farmer`, `hub_icons`).
+- **Tốc độ riêng theo clip (`clipFps`)**: khai báo `"clipFps": {"idle": 1.6, "walk": 8, "fishing": 3}` ở gốc JSON (hoặc `fps` riêng trên từng frame). `asset.json` và `.tres` tự lấy đúng tốc độ cho từng animation.
+- **Nhận diện cả hướng rút gọn & đầy đủ**: hỗ trợ cả `_s / _e / _n / _w` lẫn `_south / _east / _north / _west`.
+- **Gợi ý Godot 4 (`AnimatedSprite3D`)**: đầu file `<name>.tres` và trường `godot` trong `<name>.asset.json` ghi sẵn `pixel_size = 1/(ppu × scale)` (scale = hệ số phóng của sheet khi xuất) và `offset = Vector2(frameW/2 - anchorX, anchorY - frameH/2)`, kèm `texture_filter = NEAREST`.

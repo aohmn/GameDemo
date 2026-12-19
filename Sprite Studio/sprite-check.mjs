@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // sprite-check.mjs — kiểm tra JSON sprite-agent bằng CHÍNH bộ vẽ trong Sprite Studio 3.0 (không cần trình duyệt).
-// Dùng:  node sprite-check_a69d9ef8.mjs file1.json [file2.json ...] [--compare other.json]
-//        [--ascii N] [--png [out.png]] [--cols N] [--scale N] [--post] [--raw] [--skin tên | --all-skins] [--html Sprite-Studio.html]
+// Dùng:  node sprite-check.mjs file1.json [file2.json ...] [--compare other.json]
+//        [--ascii N] [--png [out.png]] [--export-pack dir] [--export-frames dir] [--pad N]
+//        [--cols N] [--scale N] [--post] [--raw] [--skin tên | --all-skins] [--html Sprite-Studio-3_0.html]
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 
 const args = process.argv.slice(2);
-const valFlags = new Set(['--ascii', '--html', '--skin', '--cols', '--scale', '--compare']);
+const valFlags = new Set(['--ascii', '--html', '--skin', '--cols', '--scale', '--compare', '--export-pack', '--export-frames', '--pad']);
 const arg = k => {
   const i = args.indexOf(k);
   return i >= 0 && i + 1 < args.length && !args[i + 1].startsWith('--') ? args[i + 1] : null;
@@ -37,7 +38,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (!files.length) {
-  console.log('Dùng: node sprite-check_a69d9ef8.mjs file1.json [file2.json] [--compare other.json] [--ascii N] [--png [out.png]] [--cols N] [--scale N] [--post|--raw] [--skin tên | --all-skins] [--html Sprite-Studio.html]');
+  console.log('Dùng: node sprite-check.mjs file1.json [file2.json] [--compare other.json] [--ascii N] [--png [out.png]] [--export-pack dir] [--export-frames dir] [--pad N] [--cols N] [--scale N] [--post|--raw] [--skin tên | --all-skins] [--html Sprite-Studio-3_0.html]');
   process.exit(2);
 }
 
@@ -432,6 +433,7 @@ function writeContactSheetPNG(framesData, outPath) {
 
 // --- Process each JSON file ---
 const fileSummaries = [];
+const exportJobs = [];
 const sheetFrames = [];
 
 for (const file of files) {
@@ -716,6 +718,7 @@ for (const file of files) {
   const avgFoot = grounded.length ? grounded.reduce((s, f) => s + f.charY1, 0) / grounded.length : (charStats[0]?.charY1 ?? null);
   const avgH = charStats.length ? charStats.reduce((s, f) => s + f.h, 0) / charStats.length : null;
   fileSummaries.push({ file: path.basename(file), W, H, anchor: J.anchor, kind, avgFoot, avgH });
+  if (out.length) exportJobs.push({ file, J, W, H, frames: out.slice() });
 
   // ASCII preview (first file or if requested)
   const an = arg('--ascii');
@@ -774,6 +777,257 @@ if (fileSummaries.length > 1) {
 if (has('--png') && sheetFrames.length) {
   const pngOut = pngArg() || files[0].replace(/\.json$/i, '') + '_sheet.png';
   writeContactSheetPNG(sheetFrames, pngOut);
+}
+
+
+// ---------- Headless Sprite Studio 3.0 Exporter (Asset Pack + Godot 4 .tres + Clean Frames) ----------
+function __cliSlug(q) {
+  return String(q || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '');
+}
+function __cliNormDir(d, clip) {
+  const s = String(d || '').trim().toUpperCase();
+  if (['S', 'E', 'N', 'W'].includes(s)) return s;
+  const m = { SOUTH: 'S', EAST: 'E', NORTH: 'N', WEST: 'W' };
+  if (m[s]) return m[s];
+  const r = /_(south|east|north|west|s|e|n|w)$/i.exec(String(clip || '').trim());
+  if (!r) return '';
+  return ({ south: 'S', east: 'E', north: 'N', west: 'W', s: 'S', e: 'E', n: 'N', w: 'W' })[r[1].toLowerCase()] || '';
+}
+function __cliBaseAnim(clip) {
+  return String(clip || '').trim().replace(/_(south|east|north|west|s|e|n|w)$/i, '');
+}
+function __cliClipFps(J, clipName, defFps, fr) {
+  if (fr && Number.isFinite(+fr.fps) && +fr.fps > 0) return +fr.fps;
+  const cf = J && (J.clipFps || J.clip_fps);
+  if (cf && typeof cf === 'object') {
+    if (clipName && Number.isFinite(+cf[clipName]) && +cf[clipName] > 0) return +cf[clipName];
+    const b = __cliBaseAnim(clipName);
+    if (b && Number.isFinite(+cf[b]) && +cf[b] > 0) return +cf[b];
+  }
+  return Number.isFinite(+defFps) && +defFps > 0 ? +defFps : 8;
+}
+function __cliScaleNearest(srcBuf, W, H, sc) {
+  if (sc <= 1) return srcBuf;
+  const oW = W * sc, oH = H * sc, out = new Uint8Array(oW * oH * 4);
+  for (let y = 0; y < oH; y++) {
+    const sy = Math.floor(y / sc);
+    for (let x = 0; x < oW; x++) {
+      const sx = Math.floor(x / sc);
+      const si = (sy * W + sx) * 4, di = (y * oW + x) * 4;
+      out[di] = srcBuf[si]; out[di + 1] = srcBuf[si + 1]; out[di + 2] = srcBuf[si + 2]; out[di + 3] = srcBuf[si + 3];
+    }
+  }
+  return out;
+}
+function __cliExtrudeCell(data, W, H, ox, oy, fw, fh, pad) {
+  if (pad <= 0) return;
+  const cp = (sx, sy, dx, dy) => {
+    if (dx < 0 || dy < 0 || dx >= W || dy >= H || sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+    const si = (sy * W + sx) * 4, di = (dy * W + dx) * 4;
+    data[di] = data[si]; data[di + 1] = data[si + 1]; data[di + 2] = data[si + 2]; data[di + 3] = data[si + 3];
+  };
+  for (let p = 1; p <= Math.min(pad, 1); p++) {
+    for (let x = 0; x < fw; x++) { cp(ox + x, oy, ox + x, oy - p); cp(ox + x, oy + fh - 1, ox + x, oy + fh - 1 + p); }
+    for (let y = 0; y < fh; y++) { cp(ox, oy + y, ox - p, oy + y); cp(ox + fw - 1, oy + y, ox + fw - 1 + p, oy + y); }
+    cp(ox, oy, ox - p, oy - p); cp(ox + fw - 1, oy, ox + fw - 1 + p, oy - p);
+    cp(ox, oy + fh - 1, ox - p, oy + fh - 1 + p); cp(ox + fw - 1, oy + fh - 1, ox + fw - 1 + p, oy + fh - 1 + p);
+  }
+}
+function __cliMkZip(files) {
+  const loc = [], dir = [];
+  let off = 0;
+  for (const f of files) {
+    const nb = Buffer.from(f.name, 'utf8');
+    const db = Buffer.from(f.data);
+    const cr = crc32(db);
+    const lh = Buffer.alloc(30 + nb.length);
+    lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(2048, 6);
+    lh.writeUInt32LE(cr, 14); lh.writeUInt32LE(db.length, 18); lh.writeUInt32LE(db.length, 22);
+    lh.writeUInt16LE(nb.length, 26); nb.copy(lh, 30);
+    loc.push(lh, db);
+    const ch = Buffer.alloc(46 + nb.length);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6); ch.writeUInt16LE(2048, 8);
+    ch.writeUInt32LE(cr, 16); ch.writeUInt32LE(db.length, 20); ch.writeUInt32LE(db.length, 24);
+    ch.writeUInt16LE(nb.length, 28); ch.writeUInt32LE(off, 42); nb.copy(ch, 46);
+    dir.push(ch);
+    off += lh.length + db.length;
+  }
+  const ds = dir.reduce((sum, b) => sum + b.length, 0);
+  const eo = Buffer.alloc(22);
+  eo.writeUInt32LE(0x06054b50, 0); eo.writeUInt16LE(files.length, 8); eo.writeUInt16LE(files.length, 10);
+  eo.writeUInt32LE(ds, 12); eo.writeUInt32LE(off, 16);
+  return Buffer.concat([...loc, ...dir, eo]);
+}
+function __cliMkGodotTres(pack, sheetFile) {
+  const sh = pack.sheet || {}, fw = sh.frameWidth || 64, fh = sh.frameHeight || 64;
+  const ppu = (pack.world && pack.world.pixelsPerUnit) || 32;
+  const pxSz = +(1 / (ppu * ((sh && sh.scale) || 1))).toFixed(6);
+  const anc = pack.anchor || { x: Math.round(fw / 2), y: fh };
+  const offX = +(fw / 2 - anc.x).toFixed(2), offY = +(anc.y - fh / 2).toFixed(2);
+  const frs = pack.frames || [], clips = pack.clips || {}, animObj = pack.animations || {};
+  const names = Object.keys(clips).length ? Object.keys(clips) : Object.keys(animObj);
+  const lines = [
+    '[gd_resource type="SpriteFrames" load_steps=' + (frs.length + 2) + ' format=3]',
+    '; Generated by Sprite Studio 3.0 CLI — ' + pack.name,
+    '; AnimatedSprite3D: pixel_size = ' + pxSz + ', offset = Vector2(' + offX + ', ' + offY + '), texture_filter = NEAREST',
+    '',
+    '[ext_resource type="Texture2D" path="./' + sheetFile + '" id="1_sheet"]',
+    ''
+  ];
+  for (const f of frs) {
+    lines.push('[sub_resource type="AtlasTexture" id="AtlasTexture_' + f.index + '"]');
+    lines.push('atlas = ExtResource("1_sheet")');
+    lines.push('region = Rect2(' + f.x + ', ' + f.y + ', ' + f.w + ', ' + f.h + ')');
+    lines.push('');
+  }
+  lines.push('[resource]');
+  const aLines = [];
+  if (!names.length) {
+    const fsStr = frs.map(f => '{"duration": 1.0, "texture": SubResource("AtlasTexture_' + f.index + '")}').join(', ');
+    aLines.push('{"frames": [' + fsStr + '], "loop": true, "name": &"default", "speed": ' + Number(pack.fps || 8).toFixed(2) + '}');
+  } else {
+    for (const nm of names) {
+      let idxs = [], fps = pack.fps || 8, loop = true;
+      if (clips[nm]) {
+        const c = clips[nm];
+        if (Array.isArray(c)) idxs = c;
+        else { for (let k = c.from; k <= c.to; k++) idxs.push(k); fps = c.fps || fps; }
+      } else if (animObj[nm]) {
+        idxs = animObj[nm].frames || []; fps = animObj[nm].fps || fps; loop = animObj[nm].loop !== false;
+      }
+      const fsStr = idxs.map(i => '{"duration": 1.0, "texture": SubResource("AtlasTexture_' + i + '")}').join(', ');
+      aLines.push('{"frames": [' + fsStr + '], "loop": ' + (loop ? 'true' : 'false') + ', "name": &"' + nm + '", "speed": ' + Number(fps).toFixed(2) + '}');
+    }
+  }
+  lines.push('animations = [' + aLines.join(', ') + ']');
+  return lines.join('\n') + '\n';
+}
+
+const exportPackDir = arg('--export-pack');
+const exportFramesDir = arg('--export-frames');
+if (exportFramesDir && exportJobs.length) {
+  const sc = Math.max(1, Math.min(8, parseInt(arg('--scale') || '1', 10) || 1));
+  fs.mkdirSync(exportFramesDir, { recursive: true });
+  for (const job of exportJobs) {
+    const name = __cliSlug(job.J.name || path.basename(job.file, '.json')) || 'asset';
+    job.frames.forEach((fb, i) => {
+      const scaled = __cliScaleNearest(fb, job.W, job.H, sc);
+      const outP = path.join(exportFramesDir, name + '_frame_' + (i + 1) + '.png');
+      fs.writeFileSync(outP, encodePNG(scaled, job.W * sc, job.H * sc));
+    });
+    console.log('FRAMES  Đã xuất ' + job.frames.length + ' frame PNG trong suốt sạch: ' + exportFramesDir + '/' + name + '_frame_1..' + job.frames.length + '.png (scale ' + sc + '×)');
+  }
+}
+if (exportPackDir && exportJobs.length) {
+  const sc = Math.max(1, Math.min(8, parseInt(arg('--scale') || '1', 10) || 1));
+  const colsOpt = parseInt(arg('--cols') || '0', 10) || 0;
+  const padFlag = arg('--pad');
+  fs.mkdirSync(exportPackDir, { recursive: true });
+  for (const job of exportJobs) {
+    const { J, W, H, frames: rawFrames } = job;
+    const D = J.designSpec || {};
+    const name = __cliSlug(J.name || path.basename(job.file, '.json')) || 'asset';
+    const kind = D.kind || 'unknown';
+    const ppu = Number(D.ppu || J.ppu) || 32;
+    const pad = padFlag !== null ? Math.max(0, Math.min(8, parseInt(padFlag, 10) || 0)) : Math.max(0, Math.min(8, Math.floor(Number(D.sheetPadding ?? J.sheetPadding) || 0)));
+    const cols = colsOpt > 0 ? Math.min(colsOpt, rawFrames.length) : rawFrames.length;
+    const rows = Math.ceil(rawFrames.length / cols);
+    const fw = W * sc, fh = H * sc;
+    const cw = fw + pad * 2, ch = fh + pad * 2;
+    const sW = cols * cw, sH = rows * ch;
+    const sheetBuf = new Uint8Array(sW * sH * 4);
+    rawFrames.forEach((fb, fi) => {
+      const scaled = __cliScaleNearest(fb, W, H, sc);
+      const ox = (fi % cols) * cw + pad;
+      const oy = Math.floor(fi / cols) * ch + pad;
+      for (let y = 0; y < fh; y++) {
+        const si = y * fw * 4;
+        const di = ((oy + y) * sW + ox) * 4;
+        sheetBuf.set(scaled.subarray(si, si + fw * 4), di);
+      }
+      if (pad > 0) __cliExtrudeCell(sheetBuf, sW, sH, ox, oy, fw, fh, pad);
+    });
+    const sheetFile = name + '_sheet.png';
+    const sheetPng = encodePNG(sheetBuf, sW, sH);
+    const defFps = Number(J.fps) || 8;
+    const clips = {}, clipFps = {}, animations = {}, groups = new Map();
+    const longDir = { S: 'south', E: 'east', N: 'north', W: 'west' };
+    for (let i = 0; i < J.frames.length; i++) {
+      const fr = J.frames[i], c = fr.clip || '';
+      if (c) {
+        if (!clips[c]) {
+          const fp = __cliClipFps(J, c, defFps, fr);
+          clips[c] = { from: i, to: i, fps: fp };
+          clipFps[c] = fp;
+        } else {
+          clips[c].to = i;
+        }
+      }
+      const anim = (fr.anim || '').trim() || __cliBaseAnim(c);
+      const dir = __cliNormDir(fr.direction, c);
+      if (anim && dir) {
+        const useLong = /_(south|east|north|west)$/i.test(c);
+        const key = anim + '_' + (useLong ? longDir[dir] : dir.toLowerCase());
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(i);
+      }
+    }
+    for (const [k, idxs] of groups) {
+      const firstF = J.frames[idxs[0]];
+      animations[k] = { frames: idxs, fps: __cliClipFps(J, firstF.clip || k, defFps, firstF), loop: true };
+    }
+    for (const [k, idxs] of groups) {
+      const isLongW = k.endsWith('_west'), isShortW = k.endsWith('_w');
+      if (!isLongW && !isShortW) continue;
+      const base = k.slice(0, isLongW ? -5 : -2);
+      const east = groups.get(base + (isLongW ? '_east' : '_e'));
+      if (east?.length && idxs.length === east.length) {
+        const firstF = J.frames[idxs[0]];
+        animations[k] = { frames: [...east], fps: __cliClipFps(J, firstF.clip || k, defFps, firstF), loop: true, mirror: true };
+      }
+    }
+    const anc = J.anchor || { x: Math.round(W / 2), y: H };
+    const ancS = { x: anc.x * sc, y: anc.y * sc };
+    const hb = D.hitbox;
+    const fp = Array.isArray(D.footprint) ? D.footprint : Array.isArray(hb) ? [hb[2], hb[2]] : /^tile/.test(kind) ? [W, H] : null;
+    const pack = {
+      format: 'sprite-asset-pack',
+      version: 1,
+      name,
+      kind,
+      style: J.style || null,
+      sheet: { image: sheetFile, scale: sc, frameWidth: fw, frameHeight: fh, padding: pad, extrude: pad > 0 ? 1 : 0, columns: cols, rows, filter: 'nearest' },
+      world: { pixelsPerUnit: ppu, frameSizeUnits: [W / ppu, H / ppu], pivot: { x: ancS.x / fw, y: ancS.y / fh } },
+      godot: { pixelSize: +(1 / (ppu * sc)).toFixed(6), offset: [+(fw / 2 - ancS.x).toFixed(2), +(ancS.y - fh / 2).toFixed(2)], tres: name + '.tres' },
+      anchor: ancS,
+      fps: defFps,
+      ...(Object.keys(clipFps).length ? { clipFps } : {}),
+      tileable: !!(J.tileable || /^tile/.test(kind)),
+      bakedShadow: !!J.groundShadow,
+      footprintUnits: fp ? { width: fp[0] / ppu, depth: fp[1] / ppu } : null,
+      facing: D.facing || (Object.keys(animations).length ? '4-dir' : 'single'),
+      frames: rawFrames.map((_, p) => ({
+        index: p, x: (p % cols) * cw + pad, y: Math.floor(p / cols) * ch + pad, w: fw, h: fh, clip: J.frames[p]?.clip || ''
+      })),
+      clips,
+      ...(Object.keys(animations).length ? { animations } : {}),
+      designSpec: { hitbox: D.hitbox || null, hurtbox: D.hurtbox || null, sockets: D.sockets || null, landmarks: D.landmarks || null, slice: D.slice || null },
+      source: { width: W, height: H, trimOffset: { x: 0, y: 0 }, note: 'Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc' }
+    };
+    const assetJson = JSON.stringify(pack, null, 2);
+    const tresText = __cliMkGodotTres(pack, sheetFile);
+    const sourceJson = JSON.stringify(J, null, 2);
+    const filesZip = [
+      { name: sheetFile, data: sheetPng },
+      { name: name + '.asset.json', data: Buffer.from(assetJson, 'utf8') },
+      { name: name + '.tres', data: Buffer.from(tresText, 'utf8') },
+      { name: name + '.source.json', data: Buffer.from(sourceJson, 'utf8') }
+    ];
+    for (const f of filesZip) fs.writeFileSync(path.join(exportPackDir, f.name), f.data);
+    const zipPath = path.join(exportPackDir, name + '_assetpack.zip');
+    fs.writeFileSync(zipPath, __cliMkZip(filesZip));
+    console.log('PACK  Đã xuất Asset Pack + Godot 4 .tres: ' + zipPath + ' (' + sW + '×' + sH + ', ' + rawFrames.length + ' frame, pad=' + pad + 'px, scale=' + sc + '×)');
+  }
 }
 
 console.log(err ? `\n=> ${err} lỗi. Sửa các lệnh nêu trên rồi chạy lại.` : '\n=> OK, không có lỗi.');
