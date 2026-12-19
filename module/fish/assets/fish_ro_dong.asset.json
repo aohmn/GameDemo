@@ -1,0 +1,182 @@
+{
+  "format": "sprite-asset-pack",
+  "version": 1,
+  "name": "fish_ro_dong",
+  "kind": "fish",
+  "style": "pixel-art",
+  "sheet": {
+    "image": "fish_ro_dong_sheet.png",
+    "scale": 1,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "padding": 0,
+    "extrude": 0,
+    "columns": 4,
+    "rows": 3,
+    "filter": "nearest"
+  },
+  "world": {
+    "pixelsPerUnit": 32,
+    "frameSizeUnits": [
+      2,
+      2
+    ],
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "godot": {
+    "pixelSize": 0.03125,
+    "offset": [
+      0,
+      0
+    ],
+    "tres": "fish_ro_dong.tres"
+  },
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "fps": 8,
+  "clipFps": {
+    "swim": 8,
+    "bite": 8,
+    "struggle": 8
+  },
+  "tileable": false,
+  "bakedShadow": false,
+  "footprintUnits": null,
+  "facing": "single",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "clip": "swim"
+    },
+    {
+      "index": 1,
+      "x": 64,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "clip": "swim"
+    },
+    {
+      "index": 2,
+      "x": 128,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "clip": "swim"
+    },
+    {
+      "index": 3,
+      "x": 192,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "clip": "swim"
+    },
+    {
+      "index": 4,
+      "x": 0,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "clip": "bite"
+    },
+    {
+      "index": 5,
+      "x": 64,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "clip": "bite"
+    },
+    {
+      "index": 6,
+      "x": 128,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "clip": "bite"
+    },
+    {
+      "index": 7,
+      "x": 192,
+      "y": 64,
+      "w": 64,
+      "h": 64,
+      "clip": "bite"
+    },
+    {
+      "index": 8,
+      "x": 0,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "clip": "struggle"
+    },
+    {
+      "index": 9,
+      "x": 64,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "clip": "struggle"
+    },
+    {
+      "index": 10,
+      "x": 128,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "clip": "struggle"
+    },
+    {
+      "index": 11,
+      "x": 192,
+      "y": 128,
+      "w": 64,
+      "h": 64,
+      "clip": "struggle"
+    }
+  ],
+  "clips": {
+    "swim": {
+      "from": 0,
+      "to": 3,
+      "fps": 8
+    },
+    "bite": {
+      "from": 4,
+      "to": 7,
+      "fps": 8
+    },
+    "struggle": {
+      "from": 8,
+      "to": 11,
+      "fps": 8
+    }
+  },
+  "designSpec": {
+    "hitbox": null,
+    "hurtbox": null,
+    "sockets": null,
+    "landmarks": null,
+    "slice": null
+  },
+  "source": {
+    "width": 64,
+    "height": 64,
+    "trimOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "note": "Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc"
+  }
+}

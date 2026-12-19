@@ -1,0 +1,798 @@
+{
+  "format": "sprite-agent",
+  "style": "pixel-art",
+  "width": 64,
+  "height": 64,
+  "name": "fish_ro_dong",
+  "fps": 8,
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "tileable": false,
+  "palette": {
+    "back_dark": "#2d3818",
+    "back": "#485927",
+    "mid": "#7c8f42",
+    "hi": "#a8b863",
+    "belly": "#ded79e",
+    "belly_hi": "#f2edd0",
+    "fin_dark": "#4d482b",
+    "fin": "#736c42",
+    "fin_hi": "#99905c",
+    "spot": "#1d2116",
+    "eye_ring": "#e3b336",
+    "eye": "#14121a",
+    "white": "#ffffff"
+  },
+  "autoOutline": {
+    "mode": "selective",
+    "darken": 0.48,
+    "hueShift": true
+  },
+  "innerOutline": {
+    "opacity": 0.65,
+    "skipParent": true
+  },
+  "celShade": {
+    "depth": 3,
+    "strength": 0.85
+  },
+  "rimLight": {
+    "color": "#d8f0ff",
+    "strength": 0.45
+  },
+  "shade": false,
+  "groundShadow": false,
+  "pixelPerfect": true,
+  "designSpec": {
+    "kind": "fish",
+    "lighting": {
+      "direction": "top-left"
+    }
+  },
+  "skeleton": {
+    "tail": {
+      "parent": "body",
+      "pivot": [
+        47,
+        32
+      ],
+      "z": 1,
+      "commands": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              46,
+              30
+            ],
+            [
+              56,
+              23
+            ],
+            [
+              58,
+              28
+            ],
+            [
+              56,
+              32
+            ],
+            [
+              58,
+              36
+            ],
+            [
+              56,
+              41
+            ],
+            [
+              46,
+              34
+            ]
+          ],
+          "color": "$fin",
+          "gradient": "linear",
+          "gradientTo": "$fin_dark"
+        },
+        {
+          "type": "line",
+          "from": [
+            48,
+            31
+          ],
+          "to": [
+            55,
+            26
+          ],
+          "color": "$fin_hi"
+        },
+        {
+          "type": "line",
+          "from": [
+            48,
+            32
+          ],
+          "to": [
+            55,
+            32
+          ],
+          "color": "$fin_hi"
+        },
+        {
+          "type": "line",
+          "from": [
+            48,
+            33
+          ],
+          "to": [
+            55,
+            38
+          ],
+          "color": "$fin_hi"
+        }
+      ]
+    },
+    "dorsal_fin": {
+      "parent": "body",
+      "pivot": [
+        30,
+        23
+      ],
+      "z": 2,
+      "commands": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              21,
+              24
+            ],
+            [
+              24,
+              17
+            ],
+            [
+              28,
+              16
+            ],
+            [
+              33,
+              16
+            ],
+            [
+              38,
+              17
+            ],
+            [
+              42,
+              20
+            ],
+            [
+              45,
+              25
+            ],
+            [
+              34,
+              24
+            ]
+          ],
+          "color": "$fin",
+          "gradient": "linear",
+          "gradientTo": "$fin_dark"
+        },
+        {
+          "type": "line",
+          "from": [
+            25,
+            22
+          ],
+          "to": [
+            24,
+            18
+          ],
+          "color": "$fin_hi"
+        },
+        {
+          "type": "line",
+          "from": [
+            29,
+            22
+          ],
+          "to": [
+            28,
+            17
+          ],
+          "color": "$fin_hi"
+        },
+        {
+          "type": "line",
+          "from": [
+            33,
+            22
+          ],
+          "to": [
+            33,
+            17
+          ],
+          "color": "$fin_hi"
+        },
+        {
+          "type": "line",
+          "from": [
+            37,
+            22
+          ],
+          "to": [
+            38,
+            18
+          ],
+          "color": "$fin_hi"
+        }
+      ]
+    },
+    "pelvic_fin": {
+      "parent": "body",
+      "pivot": [
+        32,
+        41
+      ],
+      "z": 2,
+      "commands": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              22,
+              40
+            ],
+            [
+              25,
+              46
+            ],
+            [
+              29,
+              44
+            ],
+            [
+              27,
+              40
+            ]
+          ],
+          "color": "$fin"
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              33,
+              40
+            ],
+            [
+              36,
+              46
+            ],
+            [
+              42,
+              44
+            ],
+            [
+              45,
+              38
+            ],
+            [
+              38,
+              39
+            ]
+          ],
+          "color": "$fin_dark"
+        }
+      ]
+    },
+    "body": {
+      "pivot": [
+        30,
+        32
+      ],
+      "z": 4,
+      "commands": [
+        {
+          "type": "path",
+          "d": "M 10 32 C 13 24, 22 22, 32 22 C 40 22, 45 26, 48 30 L 48 35 C 45 39, 39 42, 30 42 C 21 42, 13 38, 10 32 Z",
+          "color": "$mid",
+          "gradient": "linear",
+          "gradientTo": "$back_dark"
+        },
+        {
+          "type": "ellipse",
+          "cx": 28,
+          "cy": 37,
+          "rx": 12,
+          "ry": 4,
+          "color": "$belly"
+        },
+        {
+          "type": "ellipse",
+          "cx": 27,
+          "cy": 38,
+          "rx": 8,
+          "ry": 2,
+          "color": "$belly_hi"
+        },
+        {
+          "type": "ellipse",
+          "cx": 29,
+          "cy": 25,
+          "rx": 11,
+          "ry": 3,
+          "color": "$back"
+        },
+        {
+          "type": "line",
+          "from": [
+            25,
+            26
+          ],
+          "to": [
+            24,
+            34
+          ],
+          "color": "$back_dark",
+          "opacity": 0.45
+        },
+        {
+          "type": "line",
+          "from": [
+            30,
+            25
+          ],
+          "to": [
+            29,
+            35
+          ],
+          "color": "$back_dark",
+          "opacity": 0.45
+        },
+        {
+          "type": "line",
+          "from": [
+            35,
+            26
+          ],
+          "to": [
+            34,
+            35
+          ],
+          "color": "$back_dark",
+          "opacity": 0.45
+        },
+        {
+          "type": "line",
+          "from": [
+            40,
+            27
+          ],
+          "to": [
+            39,
+            34
+          ],
+          "color": "$back_dark",
+          "opacity": 0.45
+        },
+        {
+          "type": "ellipse",
+          "cx": 45,
+          "cy": 32,
+          "rx": 2,
+          "ry": 2,
+          "color": "$spot"
+        },
+        {
+          "type": "ellipse",
+          "cx": 21,
+          "cy": 31,
+          "rx": 1,
+          "ry": 2,
+          "color": "$spot",
+          "opacity": 0.85
+        },
+        {
+          "type": "curve",
+          "from": [
+            19,
+            27
+          ],
+          "control1": [
+            22,
+            30
+          ],
+          "control2": [
+            22,
+            34
+          ],
+          "to": [
+            19,
+            37
+          ],
+          "color": "$back_dark"
+        },
+        {
+          "type": "ellipse",
+          "cx": 16,
+          "cy": 29,
+          "rx": 2,
+          "ry": 2,
+          "color": "$eye_ring"
+        },
+        {
+          "type": "pixel",
+          "x": 16,
+          "y": 29,
+          "color": "$eye"
+        },
+        {
+          "type": "pixel",
+          "x": 15,
+          "y": 28,
+          "color": "$white"
+        }
+      ]
+    },
+    "jaw": {
+      "parent": "body",
+      "pivot": [
+        15,
+        34
+      ],
+      "z": 5,
+      "mergeParent": true,
+      "commands": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              10,
+              33
+            ],
+            [
+              15,
+              33
+            ],
+            [
+              16,
+              36
+            ],
+            [
+              11,
+              35
+            ]
+          ],
+          "color": "$belly"
+        }
+      ]
+    },
+    "pec_fin": {
+      "parent": "body",
+      "pivot": [
+        21,
+        34
+      ],
+      "z": 6,
+      "commands": [
+        {
+          "type": "polygon",
+          "points": [
+            [
+              21,
+              33
+            ],
+            [
+              26,
+              31
+            ],
+            [
+              27,
+              35
+            ],
+            [
+              22,
+              36
+            ]
+          ],
+          "color": "$fin_hi"
+        }
+      ]
+    }
+  },
+  "frames": [
+    {
+      "clip": "swim",
+      "pose": {
+        "body": {
+          "translate": [
+            0,
+            0
+          ],
+          "rotate": 0
+        },
+        "tail": {
+          "rotate": 14
+        },
+        "dorsal_fin": {
+          "rotate": -2
+        },
+        "pec_fin": {
+          "rotate": 12
+        },
+        "jaw": {
+          "rotate": 0
+        }
+      }
+    },
+    {
+      "clip": "swim",
+      "pose": {
+        "body": {
+          "translate": [
+            0,
+            -1
+          ],
+          "rotate": -2
+        },
+        "tail": {
+          "rotate": 0
+        },
+        "dorsal_fin": {
+          "rotate": 0
+        },
+        "pec_fin": {
+          "rotate": -6
+        },
+        "jaw": {
+          "rotate": 0
+        }
+      }
+    },
+    {
+      "clip": "swim",
+      "pose": {
+        "body": {
+          "translate": [
+            0,
+            0
+          ],
+          "rotate": 0
+        },
+        "tail": {
+          "rotate": -14
+        },
+        "dorsal_fin": {
+          "rotate": 2
+        },
+        "pec_fin": {
+          "rotate": -12
+        },
+        "jaw": {
+          "rotate": 0
+        }
+      }
+    },
+    {
+      "clip": "swim",
+      "pose": {
+        "body": {
+          "translate": [
+            0,
+            1
+          ],
+          "rotate": 2
+        },
+        "tail": {
+          "rotate": 0
+        },
+        "dorsal_fin": {
+          "rotate": 0
+        },
+        "pec_fin": {
+          "rotate": 6
+        },
+        "jaw": {
+          "rotate": 0
+        }
+      }
+    },
+    {
+      "clip": "bite",
+      "pose": {
+        "body": {
+          "translate": [
+            2,
+            0
+          ],
+          "rotate": 4
+        },
+        "tail": {
+          "rotate": -16
+        },
+        "dorsal_fin": {
+          "rotate": 3
+        },
+        "pec_fin": {
+          "rotate": -14
+        },
+        "jaw": {
+          "rotate": 6
+        }
+      }
+    },
+    {
+      "clip": "bite",
+      "pose": {
+        "body": {
+          "translate": [
+            -2,
+            -1
+          ],
+          "rotate": -6
+        },
+        "tail": {
+          "rotate": 18
+        },
+        "dorsal_fin": {
+          "rotate": -4
+        },
+        "pec_fin": {
+          "rotate": 16
+        },
+        "jaw": {
+          "rotate": 24
+        }
+      }
+    },
+    {
+      "clip": "bite",
+      "pose": {
+        "body": {
+          "translate": [
+            -3,
+            0
+          ],
+          "rotate": -3
+        },
+        "tail": {
+          "rotate": -12
+        },
+        "dorsal_fin": {
+          "rotate": -2
+        },
+        "pec_fin": {
+          "rotate": 8
+        },
+        "jaw": {
+          "rotate": 2
+        }
+      }
+    },
+    {
+      "clip": "bite",
+      "pose": {
+        "body": {
+          "translate": [
+            0,
+            0
+          ],
+          "rotate": 0
+        },
+        "tail": {
+          "rotate": 8
+        },
+        "dorsal_fin": {
+          "rotate": 0
+        },
+        "pec_fin": {
+          "rotate": -4
+        },
+        "jaw": {
+          "rotate": 0
+        }
+      }
+    },
+    {
+      "clip": "struggle",
+      "pose": {
+        "body": {
+          "translate": [
+            -1,
+            -2
+          ],
+          "rotate": -14
+        },
+        "tail": {
+          "rotate": 24
+        },
+        "dorsal_fin": {
+          "rotate": -6
+        },
+        "pec_fin": {
+          "rotate": 22
+        },
+        "jaw": {
+          "rotate": 12
+        }
+      }
+    },
+    {
+      "clip": "struggle",
+      "pose": {
+        "body": {
+          "translate": [
+            1,
+            2
+          ],
+          "rotate": 14
+        },
+        "tail": {
+          "rotate": -24
+        },
+        "dorsal_fin": {
+          "rotate": 6
+        },
+        "pec_fin": {
+          "rotate": -22
+        },
+        "jaw": {
+          "rotate": 8
+        }
+      }
+    },
+    {
+      "clip": "struggle",
+      "pose": {
+        "body": {
+          "translate": [
+            -2,
+            1
+          ],
+          "rotate": -12
+        },
+        "tail": {
+          "rotate": 20
+        },
+        "dorsal_fin": {
+          "rotate": -5
+        },
+        "pec_fin": {
+          "rotate": 18
+        },
+        "jaw": {
+          "rotate": 14
+        }
+      }
+    },
+    {
+      "clip": "struggle",
+      "pose": {
+        "body": {
+          "translate": [
+            2,
+            -1
+          ],
+          "rotate": 12
+        },
+        "tail": {
+          "rotate": -20
+        },
+        "dorsal_fin": {
+          "rotate": 5
+        },
+        "pec_fin": {
+          "rotate": -18
+        },
+        "jaw": {
+          "rotate": 6
+        }
+      }
+    }
+  ]
+}
