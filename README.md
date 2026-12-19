@@ -18,11 +18,13 @@ Player có idle, walk và fishing theo bốn hướng (`south`, `east`, `north`,
 
 Nút **SỔ TAY** mở bảng hub gồm sổ cá theo điểm câu, túi đồ, thông tin map và hướng dẫn nhiệm vụ. Danh sách cá lấy từ dữ liệu điểm câu hiện tại. Túi đồ có trạng thái trống cho tới khi module inventory được triển khai. Icon pixel art và metadata thuộc `module/ui/assets/`.
 
+Trong hub, nút **CỬA HÀNG** mở bảng cửa hàng dụng cụ: nhóm **CẦN CÂU** (cần trúc) và **MỒI CÂU** (mồi cơ bản) lấy qua Fishing API. Người chơi chạm **MUA** để mua bằng ví thử nghiệm 120 xu trong `app/shop_bridge.gd`; ví và số lượng đồ sẽ chuyển sang module inventory khi module này được triển khai. Cần câu đã sở hữu không mua lặp lại.
+
 ## Phạm vi prototype
 
 - Màn hình tải đọc tiến trình tải scene thật.
 - Map có cổng làng, sân đình, giếng, ruộng lúa, cây gạo, bến đò, thuyền nan và ao sen.
 - Có một điểm câu đầu và vòng câu thử với cá rô đồng/cá diếc.
-- Chưa có lưu game, túi đồ, trang bị chọn được, nhiệm vụ hoàn chỉnh, bản đồ thứ hai hoặc export Android.
+- Chưa có lưu game, inventory, trang bị chọn được, nhiệm vụ hoàn chỉnh, bản đồ thứ hai hoặc export Android. Cửa hàng đã mở từ hub và hiển thị cần trúc/mồi cơ bản nhưng dùng ví thử nghiệm, chưa tác động vào vòng câu.
 
 Thiết kế chi tiết và mockup nằm trong `roadmap_1.md` và `design/`. Cấu trúc module được mô tả trong `module_structure.md`.

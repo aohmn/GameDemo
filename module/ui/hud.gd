@@ -3,6 +3,7 @@ extends CanvasLayer
 
 signal action_pressed
 signal movement_input_changed(input_vector: Vector2)
+signal shop_requested
 
 const VIRTUAL_JOYSTICK_SCRIPT: Script = preload("res://module/ui/virtual_joystick.gd")
 const FISH_ICON_SCRIPT: Script = preload("res://module/ui/fish_icon.gd")
@@ -32,6 +33,7 @@ var _hub_body_panel: PanelContainer
 var _hub_content_stack: VBoxContainer
 var _hub_open_button: Button
 var _hub_close_button: Button
+var _hub_shop_button: Button
 var _hub_tab_buttons: Array[Button] = []
 var _action_button: Button
 var _joystick: Control
@@ -287,6 +289,19 @@ func _build_hub_panel() -> void:
 	_hub_close_button.pressed.connect(_close_hub)
 	hub_header.add_child(_hub_close_button)
 
+	_hub_shop_button = Button.new()
+	_hub_shop_button.name = "OpenShop"
+	_hub_shop_button.text = "CỬA HÀNG"
+	_hub_shop_button.custom_minimum_size = Vector2(112.0, 52.0)
+	_hub_shop_button.focus_mode = Control.FOCUS_NONE
+	_hub_shop_button.add_theme_font_size_override("font_size", 14)
+	_hub_shop_button.add_theme_color_override("font_color", Color(0.98, 0.91, 0.72))
+	_hub_shop_button.add_theme_stylebox_override("normal", _button_style(Color(0.46, 0.23, 0.16)))
+	_hub_shop_button.add_theme_stylebox_override("hover", _button_style(Color(0.57, 0.29, 0.19)))
+	_hub_shop_button.add_theme_stylebox_override("pressed", _button_style(Color(0.30, 0.18, 0.14)))
+	_hub_shop_button.pressed.connect(_on_shop_button_pressed)
+	hub_header.add_child(_hub_shop_button)
+
 	var tab_row := HBoxContainer.new()
 	tab_row.add_theme_constant_override("separation", 7)
 	hub_column.add_child(tab_row)
@@ -422,6 +437,11 @@ func _close_hub() -> void:
 	_hub_is_open = false
 	_hub_overlay.visible = false
 	_layout_interface()
+
+
+func _on_shop_button_pressed() -> void:
+	_close_hub()
+	shop_requested.emit()
 
 
 func _select_hub_tab(tab_id: String) -> void:

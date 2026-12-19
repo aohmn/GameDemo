@@ -1,6 +1,22 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://module/shop/shop_ui.gd" id="1_shop_ui"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_shop_panel"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.97, 0.93, 0.82, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.65, 0.39, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 
 [node name="ShopUI" type="Control"]
 layout_mode = 3
@@ -11,61 +27,78 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_shop_ui")
 
-[node name="Panel" type="PanelContainer" parent="."]
+[node name="Dimmer" type="ColorRect" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -260.0
-offset_top = -170.0
-offset_right = 260.0
-offset_bottom = 170.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0.02, 0.09, 0.09, 0.78)
 
-[node name="Margin" type="MarginContainer" parent="Panel"]
+[node name="Panel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 640.0
+offset_bottom = 440.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_shop_panel")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/separation = 10
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="Header" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox"]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="Panel/Margin/VBox/Header"]
+[node name="Title" type="Label" parent="Panel/VBox/Header"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Cửa Hàng Dụng Cụ"
+theme_override_colors/font_color = Color(0.12, 0.28, 0.24, 1)
+theme_override_font_sizes/font_size = 21
+text = "CỬA HÀNG DỤNG CỤ"
 
-[node name="GoldLabel" type="Label" parent="Panel/Margin/VBox/Header"]
+[node name="GoldLabel" type="Label" parent="Panel/VBox/Header"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Tiền: 0 xu"
+theme_override_colors/font_color = Color(0.42, 0.28, 0.16, 1)
+theme_override_font_sizes/font_size = 16
+text = "Túi: 0 xu"
+vertical_alignment = 1
 
-[node name="CloseButton" type="Button" parent="Panel/Margin/VBox/Header"]
+[node name="CloseButton" type="Button" parent="Panel/VBox/Header"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(72, 44)
+custom_minimum_size = Vector2(80, 48)
 layout_mode = 2
-text = "Đóng"
+focus_mode = 0
+theme_override_colors/font_color = Color(0.98, 0.91, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "ĐÓNG"
 
-[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox"]
+[node name="Hint" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.36, 0.29, 1)
+theme_override_font_sizes/font_size = 14
+text = "Chọn cần câu và mồi câu để mang theo khi ra bến."
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="ItemsBox" type="VBoxContainer" parent="Panel/Margin/VBox/Scroll"]
+[node name="ItemsBox" type="VBoxContainer" parent="Panel/VBox/Scroll"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="StatusLabel" type="Label" parent="Panel/Margin/VBox"]
+[node name="StatusLabel" type="Label" parent="Panel/VBox"]
 unique_name_in_owner = true
 layout_mode = 2
-text = ""
+theme_override_colors/font_color = Color(0.44, 0.38, 0.27, 1)
+theme_override_font_sizes/font_size = 14
+text = "Chọn một món để mua."
+autowrap_mode = 2

@@ -28,6 +28,10 @@ func get_catalog(category: String = "") -> Array[Dictionary]:
 	return _catalog.get_items_by_category(category)
 
 
+func get_item(item_id: String) -> Dictionary:
+	return _catalog.find_item(item_id)
+
+
 func buy_item(item_id: String, quantity: int, wallet_gold: int, inventory: Dictionary) -> Dictionary:
 	if quantity <= 0:
 		purchase_failed.emit("Số lượng không hợp lệ.")
@@ -36,6 +40,10 @@ func buy_item(item_id: String, quantity: int, wallet_gold: int, inventory: Dicti
 	var item: Dictionary = _catalog.find_item(item_id)
 	if item.is_empty():
 		purchase_failed.emit("Không tìm thấy vật phẩm.")
+		return {"ok": false, "gold": wallet_gold}
+
+	if str(item.get("category", "")) == "rod" and int(inventory.get(item_id, 0)) > 0:
+		purchase_failed.emit("Bạn đã sở hữu dụng cụ này.")
 		return {"ok": false, "gold": wallet_gold}
 
 	var total_cost: int = int(item.get("price", 0)) * quantity

@@ -7,6 +7,8 @@ const FISHING_SCENE := preload("res://module/fishing/fishing_module.tscn")
 const HUD_SCENE := preload("res://module/ui/hud.tscn")
 const INPUT_SCENE := preload("res://module/input/input_module.tscn")
 const FISH_API_SCRIPT := preload("res://module/fish/api.gd")
+const CAMERA_DIRECTOR := preload("res://app/camera_director.gd")
+const SHOP_BRIDGE := preload("res://app/shop_bridge.gd")
 
 @onready var _world_root: Node3D = $WorldRoot
 @onready var _player_root: Node3D = $PlayerRoot
@@ -22,8 +24,7 @@ var _near_primary_spot := false
 
 func _ready() -> void:
 	_load_modules()
-	get_viewport().size_changed.connect(_update_camera_layout)
-	_update_camera_layout()
+	CAMERA_DIRECTOR.configure(_camera)
 	_update_camera_position()
 	_update_fishing_proximity()
 
@@ -78,35 +79,20 @@ func _load_modules() -> void:
 	var fish_catalog: Array = fish_api.call("get_fish_for_spot", str(primary_spot["id"]))
 	_hud_api.set_hub_context(map_info, primary_spot, fish_catalog)
 
+	_load_shop()
 
-func _update_camera_layout() -> void:
-	_camera.keep_aspect = Camera3D.KEEP_HEIGHT
-	_camera.size = 11.0
+
+func _load_shop() -> void:
+	var shop_bridge = SHOP_BRIDGE.new()
+	shop_bridge.name = "ShopBridge"
+	add_child(shop_bridge)
+	shop_bridge.setup(_fishing_api, _hud_api)
 
 
 func _update_camera_position() -> void:
 	if _player_api == null:
 		return
-	var focus: Vector3 = _player_api.global_position + Vector3(0.0, 0.45, 0.0)
-	var viewport_size := get_viewport().get_visible_rect().size
-	var aspect_ratio := viewport_size.x / maxf(viewport_size.y, 1.0)
-	var view_height := _camera.size
-	var view_width := view_height * aspect_ratio
-	if _camera.keep_aspect == Camera3D.KEEP_WIDTH:
-		view_width = _camera.size
-		view_height = _camera.size / maxf(aspect_ratio, 0.001)
-	var half_view_x := view_width * 0.5 + 1.0
-	var camera_offset := Vector3(0.0, 16.0, 16.0)
-	var elevation_sine := camera_offset.y / camera_offset.length()
-	# Project the landscape orthographic footprint onto the terrain and leave room for 2.5 m hills.
-	var half_view_z := view_height / (2.0 * elevation_sine) + 3.0
-	var ground_focus_offset_z := focus.y * camera_offset.z / camera_offset.y
-	focus.x = clampf(focus.x, -32.0 + half_view_x, 32.0 - half_view_x)
-	var ground_focus_z := focus.z - ground_focus_offset_z
-	ground_focus_z = clampf(ground_focus_z, -28.0 + half_view_z, 28.0 - half_view_z)
-	focus.z = ground_focus_z + ground_focus_offset_z
-	_camera.global_position = focus + camera_offset
-	_camera.look_at(focus, Vector3.UP)
+	CAMERA_DIRECTOR.update(_camera, _player_api.global_position, get_viewport().get_visible_rect().size)
 
 
 func _update_fishing_proximity() -> void:
