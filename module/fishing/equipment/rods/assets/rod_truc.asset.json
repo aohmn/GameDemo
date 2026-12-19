@@ -1,0 +1,95 @@
+{
+  "format": "sprite-asset-pack",
+  "version": 1,
+  "name": "rod_truc",
+  "kind": "prop",
+  "style": "pixel-art",
+  "sheet": {
+    "image": "rod_truc_sheet.png",
+    "scale": 1,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "padding": 0,
+    "extrude": 0,
+    "columns": 1,
+    "rows": 1,
+    "filter": "nearest"
+  },
+  "world": {
+    "pixelsPerUnit": 32,
+    "frameSizeUnits": [
+      2,
+      2
+    ],
+    "pivot": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "godot": {
+    "pixelSize": 0.03125,
+    "offset": [
+      0,
+      0
+    ],
+    "tres": "rod_truc.tres"
+  },
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "fps": 1,
+  "clipFps": {
+    "icon": 1
+  },
+  "tileable": false,
+  "bakedShadow": false,
+  "footprintUnits": null,
+  "facing": "single",
+  "frames": [
+    {
+      "index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 64,
+      "clip": "icon"
+    }
+  ],
+  "clips": {
+    "icon": {
+      "from": 0,
+      "to": 0,
+      "fps": 1
+    }
+  },
+  "designSpec": {
+    "hitbox": null,
+    "hurtbox": null,
+    "sockets": null,
+    "landmarks": {
+      "center": [
+        32,
+        32
+      ],
+      "top": [
+        53,
+        11
+      ],
+      "bottom": [
+        13,
+        51
+      ]
+    },
+    "slice": null
+  },
+  "source": {
+    "width": 64,
+    "height": 64,
+    "trimOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "note": "Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc"
+  }
+}

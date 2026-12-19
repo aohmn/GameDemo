@@ -1,0 +1,88 @@
+{
+  "format": "sprite-agent",
+  "version": 1,
+  "style": "pixel-art",
+  "name": "rod_truc",
+  "width": 64,
+  "height": 64,
+  "fps": 1,
+  "anchor": { "x": 32, "y": 32 },
+  "tileable": false,
+  "palette": {
+    "bamboo": "#D9A94F",
+    "bamboo_hi": "#F4DE92",
+    "bamboo_sh": "#A8762F",
+    "node": "#7A5326",
+    "grip": "#8A3E2E",
+    "grip_hi": "#B9654A",
+    "grip_sh": "#5A241B",
+    "leaf": "#4F8C3B",
+    "leaf_hi": "#8FC45A",
+    "leaf_sh": "#2F5E2A",
+    "line": "#E8F0E8",
+    "float": "#D9483B"
+  },
+  "autoOutline": { "mode": "selective", "darken": 0.5, "hueShift": true },
+  "shade": false,
+  "groundShadow": false,
+  "pixelPerfect": true,
+  "designSpec": {
+    "kind": "prop",
+    "landmarks": { "center": [32, 32], "top": [53, 11], "bottom": [13, 51] },
+    "ppu": 32
+  },
+  "frames": [
+    {
+      "clip": "icon",
+      "layers": [
+        {
+          "name": "Line",
+          "visible": true,
+          "opacity": 1,
+          "commands": [
+            { "type": "curve", "from": [53, 11], "control1": [58, 18], "control2": [59, 27], "to": [56, 36], "color": "$line", "strokeWidth": 1 },
+            { "type": "ellipse", "cx": 56, "cy": 39, "rx": 2.2, "ry": 3.2, "color": "$float" },
+            { "type": "rect", "x": 55, "y": 37, "w": 1, "h": 1, "color": "$line" },
+            { "type": "line", "from": [55, 42], "to": [55, 45], "color": "$node", "strokeWidth": 1 }
+          ]
+        },
+        {
+          "name": "Rod",
+          "visible": true,
+          "opacity": 1,
+          "commands": [
+            { "type": "capsule", "from": [47, 18], "to": [53, 11], "r1": 1.9, "r2": 1.0, "color": "$bamboo" },
+            { "type": "capsule", "from": [34, 31], "to": [47, 18], "r1": 2.4, "r2": 1.9, "color": "$bamboo" },
+            { "type": "capsule", "from": [21, 44], "to": [34, 31], "r1": 2.9, "r2": 2.4, "color": "$bamboo" },
+            { "type": "line", "from": [24, 43], "to": [36, 31], "color": "$bamboo_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [37, 30], "to": [48, 19], "color": "$bamboo_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [21, 41], "to": [33, 29], "color": "$bamboo_hi", "strokeWidth": 1 },
+            { "type": "line", "from": [35, 28], "to": [47, 16], "color": "$bamboo_hi", "strokeWidth": 1 },
+            { "type": "line", "from": [31, 37], "to": [36, 32], "color": "$node", "strokeWidth": 1 },
+            { "type": "line", "from": [44, 24], "to": [48, 20], "color": "$node", "strokeWidth": 1 },
+            { "type": "rect", "x": 53, "y": 10, "w": 2, "h": 2, "color": "$bamboo_hi" },
+            { "type": "capsule", "from": [12, 53], "to": [21, 44], "r1": 3.3, "r2": 3.0, "color": "$grip" },
+            { "type": "line", "from": [15, 51], "to": [21, 45], "color": "$grip_hi", "strokeWidth": 1 },
+            { "type": "line", "from": [18, 54], "to": [24, 48], "color": "$grip_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [12, 50], "to": [16, 46], "color": "$grip_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [17, 55], "to": [21, 51], "color": "$grip_sh", "strokeWidth": 1 },
+            { "type": "rect", "x": 19, "y": 42, "w": 4, "h": 2, "color": "$node", "rotate": 45, "pivot": [21, 43] }
+          ]
+        },
+        {
+          "name": "Leaves",
+          "visible": true,
+          "opacity": 1,
+          "commands": [
+            { "type": "ribbon", "points": [[44, 22, 1.4], [51, 22, 2.2], [59, 27, 0]], "color": "$leaf", "outline": "$leaf_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [46, 22], "to": [56, 25], "color": "$leaf_hi", "strokeWidth": 1 },
+            { "type": "ribbon", "points": [[42, 24, 1.2], [48, 29, 1.9], [54, 34, 0]], "color": "$leaf", "outline": "$leaf_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [44, 26], "to": [51, 31], "color": "$leaf_hi", "strokeWidth": 1 },
+            { "type": "ribbon", "points": [[41, 22, 1.2], [40, 16, 1.8], [36, 11, 0]], "color": "$leaf", "outline": "$leaf_sh", "strokeWidth": 1 },
+            { "type": "line", "from": [40, 19], "to": [37, 13], "color": "$leaf_hi", "strokeWidth": 1 }
+          ]
+        }
+      ]
+    }
+  ]
+}

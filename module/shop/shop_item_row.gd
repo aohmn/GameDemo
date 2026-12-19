@@ -1,6 +1,8 @@
 extends RefCounted
 ## Dựng một dòng mặt hàng trong cửa hàng; không giữ trạng thái.
 
+static var _texture_cache: Dictionary = {}
+
 static func build(item: Dictionary, owned_count: int, on_buy: Callable) -> PanelContainer:
 	var item_id: String = str(item.get("id", ""))
 	var category: String = str(item.get("category", ""))
@@ -11,6 +13,10 @@ static func build(item: Dictionary, owned_count: int, on_buy: Callable) -> Panel
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	panel.add_child(row)
+
+	var icon := _make_icon(item)
+	if icon != null:
+		row.add_child(icon)
 
 	var info := Label.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -40,6 +46,25 @@ static func build(item: Dictionary, owned_count: int, on_buy: Callable) -> Panel
 		buy_btn.pressed.connect(func() -> void: on_buy.call(item_id))
 	row.add_child(buy_btn)
 	return panel
+
+
+static func _make_icon(item: Dictionary) -> TextureRect:
+	var icon_path: String = str(item.get("icon_path", ""))
+	if icon_path.is_empty() or not ResourceLoader.exists(icon_path):
+		return null
+	if not _texture_cache.has(icon_path):
+		_texture_cache[icon_path] = load(icon_path)
+	var texture := _texture_cache[icon_path] as Texture2D
+	if texture == null:
+		return null
+	var icon := TextureRect.new()
+	icon.custom_minimum_size = Vector2(48.0, 48.0)
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture = texture
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icon
 
 
 static func _price_text(price: int) -> String:

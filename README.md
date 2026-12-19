@@ -18,7 +18,7 @@ Player có idle, walk và fishing theo bốn hướng (`south`, `east`, `north`,
 
 Nút **SỔ TAY** mở bảng hub gồm sổ cá theo điểm câu, túi đồ, thông tin map và hướng dẫn nhiệm vụ. Danh sách cá lấy từ dữ liệu điểm câu hiện tại. Túi đồ có trạng thái trống cho tới khi module inventory được triển khai. Icon pixel art và metadata thuộc `module/ui/assets/`.
 
-Trong hub, nút **CỬA HÀNG** mở bảng cửa hàng dụng cụ: nhóm **CẦN CÂU** (cần trúc) và **MỒI CÂU** (mồi cơ bản) lấy qua Fishing API. Người chơi chạm **MUA** để mua bằng ví thử nghiệm 120 xu trong `app/shop_bridge.gd`; ví và số lượng đồ sẽ chuyển sang module inventory khi module này được triển khai. Cần câu đã sở hữu không mua lặp lại.
+Trong hub, nút **CỬA HÀNG** mở bảng cửa hàng dụng cụ: nhóm **CẦN CÂU** (cần trúc) và **MỒI CÂU** (mồi cơ bản) lấy qua Fishing API. Người chơi chạm **MUA** để mua bằng ví thử nghiệm 120 xu trong `app/shop_bridge.gd`; ví và số lượng đồ sẽ chuyển sang module inventory khi module này được triển khai. Cần câu đã sở hữu không mua lặp lại. Icon cần trúc 64×64 được vẽ bằng Sprite Studio (`module/fishing/equipment/rods/assets/rod_truc.sprite.json`) và hiển thị qua trường `icon_path` của dữ liệu trang bị.
 
 ## Phạm vi prototype
 
