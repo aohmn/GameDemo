@@ -502,10 +502,10 @@ func _build_bamboo_clusters() -> void:
 	# Nhóm tre ven suối (trái bến) và ven ao sen (phải đường đi), mỗi nhóm là 1 BambooCluster
 	# instancia từ scene, giữ pixel art lá + shader gió cho thân tre.
 	var bamboo_spots := [
-		Vector3(-10.15, 0.0, -2.3),
-		Vector3(-9.95, 0.0, -0.9),
-		Vector3(8.3, 0.0, 1.6),
-		Vector3(8.6, 0.0, 3.4),
+		# Bụi lớn ven suối (trái bến đò).
+		Vector3(-10.0, 0.0, -1.6),
+		# Bụi lớn ven ao sen (phải đường đi vào đình).
+		Vector3(8.5, 0.0, 2.5),
 	]
 	var spot_index := 0
 	for spot in bamboo_spots:
@@ -513,13 +513,13 @@ func _build_bamboo_clusters() -> void:
 		var cluster := BAMBOO_CLUSTER_SCENE.instantiate()
 		cluster.name = "BụiTre_%d" % [spot_index]
 		cluster.position = Vector3(spot.x, ground_y, spot.z)
-		# Mỗi nhóm nhỏ có số thân và quy mô khác nhau để bụi tre không đồng nhất.
-		cluster.stem_count = 4 + (spot_index % 2)
-		cluster.stem_radius = 0.07 + float(spot_index % 2) * 0.02
-		cluster.stem_height = 3.2 + float(spot_index % 3) * 0.3
-		cluster.leaf_size = Vector2(1.5 + float(spot_index % 2) * 0.2, 1.1 + float(spot_index % 2) * 0.15)
-		cluster.wind_speed = 1.4 + float(spot_index % 2) * 0.3
-		cluster.wind_amp = 0.05
+		# Mỗi bụi lớn đủ thân để tạo hình khối rõ, lá to để nhận ra ngay trên điện thoại.
+		cluster.stem_count = 7
+		cluster.stem_radius = 0.08
+		cluster.stem_height = 3.5
+		cluster.leaf_size = Vector2(1.8, 1.3)
+		cluster.wind_speed = 1.5
+		cluster.wind_amp = 0.055
 		cluster.wind_frequency = 1.0
 		add_child(cluster)
 		spot_index += 1
