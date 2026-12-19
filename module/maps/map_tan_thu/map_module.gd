@@ -5,6 +5,7 @@ const PRIMARY_SPOT_ID := "spot.map_tan_thu.ben_do"
 const PRIMARY_SPOT_POSITION := Vector3(0.7, 0.0, -3.15)
 const FISH_TEXTURE: Texture2D = preload("res://module/fish/assets/fish_ro_dong.png")
 const PROCEDURAL_MAP_SHADER: Shader = preload("res://module/maps/map_tan_thu/procedural_map.gdshader")
+const BAMBOO_CLUSTER_SCENE: PackedScene = preload("res://module/maps/map_tan_thu/environment/BambooCluster.tscn")
 const SURFACE_SOLID := -1
 const SURFACE_GROUND := 0
 const SURFACE_WATER := 1
@@ -40,7 +41,7 @@ func _ready() -> void:
 	_build_communal_house()
 	_build_well()
 	_build_cotton_tree()
-	_build_bamboo()
+	_build_bamboo_clusters()
 	_build_dock_and_boat()
 	_build_lotus_pond()
 	_build_small_details()
@@ -497,12 +498,31 @@ func _build_cotton_tree() -> void:
 	_add_static_box("VaChạmThânCâyGạo", Vector3(4.0, 1.35, -1.7), Vector3(0.65, 2.7, 0.65))
 
 
-func _build_bamboo() -> void:
-	for i in range(8):
-		var x := -10.3 + float(i % 3) * 0.42
-		var z := -2.0 + float(i) * 0.78
-		_add_cylinder("ThânTre", Vector3(x, 1.8, z), 0.075, 3.6, Color(0.24, 0.42, 0.27))
-		_add_sphere("TánTre", Vector3(x, 3.68 + float(i % 2) * 0.3, z), Vector3(0.72, 0.4, 0.63), Color(0.35, 0.55, 0.31))
+func _build_bamboo_clusters() -> void:
+	# Nhóm tre ven suối (trái bến) và ven ao sen (phải đường đi), mỗi nhóm là 1 BambooCluster
+	# instancia từ scene, giữ pixel art lá + shader gió cho thân tre.
+	var bamboo_spots := [
+		Vector3(-10.15, 0.0, -2.3),
+		Vector3(-9.95, 0.0, -0.9),
+		Vector3(8.3, 0.0, 1.6),
+		Vector3(8.6, 0.0, 3.4),
+	]
+	var spot_index := 0
+	for spot in bamboo_spots:
+		var ground_y := get_height(spot.x, spot.z)
+		var cluster := BAMBOO_CLUSTER_SCENE.instantiate()
+		cluster.name = "BụiTre_%d" % [spot_index]
+		cluster.position = Vector3(spot.x, ground_y, spot.z)
+		# Mỗi nhóm nhỏ có số thân và quy mô khác nhau để bụi tre không đồng nhất.
+		cluster.stem_count = 4 + (spot_index % 2)
+		cluster.stem_radius = 0.07 + float(spot_index % 2) * 0.02
+		cluster.stem_height = 3.2 + float(spot_index % 3) * 0.3
+		cluster.leaf_size = Vector2(1.5 + float(spot_index % 2) * 0.2, 1.1 + float(spot_index % 2) * 0.15)
+		cluster.wind_speed = 1.4 + float(spot_index % 2) * 0.3
+		cluster.wind_amp = 0.05
+		cluster.wind_frequency = 1.0
+		add_child(cluster)
+		spot_index += 1
 
 
 func _build_dock_and_boat() -> void:

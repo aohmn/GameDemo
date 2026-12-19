@@ -1,0 +1,241 @@
+{
+  "format": "sprite-agent",
+  "version": 1,
+  "style": "pixel-art",
+  "width": 128,
+  "height": 128,
+  "name": "bamboo_cluster",
+  "fps": 8,
+  "anchor": {"x": 64, "y": 120},
+  "tileable": false,
+  "palette": {
+    "trunk_dk": "#2d4a3e",
+    "trunk": "#4a7c59",
+    "trunk_hi": "#6fb37e",
+    "leaf_dk": "#1d3a2e",
+    "leaf": "#3a7c4e",
+    "leaf_hi": "#5fae6e",
+    "outline": "#191324"
+  },
+  "autoOutline": "#191324",
+  "innerOutline": false,
+  "groundShadow": false,
+  "pixelPerfect": true,
+  "designSpec": {
+    "kind": "tree",
+    "lighting": {"direction": "top-left"},
+    "landmarks": {
+      "trunkBase": [64, 120],
+      "trunkTop": [64, 24],
+      "crown": [64, 44]
+    }
+  },
+  "skeleton": {
+    "trunk": {"pivot": [64, 96], "z": 2, "commands": []},
+    "leaf_front": {"parent": "trunk", "pivot": [64, 44], "z": 6, "commands": []},
+    "leaf_back": {"parent": "trunk", "pivot": [64, 44], "z": 1, "commands": []}
+  },
+  "defs": {},
+  "frames": [
+    {
+      "clip": "giong",
+      "pose": {
+        "trunk": {"wave": {"amp": 0.6, "freq": 1.0, "phase": 0.0}},
+        "leaf_front": {"rotate": -2, "wavePhase": 0.0},
+        "leaf_back": {"rotate": 2, "wavePhase": 3.14}
+      },
+      "layers": [
+        {
+          "name": "Trunk_Back",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [62, 96], "to": [62, 30], "r1": 3.5, "r2": 2.0, "color": "$trunk_dk", "outline": "$trunk_dk", "strokeWidth": 1},
+            {"type": "capsule", "from": [64, 94], "to": [64, 28], "r1": 3.0, "r2": 1.6, "color": "$trunk"},
+            {"type": "line", "from": [61, 88], "to": [67, 86], "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 56], "to": [67, 54], "color": "$trunk_hi", "strokeWidth": 1}
+          ]
+        },
+        {
+          "name": "Leaf_Back",
+          "parent": "leaf_back",
+          "commands": [
+            {"type": "ellipse", "cx": 40, "cy": 40, "rx": 15, "ry": 7, "rotate": 20, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 52, "cy": 36, "rx": 13, "ry": 6, "rotate": 10, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 76, "cy": 42, "rx": 17, "ry": 8, "rotate": -15, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 88, "cy": 38, "rx": 11, "ry": 5, "rotate": -25, "color": "$leaf", "fill": true}
+          ]
+        },
+        {
+          "name": "Leaf_Front",
+          "parent": "leaf_front",
+          "commands": [
+            {"type": "ellipse", "cx": 50, "cy": 48, "rx": 16, "ry": 8, "rotate": -12, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 64, "cy": 42, "rx": 19, "ry": 9, "rotate": 8, "color": "$leaf_hi", "fill": true},
+            {"type": "ellipse", "cx": 82, "cy": 46, "rx": 14, "ry": 7, "rotate": -20, "color": "$leaf", "fill": true},
+            {"type": "scatter", "cx": 64, "cy": 44, "rx": 22, "ry": 12, "count": 10, "seed": 7, "shape": "leaf", "colors": ["$leaf_hi", "$leaf"], "sizeRange": [2, 3], "angleRange": [-25, 25], "opacityRange": [0.85, 1.0]}
+          ]
+        },
+        {
+          "name": "Trunk_Detail",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [64, 96], "to": [64, 26], "r1": 2.6, "r2": 1.4, "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [59, 78], "to": [69, 76], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [59, 46], "to": [69, 44], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [59, 30], "to": [69, 28], "color": "$trunk_dk", "strokeWidth": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "giong",
+      "pose": {
+        "trunk": {"wave": {"amp": 0.6, "freq": 1.0, "phase": 1.57}},
+        "leaf_front": {"rotate": 3, "wavePhase": 1.57},
+        "leaf_back": {"rotate": -3, "wavePhase": 4.71}
+      },
+      "layers": [
+        {
+          "name": "Trunk_Back",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [66, 96], "to": [66, 30], "r1": 3.5, "r2": 2.0, "color": "$trunk_dk", "outline": "$trunk_dk", "strokeWidth": 1},
+            {"type": "capsule", "from": [64, 94], "to": [64, 28], "r1": 3.0, "r2": 1.6, "color": "$trunk"},
+            {"type": "line", "from": [61, 88], "to": [67, 86], "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 56], "to": [67, 54], "color": "$trunk_hi", "strokeWidth": 1}
+          ]
+        },
+        {
+          "name": "Leaf_Back",
+          "parent": "leaf_back",
+          "commands": [
+            {"type": "ellipse", "cx": 44, "cy": 42, "rx": 15, "ry": 7, "rotate": 25, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 56, "cy": 38, "rx": 13, "ry": 6, "rotate": 15, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 80, "cy": 44, "rx": 17, "ry": 8, "rotate": -10, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 92, "cy": 40, "rx": 11, "ry": 5, "rotate": -30, "color": "$leaf", "fill": true}
+          ]
+        },
+        {
+          "name": "Leaf_Front",
+          "parent": "leaf_front",
+          "commands": [
+            {"type": "ellipse", "cx": 54, "cy": 50, "rx": 16, "ry": 8, "rotate": -8, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 68, "cy": 44, "rx": 19, "ry": 9, "rotate": 12, "color": "$leaf_hi", "fill": true},
+            {"type": "ellipse", "cx": 86, "cy": 48, "rx": 14, "ry": 7, "rotate": -16, "color": "$leaf", "fill": true},
+            {"type": "scatter", "cx": 68, "cy": 46, "rx": 22, "ry": 12, "count": 10, "seed": 7, "shape": "leaf", "colors": ["$leaf_hi", "$leaf"], "sizeRange": [2, 3], "angleRange": [-25, 25], "opacityRange": [0.85, 1.0]}
+          ]
+        },
+        {
+          "name": "Trunk_Detail",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [66, 96], "to": [66, 26], "r1": 2.6, "r2": 1.4, "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 78], "to": [71, 76], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [61, 46], "to": [71, 44], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [61, 30], "to": [71, 28], "color": "$trunk_dk", "strokeWidth": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "giong",
+      "pose": {
+        "trunk": {"wave": {"amp": 0.6, "freq": 1.0, "phase": 3.14}},
+        "leaf_front": {"rotate": -2, "wavePhase": 3.14},
+        "leaf_back": {"rotate": 2, "wavePhase": 6.28}
+      },
+      "layers": [
+        {
+          "name": "Trunk_Back",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [62, 96], "to": [62, 30], "r1": 3.5, "r2": 2.0, "color": "$trunk_dk", "outline": "$trunk_dk", "strokeWidth": 1},
+            {"type": "capsule", "from": [64, 94], "to": [64, 28], "r1": 3.0, "r2": 1.6, "color": "$trunk"},
+            {"type": "line", "from": [61, 88], "to": [67, 86], "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 56], "to": [67, 54], "color": "$trunk_hi", "strokeWidth": 1}
+          ]
+        },
+        {
+          "name": "Leaf_Back",
+          "parent": "leaf_back",
+          "commands": [
+            {"type": "ellipse", "cx": 40, "cy": 40, "rx": 15, "ry": 7, "rotate": 20, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 52, "cy": 36, "rx": 13, "ry": 6, "rotate": 10, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 76, "cy": 42, "rx": 17, "ry": 8, "rotate": -15, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 88, "cy": 38, "rx": 11, "ry": 5, "rotate": -25, "color": "$leaf", "fill": true}
+          ]
+        },
+        {
+          "name": "Leaf_Front",
+          "parent": "leaf_front",
+          "commands": [
+            {"type": "ellipse", "cx": 50, "cy": 48, "rx": 16, "ry": 8, "rotate": -12, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 64, "cy": 42, "rx": 19, "ry": 9, "rotate": 8, "color": "$leaf_hi", "fill": true},
+            {"type": "ellipse", "cx": 82, "cy": 46, "rx": 14, "ry": 7, "rotate": -20, "color": "$leaf", "fill": true},
+            {"type": "scatter", "cx": 64, "cy": 44, "rx": 22, "ry": 12, "count": 10, "seed": 7, "shape": "leaf", "colors": ["$leaf_hi", "$leaf"], "sizeRange": [2, 3], "angleRange": [-25, 25], "opacityRange": [0.85, 1.0]}
+          ]
+        },
+        {
+          "name": "Trunk_Detail",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [64, 96], "to": [64, 26], "r1": 2.6, "r2": 1.4, "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [59, 78], "to": [69, 76], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [59, 46], "to": [69, 44], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [59, 30], "to": [69, 28], "color": "$trunk_dk", "strokeWidth": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "giong",
+      "pose": {
+        "trunk": {"wave": {"amp": 0.6, "freq": 1.0, "phase": 4.71}},
+        "leaf_front": {"rotate": 3, "wavePhase": 4.71},
+        "leaf_back": {"rotate": -3, "wavePhase": 7.85}
+      },
+      "layers": [
+        {
+          "name": "Trunk_Back",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [66, 96], "to": [66, 30], "r1": 3.5, "r2": 2.0, "color": "$trunk_dk", "outline": "$trunk_dk", "strokeWidth": 1},
+            {"type": "capsule", "from": [64, 94], "to": [64, 28], "r1": 3.0, "r2": 1.6, "color": "$trunk"},
+            {"type": "line", "from": [61, 88], "to": [67, 86], "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 56], "to": [67, 54], "color": "$trunk_hi", "strokeWidth": 1}
+          ]
+        },
+        {
+          "name": "Leaf_Back",
+          "parent": "leaf_back",
+          "commands": [
+            {"type": "ellipse", "cx": 44, "cy": 42, "rx": 15, "ry": 7, "rotate": 25, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 56, "cy": 38, "rx": 13, "ry": 6, "rotate": 15, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 80, "cy": 44, "rx": 17, "ry": 8, "rotate": -10, "color": "$leaf_dk", "fill": true},
+            {"type": "ellipse", "cx": 92, "cy": 40, "rx": 11, "ry": 5, "rotate": -30, "color": "$leaf", "fill": true}
+          ]
+        },
+        {
+          "name": "Leaf_Front",
+          "parent": "leaf_front",
+          "commands": [
+            {"type": "ellipse", "cx": 54, "cy": 50, "rx": 16, "ry": 8, "rotate": -8, "color": "$leaf", "fill": true},
+            {"type": "ellipse", "cx": 68, "cy": 44, "rx": 19, "ry": 9, "rotate": 12, "color": "$leaf_hi", "fill": true},
+            {"type": "ellipse", "cx": 86, "cy": 48, "rx": 14, "ry": 7, "rotate": -16, "color": "$leaf", "fill": true},
+            {"type": "scatter", "cx": 68, "cy": 46, "rx": 22, "ry": 12, "count": 10, "seed": 7, "shape": "leaf", "colors": ["$leaf_hi", "$leaf"], "sizeRange": [2, 3], "angleRange": [-25, 25], "opacityRange": [0.85, 1.0]}
+          ]
+        },
+        {
+          "name": "Trunk_Detail",
+          "parent": "trunk",
+          "commands": [
+            {"type": "capsule", "from": [66, 96], "to": [66, 26], "r1": 2.6, "r2": 1.4, "color": "$trunk_hi", "strokeWidth": 1},
+            {"type": "line", "from": [61, 78], "to": [71, 76], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [61, 46], "to": [71, 44], "color": "$trunk_dk", "strokeWidth": 1},
+            {"type": "line", "from": [61, 30], "to": [71, 28], "color": "$trunk_dk", "strokeWidth": 1}
+          ]
+        }
+      ]
+    }
+  ]
+}
