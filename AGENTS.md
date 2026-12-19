@@ -49,7 +49,7 @@ Chi tiết nền không được cạnh tranh với mục tiêu chơi. Dùng hì
 
 - Tách thao tác câu thành các bước dễ đọc: chọn vị trí, quăng cần, chờ phao, cá cắn, kéo cá và kết quả.
 - Cho thấy phản hồi bằng hoạt ảnh phao, vòng nước, âm thanh và chỉ dẫn ngắn; không chỉ dựa vào chữ hoặc màu sắc.
-- Cá khác nhau về độ hiếm, môi trường sống, thời điểm xuất hiện và độ khó kéo. Cá bơi trong map dùng sprite 2D; mỗi loài cần tên, hình minh họa, kích thước/độ hiếm và mô tả trong sổ cá.
+- Mỗi loài cá tổ chức trong một thư mục riêng tại `module/fish/species/<id>/` (gồm `species.gd` và `assets/`). Mỗi loài có nhiều biến thể với độ quý hiếm, tính cách (`temperament`), trí tuệ (`intelligence`), sức kéo, môi trường sống và ít nhất một biến thể Boss (`is_boss: true`). Cá bơi trong map dùng sprite 2D; mỗi loài cần tên, hình minh họa, kích thước/độ hiếm và mô tả trong sổ cá.
 - Mồi, cần câu và nâng cấp nên tạo khác biệt dễ hiểu. Tránh chỉ tăng chỉ số mà không có phản hồi hình ảnh hoặc tác động lên cách chơi.
 - Tách dữ liệu cá, mồi, dụng cụ và điểm câu khỏi logic điều khiển để thêm nội dung mà không phải sửa nhiều hệ thống.
 - Bản bắt đầu cần đủ dễ để người chơi hiểu cách chơi trong lần câu đầu; chỉ tăng độ khó sau khi đã dạy rõ thao tác.

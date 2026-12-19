@@ -3,7 +3,7 @@ extends Node3D
 
 const PRIMARY_SPOT_ID := "spot.map_tan_thu.ben_do"
 const PRIMARY_SPOT_POSITION := Vector3(0.7, 0.0, -3.15)
-const FISH_TEXTURE: Texture2D = preload("res://module/fish/assets/fish_ro_dong_sheet.png")
+const FISH_TEXTURE: Texture2D = preload("res://module/fish/species/ro_dong/assets/fish_ro_dong_sheet.png")
 const PROCEDURAL_MAP_SHADER: Shader = preload("res://module/maps/map_tan_thu/procedural_map.gdshader")
 const BAMBOO_CLUSTER_SCENE: PackedScene = preload("res://module/maps/map_tan_thu/environment/BambooCluster.tscn")
 const SURFACE_SOLID := -1
