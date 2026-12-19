@@ -3,7 +3,7 @@ extends Node3D
 
 const PRIMARY_SPOT_ID := "spot.map_tan_thu.ben_do"
 const PRIMARY_SPOT_POSITION := Vector3(0.7, 0.0, -3.15)
-const FISH_TEXTURE: Texture2D = preload("res://module/fish/assets/fish_ro_dong.png")
+const FISH_TEXTURE: Texture2D = preload("res://module/fish/assets/fish_ro_dong_sheet.png")
 const PROCEDURAL_MAP_SHADER: Shader = preload("res://module/maps/map_tan_thu/procedural_map.gdshader")
 const BAMBOO_CLUSTER_SCENE: PackedScene = preload("res://module/maps/map_tan_thu/environment/BambooCluster.tscn")
 const SURFACE_SOLID := -1
@@ -784,6 +784,8 @@ func _build_visual_landmarks() -> void:
 	_fish_marker = _add_animal_billboard("CáRôDướiBến", FISH_TEXTURE, Vector3(0.7, 0.42, -6.45), Vector2(0.92, 0.46))
 	var fish_material := _fish_marker.material_override as StandardMaterial3D
 	fish_material.albedo_color = Color(0.72, 0.84, 0.74, 0.8)
+	fish_material.uv1_scale = Vector3(0.25, 1.0 / 3.0, 1.0)
+	fish_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 
 
 func _build_fisher_npc() -> void:
