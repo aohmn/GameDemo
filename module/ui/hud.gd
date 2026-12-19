@@ -5,6 +5,7 @@ signal action_pressed
 signal movement_input_changed(input_vector: Vector2)
 
 const VIRTUAL_JOYSTICK_SCRIPT: Script = preload("res://module/ui/virtual_joystick.gd")
+const FISH_ICON_SCRIPT: Script = preload("res://module/ui/fish_icon.gd")
 const HUB_ICON_TEXTURE: Texture2D = preload("res://module/ui/assets/hub_icons.png")
 const SAFE_AREA_MARGIN := 16.0
 const ACTION_EDGE_INSET := 8.0
@@ -105,7 +106,13 @@ func show_catch(catch_record: Dictionary) -> void:
 		str(catch_record.get("display_name", "Một con cá")),
 		str(catch_record.get("rarity", "Chưa rõ")),
 	]
-	_catch_image.texture = _make_icon_texture(5)
+	var fish_texture: Texture2D = FISH_ICON_SCRIPT.get_texture(catch_record)
+	if fish_texture != null:
+		_catch_image.texture = fish_texture
+		_catch_image.modulate = FISH_ICON_SCRIPT.get_skin_tint(catch_record)
+	else:
+		_catch_image.texture = _make_icon_texture(5)
+		_catch_image.modulate = Color.WHITE
 	_catch_panel.visible = not _hub_is_open
 	_refresh_context_labels()
 	_layout_interface()
@@ -460,7 +467,11 @@ func _build_fish_book_tab() -> void:
 		return
 	for fish_value in _fish_catalog:
 		var fish: Dictionary = fish_value
-		_add_hub_row(str(fish.get("display_name", "Loài cá")), str(fish.get("rarity", "Chưa rõ")), 5)
+		var fish_texture: Texture2D = FISH_ICON_SCRIPT.get_texture(fish)
+		if fish_texture != null:
+			_add_hub_row(str(fish.get("display_name", "Loài cá")), str(fish.get("rarity", "Chưa rõ")), -1, fish_texture, FISH_ICON_SCRIPT.get_skin_tint(fish), 40.0)
+		else:
+			_add_hub_row(str(fish.get("display_name", "Loài cá")), str(fish.get("rarity", "Chưa rõ")), 5)
 	_add_hub_note("Danh sách này cho biết cá trong vùng; kết quả từng lần câu sẽ hiện ngay trên màn hình.")
 
 
@@ -511,7 +522,7 @@ func _add_hub_heading(title_text: String, description: String) -> void:
 	_hub_content_stack.add_child(body)
 
 
-func _add_hub_row(title_text: String, value_text: String, icon_frame: int = -1) -> void:
+func _add_hub_row(title_text: String, value_text: String, icon_frame: int = -1, texture_override: Texture2D = null, icon_tint: Color = Color.WHITE, icon_size: float = 28.0) -> void:
 	var row_panel := _make_panel(Color(0.91, 0.85, 0.70), 8.0)
 	row_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row_panel.custom_minimum_size = Vector2(0.0, 48.0)
@@ -519,12 +530,13 @@ func _add_hub_row(title_text: String, value_text: String, icon_frame: int = -1) 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	row_panel.add_child(row)
-	if icon_frame >= 0:
+	if icon_frame >= 0 or texture_override != null:
 		var icon := TextureRect.new()
-		icon.custom_minimum_size = Vector2(28.0, 28.0)
+		icon.custom_minimum_size = Vector2(icon_size, icon_size)
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.texture = _make_icon_texture(icon_frame)
+		icon.texture = texture_override if texture_override != null else _make_icon_texture(icon_frame)
+		icon.modulate = icon_tint
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(icon)

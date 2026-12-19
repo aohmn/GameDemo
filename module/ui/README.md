@@ -7,6 +7,7 @@ HUD cảm ứng cho khu câu cá hiện tại và bảng **Sổ tay làng quê**
 - HUD hiển thị địa điểm, mục tiêu hiện tại, lời nhắc câu cá, joystick ảo bên trái và nút hành động bên phải.
 - Nút **SỔ TAY** mở bốn mục: **Sổ cá**, **Túi đồ**, **Bản đồ** và **Nhiệm vụ**. Có thể đóng bảng bằng nút **ĐÓNG**.
 - Sổ cá và bản đồ nhận tên loài, tên điểm câu và vùng từ `Fish API`/`Map API` qua `set_hub_context(map_info, fishing_spot, fish_catalog)`.
+- Mỗi dòng Sổ cá và thẻ bắt cá lấy ảnh pixel-art trực tiếp từ `sprite_sheet_path`/`sprite_frames_path` của loài/biến thể (Boss có sheet riêng); `fish_icon.gd` cắt khung `swim` đầu tiên và tô sắc theo `skin`, chỉ dùng icon chung khi thiếu ảnh.
 - Túi đồ hiển thị trạng thái trống cho tới khi module inventory cung cấp dữ liệu; UI không tự tạo hoặc lưu vật phẩm.
 - Thẻ bắt cá có hình minh họa pixel, tên, độ hiếm và nút đóng để quay lại chơi ngay.
 
