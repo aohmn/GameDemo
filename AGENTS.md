@@ -1,8 +1,8 @@
-# AGENTS.md — Game câu cá mobile pixel 2D trong thế giới 3D
+# AGENTS.md — Game câu cá mobile phong cách HD-2D
 
 ## Mục tiêu dự án
 
-Xây dựng một game câu cá mobile thư giãn, dễ chơi bằng cảm ứng và giàu cảm giác khám phá. Phong cách hình ảnh kết hợp **bản đồ môi trường 3D** với **nhân vật, cá, vật thể và giao diện pixel art 2D độ phân giải cao**. Thế giới cần có nhiều chi tiết để ngắm nhìn, nhưng người chơi vẫn phải nhận ra đường đi, bờ câu và điểm tương tác ngay lập tức trên màn hình điện thoại.
+Xây dựng một game câu cá mobile thư giãn, dễ chơi bằng cảm ứng và giàu cảm giác khám phá. Phong cách **HD-2D** kết hợp **map môi trường dựng bằng 3D** với **nhân vật người chơi, NPC, cá, động vật và vật thể gameplay thể hiện bằng sprite 2D pixel art độ phân giải cao**; HUD và menu cũng là giao diện 2D. Công trình, địa hình, mặt nước và đạo cụ môi trường được dựng bằng mesh/shader 3D. Thế giới cần có nhiều chi tiết để ngắm nhìn, nhưng người chơi vẫn phải nhận ra đường đi, bờ câu và điểm tương tác ngay lập tức trên màn hình điện thoại.
 
 Dự án hiện dùng Godot 4.8, renderer GL Compatibility và Jolt Physics. Hãy giữ khả năng mở dự án bằng cấu hình hiện tại; chỉ thay renderer hoặc thiết lập nền tảng khi nhiệm vụ yêu cầu và thay đổi đó đã được kiểm tra trong dự án.
 
@@ -18,11 +18,11 @@ Vòng chơi chính: đi quanh bản đồ → tìm điểm câu → chọn cần
 
 ## Định hướng hình ảnh
 
-- Dùng góc nhìn 3D xiên/isometric với camera ổn định; ưu tiên camera orthographic để hình khối và vị trí trên bản đồ dễ đọc.
-- Dựng map runtime bằng mesh và shader; không dùng texture/hình asset cho địa hình, mặt nước, công trình, đạo cụ hoặc NPC map. Chỉ player, động vật và UI mới dùng sprite/texture asset pixel art 2D, đặt theo billboard hoặc lớp giao diện sao cho luôn rõ hướng và không bị che bất ngờ. Hiệu ứng môi trường của map dựng bằng mesh hoặc shader.
+- Dùng góc nhìn 3D xiên/isometric với camera ổn định; ưu tiên camera orthographic để hình khối và vị trí trên bản đồ dễ đọc. Phối hợp phối cảnh, ánh sáng và bóng đổ của map 3D với nhân vật 2D theo ngôn ngữ HD-2D.
+- Dựng map runtime bằng mesh và shader; không dùng texture/hình asset làm mặt phẳng thay thế địa hình, mặt nước, công trình hoặc đạo cụ môi trường. Player, NPC nhân vật, cá, động vật và vật thể gameplay dùng sprite/texture asset pixel art 2D, đặt trong world bằng billboard hoặc lớp giao diện sao cho luôn rõ hướng và không bị che bất ngờ. Hiệu ứng môi trường của map dựng bằng mesh hoặc shader.
 - Giữ một lưới pixel, tỉ lệ nhân vật và hướng sáng nhất quán. Texture pixel art phải dùng lọc nearest, không làm nhòe hoặc nội suy mềm. Tránh dịch sprite theo tọa độ lẻ gây rung hình; nếu camera hoặc vật thể chuyển động, giữ chuyển động ổn định theo lưới đã chọn.
-- “HD pixel art” nghĩa là pixel art có cụm màu và đường nét được chăm chút, không phải ảnh mờ hoặc phóng to bằng lọc làm nhòe. Dùng bảng màu ấm, dịu; dành màu sáng và tương phản cao cho phao, cá đang cắn, điểm tương tác và vật phẩm quan trọng.
-- Khi tạo hoặc thay pixel art cho player, động vật hay UI, dùng `Sprite Studio/Sprite-Studio-2_5.html`; giữ source JSON, PNG runtime và metadata trong module sở hữu asset. Dùng lọc nearest khi hiển thị trong game.
+- “HD pixel art” nghĩa là pixel art có cụm màu và đường nét được chăm chút, không phải ảnh mờ hoặc phóng to bằng lọc làm nhòe. Kết hợp sprite sắc nét với map 3D có chiều sâu; dùng bảng màu ấm, dịu và dành độ sáng/tương phản cao cho phao, cá đang cắn, điểm tương tác và vật phẩm quan trọng.
+- Khi tạo hoặc thay pixel art cho player, động vật hay UI, dùng `Sprite Studio/Sprite-Studio-2_8.html`; giữ source JSON, PNG runtime và metadata trong module sở hữu asset. Dùng lọc nearest khi hiển thị sprite trong game.
 - Có thể thêm gợn nước, phản chiếu cách điệu, lá lay, sương nhẹ, đom đóm, bóng đổ và hạt bụi. Hiệu ứng phải hỗ trợ không khí, không che phao, cá hay lối đi.
 - Trang trí bản đồ nhiều lớp: tiền cảnh, khu vực người chơi đi lại, mặt nước và hậu cảnh. Không đặt chi tiết trang trí lên trên điểm câu, lối đi, nhân vật hoặc vật tương tác.
 
@@ -49,7 +49,7 @@ Chi tiết nền không được cạnh tranh với mục tiêu chơi. Dùng hì
 
 - Tách thao tác câu thành các bước dễ đọc: chọn vị trí, quăng cần, chờ phao, cá cắn, kéo cá và kết quả.
 - Cho thấy phản hồi bằng hoạt ảnh phao, vòng nước, âm thanh và chỉ dẫn ngắn; không chỉ dựa vào chữ hoặc màu sắc.
-- Cá khác nhau về độ hiếm, môi trường sống, thời điểm xuất hiện và độ khó kéo. Mỗi loài cần tên, hình minh họa, kích thước/độ hiếm và mô tả trong sổ cá.
+- Cá khác nhau về độ hiếm, môi trường sống, thời điểm xuất hiện và độ khó kéo. Cá bơi trong map dùng sprite 2D; mỗi loài cần tên, hình minh họa, kích thước/độ hiếm và mô tả trong sổ cá.
 - Mồi, cần câu và nâng cấp nên tạo khác biệt dễ hiểu. Tránh chỉ tăng chỉ số mà không có phản hồi hình ảnh hoặc tác động lên cách chơi.
 - Tách dữ liệu cá, mồi, dụng cụ và điểm câu khỏi logic điều khiển để thêm nội dung mà không phải sửa nhiều hệ thống.
 - Bản bắt đầu cần đủ dễ để người chơi hiểu cách chơi trong lần câu đầu; chỉ tăng độ khó sau khi đã dạy rõ thao tác.
@@ -104,6 +104,6 @@ Một thay đổi được xem là hoàn chỉnh khi:
 
 - Chạy được trong cấu hình Godot hiện có, không tạo lỗi mở scene hoặc tài nguyên và có thể thao tác bằng cảm ứng.
 - Người chơi hiểu tính năng qua hình ảnh, điều khiển và phản hồi trong game.
-- Nội dung mới khớp phong cách pixel art/3D, không làm mất khả năng đọc đường đi hoặc điểm câu.
+- Nội dung mới khớp phong cách HD-2D (map 3D kết hợp nhân vật/động vật 2D), không làm mất khả năng đọc đường đi hoặc điểm câu.
 - Dữ liệu mới có thể mở rộng hợp lý và được lưu nếu ảnh hưởng tiến trình.
 - Giao diện vẫn dùng được trên điện thoại nhiều kích thước, tôn trọng vùng an toàn và không chặn thao tác câu cá.
