@@ -59,9 +59,7 @@ res://
 │   │   ├── player.tscn
 │   │   ├── assets/
 │   │   │   ├── player_farmer_sheet.png
-│   │   │   ├── player_farmer.asset.json
-│   │   │   ├── player_farmer.tres
-│   │   │   ├── player_farmer.source.json
+│   │   │   ├── player_farmer_sheet.png.import
 │   │   │   └── player_farmer_assetpack.zip
 │   │   ├── movement/
 │   │   │   └── player_controller.gd
