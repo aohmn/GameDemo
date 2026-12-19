@@ -61,8 +61,8 @@ func _build_stems() -> void:
 		var stem := MeshInstance3D.new()
 		stem.name = "ThanhTre_%d" % [i]
 		var mesh := CylinderMesh.new()
-		mesh.radius_top = stem_radius
-		mesh.radius_bottom = stem_radius
+		mesh.top_radius = stem_radius
+		mesh.bottom_radius = stem_radius
 		mesh.height = stem_height
 		mesh.radial_segments = 8
 		stem.mesh = mesh
