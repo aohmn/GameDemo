@@ -105,7 +105,7 @@ Mockup bố cục: [design/map1_overview.svg](design/map1_overview.svg).
 ## 7. Phạm vi prototype và phần tiếp theo
 
 - Đã dựng màn hình tải, scene map `module/maps/map_tan_thu/map.tscn`, player pixel billboard và điểm câu bến đò.
-- Player hiện dùng sprite sheet 36 frame tự vẽ bằng Sprite Studio: idle 2, walk 4 và fishing 3 frame cho mỗi hướng `S/E/N/W`; state chờ phao/cá cắn đổi sang tư thế cầm cần.
+- Player hiện dùng sprite sheet 64 frame xuất từ Sprite Studio 3.0: idle 4, walk 6 và fishing 6 frame cho mỗi hướng `S/E/N/W`; state chờ phao/cá cắn đổi sang tư thế cầm cần.
 - Map runtime dựng bằng mesh và shader; texture asset chỉ dùng cho player, động vật và UI.
 - Điều khiển gameplay chỉ dùng cảm ứng: joystick ảo bên trái, chạm mặt đất để đi tới điểm và nút câu/kéo cần lớn ở góc phải dưới.
 - Vòng câu hiện tại là prototype: chờ phao, kéo cần và nhận tên cá; chưa có animation dây câu hoặc hệ thống trang bị.

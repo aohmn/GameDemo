@@ -1,0 +1,831 @@
+{
+  "format": "sprite-asset-pack",
+  "version": 1,
+  "name": "player_farmer",
+  "kind": "character",
+  "style": "pixel-art",
+  "sheet": {
+    "image": "player_farmer_sheet.png",
+    "scale": 1,
+    "frameWidth": 128,
+    "frameHeight": 160,
+    "padding": 1,
+    "extrude": 1,
+    "columns": 8,
+    "rows": 8,
+    "filter": "nearest"
+  },
+  "world": {
+    "pixelsPerUnit": 147,
+    "frameSizeUnits": [
+      0.8707482993197279,
+      1.08843537414966
+    ],
+    "pivot": {
+      "x": 0.5,
+      "y": 0.9875
+    }
+  },
+  "godot": {
+    "pixelSize": 0.006803,
+    "offset": [
+      0,
+      78
+    ],
+    "tres": "player_farmer.tres"
+  },
+  "anchor": {
+    "x": 64,
+    "y": 158
+  },
+  "fps": 8,
+  "clipFps": {
+    "idle_south": 1.6,
+    "idle_east": 1.6,
+    "idle_north": 1.6,
+    "idle_west": 1.6,
+    "walk_south": 8,
+    "walk_east": 8,
+    "walk_north": 8,
+    "walk_west": 8,
+    "fishing_south": 3,
+    "fishing_east": 3,
+    "fishing_north": 3,
+    "fishing_west": 3
+  },
+  "tileable": false,
+  "bakedShadow": false,
+  "footprintUnits": {
+    "width": 0.40816326530612246,
+    "depth": 0.40816326530612246
+  },
+  "facing": "4-dir",
+  "frames": [
+    {
+      "index": 0,
+      "x": 1,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_south"
+    },
+    {
+      "index": 1,
+      "x": 131,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_south"
+    },
+    {
+      "index": 2,
+      "x": 261,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_south"
+    },
+    {
+      "index": 3,
+      "x": 391,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_south"
+    },
+    {
+      "index": 4,
+      "x": 521,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_east"
+    },
+    {
+      "index": 5,
+      "x": 651,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_east"
+    },
+    {
+      "index": 6,
+      "x": 781,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_east"
+    },
+    {
+      "index": 7,
+      "x": 911,
+      "y": 1,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_east"
+    },
+    {
+      "index": 8,
+      "x": 1,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_north"
+    },
+    {
+      "index": 9,
+      "x": 131,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_north"
+    },
+    {
+      "index": 10,
+      "x": 261,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_north"
+    },
+    {
+      "index": 11,
+      "x": 391,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_north"
+    },
+    {
+      "index": 12,
+      "x": 521,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_west"
+    },
+    {
+      "index": 13,
+      "x": 651,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_west"
+    },
+    {
+      "index": 14,
+      "x": 781,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_west"
+    },
+    {
+      "index": 15,
+      "x": 911,
+      "y": 163,
+      "w": 128,
+      "h": 160,
+      "clip": "idle_west"
+    },
+    {
+      "index": 16,
+      "x": 1,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 17,
+      "x": 131,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 18,
+      "x": 261,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 19,
+      "x": 391,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 20,
+      "x": 521,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 21,
+      "x": 651,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_south"
+    },
+    {
+      "index": 22,
+      "x": 781,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 23,
+      "x": 911,
+      "y": 325,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 24,
+      "x": 1,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 25,
+      "x": 131,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 26,
+      "x": 261,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 27,
+      "x": 391,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_east"
+    },
+    {
+      "index": 28,
+      "x": 521,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 29,
+      "x": 651,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 30,
+      "x": 781,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 31,
+      "x": 911,
+      "y": 487,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 32,
+      "x": 1,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 33,
+      "x": 131,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_north"
+    },
+    {
+      "index": 34,
+      "x": 261,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 35,
+      "x": 391,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 36,
+      "x": 521,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 37,
+      "x": 651,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 38,
+      "x": 781,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 39,
+      "x": 911,
+      "y": 649,
+      "w": 128,
+      "h": 160,
+      "clip": "walk_west"
+    },
+    {
+      "index": 40,
+      "x": 1,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 41,
+      "x": 131,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 42,
+      "x": 261,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 43,
+      "x": 391,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 44,
+      "x": 521,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 45,
+      "x": 651,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_south"
+    },
+    {
+      "index": 46,
+      "x": 781,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 47,
+      "x": 911,
+      "y": 811,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 48,
+      "x": 1,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 49,
+      "x": 131,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 50,
+      "x": 261,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 51,
+      "x": 391,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_east"
+    },
+    {
+      "index": 52,
+      "x": 521,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 53,
+      "x": 651,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 54,
+      "x": 781,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 55,
+      "x": 911,
+      "y": 973,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 56,
+      "x": 1,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 57,
+      "x": 131,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_north"
+    },
+    {
+      "index": 58,
+      "x": 261,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    },
+    {
+      "index": 59,
+      "x": 391,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    },
+    {
+      "index": 60,
+      "x": 521,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    },
+    {
+      "index": 61,
+      "x": 651,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    },
+    {
+      "index": 62,
+      "x": 781,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    },
+    {
+      "index": 63,
+      "x": 911,
+      "y": 1135,
+      "w": 128,
+      "h": 160,
+      "clip": "fishing_west"
+    }
+  ],
+  "clips": {
+    "idle_south": {
+      "from": 0,
+      "to": 3,
+      "fps": 1.6
+    },
+    "idle_east": {
+      "from": 4,
+      "to": 7,
+      "fps": 1.6
+    },
+    "idle_north": {
+      "from": 8,
+      "to": 11,
+      "fps": 1.6
+    },
+    "idle_west": {
+      "from": 12,
+      "to": 15,
+      "fps": 1.6
+    },
+    "walk_south": {
+      "from": 16,
+      "to": 21,
+      "fps": 8
+    },
+    "walk_east": {
+      "from": 22,
+      "to": 27,
+      "fps": 8
+    },
+    "walk_north": {
+      "from": 28,
+      "to": 33,
+      "fps": 8
+    },
+    "walk_west": {
+      "from": 34,
+      "to": 39,
+      "fps": 8
+    },
+    "fishing_south": {
+      "from": 40,
+      "to": 45,
+      "fps": 3
+    },
+    "fishing_east": {
+      "from": 46,
+      "to": 51,
+      "fps": 3
+    },
+    "fishing_north": {
+      "from": 52,
+      "to": 57,
+      "fps": 3
+    },
+    "fishing_west": {
+      "from": 58,
+      "to": 63,
+      "fps": 3
+    }
+  },
+  "animations": {
+    "idle_south": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "fps": 1.6,
+      "loop": true
+    },
+    "idle_east": {
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 1.6,
+      "loop": true
+    },
+    "idle_north": {
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "fps": 1.6,
+      "loop": true
+    },
+    "idle_west": {
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "fps": 1.6,
+      "loop": true,
+      "mirror": true
+    },
+    "walk_south": {
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk_east": {
+      "frames": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk_north": {
+      "frames": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "walk_west": {
+      "frames": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "fps": 8,
+      "loop": true,
+      "mirror": true
+    },
+    "fishing_south": {
+      "frames": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "fishing_east": {
+      "frames": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "fishing_north": {
+      "frames": [
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "fps": 3,
+      "loop": true
+    },
+    "fishing_west": {
+      "frames": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "fps": 3,
+      "loop": true,
+      "mirror": true
+    }
+  },
+  "designSpec": {
+    "hitbox": [
+      34,
+      62,
+      60,
+      96
+    ],
+    "hurtbox": [
+      38,
+      66,
+      52,
+      90
+    ],
+    "sockets": null,
+    "landmarks": {
+      "head": [
+        64,
+        44
+      ],
+      "torso": [
+        64,
+        88
+      ],
+      "leftHand": [
+        38,
+        106
+      ],
+      "rightHand": [
+        90,
+        106
+      ],
+      "leftFoot": [
+        53,
+        153
+      ],
+      "rightFoot": [
+        75,
+        153
+      ]
+    },
+    "slice": null
+  },
+  "source": {
+    "width": 128,
+    "height": 160,
+    "trimOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "note": "Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc"
+  }
+}

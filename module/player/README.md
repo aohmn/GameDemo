@@ -10,17 +10,29 @@ Mỗi hướng có ba animation:
 
 | Animation | Frame mỗi hướng | Tốc độ |
 |---|---:|---:|
-| `idle_*` | 2 | 1.6 FPS |
-| `walk_*` | 4 | 8 FPS |
-| `fishing_*` | 3 | 3 FPS |
+| `idle_*` | 4 | 1.6 FPS |
+| `walk_*` | 6 | 8 FPS |
+| `fishing_*` | 6 | 3 FPS |
 
 Khi trạng thái fishing là `waiting` hoặc `bite`, player giữ tư thế cầm cần. Di chuyển luôn ưu tiên animation `walk_*`; khi dừng, pose câu cá trở lại nếu state còn hoạt động.
 
 ## Sprite Studio
 
-Dùng `Sprite Studio/Sprite-Studio-2_5.html` để mở `assets/player_farmer_sprite_studio.json` và chỉnh source. Xuất toàn bộ frame thành PNG với **Scale 1x, 6 cột**; giữ kích thước mỗi ô `128×160`, alpha trong suốt và điểm neo `(64,158)`. PNG runtime và metadata xuất từ Studio là:
+Mở `Sprite Studio/Sprite-Studio-3_0.html`, nhập `assets/player_farmer.source.json` để xem hoặc chỉnh source pixel art. Source dùng định dạng `sprite-agent`, palette 22 màu, viền ngoài màu mực và bóng đổ mềm trong từng frame.
 
-- `assets/player_farmer_spritesheet.png`
-- `assets/player_farmer_spritesheet.meta.json`
+Kiểm tra và xuất lại asset pack bằng CLI chuẩn của Sprite Studio 3.0:
 
-Thứ tự frame trong sheet: idle `0–7`, walk `8–23`, fishing `24–35`; trong mỗi animation, hướng lần lượt `S, E, N, W`. `player_module.gd` dùng nearest filtering và billboard để giữ cạnh pixel sắc nét.
+```bash
+node "Sprite Studio/sprite-check.mjs" module/player/assets/player_farmer.source.json --ascii 1 --png
+node "Sprite Studio/sprite-check.mjs" module/player/assets/player_farmer.source.json --export-pack module/player/assets --cols 8 --pad 1
+```
+
+Các file runtime trong `assets/`:
+
+- `player_farmer_sheet.png` — 64 frame, 8 cột × 8 hàng, mỗi ô `128×160`, đệm 1 px (ô `130×162`), nền trong suốt.
+- `player_farmer.asset.json` — metadata `sprite-asset-pack` (anchor, clip, FPS, vùng va chạm, landmark).
+- `player_farmer.tres` — `SpriteFrames` Godot 4 sinh kèm.
+- `player_farmer.source.json` — JSON nguồn `sprite-agent` để sửa lại.
+- `player_farmer_assetpack.zip` — gói chia sẻ gồm 4 file trên.
+
+Thứ tự frame trong sheet: idle `0–15`, walk `16–39`, fishing `40–63`; trong mỗi animation, hướng lần lượt `S, E, N, W`. Điểm neo là `(64,158)`. `player_module.gd` dùng nearest filtering, billboard và `pixel_size = 0.0068`, giữ nguyên vị trí `Visual` hiện có trong `player.tscn`.

@@ -12,7 +12,7 @@ Prototype game câu cá mobile trên Godot 4.8, khóa ở hướng ngang và h�
 
 ## Player
 
-Player có idle, walk và fishing theo bốn hướng (`south`, `east`, `north`, `west`). Sprite sheet 36 frame được vẽ trong `Sprite Studio/`; source, PNG runtime và metadata nằm trong `module/player/assets/`. Khi đang chờ phao hoặc cá cắn, player giữ dáng câu; joystick vẫn ưu tiên dáng đi. Chi tiết pipeline nằm trong [module/player/README.md](module/player/README.md).
+Player có idle, walk và fishing theo bốn hướng (`south`, `east`, `north`, `west`). Sprite sheet 64 frame được vẽ trong `Sprite Studio/`; source, PNG runtime, metadata và `.tres` nằm trong `module/player/assets/`. Khi đang chờ phao hoặc cá cắn, player giữ dáng câu; joystick vẫn ưu tiên dáng đi. Chi tiết pipeline nằm trong [module/player/README.md](module/player/README.md).
 
 ## Sổ tay trong game
 

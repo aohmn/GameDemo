@@ -3,9 +3,10 @@ extends CharacterBody3D
 
 signal position_changed(world_position: Vector3)
 
-const PLAYER_SPRITESHEET: Texture2D = preload("res://module/player/assets/player_farmer_spritesheet.png")
+const PLAYER_SPRITESHEET: Texture2D = preload("res://module/player/assets/player_farmer_sheet.png")
 const SPRITE_FRAME_SIZE := Vector2i(128, 160)
-const SPRITE_SHEET_COLUMNS := 6
+const SPRITE_SHEET_COLUMNS := 8
+const SPRITE_SHEET_PADDING := 1
 const SPRITE_PIXEL_SIZE := 0.0068
 const SPRITE_DIRECTIONS: Array[String] = ["south", "east", "north", "west"]
 
@@ -89,9 +90,9 @@ func _build_pixel_visual() -> void:
 func _create_sprite_frames() -> SpriteFrames:
 	var sprite_frames := SpriteFrames.new()
 	var animations := [
-		{"name": "idle", "frames": 2, "speed": 1.6},
-		{"name": "walk", "frames": 4, "speed": 8.0},
-		{"name": "fishing", "frames": 3, "speed": 3.0},
+		{"name": "idle", "frames": 4, "speed": 1.6},
+		{"name": "walk", "frames": 6, "speed": 8.0},
+		{"name": "fishing", "frames": 6, "speed": 3.0},
 	]
 	var frame_index := 0
 
@@ -111,8 +112,10 @@ func _create_sprite_frames() -> SpriteFrames:
 func _create_frame_texture(frame_index: int) -> AtlasTexture:
 	var texture := AtlasTexture.new()
 	texture.atlas = PLAYER_SPRITESHEET
-	var frame_x := (frame_index % SPRITE_SHEET_COLUMNS) * SPRITE_FRAME_SIZE.x
-	var frame_y := floori(float(frame_index) / float(SPRITE_SHEET_COLUMNS)) * SPRITE_FRAME_SIZE.y
+	var cell_width := SPRITE_FRAME_SIZE.x + SPRITE_SHEET_PADDING * 2
+	var cell_height := SPRITE_FRAME_SIZE.y + SPRITE_SHEET_PADDING * 2
+	var frame_x := (frame_index % SPRITE_SHEET_COLUMNS) * cell_width + SPRITE_SHEET_PADDING
+	var frame_y := floori(float(frame_index) / float(SPRITE_SHEET_COLUMNS)) * cell_height + SPRITE_SHEET_PADDING
 	texture.region = Rect2(
 		Vector2(frame_x, frame_y),
 		Vector2(SPRITE_FRAME_SIZE)

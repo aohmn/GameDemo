@@ -14,6 +14,7 @@ File này chỉ ghi nhận các bước đã thực sự hoàn thành. Tài li�
 - [x] 2026-12-18 — Bổ sung joystick ảo trái vào module UI, nối vector di chuyển qua module input và giữ nút câu lớn bên phải trong vùng an toàn; co giãn bố cục cho màn hình ngang hẹp. **Chưa thể chạy thử cảm ứng trong Godot vì môi trường hiện tại không có executable Godot.**
 - [x] 2026-12-18 — Gỡ polling bàn phím, xử lý chuột và thiết lập tay cầm khỏi gameplay; giữ màn hình chạm, joystick ảo và nút UI làm bộ điều khiển duy nhất. Đồng bộ hướng dẫn và tài liệu module. **Chưa chạy xác nhận trong Godot vì môi trường hiện tại không có executable Godot.**
 - [x] 2026-12-18 — Vẽ lại player trong Sprite Studio với 36 frame idle/walk/fishing cho bốn hướng; xuất PNG 6×6 và metadata, nối pose fishing với state `waiting`/`bite`. **Chưa chạy scene Godot để kiểm tra runtime trong môi trường này.**
+- [x] 2026-12-19 — Làm lại player HD-2D bằng Sprite Studio 3.0: 64 frame (idle 4, walk 6, fishing 6 cho mỗi hướng S/E/N/W), nguồn `sprite-agent` 22 màu có viền/bóng đổ, xuất Asset Pack kèm `player_farmer.tres`; cập nhật runtime sheet 8×8 đệm 1 px. **sprite-check báo OK; chưa chạy scene Godot để kiểm tra runtime trong môi trường này.**
 - [x] 2026-12-18 — Hoàn thiện HUD hub với Sổ cá, Túi đồ, Bản đồ, Nhiệm vụ và popup kết quả có hình cá; vẽ, xuất bộ icon nearest từ Sprite Studio và nối danh sách cá theo điểm câu. **Chưa chạy scene Godot để kiểm tra runtime trong lượt này.**
 
 ## Quy ước cập nhật
