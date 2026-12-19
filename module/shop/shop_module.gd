@@ -1,16 +1,31 @@
 extends Node
-## Module cửa hàng: xử lý danh mục và giao dịch mua cần/mồi.
+## Module cửa hàng: nhận danh mục trang bị qua Fishing API được inject.
 
 signal item_purchased(item_id: String, quantity: int, remaining_gold: int)
 signal purchase_failed(reason: String)
 
 const CATALOG_SCRIPT := preload("res://module/shop/shop_catalog.gd")
 
+var _fishing_api
+var _catalog = CATALOG_SCRIPT.new()
+
+
+func set_fishing_api(api: RefCounted) -> void:
+	_fishing_api = api
+	_refresh_catalog()
+
+
+func _refresh_catalog() -> void:
+	if _fishing_api == null or not _fishing_api.has_method("get_equipment_catalog"):
+		_catalog.setup([])
+		return
+	_catalog.setup(_fishing_api.get_equipment_catalog())
+
 
 func get_catalog(category: String = "") -> Array[Dictionary]:
 	if category.is_empty():
-		return CATALOG_SCRIPT.get_all_items()
-	return CATALOG_SCRIPT.get_items_by_category(category)
+		return _catalog.get_all_items()
+	return _catalog.get_items_by_category(category)
 
 
 func buy_item(item_id: String, quantity: int, wallet_gold: int, inventory: Dictionary) -> Dictionary:
@@ -18,7 +33,7 @@ func buy_item(item_id: String, quantity: int, wallet_gold: int, inventory: Dicti
 		purchase_failed.emit("Số lượng không hợp lệ.")
 		return {"ok": false, "gold": wallet_gold}
 
-	var item: Dictionary = CATALOG_SCRIPT.find_item(item_id)
+	var item: Dictionary = _catalog.find_item(item_id)
 	if item.is_empty():
 		purchase_failed.emit("Không tìm thấy vật phẩm.")
 		return {"ok": false, "gold": wallet_gold}

@@ -201,7 +201,8 @@ Mỗi thư mục map là một gói độc lập và triển khai `map_contract.
 5. Không tạo vòng gọi API. Nếu A và B cần điều phối hai chiều, đưa điều phối lên `GameRoot` hoặc tạo contract nhỏ.
 6. Module báo lỗi qua kết quả hoặc signal có lý do; không âm thầm sửa trạng thái module khác.
 7. Data resource có ID ổn định như `map.map_tan_thu`, `spot.map_tan_thu.pier`, `fish.ro_dong`, `rod.bamboo_basic`.
-8. Thêm nội dung mới vào module sở hữu nó: loài mới vào `fish`, cần mới vào `fishing/equipment/rods`, map mới thành thư mục riêng dưới `maps/`.
+8. Ví dụ phụ thuộc qua API: `shop` không preload script trang bị của `fishing`; `GameRoot` inject `fishing/api.gd` vào shop qua `set_fishing_api(api)` và shop chỉ đọc danh mục qua `get_equipment_catalog()`/`find_equipment()`.
+9. Thêm nội dung mới vào module sở hữu nó: loài mới vào `fish`, cần mới vào `fishing/equipment/rods`, map mới thành thư mục riêng dưới `maps/`.
 
 ## Quy ước tên file
 
