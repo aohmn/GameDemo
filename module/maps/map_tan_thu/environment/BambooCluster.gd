@@ -116,7 +116,7 @@ func _build_leaves() -> void:
 			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 			leaf.material_override = mat
 			leaf.position = pos
-			leaf.look_at(Vector3(0.0, ly, 0.0), Vector3.UP)
+			# billboard_mode = BILLBOARD_ENABLED tự xoay quad về phía camera nên không cần look_at.
 			# Chỉ hiển thị khung đầu tiên lúc khởi tạo.
 			leaf.visible = (f == 0)
 			add_child(leaf)
