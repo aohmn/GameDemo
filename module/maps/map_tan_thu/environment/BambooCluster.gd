@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 	# Animate lá: tính khung hiện tại, chỉ hiển thị 1 khung trong 4 tại mỗi nhóm lá.
 	var frame_index := int(floor(_animation_time / FRAME_DURATION)) % BAMBOO_FRAMES.size()
 	for group in _leaf_groups:
-		var frames := group["frames"] as Array[MeshInstance3D]
+		var frames: Array = group["frames"]
 		for f in range(frames.size()):
 			frames[f].visible = (f == frame_index)
 
