@@ -1,7 +1,8 @@
 extends Node3D
 ## Bụi tre chuẩn cho map làng quê Bắc Bộ.
 ## - Thân tre: CylinderMesh + shader gió (vertex animation), gốc đứng yên, đỉnh dao động.
-## - Tán lá: BillboardQuadMesh dùng AnimatedTexture (4 khung pixel art từ Sprite Studio), luôn quay theo camera.
+## - Tán lá: 4 khung pixel art (từ Sprite Studio) được animate bằng _process,
+##   mỗi khung là 1 MeshInstance3D billboard cùng vị trí, chỉ hiển thị 1 khung mỗi lúc.
 ## Dùng lại cho nhiều bụi tre bằng cách đặt position/scale khác nhau.
 
 @export var stem_count: int = 5
@@ -20,20 +21,15 @@ const BAMBOO_FRAMES: Array[Texture2D] = [
 	preload("res://module/maps/map_tan_thu/environment/bamboo_frame_4.png"),
 ]
 
-var _animated_texture: AnimatedTexture
-var _leaves: Array[MeshInstance3D] = []
+const FRAME_DURATION := 0.12  # 8 fps -> 0.125s, dùng 0.12 cho mượt
+
 var _stems: Array[MeshInstance3D] = []
+# Mỗi phần tử là một nhóm lá tại 1 vị trí: {position, frames: Array[MeshInstance3D]}
+var _leaf_groups: Array[Dictionary] = []
 var _animation_time := 0.0
 
 
 func _ready() -> void:
-	_animated_texture = AnimatedTexture.new()
-	_animated_texture.frames = BAMBOO_FRAMES.duplicate()
-	var i := 0
-	while i < BAMBOO_FRAMES.size():
-		_animated_texture.set_frame_duration(i, 0.12) # 8 fps -> 0.125s, dùng 0.12 cho mượt
-		i += 1
-
 	_build_stems()
 	_build_leaves()
 
@@ -49,6 +45,13 @@ func _process(delta: float) -> void:
 			wind_mat.set_shader_parameter("wind_speed", wind_speed)
 			wind_mat.set_shader_parameter("wind_amp", wind_amp)
 			wind_mat.set_shader_parameter("wind_frequency", wind_frequency)
+
+	# Animate lá: tính khung hiện tại, chỉ hiển thị 1 khung trong 4 tại mỗi nhóm lá.
+	var frame_index := int(floor(_animation_time / FRAME_DURATION)) % BAMBOO_FRAMES.size()
+	for group in _leaf_groups:
+		var frames := group["frames"] as Array[MeshInstance3D]
+		for f in range(frames.size()):
+			frames[f].visible = (f == frame_index)
 
 
 func _build_stems() -> void:
@@ -85,25 +88,37 @@ func _build_leaves() -> void:
 	rng.seed = 998877
 	var leaf_count := 6
 	for i in range(leaf_count):
-		var leaf := MeshInstance3D.new()
-		leaf.name = "TanTre_%d" % [i]
-		var quad := QuadMesh.new()
-		quad.size = leaf_size
-		leaf.mesh = quad
-		var mat := StandardMaterial3D.new()
-		mat.albedo_texture = _animated_texture
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		leaf.material_override = mat
 		# Vị trí tán lá cao trên đỉnh thân, rải đều quanh.
 		var angle := float(i) / float(leaf_count) * TAU
 		var radius := rng.randf_range(0.55, 0.95)
 		var lx := cos(angle) * radius + rng.randf_range(-0.15, 0.15)
 		var lz := sin(angle) * radius + rng.randf_range(-0.15, 0.15)
 		var ly := stem_height + rng.randf_range(0.2, 0.8)
-		leaf.position = Vector3(lx, ly, lz)
-		leaf.look_at(Vector3(0.0, ly, 0.0), Vector3.UP)
-		add_child(leaf)
-		_leaves.append(leaf)
+		var pos := Vector3(lx, ly, lz)
+
+		var group := {
+			"position": pos,
+			"frames": []
+		}
+		# Tạo 4 mesh (mỗi khung animation 1 texture), cùng vị trí & billboard.
+		for f in range(BAMBOO_FRAMES.size()):
+			var leaf := MeshInstance3D.new()
+			leaf.name = "TanTre_%d_Frame%d" % [i, f + 1]
+			var quad := QuadMesh.new()
+			quad.size = leaf_size
+			leaf.mesh = quad
+			var mat := StandardMaterial3D.new()
+			mat.albedo_texture = BAMBOO_FRAMES[f]
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+			mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+			leaf.material_override = mat
+			leaf.position = pos
+			leaf.look_at(Vector3(0.0, ly, 0.0), Vector3.UP)
+			# Chỉ hiển thị khung đầu tiên lúc khởi tạo.
+			leaf.visible = (f == 0)
+			add_child(leaf)
+			group["frames"].append(leaf)
+
+		_leaf_groups.append(group)
