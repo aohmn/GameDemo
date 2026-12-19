@@ -7,6 +7,7 @@ const FISHING_SCENE := preload("res://module/fishing/fishing_module.tscn")
 const HUD_SCENE := preload("res://module/ui/hud.tscn")
 const INPUT_SCENE := preload("res://module/input/input_module.tscn")
 const FISH_API_SCRIPT := preload("res://module/fish/api.gd")
+const FISHING_API_SCRIPT := preload("res://module/fishing/api.gd")
 const CAMERA_DIRECTOR := preload("res://app/camera_director.gd")
 const SHOP_BRIDGE := preload("res://app/shop_bridge.gd")
 
@@ -79,14 +80,14 @@ func _load_modules() -> void:
 	var fish_catalog: Array = fish_api.call("get_fish_for_spot", str(primary_spot["id"]))
 	_hud_api.set_hub_context(map_info, primary_spot, fish_catalog)
 
-	_load_shop()
+	_load_shop(FISHING_API_SCRIPT.new())
 
 
-func _load_shop() -> void:
+func _load_shop(fishing_api: RefCounted) -> void:
 	var shop_bridge = SHOP_BRIDGE.new()
 	shop_bridge.name = "ShopBridge"
 	add_child(shop_bridge)
-	shop_bridge.setup(_fishing_api, _hud_api)
+	shop_bridge.setup(fishing_api, _hud_api)
 
 
 func _update_camera_position() -> void:
