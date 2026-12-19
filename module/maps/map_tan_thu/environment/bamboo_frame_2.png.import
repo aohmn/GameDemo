@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0013ce61-722c-4832-a48a-3269f66a41d5"
-path="res://.godot/imported/bamboo_frame_2.png-uid://0013ce61-722c-4832-a48a-3269f66a41d5.ctex"
+uid="uid://bnvs38o2sa2s0"
+path="res://.godot/imported/bamboo_frame_2.png-8a6fcfb6e74e0310679e585c2726d465.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://module/maps/map_tan_thu/environment/bamboo_frame_2.png"
-dest_files=["res://.godot/imported/bamboo_frame_2.png-uid://0013ce61-722c-4832-a48a-3269f66a41d5.ctex"]
+dest_files=["res://.godot/imported/bamboo_frame_2.png-8a6fcfb6e74e0310679e585c2726d465.ctex"]
 
 [params]
 

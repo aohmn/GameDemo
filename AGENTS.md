@@ -1,5 +1,5 @@
 # AGENTS.md — Game câu cá mobile phong cách HD-2D
-
+## SKILL.md
 ## Mục tiêu dự án
 
 Xây dựng một game câu cá mobile thư giãn, dễ chơi bằng cảm ứng và giàu cảm giác khám phá. Phong cách **HD-2D** kết hợp **map môi trường dựng bằng 3D** với **nhân vật người chơi, NPC, cá, động vật và vật thể gameplay thể hiện bằng sprite 2D pixel art độ phân giải cao**; HUD và menu cũng là giao diện 2D. Công trình, địa hình, mặt nước và đạo cụ môi trường được dựng bằng mesh/shader 3D. Thế giới cần có nhiều chi tiết để ngắm nhìn, nhưng người chơi vẫn phải nhận ra đường đi, bờ câu và điểm tương tác ngay lập tức trên màn hình điện thoại.
