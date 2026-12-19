@@ -28,9 +28,9 @@ var _animation_time := 0.0
 
 func _ready() -> void:
 	_animated_texture = AnimatedTexture.new()
+	_animated_texture.frames = BAMBOO_FRAMES.duplicate()
 	var i := 0
 	while i < BAMBOO_FRAMES.size():
-		_animated_texture.add_frame(BAMBOO_FRAMES[i])
 		_animated_texture.set_frame_duration(i, 0.12) # 8 fps -> 0.125s, dùng 0.12 cho mượt
 		i += 1
 
