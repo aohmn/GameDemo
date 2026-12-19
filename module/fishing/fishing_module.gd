@@ -37,12 +37,28 @@ func start_cast(spot_id: String) -> void:
 func reel_in() -> void:
 	if _state == "bite":
 		_timer.stop()
-		var record: Dictionary = _fish_api.choose_fish(_spot_id)
+		var record := _choose_valid_fish()
+		if record.is_empty():
+			_state = "missed"
+			state_changed.emit(_state, "Cá nhả mồi mất rồi. Thử lại nhé.")
+			return
 		_state = "caught"
 		catch_completed.emit(record)
-		state_changed.emit(_state, "Bạn vừa bắt được %s!" % record["display_name"])
+		state_changed.emit(_state, "Bạn vừa bắt được %s!" % str(record.get("display_name", "cá")))
 	elif _state == "waiting":
 		state_changed.emit(_state, "Chờ phao chìm rồi hãy kéo cần nhé.")
+
+
+func _choose_valid_fish() -> Dictionary:
+	if _fish_api == null or not _fish_api.has_method("choose_fish"):
+		return {}
+	var raw = _fish_api.choose_fish(_spot_id)
+	if not raw is Dictionary:
+		return {}
+	var record: Dictionary = raw
+	if record.is_empty() or str(record.get("display_name", "")).is_empty():
+		return {}
+	return record
 
 
 func reset_round() -> void:
