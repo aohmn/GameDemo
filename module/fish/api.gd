@@ -95,6 +95,6 @@ func _build_fish_instance(species: Dictionary, variant: Dictionary) -> Dictionar
 		"bite_patience": float(variant.get("bite_patience", 1.0)),
 		"size_cm": randi_range(min_cm, max_cm),
 		"skin": str(variant.get("skin", "default")),
-		"sprite_frames_path": str(species.get("sprite_frames_path", "")),
-		"sprite_sheet_path": str(species.get("sprite_sheet_path", "")),
+		"sprite_frames_path": str(variant.get("sprite_frames_path", species.get("sprite_frames_path", ""))),
+		"sprite_sheet_path": str(variant.get("sprite_sheet_path", species.get("sprite_sheet_path", ""))),
 	}

@@ -74,6 +74,8 @@ static func get_species_data() -> Dictionary:
 				"spawn_weight": 2.0,
 				"size_cm": [28, 36],
 				"skin": "boss",
+				"sprite_frames_path": "res://module/fish/species/ro_dong/assets/boss_ro_dong_co.tres",
+				"sprite_sheet_path": "res://module/fish/species/ro_dong/assets/boss_ro_dong_co_sheet.png",
 			},
 		],
 	}
