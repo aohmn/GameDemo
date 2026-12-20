@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fish")
 fish_id = &"blue_catfish"
-display_name = "Blue Catfish"
+display_name = "Abyssal Mist Catfish"
 rarity = &"rare"
 min_weight_g = 1200
 max_weight_g = 3600

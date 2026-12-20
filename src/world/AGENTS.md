@@ -1,6 +1,6 @@
 # src/world/ — AGENTS.md
 
-Quản lý **map 3D** phong cách 2.5D *Alabaster Dawn*: địa hình có độ cao rõ, mặt nước, các điểm câu cá (fishing spots), prop 2.5D billboard và ánh sáng theo biome.
+Quản lý **map 3D** phong cách 2.5D Tiên Hiệp / Tu Tiên (*Alabaster Dawn*): địa hình phân tầng có độ cao rõ, linh đàm, các điểm câu linh ngư (fishing spots), prop 2.5D billboard và ánh sáng theo biome.
 
 ## File trong module
 - `world_api.gd` — Autoload/entry `WorldAPI`
@@ -8,18 +8,18 @@ Quản lý **map 3D** phong cách 2.5D *Alabaster Dawn*: địa hình có độ 
 - `data/biomes/pond_morning.tres` — Biome mẫu (nắng ấm, ambient lạnh `#403759`)
 - `fishing_spot.gd` — Vùng nước câu được (`spot_id`, `water_level_y`, `biome_id`)
 - `shaders/pond_water.gdshader` — Shader mặt nước GLES 3.0 nhẹ (không `hint_screen_texture`)
-- `starter_pond.tscn` — Map mở đầu 3D (hồ có thác nước, cầu gỗ câu cá)
-- `references/waterfall_pond_ref.jpg` — Ảnh tham khảo chính cho map mở đầu (`waterfall_pond`)
+- `starter_pond.tscn` — Map mở đầu 3D (Linh Tuyền Cốc: thác linh tuyền, cầu gỗ cổ, đào tiên, trúc, tùng cổ)
+- `references/waterfall_pond_ref.jpg` — Ảnh tham khảo bố cục địa hình cho map mở đầu (`starter_pond`)
 
-## Map mở đầu: `waterfall_pond`
-- **Tài liệu tham khảo**: `src/world/references/waterfall_pond_ref.jpg`
-- **Bố cục chính**:
-  - **Cầu gỗ câu cá** ở bờ giữa bên trái (đèn lồng, giỏ mây, thùng gỗ), điểm đứng câu chính hướng vào vùng nước sâu.
+## Map mở đầu: `starter_pond` (Linh Tuyền Cốc)
+- **Tài liệu tham khảo bố cục**: `src/world/references/waterfall_pond_ref.jpg`
+- **Bố cục & chủ đề Tu Tiên**:
+  - **Cầu gỗ cổ** ở bờ giữa bên trái (trụ đèn lồng đỏ-vàng mái cong, giỏ trúc + hồ lô, rương gỗ phong ấn ngọc), điểm đứng câu chính hướng vào linh đàm sâu.
   - **Lối đá & bậc thang** dẫn từ bờ cỏ cao bên trái xuống đầu cầu.
-  - **Thác nước nhỏ** đổ từ suối phía trên bên phải xuống hồ, tạo dải bọt trắng mạnh ở chân thác.
-  - **Vách đá phân tầng** (`0.5m–1.0m`) phủ rêu/cỏ dại bao quanh hồ để đọc rõ độ cao từ góc camera `42°–48°`.
-  - **Phân vùng nước**: nước nông xanh ngọc ven bờ (có lau sậy, đá, lá súng) chuyển sang vùng nước sâu xanh đậm ở giữa hồ.
-  - **Prop 2.5D**: cây lá rộng, cây thông, bụi cỏ, hoa dại.
+  - **Thác linh tuyền 2 tầng** đổ từ suối phía trên bên phải xuống đàm, tạo dải bọt sáng ở chân thác.
+  - **Vách đá phân tầng** (`0.5m–1.0m`) phủ rêu/dây leo bao quanh đàm để đọc rõ độ cao từ góc camera `42°`.
+  - **Phân vùng nước**: nước nông xanh ngọc ven bờ (có khóm trúc non, đá linh tuyền, liên hoa) chuyển sang vùng linh đàm xanh đậm ở giữa hồ.
+  - **Prop 2.5D Tu Tiên**: cây đào tiên (hoa hồng phớt), tùng cổ thụ, bụi cỏ, hoa dại.
 
 ## Public API
 - **`WorldAPI`**:

@@ -81,7 +81,7 @@ func _on_fish_caught(fish_id: StringName, weight_g: int) -> void:
 func _on_bag_requested() -> void:
 	var count: int = InventoryAPI.get_bag_summary().size()
 	var gold: int = InventoryAPI.get_gold()
-	_hud_api.show_toast("Bag: %d | Gold: %d" % [count, gold])
+	_hud_api.show_toast("Pouch: %d | Spirit Stones: %d" % [count, gold])
 
 
 func _toggle_pause() -> void:

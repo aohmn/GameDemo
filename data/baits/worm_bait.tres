@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_bait")
 bait_id = &"worm_bait"
-display_name = "Worm Bait"
+display_name = "Spirit Dew Bait"
 bite_speed_mult = 1.0
 preferred_rarities = Array[StringName]([&"common", &"uncommon"])

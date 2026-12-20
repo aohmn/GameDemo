@@ -1,6 +1,6 @@
 # src/player/ — AGENTS.md
 
-Quản lý nhân vật chính trên map 3D: di chuyển theo hướng cảm ứng, khóa trạng thái khi đang câu, camera 2.5D bám nhân vật và điều khiển rig 2.5D (`humanoid_15bone` từ `SpriteStudio/`).
+Quản lý nhân vật **Tu Sĩ Câu Cá** (đạo bào trắng-ngọc, trâm ngọc, cần thanh trúc) trên map 3D: di chuyển theo hướng cảm ứng, khóa trạng thái khi đang câu, camera 2.5D bám nhân vật và điều khiển sprite/rig 2.5D.
 
 ## File trong module
 - `player_api.gd` — Entry/controller `PlayerAPI`

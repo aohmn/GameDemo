@@ -1,6 +1,6 @@
 # src/inventory/ — AGENTS.md
 
-Quản lý **dữ liệu cá, cần câu, mồi** (`.tres`), giỏ cá đã bắt, bộ sưu tập (từ điển cá/kỷ lục cân nặng), tiền tệ và nâng cấp/mua sắm.
+Quản lý **dữ liệu linh ngư, linh cần, linh nhĩ** (`.tres`), túi trữ vật (giỏ cá đã bắt), đồ giám linh ngư (kỷ lục cân nặng), linh thạch (tiền tệ) và nâng cấp/mua sắm.
 
 ## File trong module
 - `inventory_api.gd` — Autoload/entry `InventoryAPI`

@@ -1,6 +1,6 @@
 # GameDemo — AGENTS.md (Root)
 
-**Game Câu Cá** mobile thuần (Android trước, sẵn sàng iOS). Phong cách **2.5D pixel art (kiểu *Alabaster Dawn*) đặt trong map 3D** phối cảnh nhẹ để đọc rõ độ sâu bờ nước, mặt nước và địa hình.
+**Game Câu Cá Tu Tiên** mobile thuần (Android trước, sẵn sàng iOS). Phong cách **2.5D pixel art Tiên Hiệp / Tu Tiên (kiểu *Alabaster Dawn*) đặt trong map 3D** phối cảnh nhẹ để đọc rõ độ sâu bờ nước, linh tuyền và địa hình.
 
 - **Engine**: Godot **4.8** · GDScript (static typing) · Renderer: **`GL Compatibility`** (OpenGL ES 3.0) · Physics: **`Jolt Physics`**
 - **Mục tiêu**: Điện thoại thuần (touch-first, màn hình ngang `landscape`, 60 FPS máy tầm trung)

@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fish")
 fish_id = &"silver_crucian"
-display_name = "Silver Crucian"
+display_name = "Azure Cloud Crucian"
 rarity = &"common"
 min_weight_g = 180
 max_weight_g = 520

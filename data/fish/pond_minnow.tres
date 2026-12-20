@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fish")
 fish_id = &"pond_minnow"
-display_name = "Pond Minnow"
+display_name = "Jade Spirit Minnow"
 rarity = &"common"
 min_weight_g = 40
 max_weight_g = 120

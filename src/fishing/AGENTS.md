@@ -1,6 +1,6 @@
 # src/fishing/ — AGENTS.md
 
-Quản lý toàn bộ **vòng lặp câu cá cốt lõi**: quăng phao → chờ cá → cá cắn (telegraph) → giật/kéo cá (cân bằng lực kéo & độ căng dây) → bắt được hoặc sổng cá.
+Quản lý toàn bộ **vòng lặp câu linh ngư cốt lõi**: tụ linh lực quăng phao → chờ linh ngư → cá cắn (telegraph) → giật/kéo cá (cân bằng lực kéo & độ căng linh tuyến) → bắt được hoặc sổng cá.
 
 ## File trong module
 - `fishing_api.gd` — Entry `FishingAPI` (state machine câu cá)

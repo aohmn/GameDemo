@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_fish")
 fish_id = &"waterfall_trout"
-display_name = "Waterfall Trout"
+display_name = "Spirit Fall Golden Trout"
 rarity = &"rare"
 min_weight_g = 850
 max_weight_g = 2400

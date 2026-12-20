@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_rod")
 rod_id = &"bamboo_rod"
-display_name = "Bamboo Rod"
+display_name = "Green Jade Bamboo Rod"
 max_tension = 100.0
 reel_power = 28.0
 cast_range_m = 6.5
