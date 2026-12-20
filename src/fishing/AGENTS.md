@@ -3,11 +3,11 @@
 Quản lý toàn bộ **vòng lặp câu cá cốt lõi**: quăng phao → chờ cá → cá cắn (telegraph) → giật/kéo cá (cân bằng lực kéo & độ căng dây) → bắt được hoặc sổng cá.
 
 ## File trong module
-- *(Chưa tạo)* `fishing_api.gd` — Entry `FishingAPI` (state machine câu cá)
-- *(Chưa tạo)* `rod_data.gd` — `Resource` thông số cần câu (`max_tension`, `reel_power`, `cast_range_m`)
-- *(Chưa tạo)* `bait_data.gd` — `Resource` thông số mồi (hệ số cắn, nhóm cá ưu tiên)
-- *(Chưa tạo)* `bobber_visual.gd` — Phao nổi 2.5D + dây câu nối từ `rod_tip` tới phao
-- *(Chưa tạo)* `fish_bite_resolver.gd` — Chọn cá ngẫu nhiên theo `spot_id`, `bait_id`, `time`
+- `fishing_api.gd` — Entry `FishingAPI` (state machine câu cá)
+- `rod_data.gd` — `Resource` thông số cần câu (`max_tension`, `reel_power`, `cast_range_m`)
+- `bait_data.gd` — `Resource` thông số mồi (hệ số cắn, nhóm cá ưu tiên)
+- `bobber_visual.gd` — Phao nổi 2.5D + dây câu nối từ `rod_tip` tới phao
+- `fish_bite_resolver.gd` — Chọn cá ngẫu nhiên theo `biome_id`, `bait`
 
 ## Public API
 - **`FishingAPI`**:
@@ -28,7 +28,7 @@ Quản lý toàn bộ **vòng lặp câu cá cốt lõi**: quăng phao → chờ
 - **Dây câu & phao**: vẽ bằng `ImmediateMesh` / ribbon đơn giản tối thiểu đỉnh, không shader nặng trên `GL Compatibility`. Phao/cá cắn luôn có telegraph rõ (gợn sóng + giật phao + rung haptic nhẹ).
 
 ## Roadmap
-- [ ] `rod_data.gd` + `bait_data.gd` (`.tres` mẫu)
-- [ ] State machine `FishingAPI` (`IDLE → CHARGING → CASTING → WAITING → BITE → REELING → CAUGHT/ESCAPED`)
-- [ ] `bobber_visual.gd` + dây câu bám `@tip`
-- [ ] `fish_bite_resolver.gd` (lấy pool cá theo `spot_id` qua `InventoryAPI`)
+- [x] `rod_data.gd` + `bait_data.gd` (`.tres` mẫu)
+- [x] State machine `FishingAPI` (`IDLE → CHARGING → CASTING → WAITING → BITE → REELING → CAUGHT/ESCAPED`)
+- [x] `bobber_visual.gd` + dây câu bám `@tip`
+- [x] `fish_bite_resolver.gd` (lấy pool cá theo `biome_id` qua `InventoryAPI`)
