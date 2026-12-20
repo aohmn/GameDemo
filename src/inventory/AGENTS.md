@@ -3,9 +3,9 @@
 Quản lý **dữ liệu cá, cần câu, mồi** (`.tres`), giỏ cá đã bắt, bộ sưu tập (từ điển cá/kỷ lục cân nặng), tiền tệ và nâng cấp/mua sắm.
 
 ## File trong module
-- *(Chưa tạo)* `inventory_api.gd` — Autoload/entry `InventoryAPI`
-- *(Chưa tạo)* `fish_data.gd` — `Resource` cá (`fish_id`, `display_name`, `rarity`, `min_weight_g`, `max_weight_g`, `stamina`, `pull_force`, `spots`, `base_price`, `icon_path`)
-- `data/fish/*.tres` — Danh sách cá
+- `inventory_api.gd` — Autoload/entry `InventoryAPI`
+- `fish_data.gd` — `Resource` cá (`fish_id`, `display_name`, `rarity`, `min_weight_g`, `max_weight_g`, `stamina`, `pull_force`, `spots`, `base_price`, `icon_path`)
+- `data/fish/*.tres` — Danh sách cá (5 mẫu: `pond_minnow`, `silver_crucian`, `moss_carp`, `blue_catfish`, `waterfall_trout`)
 - `data/rods/*.tres` — Danh sách cần câu
 - `data/baits/*.tres` — Danh sách mồi
 
@@ -30,6 +30,6 @@ Quản lý **dữ liệu cá, cần câu, mồi** (`.tres`), giỏ cá đã bắ
 - Không xử lý vẽ UI hay tính lực kéo câu cá ở đây.
 
 ## Roadmap
-- [ ] `fish_data.gd` + 5 cá `.tres` mẫu
-- [ ] `InventoryAPI` (giỏ cá, tiền, kỷ lục, equip)
-- [ ] Tích hợp lưu/tải với `SaveManager`
+- [x] `fish_data.gd` + 5 cá `.tres` mẫu
+- [x] `InventoryAPI` (giỏ cá, tiền, kỷ lục, equip)
+- [x] Tích hợp lưu/tải với `SaveManager`

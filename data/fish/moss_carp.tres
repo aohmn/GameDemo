@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FishData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/inventory/fish_data.gd" id="1_fish"]
+
+[resource]
+script = ExtResource("1_fish")
+fish_id = &"moss_carp"
+display_name = "Moss Carp"
+rarity = &"uncommon"
+min_weight_g = 600
+max_weight_g = 1800
+stamina = 14.0
+pull_force = 1.35
+spots = Array[StringName]([&"shallow_bank", &"deep_center"])
+biomes = Array[StringName]([&"pond_morning"])
+base_price = 55
+icon_path = ""
