@@ -3,10 +3,10 @@
 Quản lý nhân vật chính trên map 3D: di chuyển theo hướng cảm ứng, khóa trạng thái khi đang câu, camera 2.5D bám nhân vật và điều khiển rig 2.5D (`humanoid_15bone` từ `SpriteStudio/`).
 
 ## File trong module
-- *(Chưa tạo)* `player_api.gd` — Entry/controller `PlayerAPI`
-- *(Chưa tạo)* `player_controller.gd` — `CharacterBody3D` di chuyển, xoay hướng, vị trí cầm cần
-- *(Chưa tạo)* `player_rig_adapter.gd` — Kết nối animation `idle/walk/fishing_*` với `RigAssembly.tscn`
-- *(Chưa tạo)* `camera_rig.gd` — Camera `Perspective` FOV `32°–38°`, pitch `42°–48°`
+- `player_api.gd` — Entry/controller `PlayerAPI`
+- `player_controller.gd` — `CharacterBody3D` di chuyển, xoay hướng, vị trí cầm cần (`RodTip`)
+- `player_rig_adapter.gd` — Placeholder `Sprite3D` + blob shadow, sẵn sàng gắn `RigAssembly.tscn`
+- `camera_rig.gd` — Camera `Perspective` FOV `35°`, pitch `45°`
 
 ## Public API
 - **`PlayerAPI`**:
@@ -27,6 +27,6 @@ Quản lý nhân vật chính trên map 3D: di chuyển theo hướng cảm ứn
 - Camera không giật sub-pixel; dùng smooth nhẹ ở vị trí nhưng không che lệch độ cao.
 
 ## Roadmap
-- [ ] `camera_rig.gd` (FOV hẹp `35°`, pitch `45°`)
-- [ ] `player_controller.gd` + `PlayerAPI`
+- [x] `camera_rig.gd` (FOV hẹp `35°`, pitch `45°`)
+- [x] `player_controller.gd` + `PlayerAPI`
 - [ ] Gắn rig `humanoid_15bone` + socket đầu cần (`@tip`)
