@@ -1,0 +1,183 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://src/world/fishing_spot.gd" id="1_spot"]
+[ext_resource type="Shader" path="res://src/world/shaders/pond_water.gdshader" id="2_water"]
+
+[sub_resource type="Environment" id="Environment_pond"]
+background_mode = 1
+background_color = Color(0.25098, 0.215686, 0.34902, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.25098, 0.215686, 0.34902, 1)
+ambient_light_energy = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass"]
+albedo_color = Color(0.36, 0.56, 0.3, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.45, 0.44, 0.48, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.55, 0.37, 0.22, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_foam"]
+albedo_color = Color(0.851, 0.957, 0.961, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Mat_foliage"]
+albedo_color = Color(0.24, 0.45, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_water"]
+shader = ExtResource("2_water")
+shader_parameter/shallow_color = Color(0.298, 0.651, 0.659, 0.88)
+shader_parameter/deep_color = Color(0.118, 0.306, 0.431, 0.96)
+shader_parameter/foam_color = Color(0.851, 0.957, 0.961, 1)
+shader_parameter/wave_speed = 0.65
+shader_parameter/foam_width = 0.14
+
+[sub_resource type="PlaneMesh" id="Mesh_water"]
+size = Vector2(12, 9)
+subdivisions_width = 16
+subdivisions_depth = 12
+
+[sub_resource type="BoxMesh" id="Mesh_tier0_left"]
+size = Vector3(5, 1, 9)
+
+[sub_resource type="BoxMesh" id="Mesh_tier1_back"]
+size = Vector3(16, 1, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_tier2_cliff"]
+size = Vector3(16, 2, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_step"]
+size = Vector3(1.4, 0.35, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_dock"]
+size = Vector3(4.2, 0.22, 2.0)
+
+[sub_resource type="BoxMesh" id="Mesh_waterfall"]
+size = Vector3(2.2, 2.4, 0.6)
+
+[sub_resource type="BoxMesh" id="Mesh_crate"]
+size = Vector3(0.55, 0.55, 0.55)
+
+[sub_resource type="CylinderMesh" id="Mesh_tree_top"]
+top_radius = 0.25
+bottom_radius = 1.05
+height = 2.4
+
+[sub_resource type="CylinderShape3D" id="Shape_spot_shallow"]
+height = 1.0
+radius = 1.8
+
+[sub_resource type="CylinderShape3D" id="Shape_spot_deep"]
+height = 1.0
+radius = 2.4
+
+[node name="PondZone" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pond")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
+light_color = Color(1, 0.92, 0.76, 1)
+light_energy = 1.15
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Tier0BankLeft" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -0.5, 1.5)
+mesh = SubResource("Mesh_tier0_left")
+surface_material_override/0 = SubResource("Mat_grass")
+
+[node name="Tier1TerraceBack" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4.5)
+mesh = SubResource("Mesh_tier1_back")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Tier2CliffBack" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.5)
+mesh = SubResource("Mesh_tier2_cliff")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Stairs" type="Node3D" parent="Terrain"]
+
+[node name="Step1" type="MeshInstance3D" parent="Terrain/Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.17, -1.6)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step2" type="MeshInstance3D" parent="Terrain/Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, -2.3)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="Step3" type="MeshInstance3D" parent="Terrain/Stairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.85, -3.0)
+mesh = SubResource("Mesh_step")
+surface_material_override/0 = SubResource("Mat_stone")
+
+[node name="WaterSurface" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.25, 0.8)
+mesh = SubResource("Mesh_water")
+surface_material_override/0 = SubResource("ShaderMat_water")
+
+[node name="Waterfall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0.9, -2.6)
+mesh = SubResource("Mesh_waterfall")
+surface_material_override/0 = SubResource("Mat_foam")
+
+[node name="Dock" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.12, 0.9)
+
+[node name="Deck" type="MeshInstance3D" parent="Dock"]
+mesh = SubResource("Mesh_dock")
+surface_material_override/0 = SubResource("Mat_wood")
+
+[node name="Crate" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.38, -0.55)
+mesh = SubResource("Mesh_crate")
+surface_material_override/0 = SubResource("Mat_wood")
+
+[node name="SpawnDefault" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.25, 0.9)
+
+[node name="FishingSpots" type="Node3D" parent="."]
+
+[node name="SpotShallowBank" type="Area3D" parent="FishingSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, -0.25, 3.0)
+script = ExtResource("1_spot")
+spot_id = &"shallow_bank"
+water_level_y = -0.25
+biome_id = &"pond_morning"
+radius = 1.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingSpots/SpotShallowBank"]
+shape = SubResource("Shape_spot_shallow")
+
+[node name="SpotDeepCenter" type="Area3D" parent="FishingSpots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.25, 1.5)
+script = ExtResource("1_spot")
+spot_id = &"deep_center"
+water_level_y = -0.25
+biome_id = &"pond_morning"
+radius = 2.4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FishingSpots/SpotDeepCenter"]
+shape = SubResource("Shape_spot_deep")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="TreeLeft" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.2, -2.8)
+mesh = SubResource("Mesh_tree_top")
+surface_material_override/0 = SubResource("Mat_foliage")
+
+[node name="TreeRight" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.6, -2.0)
+mesh = SubResource("Mesh_tree_top")
+surface_material_override/0 = SubResource("Mat_foliage")

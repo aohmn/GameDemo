@@ -3,10 +3,12 @@
 Quản lý **map 3D** phong cách 2.5D *Alabaster Dawn*: địa hình có độ cao rõ, mặt nước, các điểm câu cá (fishing spots), prop 2.5D billboard và ánh sáng theo biome.
 
 ## File trong module
-- *(Chưa tạo)* `world_api.gd` — Autoload/entry `WorldAPI`
-- *(Chưa tạo)* `biome_data.gd` — `Resource` cấu hình ánh sáng/màu nước/sương mù
-- *(Chưa tạo)* `fishing_spot.gd` — Vùng nước câu được (`spot_id`, `water_level_y`, `biome_id`)
-- *(Chưa tạo)* `scenes/waterfall_pond.tscn` — Map mở đầu 3D (hồ có thác nước, cầu gỗ câu cá)
+- `world_api.gd` — Autoload/entry `WorldAPI`
+- `biome_data.gd` — `Resource` cấu hình ánh sáng/màu nước/sương mù
+- `data/biomes/pond_morning.tres` — Biome mẫu (nắng ấm, ambient lạnh `#403759`)
+- `fishing_spot.gd` — Vùng nước câu được (`spot_id`, `water_level_y`, `biome_id`)
+- `shaders/pond_water.gdshader` — Shader mặt nước GLES 3.0 nhẹ (không `hint_screen_texture`)
+- `scenes/pond_zone.tscn` — Map mở đầu 3D (hồ có thác nước, cầu gỗ câu cá)
 - `references/waterfall_pond_ref.jpg` — Ảnh tham khảo chính cho map mở đầu (`waterfall_pond`)
 
 ## Map mở đầu: `waterfall_pond`
@@ -38,6 +40,6 @@ Quản lý **map 3D** phong cách 2.5D *Alabaster Dawn*: địa hình có độ 
 - **Tham chiếu bố cục map mở đầu**: Bám sát `src/world/references/waterfall_pond_ref.jpg` (cầu gỗ, bậc đá 0m/1m/2m, thác nước góc phải, bọt bờ nước).
 
 ## Roadmap
-- [ ] `biome_data.gd` + 1 `.tres` nắng ấm/bóng lạnh
-- [ ] `WorldAPI` + `fishing_spot.gd`
-- [ ] Map mẫu 3D đầu tiên (bờ cỏ, bậc đá `1m`, cầu gỗ, mặt nước có bọt mép)
+- [x] `biome_data.gd` + 1 `.tres` nắng ấm/bóng lạnh
+- [x] `WorldAPI` + `fishing_spot.gd`
+- [x] Map mẫu 3D đầu tiên (bờ cỏ, bậc đá `1m`, cầu gỗ, mặt nước có bọt mép)
