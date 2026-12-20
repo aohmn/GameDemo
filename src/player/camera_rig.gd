@@ -7,6 +7,9 @@ extends Node3D
 @export var follow_distance: float = 13.0
 @export var look_offset: Vector3 = Vector3(1.2, 0.4, -0.3)
 @export var smooth_speed: float = 7.0
+@export var use_bounds: bool = true
+@export var bounds_min: Vector2 = Vector2(-4.5, -2.0)
+@export var bounds_max: Vector2 = Vector2(4.5, 4.5)
 
 var _camera: Camera3D
 var _target: Node3D
@@ -32,12 +35,22 @@ func _ready() -> void:
 func set_target(target: Node3D) -> void:
 	_target = target
 	if _target != null:
-		global_position = _target.global_position + look_offset
+		global_position = _clamped_target(_target.global_position + look_offset)
 
 
 func _process(delta: float) -> void:
 	if _target == null or not is_instance_valid(_target):
 		return
-	var desired: Vector3 = _target.global_position + look_offset
+	var desired: Vector3 = _clamped_target(_target.global_position + look_offset)
 	var weight: float = 1.0 - exp(-smooth_speed * delta)
 	global_position = global_position.lerp(desired, weight)
+
+
+func _clamped_target(pos: Vector3) -> Vector3:
+	if not use_bounds:
+		return pos
+	return Vector3(
+		clampf(pos.x, bounds_min.x, bounds_max.x),
+		pos.y,
+		clampf(pos.z, bounds_min.y, bounds_max.y)
+	)
