@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://76gypldwb2kx"
-path="res://.godot/imported/preview_assembly.png-d07cefbf4f3c183d012c606de163564a.ctex"
+uid="uid://cf3r5epen3xv7"
+path="res://.godot/imported/fisher_hero.png-cfc9070ae1789ad52f40f9da5ee96367.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/hero/preview_assembly.png"
-dest_files=["res://.godot/imported/preview_assembly.png-d07cefbf4f3c183d012c606de163564a.ctex"]
+source_file="res://assets/characters/hero/fisher_hero.png"
+dest_files=["res://.godot/imported/fisher_hero.png-cfc9070ae1789ad52f40f9da5ee96367.ctex"]
 
 [params]
 

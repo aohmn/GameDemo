@@ -1,6 +1,6 @@
 extends Node
 
-const DEFAULT_ZONE_ID: StringName = &"pond_zone"
+const DEFAULT_ZONE_ID: StringName = &"starter_pond"
 const DEFAULT_ROD_PATH: String = "res://data/rods/bamboo_rod.tres"
 const DEFAULT_BAIT_PATH: String = "res://data/baits/worm_bait.tres"
 

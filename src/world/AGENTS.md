@@ -8,7 +8,7 @@ Quản lý **map 3D** phong cách 2.5D *Alabaster Dawn*: địa hình có độ 
 - `data/biomes/pond_morning.tres` — Biome mẫu (nắng ấm, ambient lạnh `#403759`)
 - `fishing_spot.gd` — Vùng nước câu được (`spot_id`, `water_level_y`, `biome_id`)
 - `shaders/pond_water.gdshader` — Shader mặt nước GLES 3.0 nhẹ (không `hint_screen_texture`)
-- `scenes/pond_zone.tscn` — Map mở đầu 3D (hồ có thác nước, cầu gỗ câu cá)
+- `res://world/starter_pond.tscn` — Map mở đầu 3D (hồ có thác nước, cầu gỗ câu cá)
 - `references/waterfall_pond_ref.jpg` — Ảnh tham khảo chính cho map mở đầu (`waterfall_pond`)
 
 ## Map mở đầu: `waterfall_pond`
