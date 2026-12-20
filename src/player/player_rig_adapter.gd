@@ -4,6 +4,7 @@ extends Node3D
 signal anim_finished(anim_name: StringName)
 
 const PIXEL_SIZE_32PPU: float = 0.03125
+const DEFAULT_HERO_RIG_PATH: String = "res://assets/characters/hero/RigAssembly.tscn"
 
 var _sprite: Sprite3D
 var _shadow: MeshInstance3D
@@ -14,6 +15,8 @@ var _rig_instance: Node3D
 func _ready() -> void:
 	_build_placeholder_sprite()
 	_build_blob_shadow()
+	if ResourceLoader.exists(DEFAULT_HERO_RIG_PATH):
+		attach_rig_scene(load(DEFAULT_HERO_RIG_PATH) as PackedScene)
 
 
 func attach_rig_scene(rig_scene: PackedScene) -> void:
