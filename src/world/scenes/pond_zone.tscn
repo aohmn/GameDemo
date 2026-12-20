@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://src/world/fishing_spot.gd" id="1_spot"]
 [ext_resource type="Shader" path="res://src/world/shaders/pond_water.gdshader" id="2_water"]
@@ -77,6 +77,21 @@ radius = 1.8
 height = 1.0
 radius = 2.4
 
+[sub_resource type="BoxShape3D" id="Shape_tier0_left"]
+size = Vector3(5, 1, 9)
+
+[sub_resource type="BoxShape3D" id="Shape_tier1_back"]
+size = Vector3(16, 1, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_tier2_cliff"]
+size = Vector3(16, 2, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_step"]
+size = Vector3(1.4, 0.35, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_dock"]
+size = Vector3(4.2, 0.22, 2.0)
+
 [node name="PondZone" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -137,6 +152,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.12, 0.9)
 [node name="Deck" type="MeshInstance3D" parent="Dock"]
 mesh = SubResource("Mesh_dock")
 surface_material_override/0 = SubResource("Mat_wood")
+
+[node name="GroundCollider" type="StaticBody3D" parent="."]
+
+[node name="Tier0BankLeftCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -0.5, 1.5)
+shape = SubResource("Shape_tier0_left")
+
+[node name="Tier1TerraceBackCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4.5)
+shape = SubResource("Shape_tier1_back")
+
+[node name="Tier2CliffBackCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.5)
+shape = SubResource("Shape_tier2_cliff")
+
+[node name="Step1Col" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.17, -1.6)
+shape = SubResource("Shape_step")
+
+[node name="Step2Col" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, -2.3)
+shape = SubResource("Shape_step")
+
+[node name="Step3Col" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.85, -3.0)
+shape = SubResource("Shape_step")
+
+[node name="DockCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.12, 0.9)
+shape = SubResource("Shape_dock")
 
 [node name="Crate" type="MeshInstance3D" parent="Dock"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.38, -0.55)

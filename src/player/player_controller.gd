@@ -16,6 +16,15 @@ var _last_emitted_pos: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
+	if get_node_or_null("CollisionShape3D") == null:
+		var col: CollisionShape3D = CollisionShape3D.new()
+		col.name = "CollisionShape3D"
+		var capsule: CapsuleShape3D = CapsuleShape3D.new()
+		capsule.radius = 0.28
+		capsule.height = 1.4
+		col.shape = capsule
+		col.position = Vector3(0.0, 0.7, 0.0)
+		add_child(col)
 	_rod_tip = get_node_or_null("RodTip") as Marker3D
 	if _rod_tip == null:
 		_rod_tip = Marker3D.new()
