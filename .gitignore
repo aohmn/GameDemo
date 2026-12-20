@@ -2,5 +2,8 @@
 .godot/
 /android/
 
-# SpriteStudio temp workspace
+# SpriteStudio temp workspace & editor scan artifacts
 .sprite-work/
+SpriteStudio/**/*.import
+SpriteStudio/**/*.uid
+src/world/references/*.import
