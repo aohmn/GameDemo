@@ -1,0 +1,1 @@
+{"format":"sprite-agent","name":"forearmL","width":16,"height":20,"anchor":{"x":10,"y":4},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":14,"h":18,"r":4,"color":"#e8b48c","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

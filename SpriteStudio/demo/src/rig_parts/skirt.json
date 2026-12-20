@@ -1,0 +1,1 @@
+{"format":"sprite-agent","name":"skirt","width":20,"height":14,"anchor":{"x":10,"y":3},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":18,"h":12,"r":3,"color":"#2f3f5c","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

@@ -1,0 +1,124 @@
+{
+  "format": "sprite-studio-blueprint",
+  "version": "1.1",
+  "name": "humanoid_7bone",
+  "description": "Khung xương gọn nhẹ 7 mảnh cho NPC phụ, lính, dân làng (ít token cho AI CLI, 5 góc S/SE/E/NE/N tự lật thành 8 hướng). Animation làm sẵn ở humanoid_7bone.anims.json.",
+  "animations": "humanoid_7bone.anims.json",
+  "canvas": {
+    "width": 64,
+    "height": 64,
+    "anchor": [32, 56]
+  },
+  "angles": ["S", "SE", "E", "NE", "N"],
+  "mirrorAngles": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "aiDrawRules": [
+    "Mỗi mảnh đúng width/height theo part.size, chừa lề 1px mỗi cạnh tránh EDGE_CLIP.",
+    "Đặt đệm khớp tròn quanh part.pivot để xoay không hở.",
+    "Dùng autoOutline: '$ink' phẳng, mắt có 1 pixel sáng highlight."
+  ],
+  "palette": {
+    "ink": "#1a1426",
+    "skin_sh": "#c48668",
+    "skin": "#f0c2a4",
+    "skin_hi": "#ffe0c9",
+    "hair_sh": "#2c2238",
+    "hair": "#503f63",
+    "hair_hi": "#836b9e",
+    "top_sh": "#23364a",
+    "top": "#3a5c7d",
+    "top_hi": "#648eb5",
+    "accent": "#d95d43",
+    "pants_sh": "#2f2c38",
+    "pants": "#4c4859",
+    "pants_hi": "#726c85",
+    "boot_sh": "#261b18",
+    "boot": "#4d362d",
+    "boot_hi": "#785848",
+    "gold": "#e3bd64"
+  },
+  "parts": [
+    {
+      "id": "cloak",
+      "parent": "torso",
+      "slot": "back",
+      "size": [28, 30],
+      "pivot": [14, 4],
+      "offset": [18, 22],
+      "z": 0,
+      "zByAngle": { "N": 7, "NE": 6 },
+      "drawHint": "Áo choàng/túi sau lưng, tự nhảy lên trước ở NE/N/NW."
+    },
+    {
+      "id": "legL",
+      "parent": "torso",
+      "slot": "leg_left",
+      "size": [12, 20],
+      "pivot": [6, 3],
+      "offset": [23, 37],
+      "z": 1,
+      "drawHint": "Chân trái liền (đùi + gối + giày), tròn hông tại [6,3]."
+    },
+    {
+      "id": "legR",
+      "parent": "torso",
+      "slot": "leg_right",
+      "size": [12, 20],
+      "pivot": [6, 3],
+      "offset": [29, 37],
+      "z": 2,
+      "drawHint": "Chân phải liền, đối xứng legL."
+    },
+    {
+      "id": "torso",
+      "parent": null,
+      "slot": "body",
+      "size": [24, 22],
+      "pivot": [12, 16],
+      "offset": [20, 22],
+      "z": 3,
+      "drawHint": "Thân gốc; giữ vai ellipse rộng cả góc E để không hở khớp tay."
+    },
+    {
+      "id": "armL",
+      "parent": "torso",
+      "slot": "arm_left",
+      "size": [14, 22],
+      "pivot": [8, 5],
+      "offset": [13, 22],
+      "z": 4,
+      "zByAngle": { "E": 0, "NE": 0 },
+      "drawHint": "Tay trái liền (+ khiên/đồ cầm tay tùy chọn), đệm vai tròn [8,5]."
+    },
+    {
+      "id": "armR",
+      "parent": "torso",
+      "slot": "arm_right",
+      "size": [20, 28],
+      "pivot": [5, 10],
+      "offset": [37, 16],
+      "z": 5,
+      "zByAngle": { "E": 6, "SE": 6, "N": 2 },
+      "drawHint": "Tay phải liền (+ vũ khí/công cụ tùy chọn), đệm vai tròn [5,10]."
+    },
+    {
+      "id": "head",
+      "parent": "torso",
+      "slot": "head",
+      "size": [28, 26],
+      "pivot": [14, 21],
+      "offset": [18, 4],
+      "z": 6,
+      "zByAngle": { "N": 5 },
+      "drawHint": "Đầu + tóc/mũ liền; mắt có pixel sáng ở S/SE/E."
+    }
+  ],
+  "poses": {
+    "idle": { "armL": 4, "armR": -6, "cloak": 3 },
+    "walk": { "armL": -22, "armR": 18, "legL": 24, "legR": -22, "head": 2, "cloak": 10 },
+    "attack": { "armL": -14, "armR": -62, "legL": 18, "legR": -16, "head": -4, "cloak": 18 }
+  }
+}

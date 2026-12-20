@@ -1,0 +1,1 @@
+{"format":"sprite-agent","name":"shinR","width":12,"height":16,"anchor":{"x":6,"y":3},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":10,"h":14,"r":3,"color":"#5a4330","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

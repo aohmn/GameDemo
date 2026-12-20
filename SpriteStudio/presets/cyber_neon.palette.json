@@ -1,0 +1,28 @@
+{
+  "format": "sprite-palette-preset",
+  "version": 1,
+  "name": "cyber_neon",
+  "description": "High-contrast sci-fi/cyberpunk palette with cool slate hulls and cyan/magenta/amber accents.",
+  "outline": "#0c0d1a",
+  "defaultDeltaE": 12,
+  "palette": {
+    "ink": "#0c0d1a",
+    "hull_dk": "#181d30",
+    "hull": "#2a334d",
+    "hull_hi": "#4a597a",
+    "steel": "#7c8ca8",
+    "steel_hi": "#bcc9db",
+    "cyan_dk": "#115e73",
+    "cyan": "#1cc4d6",
+    "cyan_hi": "#91f7ff",
+    "magenta_dk": "#6b1950",
+    "magenta": "#c92f8b",
+    "magenta_hi": "#ff85ce",
+    "amber_dk": "#874a14",
+    "amber": "#e89225",
+    "amber_hi": "#ffd675",
+    "lime": "#5ee67e",
+    "violet": "#6b4fd6",
+    "white": "#f0f7ff"
+  }
+}

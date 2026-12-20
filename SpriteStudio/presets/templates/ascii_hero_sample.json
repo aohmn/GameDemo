@@ -1,0 +1,114 @@
+{
+  "name": "ascii_hero_sample",
+  "kind": "character",
+  "style": "pixel-art",
+  "scale": 1,
+  "pad": 5,
+  "fps": 6,
+  "autoOutline": "#1a1426",
+  "designSpec": {
+    "kind": "character",
+    "lighting": {
+      "direction": "top-left"
+    },
+    "landmarks": {
+      "head": [
+        14,
+        11
+      ],
+      "torso": [
+        14,
+        19
+      ],
+      "leftHand": [
+        8,
+        19
+      ],
+      "rightHand": [
+        19,
+        19
+      ],
+      "leftFoot": [
+        11,
+        24
+      ],
+      "rightFoot": [
+        16,
+        24
+      ]
+    }
+  },
+  "palette": {
+    ".": null,
+    "H": "#6e3f27",
+    "h": "#b87344",
+    "g": "#eab26b",
+    "S": "#d48d6a",
+    "s": "#f5c6a3",
+    "e": "#1b182b",
+    "w": "#ffffff",
+    "r": "#c93c44",
+    "R": "#8a2433",
+    "b": "#3f6e9c",
+    "B": "#264366",
+    "y": "#e8b84a",
+    "t": "#5c3c2e",
+    "T": "#38231d"
+  },
+  "frames": [
+    {
+      "clip": "idle",
+      "direction": "S",
+      "anim": "idle",
+      "grid": [
+        "......gggggg......",
+        "....ggghhhhggg....",
+        "...ghhhHHHHhhhH...",
+        "..ghhhHHhhhhhhHH..",
+        "..HhhHshhsshhHhh..",
+        "..HhhsssssssshhH..",
+        "..HHsswesswessHH..",
+        "..HHsssesssessHH..",
+        "...HSSssssssSSH...",
+        "....SSssssssSS....",
+        "..RRRrrrrrrrrRRR..",
+        "..RrrRrrrrrrRrrR..",
+        "...rrbbbbbbbbrr...",
+        "...sBbbbbbbbbBs...",
+        "...sBbbbyybbbBs...",
+        "....BbbbbbbbbB....",
+        "....BBbBBBBbBB....",
+        ".....BB....BB.....",
+        ".....tt....tt.....",
+        "....TTt....tTT...."
+      ]
+    },
+    {
+      "clip": "idle",
+      "direction": "S",
+      "anim": "idle",
+      "grid": [
+        "..................",
+        "......gggggg......",
+        "....ggghhhhggg....",
+        "...ghhhHHHHhhhH...",
+        "..ghhhHHhhhhhhHH..",
+        "..HhhHshhsshhHhh..",
+        "..HhhsssssssshhH..",
+        "..HHsswesswessHH..",
+        "..HHsssesssessHH..",
+        "...HSSssssssSSH...",
+        "....SSssssssSS....",
+        ".RRRRrrrrrrrrRRR..",
+        "..RrrRrrrrrrRrrR..",
+        "...rrbbbbbbbbrr...",
+        "...sBbbbbbbbbBs...",
+        "...sBbbbyybbbBs...",
+        "....BbbbbbbbbB....",
+        ".....BB....BB.....",
+        ".....tt....tt.....",
+        "....TTt....tTT...."
+      ]
+    }
+  ]
+}

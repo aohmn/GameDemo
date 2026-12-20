@@ -1,0 +1,616 @@
+{
+  "format": "sprite-agent",
+  "style": "pixel-art",
+  "name": "edge_grass_river",
+  "width": 64,
+  "height": 64,
+  "fps": 1,
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "tileable": true,
+  "tileMode": "x",
+  "palette_preset": "map_tan_thu",
+  "designSpec": {
+    "kind": "tile",
+    "ppu": 32,
+    "notes": "Mẫu dải viền chuyển tiếp 1 cạnh (trên: cỏ bờ rêu, giữa: vách đất + bóng tím mát, dưới: nước sông). Lặp ngang liền mạch 100%."
+  },
+  "palette": {
+    "night": "#191324",
+    "shadow_cool": "#2a223b",
+    "ground_dk": "#404c3a",
+    "ground": "#5b6748",
+    "ground_hi": "#76825b",
+    "grass_hi": "#71905a",
+    "earth_dk": "#5c4d3b",
+    "earth": "#79654c",
+    "stone_dk": "#4e4a44",
+    "stone": "#797263",
+    "water_deep": "#1b3d54",
+    "water_dk": "#234b61",
+    "water": "#2f6474",
+    "water_hi": "#4a8790",
+    "ripple": "#7eb5b4"
+  },
+  "frames": [
+    {
+      "clip": "edge_grass_river",
+      "commands": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 24,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 24,
+          "w": 64,
+          "h": 11,
+          "color": "$earth_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 35,
+          "w": 64,
+          "h": 29,
+          "color": "$water"
+        },
+        {
+          "type": "noise",
+          "x": 2,
+          "y": 0,
+          "w": 60,
+          "h": 20,
+          "colors": [
+            "$ground_dk",
+            "$ground",
+            "$ground_hi"
+          ],
+          "seed": 17,
+          "density": 0.42
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 35,
+          "w": 64,
+          "h": 5,
+          "color": "$water_deep"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 40,
+          "w": 64,
+          "h": 6,
+          "color": "$water_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 33,
+          "w": 64,
+          "h": 3,
+          "color": "$shadow_cool"
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              23
+            ],
+            [
+              8,
+              22
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              24,
+              22
+            ],
+            [
+              32,
+              24
+            ],
+            [
+              40,
+              21
+            ],
+            [
+              48,
+              24
+            ],
+            [
+              56,
+              22
+            ],
+            [
+              64,
+              23
+            ],
+            [
+              64,
+              28
+            ],
+            [
+              56,
+              27
+            ],
+            [
+              48,
+              29
+            ],
+            [
+              40,
+              26
+            ],
+            [
+              32,
+              29
+            ],
+            [
+              24,
+              27
+            ],
+            [
+              16,
+              29
+            ],
+            [
+              8,
+              26
+            ],
+            [
+              0,
+              28
+            ]
+          ],
+          "color": "$earth"
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            0,
+            23
+          ],
+          "to": [
+            8,
+            22
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            8,
+            22
+          ],
+          "to": [
+            16,
+            25
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            16,
+            25
+          ],
+          "to": [
+            24,
+            22
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            24,
+            22
+          ],
+          "to": [
+            32,
+            24
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            32,
+            24
+          ],
+          "to": [
+            40,
+            21
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            40,
+            21
+          ],
+          "to": [
+            48,
+            24
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            48,
+            24
+          ],
+          "to": [
+            56,
+            22
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            56,
+            22
+          ],
+          "to": [
+            63,
+            23
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            0,
+            21
+          ],
+          "to": [
+            8,
+            20
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            8,
+            20
+          ],
+          "to": [
+            16,
+            23
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            16,
+            23
+          ],
+          "to": [
+            24,
+            20
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            24,
+            20
+          ],
+          "to": [
+            32,
+            22
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            32,
+            22
+          ],
+          "to": [
+            40,
+            19
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            40,
+            19
+          ],
+          "to": [
+            48,
+            22
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            48,
+            22
+          ],
+          "to": [
+            56,
+            20
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            56,
+            20
+          ],
+          "to": [
+            63,
+            21
+          ]
+        },
+        {
+          "type": "ellipse",
+          "cx": 14,
+          "cy": 33,
+          "rx": 4,
+          "ry": 2,
+          "color": "$stone"
+        },
+        {
+          "type": "ellipse",
+          "cx": 46,
+          "cy": 34,
+          "rx": 5,
+          "ry": 2,
+          "color": "$stone_dk"
+        },
+        {
+          "type": "line",
+          "color": "$ripple",
+          "from": [
+            4,
+            38
+          ],
+          "to": [
+            16,
+            37
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$ripple",
+          "from": [
+            16,
+            37
+          ],
+          "to": [
+            28,
+            39
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$ripple",
+          "from": [
+            36,
+            38
+          ],
+          "to": [
+            48,
+            37
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$ripple",
+          "from": [
+            48,
+            37
+          ],
+          "to": [
+            60,
+            39
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$water_hi",
+          "from": [
+            8,
+            49
+          ],
+          "to": [
+            22,
+            49
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$water_hi",
+          "from": [
+            38,
+            54
+          ],
+          "to": [
+            54,
+            54
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 21,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 0,
+          "w": 1,
+          "h": 21,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 21,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 21,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 22,
+          "w": 1,
+          "h": 3,
+          "color": "$ground_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 22,
+          "w": 1,
+          "h": 3,
+          "color": "$ground_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 25,
+          "w": 1,
+          "h": 4,
+          "color": "$earth"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 25,
+          "w": 1,
+          "h": 4,
+          "color": "$earth"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 29,
+          "w": 1,
+          "h": 4,
+          "color": "$earth_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 29,
+          "w": 1,
+          "h": 4,
+          "color": "$earth_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 33,
+          "w": 1,
+          "h": 3,
+          "color": "$shadow_cool"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 33,
+          "w": 1,
+          "h": 3,
+          "color": "$shadow_cool"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 36,
+          "w": 1,
+          "h": 4,
+          "color": "$water_deep"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 36,
+          "w": 1,
+          "h": 4,
+          "color": "$water_deep"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 40,
+          "w": 1,
+          "h": 6,
+          "color": "$water_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 40,
+          "w": 1,
+          "h": 6,
+          "color": "$water_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 46,
+          "w": 1,
+          "h": 18,
+          "color": "$water"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 46,
+          "w": 1,
+          "h": 18,
+          "color": "$water"
+        }
+      ]
+    }
+  ]
+}

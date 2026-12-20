@@ -1,0 +1,171 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://atlas.png" id="1_atlas"]
+[ext_resource type="Script" path="res://RigPartBillboard.gd" id="2_rig"]
+
+[node name="humanoid_15bone" type="Node3D"]
+
+[node name="cloakTop" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 1.0625, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "cloakTop"
+character_root = NodePath("..")
+
+[node name="cloakTip" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.6250, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "cloakTip"
+character_root = NodePath("..")
+
+[node name="hairBack" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 1.3750, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "hairBack"
+character_root = NodePath("..")
+
+[node name="thighL" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0938, 0.6563, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "thighL"
+character_root = NodePath("..")
+
+[node name="shinL" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0938, 0.3750, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "shinL"
+character_root = NodePath("..")
+
+[node name="thighR" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0938, 0.6563, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "thighR"
+character_root = NodePath("..")
+
+[node name="shinR" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0938, 0.3750, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "shinR"
+character_root = NodePath("..")
+
+[node name="skirt" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.6563, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "skirt"
+character_root = NodePath("..")
+
+[node name="torso" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.6875, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "torso"
+character_root = NodePath("..")
+
+[node name="armL" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2813, 1.0313, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "armL"
+character_root = NodePath("..")
+
+[node name="armR" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2813, 1.0313, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "armR"
+character_root = NodePath("..")
+
+[node name="forearmL" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 0.7813, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "forearmL"
+character_root = NodePath("..")
+
+[node name="forearmR" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, 0.7813, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "forearmR"
+character_root = NodePath("..")
+
+[node name="head" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 1.1563, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "head"
+character_root = NodePath("..")
+
+[node name="hairFront" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 1.5313, 0)
+pixel_size = 0.03125
+billboard = 2
+texture_filter = 0
+texture = ExtResource("1_atlas")
+region_enabled = true
+script = ExtResource("2_rig")
+part_id = "hairFront"
+character_root = NodePath("..")

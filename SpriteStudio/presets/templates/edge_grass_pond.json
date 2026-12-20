@@ -1,0 +1,487 @@
+{
+  "format": "sprite-agent",
+  "style": "pixel-art",
+  "name": "edge_grass_pond",
+  "width": 64,
+  "height": 64,
+  "fps": 1,
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "tileable": true,
+  "tileMode": "x",
+  "palette_preset": "map_tan_thu",
+  "designSpec": {
+    "kind": "tile",
+    "ppu": 32,
+    "notes": "Mẫu dải viền chuyển tiếp 1 cạnh (trên: cỏ ẩm quanh ao sen, giữa: bùn ẩm rêu, dưới: nước ao xanh ngọc). Lặp ngang liền mạch 100%."
+  },
+  "palette": {
+    "night": "#191324",
+    "ground_dk": "#404c3a",
+    "ground": "#5b6748",
+    "ground_hi": "#76825b",
+    "grass_dk": "#36503a",
+    "grass": "#4d6d47",
+    "grass_hi": "#71905a",
+    "mud_dk": "#343d2d",
+    "mud": "#4a5035",
+    "mud_hi": "#626444",
+    "water_dk": "#234b61",
+    "water": "#2f6474",
+    "water_hi": "#4a8790",
+    "water_soft": "#5d9aa0",
+    "glint": "#9bcbc8"
+  },
+  "frames": [
+    {
+      "clip": "edge_grass_pond",
+      "commands": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 26,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 26,
+          "w": 64,
+          "h": 8,
+          "color": "$mud"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 34,
+          "w": 64,
+          "h": 30,
+          "color": "$water_dk"
+        },
+        {
+          "type": "noise",
+          "x": 2,
+          "y": 0,
+          "w": 60,
+          "h": 22,
+          "colors": [
+            "$ground_dk",
+            "$ground",
+            "$grass",
+            "$ground_hi"
+          ],
+          "seed": 31,
+          "density": 0.45
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              26
+            ],
+            [
+              10,
+              24
+            ],
+            [
+              20,
+              27
+            ],
+            [
+              30,
+              25
+            ],
+            [
+              40,
+              28
+            ],
+            [
+              50,
+              25
+            ],
+            [
+              60,
+              27
+            ],
+            [
+              64,
+              26
+            ],
+            [
+              64,
+              34
+            ],
+            [
+              50,
+              35
+            ],
+            [
+              40,
+              37
+            ],
+            [
+              30,
+              34
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              10,
+              33
+            ],
+            [
+              0,
+              34
+            ]
+          ],
+          "color": "$mud_dk"
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            0,
+            26
+          ],
+          "to": [
+            10,
+            24
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            10,
+            24
+          ],
+          "to": [
+            20,
+            27
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            20,
+            27
+          ],
+          "to": [
+            30,
+            25
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            30,
+            25
+          ],
+          "to": [
+            40,
+            28
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            40,
+            28
+          ],
+          "to": [
+            50,
+            25
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            50,
+            25
+          ],
+          "to": [
+            60,
+            27
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_dk",
+          "from": [
+            60,
+            27
+          ],
+          "to": [
+            63,
+            26
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            0,
+            24
+          ],
+          "to": [
+            10,
+            22
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            10,
+            22
+          ],
+          "to": [
+            20,
+            25
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            20,
+            25
+          ],
+          "to": [
+            30,
+            23
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            30,
+            23
+          ],
+          "to": [
+            40,
+            26
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            40,
+            26
+          ],
+          "to": [
+            50,
+            23
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            50,
+            23
+          ],
+          "to": [
+            60,
+            25
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            60,
+            25
+          ],
+          "to": [
+            63,
+            24
+          ]
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 38,
+          "w": 64,
+          "h": 26,
+          "color": "$water"
+        },
+        {
+          "type": "scatter",
+          "x": 2,
+          "y": 27,
+          "w": 60,
+          "h": 6,
+          "count": 12,
+          "color": "$mud_hi",
+          "size": 1,
+          "seed": 41
+        },
+        {
+          "type": "line",
+          "color": "$water_soft",
+          "from": [
+            6,
+            39
+          ],
+          "to": [
+            18,
+            39
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$water_soft",
+          "from": [
+            40,
+            41
+          ],
+          "to": [
+            54,
+            41
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$water_hi",
+          "from": [
+            14,
+            52
+          ],
+          "to": [
+            26,
+            52
+          ]
+        },
+        {
+          "type": "pixel",
+          "x": 20,
+          "y": 46,
+          "color": "$glint"
+        },
+        {
+          "type": "pixel",
+          "x": 49,
+          "y": 50,
+          "color": "$glint"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 24,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 0,
+          "w": 1,
+          "h": 24,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 24,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 24,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 25,
+          "w": 1,
+          "h": 3,
+          "color": "$grass_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 25,
+          "w": 1,
+          "h": 3,
+          "color": "$grass_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 28,
+          "w": 1,
+          "h": 6,
+          "color": "$mud_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 28,
+          "w": 1,
+          "h": 6,
+          "color": "$mud_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 34,
+          "w": 1,
+          "h": 4,
+          "color": "$water_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 34,
+          "w": 1,
+          "h": 4,
+          "color": "$water_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 38,
+          "w": 1,
+          "h": 26,
+          "color": "$water"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 38,
+          "w": 1,
+          "h": 26,
+          "color": "$water"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+PNG  Đã xuất contact sheet: demo/sprite-studio/out/hero_sheet.png (616×640, 8 ô, scale 3×)
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "errors": [],
+  "warnings": [],
+  "files": [
+    {
+      "file": "hero_alabaster.json",
+      "width": 64,
+      "height": 64,
+      "kind": "character",
+      "style": "pixel-art",
+      "anchor": {
+        "x": 32,
+        "y": 54
+      },
+      "ppu": 32,
+      "godot": {
+        "quadSize": [
+          2,
+          2
+        ],
+        "aspectRatio": 1,
+        "pixelSize": 0.03125
+      },
+      "cleanedStrayPixels": 0,
+      "strayPixels": [],
+      "frames": [
+        {
+          "frame": 1,
+          "clip": "run",
+          "pixels": 1189,
+          "coverage": 29,
+          "bbox": [
+            6,
+            9,
+            47,
+            57
+          ],
+          "footY": 54,
+          "colors": 22
+        },
+        {
+          "frame": 2,
+          "clip": "run",
+          "pixels": 1166,
+          "coverage": 28.5,
+          "bbox": [
+            4,
+            11,
+            47,
+            57
+          ],
+          "footY": 56,
+          "colors": 22
+        },
+        {
+          "frame": 3,
+          "clip": "run",
+          "pixels": 1071,
+          "coverage": 26.1,
+          "bbox": [
+            7,
+            8,
+            46,
+            57
+          ],
+          "footY": 55,
+          "colors": 22
+        },
+        {
+          "frame": 4,
+          "clip": "run",
+          "pixels": 1179,
+          "coverage": 28.8,
+          "bbox": [
+            8,
+            7,
+            46,
+            57
+          ],
+          "footY": 53,
+          "colors": 22
+        },
+        {
+          "frame": 5,
+          "clip": "run",
+          "pixels": 1158,
+          "coverage": 28.3,
+          "bbox": [
+            6,
+            9,
+            46,
+            57
+          ],
+          "footY": 54,
+          "colors": 22
+        },
+        {
+          "frame": 6,
+          "clip": "run",
+          "pixels": 1160,
+          "coverage": 28.3,
+          "bbox": [
+            4,
+            11,
+            47,
+            57
+          ],
+          "footY": 56,
+          "colors": 22
+        },
+        {
+          "frame": 7,
+          "clip": "run",
+          "pixels": 1082,
+          "coverage": 26.4,
+          "bbox": [
+            7,
+            8,
+            46,
+            57
+          ],
+          "footY": 55,
+          "colors": 22
+        },
+        {
+          "frame": 8,
+          "clip": "run",
+          "pixels": 1181,
+          "coverage": 28.8,
+          "bbox": [
+            8,
+            7,
+            46,
+            57
+          ],
+          "footY": 53,
+          "colors": 22
+        }
+      ]
+    }
+  ]
+}

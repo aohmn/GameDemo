@@ -1,0 +1,526 @@
+{
+  "format": "sprite-agent",
+  "style": "pixel-art",
+  "name": "edge_grass_dirt",
+  "width": 64,
+  "height": 64,
+  "fps": 1,
+  "anchor": {
+    "x": 32,
+    "y": 32
+  },
+  "tileable": true,
+  "tileMode": "x",
+  "palette_preset": "map_tan_thu",
+  "designSpec": {
+    "kind": "tile",
+    "ppu": 32,
+    "notes": "Mẫu dải viền chuyển tiếp 1 cạnh (trên: cỏ rêu, dưới: đường đất ấm). Lặp ngang liền mạch 100%."
+  },
+  "palette": {
+    "night": "#191324",
+    "shadow_cool": "#2a223b",
+    "ground_dk": "#404c3a",
+    "ground": "#5b6748",
+    "ground_hi": "#76825b",
+    "grass_dk": "#36503a",
+    "grass": "#4d6d47",
+    "grass_hi": "#71905a",
+    "earth_dk": "#5c4d3b",
+    "earth": "#79654c",
+    "earth_hi": "#9b8464"
+  },
+  "frames": [
+    {
+      "clip": "edge_grass_dirt",
+      "commands": [
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 32,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 32,
+          "w": 64,
+          "h": 32,
+          "color": "$earth"
+        },
+        {
+          "type": "noise",
+          "x": 0,
+          "y": 0,
+          "w": 64,
+          "h": 26,
+          "colors": [
+            "$ground_dk",
+            "$ground",
+            "$ground_hi",
+            "$grass"
+          ],
+          "seed": 11,
+          "density": 0.42
+        },
+        {
+          "type": "noise",
+          "x": 0,
+          "y": 36,
+          "w": 64,
+          "h": 28,
+          "colors": [
+            "$earth_dk",
+            "$earth",
+            "$earth_hi"
+          ],
+          "seed": 23,
+          "density": 0.35
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              29
+            ],
+            [
+              8,
+              27
+            ],
+            [
+              16,
+              30
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              32,
+              31
+            ],
+            [
+              40,
+              28
+            ],
+            [
+              48,
+              26
+            ],
+            [
+              56,
+              30
+            ],
+            [
+              64,
+              29
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              0,
+              64
+            ]
+          ],
+          "color": "$earth"
+        },
+        {
+          "type": "polygon",
+          "points": [
+            [
+              0,
+              29
+            ],
+            [
+              8,
+              27
+            ],
+            [
+              16,
+              30
+            ],
+            [
+              24,
+              28
+            ],
+            [
+              32,
+              31
+            ],
+            [
+              40,
+              28
+            ],
+            [
+              48,
+              26
+            ],
+            [
+              56,
+              30
+            ],
+            [
+              64,
+              29
+            ],
+            [
+              64,
+              33
+            ],
+            [
+              56,
+              34
+            ],
+            [
+              48,
+              31
+            ],
+            [
+              40,
+              32
+            ],
+            [
+              32,
+              35
+            ],
+            [
+              24,
+              32
+            ],
+            [
+              16,
+              34
+            ],
+            [
+              8,
+              31
+            ],
+            [
+              0,
+              33
+            ]
+          ],
+          "color": "$earth_dk"
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            0,
+            29
+          ],
+          "to": [
+            8,
+            27
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            8,
+            27
+          ],
+          "to": [
+            16,
+            30
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            16,
+            30
+          ],
+          "to": [
+            24,
+            28
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            24,
+            28
+          ],
+          "to": [
+            32,
+            31
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            32,
+            31
+          ],
+          "to": [
+            40,
+            28
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            40,
+            28
+          ],
+          "to": [
+            48,
+            26
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            48,
+            26
+          ],
+          "to": [
+            56,
+            30
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$ground_dk",
+          "from": [
+            56,
+            30
+          ],
+          "to": [
+            63,
+            29
+          ],
+          "width": 2
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            0,
+            27
+          ],
+          "to": [
+            8,
+            25
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            8,
+            25
+          ],
+          "to": [
+            16,
+            28
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            16,
+            28
+          ],
+          "to": [
+            24,
+            26
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            24,
+            26
+          ],
+          "to": [
+            32,
+            29
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            32,
+            29
+          ],
+          "to": [
+            40,
+            26
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            40,
+            26
+          ],
+          "to": [
+            48,
+            24
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            48,
+            24
+          ],
+          "to": [
+            56,
+            28
+          ]
+        },
+        {
+          "type": "line",
+          "color": "$grass_hi",
+          "from": [
+            56,
+            28
+          ],
+          "to": [
+            63,
+            27
+          ]
+        },
+        {
+          "type": "scatter",
+          "x": 2,
+          "y": 23,
+          "w": 60,
+          "h": 6,
+          "count": 16,
+          "color": "$grass_dk",
+          "size": 1,
+          "seed": 7
+        },
+        {
+          "type": "scatter",
+          "x": 2,
+          "y": 33,
+          "w": 60,
+          "h": 14,
+          "count": 14,
+          "color": "$earth_dk",
+          "size": 1,
+          "seed": 19
+        },
+        {
+          "type": "scatter",
+          "x": 2,
+          "y": 36,
+          "w": 60,
+          "h": 22,
+          "count": 10,
+          "color": "$earth_hi",
+          "size": 1,
+          "seed": 29
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 26,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 0,
+          "w": 1,
+          "h": 26,
+          "color": "$ground"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 34,
+          "w": 1,
+          "h": 30,
+          "color": "$earth"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 34,
+          "w": 1,
+          "h": 30,
+          "color": "$earth"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 27,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 27,
+          "w": 1,
+          "h": 1,
+          "color": "$grass_hi"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 28,
+          "w": 1,
+          "h": 3,
+          "color": "$ground_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 28,
+          "w": 1,
+          "h": 3,
+          "color": "$ground_dk"
+        },
+        {
+          "type": "rect",
+          "x": 0,
+          "y": 31,
+          "w": 1,
+          "h": 3,
+          "color": "$earth_dk"
+        },
+        {
+          "type": "rect",
+          "x": 63,
+          "y": 31,
+          "w": 1,
+          "h": 3,
+          "color": "$earth_dk"
+        }
+      ]
+    }
+  ]
+}
