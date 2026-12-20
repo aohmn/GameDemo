@@ -118,13 +118,16 @@ size = Vector3(4.6, 0.22, 2.2)
 size = Vector3(18.0, 1.2, 3.6)
 
 [sub_resource type="BoxShape3D" id="Col_wall_right"]
-size = Vector3(0.4, 3.0, 5.0)
+size = Vector3(0.4, 3.0, 2.6)
 
 [sub_resource type="BoxShape3D" id="Col_wall_front"]
-size = Vector3(12.0, 3.0, 0.4)
+size = Vector3(4.6, 3.0, 0.4)
 
 [sub_resource type="BoxShape3D" id="Col_dock_ramp"]
 size = Vector3(1.0, 0.14, 2.2)
+
+[sub_resource type="BoxShape3D" id="Col_stairs_ramp"]
+size = Vector3(1.6, 0.16, 2.3)
 
 [node name="PondZone" type="Node3D"]
 
@@ -559,14 +562,18 @@ shape = SubResource("Col_dock_ramp")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -4.6)
 shape = SubResource("Col_terrace1")
 
+[node name="StairsRampCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 0.946, -0.325, 0, 0.325, 0.946, -5.6, 0.46, -2.0)
+shape = SubResource("Col_stairs_ramp")
+
 [node name="DockEdgeRight" type="CollisionShape3D" parent="GroundCollider"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.5, 1.0)
 shape = SubResource("Col_wall_right")
 
 [node name="DockEdgeFront" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.5, 2.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.5, 2.25)
 shape = SubResource("Col_wall_front")
 
 [node name="DockEdgeBack" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.5, -0.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.5, -0.25)
 shape = SubResource("Col_wall_front")
