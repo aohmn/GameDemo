@@ -1,0 +1,97 @@
+{
+  "format": "sprite-asset-pack",
+  "version": 1,
+  "name": "tree",
+  "skin": "default",
+  "kind": "tree",
+  "style": "pixel-art",
+  "sheet": {
+    "image": "tree_sheet.png",
+    "scale": 1,
+    "frameWidth": 22,
+    "frameHeight": 20,
+    "padding": 1,
+    "extrude": 1,
+    "columns": 1,
+    "rows": 1,
+    "cells": 1,
+    "deduped": 0,
+    "alphaScissor": 0.5,
+    "filter": "nearest"
+  },
+  "world": {
+    "pixelsPerUnit": 32,
+    "frameSizeUnits": [
+      0.6875,
+      0.625
+    ],
+    "pivot": {
+      "x": 0.5,
+      "y": 0.75
+    }
+  },
+  "godot": {
+    "pixelSize": 0.03125,
+    "offset": [
+      0,
+      5
+    ],
+    "quadSize": [
+      0.6875,
+      0.625
+    ],
+    "aspectRatio": 1.1,
+    "sheetPath": "res://assets/props/tree/tree_sheet.png",
+    "tres": "tree.tres",
+    "tscn": "tree.tscn"
+  },
+  "anchor": {
+    "x": 11,
+    "y": 15
+  },
+  "fps": 6,
+  "clipFps": {
+    "tree": 6
+  },
+  "tileable": false,
+  "bakedShadow": false,
+  "footprintUnits": null,
+  "facing": "single",
+  "frames": [
+    {
+      "index": 0,
+      "x": 1,
+      "y": 1,
+      "w": 22,
+      "h": 20,
+      "clip": "tree"
+    }
+  ],
+  "clips": {
+    "tree": {
+      "from": 0,
+      "to": 0,
+      "frames": [
+        0
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  },
+  "designSpec": {
+    "hitbox": null,
+    "hurtbox": null,
+    "sockets": null,
+    "landmarks": null,
+    "slice": null
+  },
+  "source": {
+    "width": 22,
+    "height": 20,
+    "trimOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "note": "Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc"
+  }
+}

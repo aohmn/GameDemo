@@ -1,0 +1,97 @@
+{
+  "format": "sprite-asset-pack",
+  "version": 1,
+  "name": "basket",
+  "skin": "default",
+  "kind": "prop",
+  "style": "pixel-art",
+  "sheet": {
+    "image": "basket_sheet.png",
+    "scale": 1,
+    "frameWidth": 20,
+    "frameHeight": 17,
+    "padding": 1,
+    "extrude": 1,
+    "columns": 1,
+    "rows": 1,
+    "cells": 1,
+    "deduped": 0,
+    "alphaScissor": 0.5,
+    "filter": "nearest"
+  },
+  "world": {
+    "pixelsPerUnit": 32,
+    "frameSizeUnits": [
+      0.625,
+      0.53125
+    ],
+    "pivot": {
+      "x": 0.5,
+      "y": 0.7058823529411765
+    }
+  },
+  "godot": {
+    "pixelSize": 0.03125,
+    "offset": [
+      0,
+      3.5
+    ],
+    "quadSize": [
+      0.625,
+      0.5313
+    ],
+    "aspectRatio": 1.1765,
+    "sheetPath": "res://assets/props/basket/basket_sheet.png",
+    "tres": "basket.tres",
+    "tscn": "basket.tscn"
+  },
+  "anchor": {
+    "x": 10,
+    "y": 12
+  },
+  "fps": 6,
+  "clipFps": {
+    "basket": 6
+  },
+  "tileable": false,
+  "bakedShadow": false,
+  "footprintUnits": null,
+  "facing": "single",
+  "frames": [
+    {
+      "index": 0,
+      "x": 1,
+      "y": 1,
+      "w": 20,
+      "h": 17,
+      "clip": "basket"
+    }
+  ],
+  "clips": {
+    "basket": {
+      "from": 0,
+      "to": 0,
+      "frames": [
+        0
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  },
+  "designSpec": {
+    "hitbox": null,
+    "hurtbox": null,
+    "sockets": null,
+    "landmarks": null,
+    "slice": null
+  },
+  "source": {
+    "width": 20,
+    "height": 17,
+    "trimOffset": {
+      "x": 0,
+      "y": 0
+    },
+    "note": "Tọa độ designSpec tính theo pixel gốc (chưa nhân scale), gốc trên-trái canvas gốc"
+  }
+}
