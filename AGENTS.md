@@ -12,11 +12,12 @@
 
 1. **Chỉ đọc đúng `AGENTS.md` cần dùng**: Đọc file này + `src/<module>/AGENTS.md` của module đang làm. KHÔNG quét cả repo.
 2. **Một tác vụ = một module**: Chỉ sửa file bên trong folder module được giao. Cần đổi module khác → DỪNG lại và báo (trừ thêm dòng autoload cho module mới).
-3. **Mỗi module tự quản lý, chỉ gọi nhau bằng API**:
-   - Module chỉ expose **Public API** ghi trong `src/<module>/AGENTS.md`.
-   - Cấm `get_node()` chọc vào ruột module khác, cấm `preload()` scene/script nội bộ module khác.
-   - Signal payload chỉ dùng kiểu nguyên thủy hoặc ID (`StringName`, `int`, `float`, `bool`), **không truyền `Node`**.
-   - Một lỗi ở module nào phải sửa gọn trong folder module đó.
+3. **Mỗi module hoạt động độc lập, chỉ gọi nhau bằng API**:
+   - Mỗi module (`core`, `world`, `player`, `fishing`, `inventory`, `ui`) tự quản lý toàn bộ scene, script, state và tài nguyên nội bộ; phải chạy/test độc lập được mà không phụ thuộc ruột module khác.
+   - **Chỉ giao tiếp qua Public API & Signal** đã khai báo trong `src/<module>/AGENTS.md` (hoặc qua tầng nối `src/main_bridge.gd`).
+   - Cấm `get_node()` / `$NodePath` chọc vào cây node module khác, cấm gọi hàm/biến nội bộ (`_...`), cấm `preload()` / `load()` scene hoặc script nội bộ module khác.
+   - Signal payload và giá trị trả về chỉ dùng kiểu nguyên thủy, `Vector2`/`Vector3`, ID (`StringName`) hoặc `Dictionary` bản sao — **không truyền `Node`, không lộ `Array`/`Dictionary` tham chiếu nội bộ**.
+   - Lỗi hoặc thay đổi thuộc module nào phải sửa gọn trong `src/<module>/`; nếu thay đổi Public API bắt buộc cập nhật `src/<module>/AGENTS.md` đi kèm.
 4. **Dữ liệu = `.tres` Resource**: Thông số cá, cần câu, mồi, điểm câu, biome lưu bằng `.tres`. Khi viết tay `.tres`: copy format có sẵn, **không bịa `uid`**. Không dùng JSON cho gameplay (trừ `rig.json`/`.asset.json` từ Sprite Studio).
 5. **Làm đúng phạm vi**: Không tự thêm tính năng, không refactor, không tạo thư mục `docs/` khi chưa được yêu cầu.
 6. **Giới hạn độ dài code**: Bắt buộc mỗi file code dưới **150 dòng**. Nếu vượt ngưỡng phải tách nhỏ theo trách nhiệm.
