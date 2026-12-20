@@ -10,8 +10,10 @@ signal cancel_pressed()
 signal bag_requested()
 signal pause_requested()
 
+const VIRTUAL_JOYSTICK_SCRIPT: GDScript = preload("res://src/ui/virtual_joystick.gd")
+
 var _safe_area: SafeAreaMargin
-var _joystick: VirtualJoystick
+var _joystick: Control
 var _controls: FishingControls
 var _gauge: TensionGauge
 var _catch_popup: CatchPopup
@@ -29,7 +31,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_safe_area.add_child(root)
 
-	_joystick = VirtualJoystick.new()
+	_joystick = VIRTUAL_JOYSTICK_SCRIPT.new() as Control
 	_joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_joystick.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_joystick.connect(&"move_changed", _on_move_changed)
