@@ -29,37 +29,37 @@ ambient_light_energy = 0.85
 
 [sub_resource type="StandardMaterial3D" id="Mat_grass"]
 albedo_texture = ExtResource("4_grass")
-uv1_scale = Vector3(3.5, 4.5, 1)
+uv1_scale = Vector3(5.5, 9.0, 1)
 texture_filter = 0
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="Mat_grass_wide"]
 albedo_texture = ExtResource("4_grass")
-uv1_scale = Vector3(8, 2.5, 1)
+uv1_scale = Vector3(14.0, 3.2, 1)
 texture_filter = 0
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="Mat_cliff"]
 albedo_texture = ExtResource("5_cliff")
-uv1_scale = Vector3(3.5, 1.0, 1)
+uv1_scale = Vector3(9.0, 1.0, 1)
 texture_filter = 0
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="Mat_cliff_small"]
 albedo_texture = ExtResource("5_cliff")
-uv1_scale = Vector3(1.5, 0.7, 1)
+uv1_scale = Vector3(3.0, 0.85, 1)
 texture_filter = 0
 roughness = 0.92
 
 [sub_resource type="StandardMaterial3D" id="Mat_dirt"]
 albedo_texture = ExtResource("6_dirt")
-uv1_scale = Vector3(2, 3, 1)
+uv1_scale = Vector3(3.2, 4.8, 1)
 texture_filter = 0
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="Mat_wood"]
 albedo_texture = ExtResource("7_wood")
-uv1_scale = Vector3(2.2, 1.2, 1)
+uv1_scale = Vector3(3.0, 1.6, 1)
 texture_filter = 0
 roughness = 0.85
 
@@ -122,6 +122,9 @@ size = Vector3(0.4, 3.0, 5.0)
 
 [sub_resource type="BoxShape3D" id="Col_wall_front"]
 size = Vector3(12.0, 3.0, 0.4)
+
+[sub_resource type="BoxShape3D" id="Col_dock_ramp"]
+size = Vector3(1.0, 0.14, 2.2)
 
 [node name="PondZone" type="Node3D"]
 
@@ -498,6 +501,46 @@ alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_step")
 
+[node name="RockWfL1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 3.25, 0.25, -2.35)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="RockWfR1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 5.65, 0.28, -2.35)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="RockWfTopL" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 3.35, 1.35, -4.45)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="RockWfTopR" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 5.55, 1.35, -4.45)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="BushWfRight" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 6.95, 1.25, -2.1)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_bush")
+
 [node name="GroundCollider" type="StaticBody3D" parent="."]
 
 [node name="BankLeftCol" type="CollisionShape3D" parent="GroundCollider"]
@@ -507,6 +550,10 @@ shape = SubResource("Col_bank_left")
 [node name="DockCol" type="CollisionShape3D" parent="GroundCollider"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.22, 1.0)
 shape = SubResource("Col_dock")
+
+[node name="DockRampCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(0.978, -0.208, 0, 0.208, 0.978, 0, 0, 0, 1, -4.95, 0.17, 1.0)
+shape = SubResource("Col_dock_ramp")
 
 [node name="Terrace1Col" type="CollisionShape3D" parent="GroundCollider"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -4.6)
