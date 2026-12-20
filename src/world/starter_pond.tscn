@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3]
+[gd_scene load_steps=44 format=3]
 
 [ext_resource type="Script" path="res://src/world/fishing_spot.gd" id="1_spot"]
 [ext_resource type="Shader" path="res://src/world/shaders/pond_water.gdshader" id="2_water"]
@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" path="res://assets/env/dirt_path_tile.png" id="6_dirt"]
 [ext_resource type="Texture2D" path="res://assets/env/wood_plank_tile.png" id="7_wood"]
 [ext_resource type="Texture2D" path="res://assets/env/waterfall_tile.png" id="8_wftex"]
+[ext_resource type="Texture2D" path="res://assets/env/pond_shore_ring.png" id="20_shore"]
+[ext_resource type="Texture2D" path="res://assets/env/path_curve.png" id="21_path"]
+[ext_resource type="Texture2D" path="res://assets/env/stone_stairs.png" id="22_stairs"]
 [ext_resource type="Texture2D" path="res://assets/props/tree_broad.png" id="9_tree_b"]
 [ext_resource type="Texture2D" path="res://assets/props/tree_pine.png" id="10_tree_p"]
 [ext_resource type="Texture2D" path="res://assets/props/bush.png" id="11_bush"]
@@ -73,6 +76,32 @@ shader = ExtResource("2_water")
 [sub_resource type="ShaderMaterial" id="Mat_waterfall"]
 shader = ExtResource("3_waterfall")
 shader_parameter/water_tex = ExtResource("8_wftex")
+
+[sub_resource type="StandardMaterial3D" id="Mat_shore_ring"]
+transparency = 1
+albedo_texture = ExtResource("20_shore")
+texture_filter = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_path_curve"]
+transparency = 1
+albedo_texture = ExtResource("21_path")
+texture_filter = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone_stairs"]
+albedo_texture = ExtResource("22_stairs")
+texture_filter = 0
+roughness = 0.92
+
+[sub_resource type="PlaneMesh" id="Mesh_shore_ring"]
+size = Vector2(16, 12)
+
+[sub_resource type="PlaneMesh" id="Mesh_path_curve"]
+size = Vector2(7.5, 9.5)
+
+[sub_resource type="PlaneMesh" id="Mesh_stone_stairs"]
+size = Vector2(1.8, 2.2)
 
 [sub_resource type="PlaneMesh" id="Mesh_water"]
 size = Vector2(15, 11)
@@ -174,6 +203,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.25, 1.2)
 mesh = SubResource("Mesh_water")
 surface_material_override/0 = SubResource("Mat_water")
 
+[node name="PondShoreOverlay" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.135, 1.65)
+mesh = SubResource("Mesh_shore_ring")
+surface_material_override/0 = SubResource("Mat_shore_ring")
+
 [node name="Terrain" type="Node3D" parent="."]
 
 [node name="BankLeftWall" type="MeshInstance3D" parent="Terrain"]
@@ -188,10 +222,9 @@ scale = Vector3(1.01, 0.02, 1.01)
 surface_material_override/0 = SubResource("Mat_grass")
 
 [node name="DirtPath" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.19, 0.3)
-mesh = SubResource("Mesh_bank_left")
-scale = Vector3(0.15, 0.02, 0.28)
-surface_material_override/0 = SubResource("Mat_dirt")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.145, 2.0)
+mesh = SubResource("Mesh_path_curve")
+surface_material_override/0 = SubResource("Mat_path_curve")
 
 [node name="BankRightWall" type="MeshInstance3D" parent="Terrain"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.7, 0.0, 1.2)
@@ -231,23 +264,10 @@ mesh = SubResource("Mesh_terrace2")
 scale = Vector3(1.01, 0.02, 1.01)
 surface_material_override/0 = SubResource("Mat_grass_wide")
 
-[node name="Step1" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.25, -1.6)
-mesh = SubResource("Mesh_dock")
-scale = Vector3(0.32, 1.2, 0.35)
-surface_material_override/0 = SubResource("Mat_cliff_small")
-
-[node name="Step2" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.52, -2.25)
-mesh = SubResource("Mesh_dock")
-scale = Vector3(0.32, 1.2, 0.35)
-surface_material_override/0 = SubResource("Mat_cliff_small")
-
-[node name="Step3" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.78, -2.9)
-mesh = SubResource("Mesh_dock")
-scale = Vector3(0.32, 1.2, 0.35)
-surface_material_override/0 = SubResource("Mat_cliff_small")
+[node name="StoneStairsRamp" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 0.923, -0.385, 0, 0.385, 0.923, -5.6, 0.53, -1.9)
+mesh = SubResource("Mesh_stone_stairs")
+surface_material_override/0 = SubResource("Mat_stone_stairs")
 
 [node name="WaterfallUpper" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.96, 0.28, 0, -0.28, 0.96, 4.4, 1.75, -5.1)
@@ -514,21 +534,21 @@ texture_filter = 0
 texture = ExtResource("18_lily")
 
 [node name="StepStone1" type="Sprite3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.6, 0.25, -0.6)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.8, 0.16, -0.4)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_step")
 
 [node name="StepStone2" type="Sprite3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.3, 0.25, 0.2)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.4, 0.16, 0.35)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("19_step")
 
 [node name="StepStone3" type="Sprite3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -4.9, 0.25, 0.9)
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.1, 0.16, 1.05)
 pixel_size = 0.03125
 alpha_cut = 1
 texture_filter = 0
