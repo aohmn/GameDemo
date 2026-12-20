@@ -3,12 +3,12 @@
 Quản lý toàn bộ giao diện mobile thuần: safe area, floating joystick, nút câu/kéo cảm ứng, thanh lực quăng, thanh độ căng dây, popup kết quả cá bắt được, giỏ cá và menu tạm dừng.
 
 ## File trong module
-- *(Chưa tạo)* `hud_api.gd` — Entry `HudAPI`
-- *(Chưa tạo)* `safe_area_margin.gd` — `MarginContainer` bám `DisplayServer.get_display_safe_area()`
-- *(Chưa tạo)* `virtual_joystick.gd` — Joystick nổi bên trái (hỗ trợ multi-touch theo `event.index`)
-- *(Chưa tạo)* `fishing_controls.gd` — Cụm nút phải (Quăng/Giật/Kéo, Hủy, Mở giỏ cá)
-- *(Chưa tạo)* `tension_gauge.gd` — Thanh độ căng dây & tiến độ kéo cá
-- *(Chưa tạo)* `catch_popup.gd` — Popup báo cá bắt được (tên, nặng, kỷ lục mới)
+- `hud_api.gd` — Entry `HudAPI`
+- `safe_area_margin.gd` — `MarginContainer` bám `DisplayServer.get_display_safe_area()`
+- `virtual_joystick.gd` — Joystick nổi bên trái (hỗ trợ multi-touch theo `event.index`)
+- `fishing_controls.gd` — Cụm nút phải (Quăng/Giật/Kéo 104px, Hủy 72px, Giỏ cá 72px)
+- `tension_gauge.gd` — Thanh độ căng dây & tiến độ kéo cá
+- `catch_popup.gd` — Popup báo cá bắt được (tên, nặng, kỷ lục mới)
 
 ## Public API
 - **`HudAPI`**:
@@ -30,6 +30,6 @@ Quản lý toàn bộ giao diện mobile thuần: safe area, floating joystick, 
 - Không dùng hiệu ứng blur nền nặng toàn màn hình trên `GL Compatibility`.
 
 ## Roadmap
-- [ ] `safe_area_margin.gd` + `virtual_joystick.gd`
-- [ ] `fishing_controls.gd` + `tension_gauge.gd`
-- [ ] `catch_popup.gd` + menu pause/giỏ cá cơ bản
+- [x] `safe_area_margin.gd` + `virtual_joystick.gd`
+- [x] `fishing_controls.gd` + `tension_gauge.gd`
+- [x] `catch_popup.gd` + menu pause/giỏ cá cơ bản
