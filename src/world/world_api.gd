@@ -4,7 +4,7 @@ signal zone_loaded(zone_id: StringName)
 signal spot_availability_changed(spot_id: StringName, active: bool)
 
 const ZONE_SCENES: Dictionary = {
-	&"starter_pond": "res://world/starter_pond.tscn",
+	&"starter_pond": "res://src/world/starter_pond.tscn",
 }
 const DEFAULT_WATER_Y: float = -0.25
 
