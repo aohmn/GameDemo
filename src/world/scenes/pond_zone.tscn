@@ -1,246 +1,525 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://src/world/fishing_spot.gd" id="1_spot"]
 [ext_resource type="Shader" path="res://src/world/shaders/pond_water.gdshader" id="2_water"]
-[ext_resource type="PackedScene" path="res://assets/props/lantern/lantern.tscn" id="3_lantern"]
-[ext_resource type="PackedScene" path="res://assets/props/basket/basket.tscn" id="4_basket"]
-[ext_resource type="PackedScene" path="res://assets/props/crate/crate.tscn" id="5_crate"]
-[ext_resource type="PackedScene" path="res://assets/props/reeds/reeds.tscn" id="6_reeds"]
-[ext_resource type="PackedScene" path="res://assets/props/rock/rock.tscn" id="7_rock"]
-[ext_resource type="PackedScene" path="res://assets/props/tree/tree.tscn" id="8_tree"]
+[ext_resource type="Shader" path="res://src/world/shaders/waterfall.gdshader" id="3_waterfall"]
+[ext_resource type="Texture2D" path="res://assets/env/grass_tile.png" id="4_grass"]
+[ext_resource type="Texture2D" path="res://assets/env/cliff_stone_tile.png" id="5_cliff"]
+[ext_resource type="Texture2D" path="res://assets/env/dirt_path_tile.png" id="6_dirt"]
+[ext_resource type="Texture2D" path="res://assets/env/wood_plank_tile.png" id="7_wood"]
+[ext_resource type="Texture2D" path="res://assets/env/waterfall_tile.png" id="8_wftex"]
+[ext_resource type="Texture2D" path="res://assets/props/tree_broad.png" id="9_tree_b"]
+[ext_resource type="Texture2D" path="res://assets/props/tree_pine.png" id="10_tree_p"]
+[ext_resource type="Texture2D" path="res://assets/props/bush.png" id="11_bush"]
+[ext_resource type="Texture2D" path="res://assets/props/flowers.png" id="12_flower"]
+[ext_resource type="Texture2D" path="res://assets/props/lantern_post.png" id="13_lantern"]
+[ext_resource type="Texture2D" path="res://assets/props/basket.png" id="14_basket"]
+[ext_resource type="Texture2D" path="res://assets/props/crate.png" id="15_crate"]
+[ext_resource type="Texture2D" path="res://assets/props/reeds.png" id="16_reeds"]
+[ext_resource type="Texture2D" path="res://assets/props/rock_moss.png" id="17_rock"]
+[ext_resource type="Texture2D" path="res://assets/props/lily_pad.png" id="18_lily"]
+[ext_resource type="Texture2D" path="res://assets/props/stepping_stone.png" id="19_step"]
 
-[sub_resource type="Environment" id="Environment_pond"]
+[sub_resource type="Environment" id="Env_pond"]
 background_mode = 1
-background_color = Color(0.25098, 0.215686, 0.34902, 1)
+background_color = Color(0.18, 0.22, 0.26, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.25098, 0.215686, 0.34902, 1)
-ambient_light_energy = 0.65
+ambient_light_color = Color(0.32, 0.28, 0.44, 1)
+ambient_light_energy = 0.85
 
 [sub_resource type="StandardMaterial3D" id="Mat_grass"]
-albedo_color = Color(0.36, 0.56, 0.3, 1)
+albedo_texture = ExtResource("4_grass")
+uv1_scale = Vector3(3.5, 4.5, 1)
+texture_filter = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_grass_wide"]
+albedo_texture = ExtResource("4_grass")
+uv1_scale = Vector3(8, 2.5, 1)
+texture_filter = 0
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_cliff"]
+albedo_texture = ExtResource("5_cliff")
+uv1_scale = Vector3(3.5, 1.0, 1)
+texture_filter = 0
 roughness = 0.92
 
-[sub_resource type="StandardMaterial3D" id="Mat_stone"]
-albedo_color = Color(0.45, 0.44, 0.48, 1)
-roughness = 0.88
+[sub_resource type="StandardMaterial3D" id="Mat_cliff_small"]
+albedo_texture = ExtResource("5_cliff")
+uv1_scale = Vector3(1.5, 0.7, 1)
+texture_filter = 0
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_dirt"]
+albedo_texture = ExtResource("6_dirt")
+uv1_scale = Vector3(2, 3, 1)
+texture_filter = 0
+roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="Mat_wood"]
-albedo_color = Color(0.55, 0.37, 0.22, 1)
-roughness = 0.8
+albedo_texture = ExtResource("7_wood")
+uv1_scale = Vector3(2.2, 1.2, 1)
+texture_filter = 0
+roughness = 0.85
 
-[sub_resource type="StandardMaterial3D" id="Mat_foam"]
-albedo_color = Color(0.851, 0.957, 0.961, 1)
-roughness = 0.7
-
-[sub_resource type="StandardMaterial3D" id="Mat_foliage"]
-albedo_color = Color(0.24, 0.45, 0.26, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_piling"]
+albedo_color = Color(0.34, 0.22, 0.14, 1)
 roughness = 0.9
 
-[sub_resource type="ShaderMaterial" id="ShaderMat_water"]
+[sub_resource type="ShaderMaterial" id="Mat_water"]
 shader = ExtResource("2_water")
-shader_parameter/shallow_color = Color(0.298, 0.651, 0.659, 0.88)
-shader_parameter/deep_color = Color(0.118, 0.306, 0.431, 0.96)
-shader_parameter/foam_color = Color(0.851, 0.957, 0.961, 1)
-shader_parameter/wave_speed = 0.65
-shader_parameter/foam_width = 0.14
+
+[sub_resource type="ShaderMaterial" id="Mat_waterfall"]
+shader = ExtResource("3_waterfall")
+shader_parameter/water_tex = ExtResource("8_wftex")
 
 [sub_resource type="PlaneMesh" id="Mesh_water"]
-size = Vector2(12, 9)
+size = Vector2(15, 11)
 subdivisions_width = 16
 subdivisions_depth = 12
 
-[sub_resource type="BoxMesh" id="Mesh_tier0_left"]
-size = Vector3(5, 1, 9)
+[sub_resource type="BoxMesh" id="Mesh_bank_left"]
+size = Vector3(6.5, 1.2, 11.5)
 
-[sub_resource type="BoxMesh" id="Mesh_tier1_back"]
-size = Vector3(16, 1, 4)
+[sub_resource type="BoxMesh" id="Mesh_bank_right"]
+size = Vector3(5.0, 1.6, 10.5)
 
-[sub_resource type="BoxMesh" id="Mesh_tier2_cliff"]
-size = Vector3(16, 2, 3)
+[sub_resource type="BoxMesh" id="Mesh_bank_front"]
+size = Vector3(18.0, 1.2, 2.5)
 
-[sub_resource type="BoxMesh" id="Mesh_step"]
-size = Vector3(1.4, 0.35, 0.8)
+[sub_resource type="BoxMesh" id="Mesh_terrace1"]
+size = Vector3(18.0, 1.2, 3.6)
+
+[sub_resource type="BoxMesh" id="Mesh_terrace2"]
+size = Vector3(20.0, 1.6, 4.0)
 
 [sub_resource type="BoxMesh" id="Mesh_dock"]
-size = Vector3(4.2, 0.22, 2.0)
+size = Vector3(4.6, 0.22, 2.2)
 
-[sub_resource type="BoxMesh" id="Mesh_waterfall"]
-size = Vector3(2.2, 2.4, 0.6)
-
-[sub_resource type="BoxMesh" id="Mesh_crate"]
-size = Vector3(0.55, 0.55, 0.55)
-
-[sub_resource type="CylinderMesh" id="Mesh_tree_top"]
-top_radius = 0.25
-bottom_radius = 1.05
-height = 2.4
+[sub_resource type="BoxMesh" id="Mesh_piling"]
+size = Vector3(0.24, 1.2, 0.24)
 
 [sub_resource type="CylinderShape3D" id="Shape_spot_shallow"]
 height = 1.0
-radius = 1.8
+radius = 2.0
 
 [sub_resource type="CylinderShape3D" id="Shape_spot_deep"]
 height = 1.0
-radius = 2.4
+radius = 2.8
 
-[sub_resource type="BoxShape3D" id="Shape_tier0_left"]
-size = Vector3(5, 1, 9)
+[sub_resource type="BoxShape3D" id="Col_bank_left"]
+size = Vector3(6.5, 1.2, 11.5)
 
-[sub_resource type="BoxShape3D" id="Shape_tier1_back"]
-size = Vector3(16, 1, 4)
+[sub_resource type="BoxShape3D" id="Col_dock"]
+size = Vector3(4.6, 0.22, 2.2)
 
-[sub_resource type="BoxShape3D" id="Shape_tier2_cliff"]
-size = Vector3(16, 2, 3)
+[sub_resource type="BoxShape3D" id="Col_terrace1"]
+size = Vector3(18.0, 1.2, 3.6)
 
-[sub_resource type="BoxShape3D" id="Shape_step"]
-size = Vector3(1.4, 0.35, 0.8)
+[sub_resource type="BoxShape3D" id="Col_wall_right"]
+size = Vector3(0.4, 3.0, 5.0)
 
-[sub_resource type="BoxShape3D" id="Shape_dock"]
-size = Vector3(4.2, 0.22, 2.0)
+[sub_resource type="BoxShape3D" id="Col_wall_front"]
+size = Vector3(12.0, 3.0, 0.4)
 
 [node name="PondZone" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_pond")
+environment = SubResource("Env_pond")
 
 [node name="SunLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 8, 0)
-light_color = Color(1, 0.92, 0.76, 1)
+transform = Transform3D(0.84, -0.38, 0.39, 0, 0.72, 0.7, -0.54, -0.59, 0.6, 0, 10, 0)
+light_color = Color(1, 0.93, 0.78, 1)
 light_energy = 1.15
+
+[node name="WaterSurface" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, -0.25, 1.2)
+mesh = SubResource("Mesh_water")
+surface_material_override/0 = SubResource("Mat_water")
 
 [node name="Terrain" type="Node3D" parent="."]
 
-[node name="Tier0BankLeft" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -0.5, 1.5)
-mesh = SubResource("Mesh_tier0_left")
+[node name="BankLeftWall" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, -0.5, 1.4)
+mesh = SubResource("Mesh_bank_left")
+surface_material_override/0 = SubResource("Mat_cliff_small")
+
+[node name="BankLeftTop" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.11, 1.4)
+mesh = SubResource("Mesh_bank_left")
+scale = Vector3(1.01, 0.02, 1.01)
 surface_material_override/0 = SubResource("Mat_grass")
 
-[node name="Tier1TerraceBack" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4.5)
-mesh = SubResource("Mesh_tier1_back")
-surface_material_override/0 = SubResource("Mat_stone")
+[node name="DirtPath" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0.19, 0.3)
+mesh = SubResource("Mesh_bank_left")
+scale = Vector3(0.32, 0.02, 0.38)
+surface_material_override/0 = SubResource("Mat_dirt")
 
-[node name="Tier2CliffBack" type="MeshInstance3D" parent="Terrain"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.5)
-mesh = SubResource("Mesh_tier2_cliff")
-surface_material_override/0 = SubResource("Mat_stone")
+[node name="BankRightWall" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.0, 1.2)
+mesh = SubResource("Mesh_bank_right")
+surface_material_override/0 = SubResource("Mat_cliff_small")
 
-[node name="Stairs" type="Node3D" parent="Terrain"]
+[node name="BankRightTop" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0.81, 1.2)
+mesh = SubResource("Mesh_bank_right")
+scale = Vector3(1.01, 0.02, 1.01)
+surface_material_override/0 = SubResource("Mat_grass")
 
-[node name="Step1" type="MeshInstance3D" parent="Terrain/Stairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.17, -1.6)
-mesh = SubResource("Mesh_step")
-surface_material_override/0 = SubResource("Mat_stone")
+[node name="BankFront" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.5, 7.6)
+mesh = SubResource("Mesh_bank_front")
+surface_material_override/0 = SubResource("Mat_grass_wide")
 
-[node name="Step2" type="MeshInstance3D" parent="Terrain/Stairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, -2.3)
-mesh = SubResource("Mesh_step")
-surface_material_override/0 = SubResource("Mat_stone")
+[node name="Terrace1Wall" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -4.6)
+mesh = SubResource("Mesh_terrace1")
+surface_material_override/0 = SubResource("Mat_cliff")
 
-[node name="Step3" type="MeshInstance3D" parent="Terrain/Stairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.85, -3.0)
-mesh = SubResource("Mesh_step")
-surface_material_override/0 = SubResource("Mat_stone")
+[node name="Terrace1Top" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.91, -4.6)
+mesh = SubResource("Mesh_terrace1")
+scale = Vector3(1.01, 0.02, 1.01)
+surface_material_override/0 = SubResource("Mat_grass_wide")
 
-[node name="WaterSurface" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.25, 0.8)
-mesh = SubResource("Mesh_water")
-surface_material_override/0 = SubResource("ShaderMat_water")
+[node name="Terrace2Wall" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.7, -7.2)
+mesh = SubResource("Mesh_terrace2")
+surface_material_override/0 = SubResource("Mat_cliff")
 
-[node name="Waterfall" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0.9, -2.6)
-mesh = SubResource("Mesh_waterfall")
-surface_material_override/0 = SubResource("Mat_foam")
+[node name="Terrace2Top" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2.51, -7.2)
+mesh = SubResource("Mesh_terrace2")
+scale = Vector3(1.01, 0.02, 1.01)
+surface_material_override/0 = SubResource("Mat_grass_wide")
+
+[node name="Step1" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.25, -1.6)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.32, 1.2, 0.35)
+surface_material_override/0 = SubResource("Mat_cliff_small")
+
+[node name="Step2" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.52, -2.25)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.32, 1.2, 0.35)
+surface_material_override/0 = SubResource("Mat_cliff_small")
+
+[node name="Step3" type="MeshInstance3D" parent="Terrain"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.78, -2.9)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.32, 1.2, 0.35)
+surface_material_override/0 = SubResource("Mat_cliff_small")
+
+[node name="WaterfallUpper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.28, 0, -0.28, 0.96, 4.4, 1.75, -5.1)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.46, 7.2, 0.08)
+surface_material_override/0 = SubResource("Mat_waterfall")
+
+[node name="WaterfallLower" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.97, 0.24, 0, -0.24, 0.97, 4.4, 0.35, -2.7)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.54, 6.2, 0.08)
+surface_material_override/0 = SubResource("Mat_waterfall")
+
+[node name="StreamChannel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 2.54, -7.2)
+mesh = SubResource("Mesh_dock")
+scale = Vector3(0.48, 0.15, 1.8)
+surface_material_override/0 = SubResource("Mat_water")
 
 [node name="Dock" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.12, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.22, 1.0)
 
 [node name="Deck" type="MeshInstance3D" parent="Dock"]
 mesh = SubResource("Mesh_dock")
 surface_material_override/0 = SubResource("Mat_wood")
 
-[node name="GroundCollider" type="StaticBody3D" parent="."]
+[node name="PilingFL" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -0.32, 0.92)
+mesh = SubResource("Mesh_piling")
+surface_material_override/0 = SubResource("Mat_piling")
 
-[node name="Tier0BankLeftCol" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, -0.5, 1.5)
-shape = SubResource("Shape_tier0_left")
+[node name="PilingFR" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -0.32, 0.92)
+mesh = SubResource("Mesh_piling")
+surface_material_override/0 = SubResource("Mat_piling")
 
-[node name="Tier1TerraceBackCol" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -4.5)
-shape = SubResource("Shape_tier1_back")
+[node name="PilingBL" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, -0.32, -0.92)
+mesh = SubResource("Mesh_piling")
+surface_material_override/0 = SubResource("Mat_piling")
 
-[node name="Tier2CliffBackCol" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.5)
-shape = SubResource("Shape_tier2_cliff")
+[node name="PilingBR" type="MeshInstance3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -0.32, -0.92)
+mesh = SubResource("Mesh_piling")
+surface_material_override/0 = SubResource("Mat_piling")
 
-[node name="Step1Col" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.17, -1.6)
-shape = SubResource("Shape_step")
+[node name="LanternPost" type="Sprite3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.15, -0.82)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("13_lantern")
 
-[node name="Step2Col" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.5, -2.3)
-shape = SubResource("Shape_step")
+[node name="Basket" type="Sprite3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.42, -0.55)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("14_basket")
 
-[node name="Step3Col" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.85, -3.0)
-shape = SubResource("Shape_step")
-
-[node name="DockCol" type="CollisionShape3D" parent="GroundCollider"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.12, 0.9)
-shape = SubResource("Shape_dock")
-
-[node name="Crate" parent="Dock" instance=ExtResource("5_crate")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.42, -0.55)
-
-[node name="Basket" parent="Dock" instance=ExtResource("4_basket")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.38, -0.45)
-
-[node name="Lantern" parent="Dock" instance=ExtResource("3_lantern")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.0, -0.75)
+[node name="Crate" type="Sprite3D" parent="Dock"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.45, -0.62)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("15_crate")
 
 [node name="SpawnDefault" type="Marker3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.25, 0.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 0.36, 1.0)
 
 [node name="FishingSpots" type="Node3D" parent="."]
 
 [node name="SpotShallowBank" type="Area3D" parent="FishingSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, -0.25, 3.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, -0.25, 3.6)
 script = ExtResource("1_spot")
 spot_id = &"shallow_bank"
 water_level_y = -0.25
 biome_id = &"pond_morning"
-radius = 1.8
+radius = 2.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FishingSpots/SpotShallowBank"]
 shape = SubResource("Shape_spot_shallow")
 
 [node name="SpotDeepCenter" type="Area3D" parent="FishingSpots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, -0.25, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, -0.25, 1.4)
 script = ExtResource("1_spot")
 spot_id = &"deep_center"
 water_level_y = -0.25
 biome_id = &"pond_morning"
-radius = 2.4
+radius = 2.8
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FishingSpots/SpotDeepCenter"]
 shape = SubResource("Shape_spot_deep")
 
 [node name="Props" type="Node3D" parent="."]
 
-[node name="TreeLeft" parent="Props" instance=ExtResource("8_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 1.2, -2.8)
+[node name="TreeBroadLeft" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 2.5, -3.8)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_tree_b")
 
-[node name="TreeRight" parent="Props" instance=ExtResource("8_tree")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.6, -2.0)
+[node name="TreePineLeft" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.6, -5.2)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_tree_p")
 
-[node name="ReedsLeft" parent="Props" instance=ExtResource("6_reeds")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, 3.2)
+[node name="TreeBroadBack" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 4.0, -7.2)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_tree_b")
 
-[node name="ReedsRight" parent="Props" instance=ExtResource("6_reeds")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0.05, 3.6)
+[node name="TreePineRight" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.5, -2.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_tree_p")
 
-[node name="RockBank" parent="Props" instance=ExtResource("7_rock")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.22, 2.2)
+[node name="TreePineFarRight" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.2, 2.4, 2.0)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("10_tree_p")
 
-[node name="RockFall" parent="Props" instance=ExtResource("7_rock")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.15, -2.1)
+[node name="TreeBroadFrontLeft" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 1.8, 4.8)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("9_tree_b")
+
+[node name="Bush1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.3, -3.8)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_bush")
+
+[node name="Bush2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.3, -3.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_bush")
+
+[node name="Bush3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.3, -3.2)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_bush")
+
+[node name="Bush4" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0.55, 3.6)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("11_bush")
+
+[node name="Flowers1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.42, 0.1)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_flower")
+
+[node name="Flowers2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 0.42, 2.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_flower")
+
+[node name="Flowers3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.25, -4.0)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("12_flower")
+
+[node name="Reeds1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.35, 4.1)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_reeds")
+
+[node name="Reeds2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.35, -2.0)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_reeds")
+
+[node name="Reeds3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0.35, 3.8)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("16_reeds")
+
+[node name="Rock1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0.15, 4.6)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="Rock2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.18, -2.5)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="Rock3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.18, 2.8)
+pixel_size = 0.03125
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("17_rock")
+
+[node name="Lily1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.0, -0.22, 3.3)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_lily")
+
+[node name="Lily2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 5.2, -0.22, 1.5)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("18_lily")
+
+[node name="StepStone1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.6, 0.25, -0.6)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_step")
+
+[node name="StepStone2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -5.3, 0.25, 0.2)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_step")
+
+[node name="StepStone3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -4.9, 0.25, 0.9)
+pixel_size = 0.03125
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("19_step")
+
+[node name="GroundCollider" type="StaticBody3D" parent="."]
+
+[node name="BankLeftCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, -0.45, 1.4)
+shape = SubResource("Col_bank_left")
+
+[node name="DockCol" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 0.22, 1.0)
+shape = SubResource("Col_dock")
+
+[node name="Terrace1Col" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, -4.6)
+shape = SubResource("Col_terrace1")
+
+[node name="DockEdgeRight" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.5, 1.0)
+shape = SubResource("Col_wall_right")
+
+[node name="DockEdgeFront" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.5, 2.25)
+shape = SubResource("Col_wall_front")
+
+[node name="DockEdgeBack" type="CollisionShape3D" parent="GroundCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 1.5, -0.25)
+shape = SubResource("Col_wall_front")

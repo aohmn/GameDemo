@@ -53,6 +53,7 @@ func _reset() -> void:
 
 func _draw() -> void:
 	var center: Vector2 = size * 0.5 if _touch_index == -1 else (_origin - global_position)
-	draw_circle(center, max_radius, Color(0.11, 0.08, 0.15, 0.35))
-	draw_arc(center, max_radius, 0.0, TAU, 24, Color(0.9, 0.94, 0.98, 0.55), 2.0)
-	draw_circle(center + _knob_offset, 26.0, Color(0.96, 0.96, 0.98, 0.75))
+	draw_circle(center, max_radius, Color(0.14, 0.11, 0.22, 0.48))
+	draw_arc(center, max_radius, 0.0, TAU, 32, Color(0.96, 0.92, 0.82, 0.82), 3.0)
+	draw_circle(center + _knob_offset, 28.0, Color(0.98, 0.95, 0.88, 0.88))
+	draw_arc(center + _knob_offset, 28.0, 0.0, TAU, 24, Color(0.14, 0.11, 0.22, 0.7), 2.0)

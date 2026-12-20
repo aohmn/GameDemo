@@ -29,7 +29,7 @@ func _ready() -> void:
 	if _rod_tip == null:
 		_rod_tip = Marker3D.new()
 		_rod_tip.name = "RodTip"
-		_rod_tip.position = Vector3(1.15, 1.35, 0.0)
+		_rod_tip.position = Vector3(0.75, 1.32, 0.0)
 		add_child(_rod_tip)
 	_rig_adapter = get_node_or_null("RigAdapter") as PlayerRigAdapter
 	if _rig_adapter == null:
@@ -99,4 +99,4 @@ func _physics_process(delta: float) -> void:
 
 func _update_rod_tip_offset() -> void:
 	if _rod_tip != null:
-		_rod_tip.position = Vector3(_facing_dir.x * 1.15, 1.35, _facing_dir.z * 1.15)
+		_rod_tip.position = Vector3(_facing_dir.x * 0.75, 1.32, _facing_dir.z * 0.75)
