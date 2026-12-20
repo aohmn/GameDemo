@@ -32,7 +32,7 @@ func _ready() -> void:
 	_joystick = VirtualJoystick.new()
 	_joystick.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	_joystick.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_joystick.move_changed.connect(func(d: Vector2) -> void: move_changed.emit(d))
+	_joystick.connect(&"move_changed", _on_move_changed)
 	root.add_child(_joystick)
 
 	_controls = FishingControls.new()
@@ -121,3 +121,7 @@ func show_toast(message: String) -> void:
 
 func toggle_pause_menu(is_visible: bool) -> void:
 	_pause_panel.visible = is_visible
+
+
+func _on_move_changed(dir: Vector2) -> void:
+	move_changed.emit(dir)
