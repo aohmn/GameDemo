@@ -1,1 +1,0 @@
-{"format":"sprite-agent","name":"cloakTop","width":26,"height":20,"anchor":{"x":13,"y":3},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":24,"h":18,"r":4,"color":"#b93a3a","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

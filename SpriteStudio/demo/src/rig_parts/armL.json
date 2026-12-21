@@ -1,1 +1,0 @@
-{"format":"sprite-agent","name":"armL","width":12,"height":14,"anchor":{"x":7,"y":4},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":10,"h":12,"r":3,"color":"#e8b48c","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

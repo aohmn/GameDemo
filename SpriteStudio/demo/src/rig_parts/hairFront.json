@@ -1,1 +1,0 @@
-{"format":"sprite-agent","name":"hairFront","width":22,"height":14,"anchor":{"x":11,"y":4},"frames":[{"layers":[{"name":"base","commands":[{"type":"rect","x":1,"y":1,"w":20,"h":12,"r":3,"color":"#e4dedb","bevel":{"size":1,"light":"#ffffff55","dark":"#00000044"},"outline":"#191324"}]}]}]}

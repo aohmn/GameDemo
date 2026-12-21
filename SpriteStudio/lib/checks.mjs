@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 
-// Landmarks bắt buộc theo loại asset (khớp với kiểm tra trong Sprite Studio HTML)
+// Landmarks bắt buộc theo loại asset (dùng chung trong checker AI CLI)
 export const REQ_LM = {
   character: ['head', 'torso', 'leftHand', 'rightHand', 'leftFoot', 'rightFoot'],
   fishing_rod: ['handle', 'grip', 'tip'], fishing_line: ['start', 'end'],

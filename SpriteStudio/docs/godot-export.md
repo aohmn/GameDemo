@@ -1,32 +1,31 @@
 # Xuất Asset Pack & tích hợp Godot 4 (HD-2D / Mobile)
 
-Đọc file này khi xuất asset sang Godot 4, kiểm tra tỉ lệ `quad_size`, ghép thử scene map, khóa bảng màu chung hoặc kiểm tra parity HTML↔CLI.
+Đọc file này khi AI xuất asset Godot 4 và kiểm tra tỉ lệ `quad_size`, bảng màu, scene preview.
 
-## Headless CLI (không cần mở trình duyệt)
-- **Xuất trọn gói Asset Pack + sheet trong suốt (+ Godot 4 `.tres` tùy chọn)**:
-  `node sprite-check.mjs <file.json> --export-pack <thư-mục-assets> [--cols N] [--scale N] [--pad 1] [--dedupe] [--no-godot] [--tscn] [--export-icon [frame]] [--export-sockets] [--export-all-skins] [--max-colors N | --quantize] [--alpha-scissor] [--godot-only] [--no-zip] [--no-source] [--source-dir <dir>] [--res-path res://...]`
-  Mặc định tạo: `<name>_sheet.png`, `<name>.asset.json`, `<name>.tres`, `<name>.source.json`, và `<name>_assetpack.zip` (nén deflate thật).
-  Thêm **`--no-godot`** (hoặc chọn *Chung (PNG + JSON)* trong HTML) để xuất gói sạch cho **Unity / Phaser / GameMaker / Web** (bỏ `.tres`, `.tscn`, `_sockets.gd`, chỉ giữ PNG + `.asset.json` chuẩn + `_icon.png`).
-- **Xuất mọi biến thể `skins`**: thêm `--export-all-skins` để tạo riêng `<name>_<skin>_sheet.png`, `<name>_<skin>.asset.json`, `<name>_<skin>.tres` (+ `_icon.png` / `_sockets.gd` / `.tscn` nếu bật).
-- **Xuất icon sạch & sockets GDScript**:
+## Headless CLI (AI CLI, không cần giao diện)
+- **Xuất Godot runtime pack + sheet trong suốt + GIF preview**:
+  `node sprite-ai.mjs build <file.json|file.ascii.json> [--out <thư-mục-assets>] [--scale N]`
+
+  Lệnh này là đường bàn giao mặc định: checker + Godot runtime pack + GIF animation preview. Các cờ nâng cao của `sprite-check.mjs` vẫn sẵn cho AI khi cần debug hoặc tùy biến export.
+  Mặc định xuất vào `./<name>/` trong thư mục chạy lệnh, tạo `<name>_sheet.png`, `<name>.asset.json`, `<name>.tres`, `<name>.tscn`; GIF preview được ghi cạnh pack theo clip/góc. Đường dẫn `--out` tương đối cũng tính từ thư mục chạy lệnh.
+- **CLI nâng cao — xuất mọi biến thể `skins`**: thêm `--export-all-skins` để tạo riêng `<name>_<skin>_sheet.png`, `<name>_<skin>.asset.json`, `<name>_<skin>.tres` (+ `_icon.png` / `_sockets.gd` / `.tscn` nếu bật).
+- **CLI nâng cao — xuất icon sạch & sockets GDScript**:
   - `--export-icon [frame]` (mặc định frame `1`) xuất `<name>_icon.png` không đệm để UI/inventory dùng thẳng (không cắt cứng theo lưới sheet).
   - `--export-sockets` xuất `<name>_sockets.gd` với hằng `ANCHOR`, `SOCKETS`, `LANDMARKS`, `HAND_GRIP`, `HAND_POSITIONS`, `PIXEL_SIZE`, `QUAD_SIZE`, ghi vào `godot.socketsScript`.
 - **Giảm màu & Alpha Scissor 0.5**:
   - `--max-colors <N>` (hoặc `--quantize` = `32` màu) chạy lượng tử hóa Median-Cut tất định khi xuất (rất hữu ích cho pixel art vượt ngưỡng màu).
-  - `--alpha-scissor` cắt cứng alpha ngưỡng `0.5` khớp shader cutout trên mobile (HTML có ô **Alpha Scissor 0.5** để xem trước trực tiếp).
+  - `--alpha-scissor` cắt cứng alpha ngưỡng `0.5` khớp shader cutout trên mobile.
 - **Xuất runtime sạch vào thư mục game** không lẫn zip/source: thêm `--godot-only` (hoặc `--source-dir <dir>` để tách file nguồn ra chỗ khác).
 - **Xuất kèm scene mẫu `AnimatedSprite3D` (Godot 4)**: thêm `--tscn` (tự điền `pixel_size`, `offset`, `billboard = 1`, `texture_filter = 0`, không bịa `uid`).
-- **Xuất từng frame PNG trong suốt rời** (không nhãn, không nền caro — thay thế hoàn toàn script cắt frame thủ công):
+- **CLI nâng cao — xuất từng frame PNG trong suốt rời** (không nhãn, không nền caro; đường dẫn đích tương đối tính từ thư mục chạy lệnh):
   `node sprite-check.mjs <file.json> --export-frames <thư-mục-đích> [--scale N]`
-- **Kiểm tra đồng bộ hàm xuất giữa HTML và CLI**:
-  `node sprite-check.mjs --verify-parity` (20/20 kiểm tra parity)
 
 ## Tối ưu Godot 4.8 & Mobile Android
 - **Tự dò `res://`**: khi xuất vào bên trong project có `project.godot`, CLI tự ghi `path="res://..."` cho `.tres` và `.tscn` (ngoài project fallback `./...`). Ghi đè bằng `--res-path`.
 - **`filter_clip = true` & gộp `AtlasTexture`**: mọi `AtlasTexture` trong `.tres` bật `filter_clip = true` và tự dùng chung `SubResource` nếu trùng vùng `(x, y, w, h)`.
-- **Auto `--cols` ≤ 2048px**: khi bỏ trống `--cols` (hoặc bật *Tự chia cột gần vuông* trong HTML), sheet tự xếp gọn ≤ 2048px; CLI cảnh báo nếu kích thước vượt 2048px hoặc sheet nhiều frame còn để `pad=0`.
-- **Dedupe frame trùng (`--dedupe` / checkbox *Khử frame trùng*)**: tự phát hiện frame trùng pixel, báo % VRAM tiết kiệm được và chỉ đóng gói các cell duy nhất vào PNG khi bật `--dedupe`.
-- **Đệm ô / Edge-extrude (`--pad 1` hoặc ô *Đệm ô / Extrude* trong HTML)**: chèn viền đệm `pad` px và copy pixel mép ra đủ `pad` px để chống lem viền khi camera orthographic 3D (GL Compatibility) di chuyển trên mobile. Mặc định `0` để khớp lưới cố định.
+- **Auto `--cols` ≤ 2048px**: khi bỏ trống `--cols`, sheet tự xếp gọn ≤ 2048px; CLI cảnh báo nếu kích thước vượt 2048px hoặc sheet nhiều frame còn để `pad=0`.
+- **Dedupe frame trùng (`--dedupe`)**: tự phát hiện frame trùng pixel, báo % VRAM tiết kiệm được và chỉ đóng gói các cell duy nhất vào PNG khi bật `--dedupe`.
+- **Đệm ô / Edge-extrude (`--pad 1`)**: chèn viền đệm `pad` px và copy pixel mép ra đủ `pad` px để chống lem viền khi camera orthographic 3D (GL Compatibility) di chuyển trên mobile. Mặc định `0` để khớp lưới cố định.
 
 ## Tốc độ, vòng lặp & thời lượng từng frame
 - `clipFps`: `{"idle": 1.6, "walk": 8, "fishing": 3}` ở gốc JSON (hoặc `fps` trên từng frame).
@@ -44,7 +43,7 @@
   `node sprite-check.mjs --check-gd <đường-dẫn/file.gd>`
 
 ## Soi tỉ lệ cảnh, bảng màu & cấu hình dùng chung (`sprite-studio.config.json`)
-- **Soi tỉ lệ cảnh (`--preview-scene` & nút *Soi tỉ lệ cảnh (1m Grid)* trong HTML)**:
+- **Soi tỉ lệ cảnh (`--preview-scene`)**:
   Hoạt động độc lập ở **mọi dự án** (không bắt buộc có thư mục map). Vẽ lưới 1m và vật chuẩn `1.0m` / `1.7m` / `3.0m` theo 5 chủ đề (`studio`, `grass`, `desert`, `dungeon`, `water`). Nếu truyền `--map-dir <dir>` có `assets/tiles_25d` hoặc `assets/props_25d`, tool tự quét và ghép thêm các tile/prop thật trong đó:
   `node sprite-check.mjs <sprite.json> --preview-scene out.png [--theme studio|grass|desert|dungeon|water] [--map-dir <dir>] [--ref-sprite hero.png]`
   *(Alias cũ `--preview-map` vẫn hoạt động.)*
@@ -68,3 +67,13 @@
     "exportDir": "assets/sprites"
   }
   ```
+
+## Lệnh bàn giao AI (Godot 4 + animation preview)
+
+Dùng một lệnh cuối task, không cần người dùng mở giao diện hoặc tự ghép file:
+
+```sh
+node "$TOOL/sprite-ai.mjs" build .sprite-work/hero.ascii.json --out assets/sprites/hero
+```
+
+Input `.ascii.json` được tự convert; input JSON vector đi thẳng vào checker. Output gồm Godot runtime `.tres`, scene `.tscn`, texture sheet và metadata `.asset.json`, cùng một GIF cho mỗi clip/góc có từ hai frame trở lên. Frame preview dùng nearest-neighbor; GIF giới hạn palette 256 màu theo định dạng.

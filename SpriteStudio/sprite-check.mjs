@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // sprite-check.mjs — CLI kiểm tra & xuất sprite-agent dùng chính bộ vẽ trong Sprite Studio 3.0.
-// Mô-đun: ./lib/{png,checks,export,godot-tools,parity}.mjs (0 dependency ngoài Node).
+// Core AI CLI renderer/check/export (0 dependency ngoài Node).
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -11,10 +11,9 @@ import {
 } from './lib/checks.mjs';
 import { runExportFrames, runExportPack } from './lib/export.mjs';
 import { checkGdAspectRatios, findDefaultMapDir, writeScenePreviewPNG, PREVIEW_THEMES } from './lib/godot-tools.mjs';
-import { runParityCheck } from './lib/parity.mjs';
 
 const args = process.argv.slice(2);
-const valFlags = new Set(['--ascii', '--html', '--skin', '--cols', '--scale', '--compare', '--export-pack', '--export-frames', '--split-clips', '--pad', '--source-dir', '--res-path', '--palette', '--map-dir', '--theme', '--ref-sprite', '--check-gd', '--max-colors', '--export-icon', '--config']);
+const valFlags = new Set(['--ascii', '--skin', '--cols', '--scale', '--compare', '--export-pack', '--export-frames', '--split-clips', '--pad', '--source-dir', '--res-path', '--palette', '--map-dir', '--theme', '--ref-sprite', '--check-gd', '--max-colors', '--export-icon', '--config']);
 const has = k => args.includes(k);
 const arg = k => {
   const i = args.indexOf(k);
@@ -36,7 +35,7 @@ if (has('--help') || has('-h')) {
     '  --list-presets         Liệt kê bảng màu & mẫu sẵn có trong presets/',
     '  --compare <file>       So sánh đồng bộ anchor/footY với file khác',
     '  --ascii <frame>        Xem trước frame dạng ký tự ASCII',
-    '  --png [out.png]        Xuất contact sheet PNG (--cols N --scale N)',
+    '  --png [out.png]        Xuất contact sheet PNG (mặc định: ./<input>_sheet.png)',
     '  --skin <tên>           Kiểm tra riêng 1 skin  |  --all-skins  Xuất mọi skin vào 1 sheet',
     '  --post | --raw         Ép bật hậu kỳ mặc định hoặc tắt hậu kỳ',
     '  --palette <ref>        So màu theo preset trong presets/ (vd: fantasy_hd2d, retro_16) hoặc file .json',
@@ -49,10 +48,8 @@ if (has('--help') || has('-h')) {
     '  --export-frames <dir>  Xuất từng frame PNG trong suốt rời (--scale N)',
     '  --split-clips <dir>    Tách mỗi animation thành 1 file PNG riêng (<name>_<clip>.png) + _clips.json',
     '  --check-gd <file.gd>   Quét lỗi bóp lệch tỉ lệ Vector2/PNG >5% trong GDScript',
-    '  --preview-scene [out]  Ghép cảnh soi tỉ lệ 1280×720 (--theme studio|grass|desert|dungeon|water',
-    '                         --map-dir <dir> --ref-sprite <file.png>)  [alias: --preview-map]',
-    '  --verify-parity        Kiểm tra đồng bộ 20/20 hàm giữa HTML và CLI',
-    '  --html <file>          Chỉ định file Sprite-Studio*.html'
+    '  --preview-scene [out]  Ghép cảnh soi tỉ lệ 1280×720 (mặc định: ./scene_preview.png; --theme studio|grass|desert|dungeon|water',
+    '                         --map-dir <dir> --ref-sprite <file.png>)  [alias: --preview-map]'
   ].join('\n'));
   process.exit(0);
 }
@@ -109,28 +106,6 @@ const projCfg = findProjectConfig();
 const cfg = projCfg?.data || {};
 const cfgPath = p => p ? (path.isAbsolute(p) ? p : path.resolve(projCfg.dir, p)) : null;
 
-const verifyParityMode = has('--verify-parity');
-const previewMapMode = has('--preview-map') || has('--preview-scene');
-const checkGdFile = arg('--check-gd');
-if (!files.length && !verifyParityMode && !previewMapMode && !checkGdFile) {
-  console.log('Dùng: node sprite-check.mjs file1.json [file2.json] [cờ...]  (xem thêm: --help)');
-  process.exit(2);
-}
-
-const htmlFlag = arg('--html');
-const rendererJsPath = path.join(here, 'lib', 'renderer.js');
-const helpersJsPath = path.join(here, 'web', 'godot-helpers.js');
-
-const findHtml = () => {
-  if (htmlFlag) return htmlFlag;
-  const c = [...fs.readdirSync(here), ...fs.readdirSync('.')]
-    .filter(f => /^Sprite-Studio.*\.html$/i.test(f) || f === 'index.html')
-    .sort()
-    .reverse();
-  return c.map(f => fs.existsSync(path.join(here, f)) ? path.join(here, f) : f)
-    .find(f => fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('/*RS*/')) || null;
-};
-
 const jsonMode = has('--json');
 const cleanStrayMode = has('--clean-stray');
 const noBudget = has('--no-budget');
@@ -145,31 +120,21 @@ let warnCount = 0;
 const bad = m => { err++; jsonErrors.push(m); if (!jsonMode) console.log('LỖI  ' + m); };
 const warn = m => { warnCount++; jsonWarnings.push(m); if (!jsonMode) console.log('CẢNH BÁO ' + m); };
 
-if (verifyParityMode) {
-  let paritySrc = null;
-  if (!htmlFlag && fs.existsSync(helpersJsPath)) paritySrc = fs.readFileSync(helpersJsPath, 'utf8');
-  else {
-    const h = findHtml();
-    if (h) paritySrc = fs.readFileSync(h, 'utf8');
-  }
-  if (!paritySrc) {
-    console.log('Không tìm thấy web/godot-helpers.js hoặc file HTML để kiểm tra parity.');
-    process.exit(2);
-  }
-  runParityCheck(paritySrc, bad);
-  console.log(err ? `\n=> ${err} lỗi parity.` : '\n=> OK, HTML & CLI đồng bộ 100%.');
-  process.exit(err ? 1 : 0);
+const previewMapMode = has('--preview-map') || has('--preview-scene');
+const checkGdFile = arg('--check-gd');
+if (!files.length && !previewMapMode && !checkGdFile) {
+  console.log('Dùng: node sprite-check.mjs file1.json [file2.json] [cờ...]  (xem thêm: --help)');
+  process.exit(2);
 }
 
-let rendererSrc = null;
-if (!htmlFlag && fs.existsSync(rendererJsPath)) {
-  rendererSrc = fs.readFileSync(rendererJsPath, 'utf8');
-} else {
-  const h = findHtml();
-  if (h) rendererSrc = fs.readFileSync(h, 'utf8');
+const rendererJsPath = path.join(here, 'lib', 'renderer.js');
+if (!fs.existsSync(rendererJsPath)) {
+  console.error('Không tìm thấy lib/renderer.js — bản cài CLI thiếu renderer.');
+  process.exit(2);
 }
-if (!rendererSrc || !rendererSrc.includes('/*RS*/')) {
-  console.log('Không tìm thấy lib/renderer.js hoặc Sprite-Studio*.html. Dùng --html <đường dẫn>.');
+const rendererSrc = fs.readFileSync(rendererJsPath, 'utf8');
+if (!rendererSrc.includes('/*RS*/')) {
+  console.error('lib/renderer.js thiếu mốc renderer /*RS*/.');
   process.exit(2);
 }
 
@@ -263,7 +228,7 @@ for (const file of files) {
 
   const kind = J.designSpec?.kind || '', isUI = kind === 'ui', isSoft = J.style === 'semi-hd' || kind === 'vfx';
   if (J.designSpec && typeof J.designSpec === 'object' && kind !== 'fish') {
-    if (!(kind in REQ_LM)) warn(`designSpec.kind "${kind || 'thiếu'}" chưa được HTML hỗ trợ kiểm tra cấu trúc (có: ${Object.keys(REQ_LM).join(', ')})`);
+    if (!(kind in REQ_LM)) warn(`designSpec.kind "${kind || 'thiếu'}" chưa có quy tắc landmark trong checker (có: ${Object.keys(REQ_LM).join(', ')})`);
     else {
       const lms = (J.designSpec.landmarks && typeof J.designSpec.landmarks === 'object') ? J.designSpec.landmarks : {};
       const miss = [];
@@ -272,7 +237,7 @@ for (const file of files) {
         if (!Array.isArray(v) || v.length !== 2 || !v.every(Number.isFinite)) { miss.push(nm); continue; }
         if (v[0] < 0 || v[1] < 0 || v[0] >= W || v[1] >= H) warn(`designSpec.landmarks.${nm} nằm ngoài canvas`);
       }
-      if (miss.length) warn(`designSpec.landmarks thiếu: ${miss.join(', ')} (Sprite Studio HTML cũng sẽ cảnh báo; mỗi điểm là [x,y])`);
+      if (miss.length) warn(`designSpec.landmarks thiếu: ${miss.join(', ')} (mỗi điểm là [x,y])`);
     }
   }
   const checkStray = ['character', 'prop', 'animal', 'fish', 'shirt', 'pants', 'clothing'].includes(kind) || (!kind && !isSoft && J.style !== 'semi-hd');
@@ -431,7 +396,7 @@ for (const file of files) {
       const hasPostShade = !!(J.celShade || J.rimLight || J.shade || J.innerOutline || forcePost);
       const palLim = kind === 'character' ? 24 : (kind === 'fishing_rod' || kind === 'fishing_line') ? 12 : isUI ? 40 : 32;
       const skipPal = J.style === 'semi-hd' || ['vfx', 'water', 'lighting'].includes(kind);
-      if (!skipPal && cs.size > palLim) warn(`Frame ${fi + 1}${skTag}: ${cs.size} màu — vượt ngưỡng ${palLim} màu cho loại "${kind || 'chưa phân loại'}" (HTML cũng báo mức này)`);
+      if (!skipPal && cs.size > palLim) warn(`Frame ${fi + 1}${skTag}: ${cs.size} màu — vượt ngưỡng ${palLim} màu cho loại "${kind || 'chưa phân loại'}" `);
       if (isPrimary && n / (W * H) < (kind === 'vfx' ? 0.01 : 0.03)) warn(`Frame ${fi + 1}: hình quá nhỏ so với canvas`);
       if (isPrimary && isTile && typeof __tileCheck === 'function') {
         const tm = String(J.tileMode || (/^edge_/i.test(J.name || '') ? 'x' : 'xy')).toLowerCase();
@@ -567,7 +532,7 @@ if (fileSummaries.length > 1) {
 }
 
 if (has('--png') && sheetFrames.length) {
-  const pngOut = optPngFlag('--png') || files[0].replace(/\.json$/i, '') + '_sheet.png';
+  const pngOut = path.resolve(optPngFlag('--png') || path.basename(files[0]).replace(/\.json$/i, '') + '_sheet.png');
   writeContactSheetPNG(sheetFrames, pngOut, { optCols: arg('--cols'), optScale: arg('--scale'), quiet });
 }
 
@@ -701,7 +666,8 @@ if (exportPackDir && exportJobs.length) {
 if (checkGdFile) checkGdAspectRatios(checkGdFile, here, bad, warn);
 if (previewMapMode) {
   const mDir = findDefaultMapDir(arg('--map-dir'), here, cfg.mapDir ? cfgPath(cfg.mapDir) : null);
-  const outPng = optPngFlag('--preview-scene') || optPngFlag('--preview-map') || (mDir ? path.join(path.dirname(mDir), 'scene_preview.png') : 'scene_preview.png');
+  const sceneOut = optPngFlag('--preview-scene') || optPngFlag('--preview-map');
+  const outPng = path.resolve(sceneOut || 'scene_preview.png');
   const theme = arg('--theme') || cfg.previewTheme || undefined;
   const refSprite = arg('--ref-sprite') || (cfg.refSprite ? cfgPath(cfg.refSprite) : null);
   writeScenePreviewPNG(mDir, outPng, exportJobs, { theme, refSprite, ppu: cfg.defaultPpu });
@@ -715,7 +681,7 @@ if (jsonMode) {
     errors: jsonErrors,
     warnings: jsonWarnings,
     files: jsonFiles
-  }, null, 2));
+  }));
 } else if (err) console.log(`\n=> ${err} lỗi. Sửa các lệnh nêu trên rồi chạy lại.`);
 else if (warnCount && quiet) console.log(`\n=> OK (${warnCount} cảnh báo).`);
 else console.log('\n=> OK, không có lỗi.');

@@ -6,6 +6,9 @@ import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { encodePNG, decodePNG, drawDigits } from './lib/png.mjs';
+import { ANGLES8, validateBlueprint, boneOrder, expandClips, pickClip, composeFrame, pivotCanvas, floatingIslands, partAt } from './lib/rig.mjs';
+import { motionLint, fmtMotion } from './lib/motion.mjs';
+import { encodeGif } from './lib/gif.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -17,11 +20,11 @@ const arg = k => {
 
 if (has('--help') || has('-h') || !args.length) {
   console.log([
-    'Dùng: node rig-build.mjs --blueprint <blueprint.json> --parts <dir> --out <dir> [tùy chọn]',
+    'Dùng: node rig-build.mjs --blueprint <blueprint.json> --parts <dir> [--out <dir>] [tùy chọn]',
     '  --blueprint <file>   File blueprint.json định nghĩa palette, parts, pivot, angles',
     '  --parts <dir>        Thư mục chứa mảnh rời: <part>_<angle>.ascii.json, .json hoặc .png (đọc trực tiếp)',
     '                       (fallback <part>.json / <part>.png nếu dùng chung 1 góc)',
-    '  --out <dir>          Thư mục xuất atlas.png, rig.json, preview_assembly.png',
+    '  --out <dir>          Thư mục xuất (mặc định: ./rig_out trong thư mục chạy lệnh)',
     '  --pad <N>            Khoảng đệm giữa các mảnh trong atlas (mặc định: 1)',
     '  --scale <N>          Phóng preview_assembly.png / preview_poses.png (mặc định: 3)',
     '  --no-trim            Tắt auto-trim vùng trong suốt khi xếp atlas',
@@ -29,16 +32,21 @@ if (has('--help') || has('-h') || !args.length) {
     '  --preview-pose       Xuất thêm preview_poses.png (xoay thử khớp kiểm hở/rách viền)',
     '  --poses <file.json>  File pose tùy chỉnh cho --preview-pose',
     '  --godot              Xuất RigPartBillboard.gd (8 hướng + zByAngle + pivot offset) & RigAssembly.tscn',
-    '  --anims <file.json>  File .anims.json xuất AnimationPlayer phân cấp vào RigAssembly.tscn',
+    '  --anims <file.json>  File .anims.json xuất AnimationPlayer phân cấp vào RigAssembly.tscn (và nướng thành clip để preview/sheet)',
+    '  --sheets             Xuất sheet_<clip>.png (hàng = 8 góc, cột = frame) + preview_<clip>.png (ghép XƯƠNG cha→con thật)',
+    '  --fps <N>            fps khi nướng .anims.json thành frame (mặc định 12)',
+    '  --anim-angles S,E    Góc dùng cho preview clip & kiểm khớp hở trong clip (mặc định S,E)',
   '  --pixel-size <N>     pixel_size cho Sprite3D trong RigAssembly.tscn (mặc định: 0.03125)',
-    '  --json               In kết quả gọn dạng JSON (kèm issues[] để AI CLI tự sửa)'
+    '  --no-gif             Không xuất preview_<clip>_<góc>.gif (mặc định có GIF khi có clip)',
+    '  --init               Tạo bundle.parts.json (khung trống đúng size từng mảnh) trong --parts + in bảng size/pivot/palette 1 ký tự rồi thoát',
+    '  --json               In kết quả JSON NÉN (issues[] là chuỗi ngắn "W CODE part góc: lỗi -> cách sửa"); --full = in đủ, không cắt'
   ].join('\n'));
   process.exit(has('--help') || has('-h') ? 0 : 2);
 }
 
 const bpPath = arg('--blueprint');
 const partsDir = arg('--parts');
-const outDir = arg('--out') || path.join(process.cwd(), 'rig_out');
+const outDir = path.resolve(arg('--out') || 'rig_out');
 const pad = Math.max(0, Math.min(8, parseInt(arg('--pad') || '1', 10) || 1));
 const previewScale = Math.max(1, Math.min(8, parseInt(arg('--scale') || '3', 10) || 3));
 const pixelSize = Math.max(0.001, Math.min(1.0, parseFloat(arg('--pixel-size') || '0.03125') || 0.03125));
@@ -49,6 +57,10 @@ const emitGodot = has('--godot');
 const posesPath = arg('--poses');
 const emitPosePreview = has('--preview-pose') || Boolean(posesPath);
 const animsPath = arg('--anims');
+const emitSheets = has('--sheets');
+const emitGif = !has('--no-gif');
+const fullReport = has('--full');
+const cap = fullReport ? Infinity : 12;
 
 if (!bpPath || !fs.existsSync(bpPath)) {
   const msg = `Không tìm thấy file blueprint: ${bpPath || '(chưa truyền --blueprint)'}`;
@@ -56,7 +68,7 @@ if (!bpPath || !fs.existsSync(bpPath)) {
   else console.error('ERR ', msg);
   process.exit(2);
 }
-if (!partsDir || !fs.existsSync(partsDir)) {
+if (!partsDir || (!fs.existsSync(partsDir) && !has('--init'))) {
   const msg = `Không tìm thấy thư mục parts: ${partsDir || '(chưa truyền --parts)'}`;
   if (jsonMode) console.log(JSON.stringify({ ok: false, error: msg }));
   else console.error('ERR ', msg);
@@ -71,6 +83,51 @@ const canvasW = bp.canvas?.width || 64;
 const canvasH = bp.canvas?.height || 64;
 const anchor = bp.canvas?.anchor || [Math.floor(canvasW / 2), canvasH - 6];
 
+// --init: khung bundle trống đúng size + bảng tóm tắt (AI không phải tự tính size/pivot)
+if (has('--init')) {
+  fs.mkdirSync(partsDir, { recursive: true });
+  const used = new Set(['.', ' ']), tok = {}, legend = [];
+  const pool = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const digits = '0123456789';
+  for (const [name, hex] of Object.entries(bp.palette || {})) {
+    if (typeof hex !== 'string' || !/^#/.test(hex)) continue;
+    const m = /^(.*?)_(sh|hi)$/.exec(name), base = (m ? m[1] : name).replace(/[^A-Za-z0-9]/g, '') || 'x';
+    const cands = m && m[2] === 'sh' ? [base[0].toUpperCase()] : m && m[2] === 'hi' ? [...digits] : [base[0].toLowerCase()];
+    const c = [...cands, ...base.toLowerCase(), ...base.toUpperCase(), ...pool].find(ch => !used.has(ch));
+    if (!c) break;
+    used.add(c); tok[c] = hex; legend.push(`${c}=${name}`);
+  }
+  const scaffold = { palette: tok, ...(bp.palette?.ink ? { autoOutline: bp.palette.ink } : {}), parts: {} };
+  const table = [];
+  for (const part of parts) {
+    const [w, h] = part.size || [16, 16];
+    scaffold.parts[part.id] = Array.from({ length: h }, () => '.'.repeat(w));
+    table.push(`${part.id} ${w}x${h} piv[${(part.pivot || [])}] ${part.parent ? 'cha=' + part.parent : 'gốc'}${part.drawHint ? ' | ' + part.drawHint : ''}`);
+  }
+  const bpath = path.join(partsDir, 'bundle.parts.json');
+  if (fs.existsSync(bpath) && !has('--force')) {
+    console.error(`ERR  ${bpath} đã có (thêm --force để ghi đè).`);
+    process.exit(1);
+  }
+  fs.writeFileSync(bpath, JSON.stringify(scaffold, null, 1));
+  console.log(`INIT ${bpath}: ${parts.length} mảnh, góc ${angles.join('/')}. Vẽ rows bằng ký tự palette ('.'=trong). Khóa "<id>" dùng chung mọi góc; thêm "<id>_<góc>" (vd head_E) để vẽ riêng góc đó.`);
+  console.log('PALETTE ' + legend.join(' '));
+  table.forEach(t => console.log(t));
+  process.exit(0);
+}
+
+// Bundle: nhiều mảnh trong 1 file *.parts.json (1 lần ghi thay vì 15–75 file)
+const bundleParts = new Map();
+let bundlePalette = {}, bundleOutline = null;
+if (fs.existsSync(partsDir)) {
+  for (const f of fs.readdirSync(partsDir).filter(x => /\.parts\.json$/i.test(x)).sort()) {
+    const j = JSON.parse(fs.readFileSync(path.join(partsDir, f), 'utf8').replace(/^\uFEFF/, ''));
+    Object.assign(bundlePalette, j.palette || {});
+    if (typeof j.autoOutline === 'string') bundleOutline = j.autoOutline;
+    for (const [k, v] of Object.entries(j.parts || {})) bundleParts.set(k, v);
+  }
+}
+
 // Nạp renderer dùng chung từ lib/renderer.js (hỗ trợ render trực tiếp file part .json của Sprite Studio)
 let __renderer = null;
 function getRenderer() {
@@ -78,7 +135,7 @@ function getRenderer() {
   const rendererPath = path.join(here, 'lib', 'renderer.js');
   const src = fs.readFileSync(rendererPath, 'utf8');
   const blk = src.slice(src.indexOf('/*RS*/'), src.indexOf('/*RE*/'));
-  __renderer = new Function(blk + ';return{ht,__comp,__compLayers,__post}')();
+  __renderer = new Function(blk + ';return{ht,__comp,__compLayers,__post,__xfMat}')();
   return __renderer;
 }
 
@@ -177,15 +234,7 @@ function renderAsciiPart(spec, fallbackW, fallbackH, bpPalette) {
   return { rgba: buf, width: w, height: h };
 }
 
-function loadPartAsset(part, angle) {
-  const candidates = [
-    `${part.id}_${angle}.png`,
-    `${part.id}_${angle}.ascii.json`,
-    `${part.id}_${angle}.json`,
-    `${part.id}.png`,
-    `${part.id}.ascii.json`,
-    `${part.id}.json`
-  ];
+function tryFiles(part, angle, candidates) {
   for (const name of candidates) {
     const p = path.join(partsDir, name);
     if (!fs.existsSync(p)) continue;
@@ -198,19 +247,29 @@ function loadPartAsset(part, angle) {
         height: raw.height,
         rgba: raw.data instanceof Uint8Array ? raw.data : new Uint8Array(raw.data)
       };
-    } else {
-      const spec = JSON.parse(fs.readFileSync(p, 'utf8'));
-      const rendered = Array.isArray(spec.grid) ? renderAsciiPart(spec, part.size?.[0] || 32, part.size?.[1] || 32, bp.palette) : renderPartJson(spec, part.size?.[0] || 32, part.size?.[1] || 32, bp.palette);
-      return {
-        source: name,
-        fallback: !name.includes(`_${angle}.`),
-        width: rendered.width,
-        height: rendered.height,
-        rgba: rendered.rgba
-      };
     }
+    const spec = JSON.parse(fs.readFileSync(p, 'utf8'));
+    const rendered = Array.isArray(spec.grid) ? renderAsciiPart(spec, part.size?.[0] || 32, part.size?.[1] || 32, bp.palette) : renderPartJson(spec, part.size?.[0] || 32, part.size?.[1] || 32, bp.palette);
+    return { source: name, fallback: !name.includes(`_${angle}.`), width: rendered.width, height: rendered.height, rgba: rendered.rgba };
   }
   return null;
+}
+
+function tryBundle(part, angle, key) {
+  if (!bundleParts.has(key)) return null;
+  const v = bundleParts.get(key);
+  const spec = Array.isArray(v) ? { grid: v } : { ...v };
+  if (spec.autoOutline === undefined && bundleOutline) spec.autoOutline = bundleOutline;
+  const rendered = renderAsciiPart(spec, part.size?.[0] || 32, part.size?.[1] || 32, Object.assign({}, bp.palette, bundlePalette));
+  return { source: `bundle:${key}`, fallback: key !== `${part.id}_${angle}`, width: rendered.width, height: rendered.height, rgba: rendered.rgba };
+}
+
+// Ưu tiên: file riêng góc > bundle riêng góc > file chung > bundle chung
+function loadPartAsset(part, angle) {
+  return tryFiles(part, angle, [`${part.id}_${angle}.png`, `${part.id}_${angle}.ascii.json`, `${part.id}_${angle}.json`])
+    || tryBundle(part, angle, `${part.id}_${angle}`)
+    || tryFiles(part, angle, [`${part.id}.png`, `${part.id}.ascii.json`, `${part.id}.json`])
+    || tryBundle(part, angle, part.id);
 }
 
 function computeBBox(rgba, w, h) {
@@ -286,52 +345,6 @@ function blit(dst, dw, dh, src, sw, sh, dx, dy, flipX = false) {
   }
 }
 
-// Xoay mảnh theo pivot bằng nearest-neighbor (giữ sắc nét pixel art)
-function blitRotated(dst, dw, dh, src, sw, sh, worldPivotX, worldPivotY, pivX, pivY, angleDeg, flipX = false) {
-  if (!angleDeg) {
-    blit(dst, dw, dh, src, sw, sh, Math.round(worldPivotX - (flipX ? (sw - 1 - pivX) : pivX)), Math.round(worldPivotY - pivY), flipX);
-    return;
-  }
-  const rad = (angleDeg * Math.PI) / 180;
-  const cos = Math.cos(rad);
-  const sin = Math.sin(rad);
-  const effPivX = flipX ? (sw - 1 - pivX) : pivX;
-  const radius = Math.ceil(Math.hypot(Math.max(effPivX, sw - effPivX), Math.max(pivY, sh - pivY))) + 1;
-  const x0 = Math.max(0, Math.floor(worldPivotX - radius));
-  const x1 = Math.min(dw - 1, Math.ceil(worldPivotX + radius));
-  const y0 = Math.max(0, Math.floor(worldPivotY - radius));
-  const y1 = Math.min(dh - 1, Math.ceil(worldPivotY + radius));
-
-  for (let ty = y0; ty <= y1; ty++) {
-    const dy = ty - worldPivotY;
-    for (let tx = x0; tx <= x1; tx++) {
-      const dx = tx - worldPivotX;
-      // Inverse rotation để sample không bị lỗ pixel
-      const lx = dx * cos + dy * sin + effPivX;
-      const ly = -dx * sin + dy * cos + pivY;
-      const sx = Math.round(lx);
-      const sy = Math.round(ly);
-      if (sx < 0 || sx >= sw || sy < 0 || sy >= sh) continue;
-      const sxi = flipX ? (sw - 1 - sx) : sx;
-      const si = (sy * sw + sxi) * 4;
-      const sa = src[si + 3];
-      if (sa === 0) continue;
-      const di = (ty * dw + tx) * 4;
-      const da = dst[di + 3];
-      if (sa === 255 || da === 0) {
-        dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2]; dst[di + 3] = sa;
-      } else {
-        const a = sa / 255;
-        const ia = 1 - a;
-        dst[di] = Math.round(src[si] * a + dst[di] * ia);
-        dst[di + 1] = Math.round(src[si + 1] * a + dst[di + 1] * ia);
-        dst[di + 2] = Math.round(src[si + 2] * a + dst[di + 2] * ia);
-        dst[di + 3] = Math.min(255, Math.round(sa + da * ia));
-      }
-    }
-  }
-}
-
 function drawCrosshair(rgba, w, h, cx, cy, col) {
   for (let d = -2; d <= 2; d++) {
     for (const [px, py] of [[cx + d, cy], [cx, cy + d]]) {
@@ -385,6 +398,17 @@ const missing = [];
 function addIssue(severity, code, partId, angle, message, suggestion = null) {
   issues.push({ severity, code, part: partId, angle, message, ...(suggestion ? { suggestion } : {}) });
   if (severity === 'warn' || severity === 'error') warnings.push(`[${code}] ${message}`);
+}
+
+{
+  const bpCheck = validateBlueprint(bp);
+  if (bpCheck.errors.length) {
+    const msg = 'Blueprint lỗi: ' + bpCheck.errors.join('; ');
+    if (jsonMode) console.log(JSON.stringify({ ok: false, error: msg, errors: bpCheck.errors }));
+    else console.error('ERR ', msg);
+    process.exit(1);
+  }
+  bpCheck.warnings.forEach(w => addIssue('warn', 'BLUEPRINT', null, null, w));
 }
 
 for (const part of parts) {
@@ -470,14 +494,16 @@ for (const angle of angles) {
     const child = entryMap.get(`${part.id}:${angle}`);
     const parent = entryMap.get(`${part.parent}:${angle}`);
     if (!child || !parent || !parent.bbox) continue;
-    const cOffX = part.offset?.[0] ?? 0;
-    const cOffY = part.offset?.[1] ?? 0;
-    const cPivX = part.pivot?.[0] ?? Math.floor(child.width / 2);
-    const cPivY = part.pivot?.[1] ?? 0;
+    const cp = partAt(part, angle);
+    const cOffX = cp.offset?.[0] ?? 0;
+    const cOffY = cp.offset?.[1] ?? 0;
+    const cPivX = cp.pivot?.[0] ?? Math.floor(child.width / 2);
+    const cPivY = cp.pivot?.[1] ?? 0;
     const wpx = cOffX + cPivX;
     const wpy = cOffY + cPivY;
-    const pOffX = parent.part.offset?.[0] ?? 0;
-    const pOffY = parent.part.offset?.[1] ?? 0;
+    const pp = partAt(parent.part, angle);
+    const pOffX = pp.offset?.[0] ?? 0;
+    const pOffY = pp.offset?.[1] ?? 0;
     const localX = wpx - pOffX;
     const localY = wpy - pOffY;
     const nearest = findNearestOpaque(parent.rgba, parent.width, parent.height, localX, localY);
@@ -553,6 +579,11 @@ for (const [mir, src] of Object.entries(mirrorAngles)) {
   if (angles.includes(src)) angleMap[mir] = { source: src, flipX: true };
 }
 
+const regionGeom = e => {
+  const pa = partAt(e.part, e.angle);
+  const offset = pa.offset || [0, 0], pivot = pa.pivot || [Math.floor(e.width / 2), 0];
+  return { offset, pivot, joint: pivotCanvas({ offset, pivot }) };
+};
 const partRegions = {};
 for (const e of entries) {
   if (!partRegions[e.part.id]) {
@@ -562,6 +593,7 @@ for (const e of entries) {
       size: [e.width, e.height],
       pivot: e.part.pivot || [Math.floor(e.width / 2), 0],
       offset: e.part.offset || [0, 0],
+      joint: pivotCanvas({ offset: e.part.offset || [0, 0], pivot: e.part.pivot || [Math.floor(e.width / 2), 0] }),
       z: e.part.z ?? 0,
       zByAngle: e.part.zByAngle || {},
       regions: {}
@@ -574,13 +606,135 @@ for (const e of entries) {
     fallback: e.fallback,
     source: e.source,
     pixels: e.bbox?.count || 0,
+    ...regionGeom(e),
     ...(e.dedupedFrom ? { dedupedFrom: e.dedupedFrom } : {})
   };
 }
 
+
+// 3b. Clip: nướng animation (--anims .anims.json hoặc blueprint.clips) thành pose từng frame.
+// Ghép XƯƠNG cha→con thật (con đi theo cha, xoay quanh khớp) — dùng cho preview/sheet & RigCharacter.gd.
+const assetsMap = new Map(entries.map(e => [`${e.part.id}:${e.angle}`, e]));
+const allAnglesOrdered = ANGLES8.filter(a => angleMap[a]).concat(Object.keys(angleMap).filter(a => !ANGLES8.includes(a)));
+
+function evalAnimFn(spec, phase, lag) {
+  if (typeof spec === 'number') return spec;
+  if (!spec || typeof spec !== 'object') return 0;
+  const base = Number(spec.base ?? (spec.baseSide ? spec.baseSide * 0.5 : 0));
+  const amp = Number(spec.amp ?? 0);
+  switch (spec.fn) {
+    case 'sin': return base + amp * Math.sin(phase);
+    case 'cos': return base + amp * Math.cos(phase);
+    case 'sinLag': return base + amp * Math.sin(phase - 0.7 * lag);
+    case 'sinLag2': return base + amp * Math.sin(phase - 1.4 * lag);
+    case 'negAbsSin': return base - amp * Math.abs(Math.sin(phase));
+    case 'posSin': return base + amp * Math.max(0, Math.sin(phase));
+    case 'posNegSin': return base + amp * Math.max(0, -Math.sin(phase));
+    case 'posCos': return base + amp * Math.max(0, Math.cos(phase));
+    case 'posNegCos': return base + amp * Math.max(0, -Math.cos(phase));
+    default: return base;
+  }
+}
+function interpKeys(keys, u, pick) {
+  if (!keys.length) return 0;
+  if (u <= keys[0].t) return pick(keys[0]);
+  for (let i = 1; i < keys.length; i++) {
+    if (u <= keys[i].t) {
+      const a = keys[i - 1], b = keys[i], k = b.t > a.t ? (u - a.t) / (b.t - a.t) : 0;
+      return pick(a) + (pick(b) - pick(a)) * k;
+    }
+  }
+  return pick(keys[keys.length - 1]);
+}
+// Nướng định dạng .anims.json (keyframes | tracks) → {tên: {fps, loop, frames:[{xương:{rotate,translate}}]}}
+function bakeAnims(animData, fps, ids) {
+  const out = {};
+  for (const [name, clip] of Object.entries(animData.clips || {})) {
+    const loop = Boolean(clip.loop);
+    let length, sampler;
+    if (Array.isArray(clip.keyframes) && clip.keyframes.length) {
+      length = Math.max(0.1, Number(clip.duration || 0.65));
+      const rot = new Map(), pos = new Map();
+      for (const kf of clip.keyframes) {
+        const t = Math.max(0, Math.min(1, Number(kf.t || 0)));
+        for (const [pid, val] of Object.entries(kf)) {
+          if (pid === 't' || !ids.has(pid)) continue;
+          if (typeof val === 'number') { if (!rot.has(pid)) rot.set(pid, []); rot.get(pid).push({ t, v: val }); }
+          else if (val && typeof val === 'object') {
+            if (val.rot !== undefined) { if (!rot.has(pid)) rot.set(pid, []); rot.get(pid).push({ t, v: Number(val.rot) || 0 }); }
+            if (val.dx !== undefined || val.dy !== undefined) { if (!pos.has(pid)) pos.set(pid, []); pos.get(pid).push({ t, dx: Number(val.dx) || 0, dy: Number(val.dy) || 0 }); }
+          }
+        }
+      }
+      for (const arr of [...rot.values(), ...pos.values()]) arr.sort((a, b) => a.t - b.t);
+      sampler = u => {
+        const pose = {};
+        for (const [pid, keys] of rot) (pose[pid] ||= {}).rotate = interpKeys(keys, u, k => k.v);
+        for (const [pid, keys] of pos) (pose[pid] ||= {}).translate = [interpKeys(keys, u, k => k.dx), interpKeys(keys, u, k => k.dy)];
+        return pose;
+      };
+    } else if (clip.tracks && typeof clip.tracks === 'object') {
+      const speed = Math.max(0.2, Number(clip.speed || 4.0));
+      const lag = Number(clip.secondaryLag ?? 0.8);
+      length = (Math.PI * 2) / speed;
+      sampler = u => {
+        const pose = {}, phase = u * Math.PI * 2;
+        for (const [pid, tr] of Object.entries(clip.tracks)) {
+          if (!ids.has(pid)) continue;
+          if (tr.rot) (pose[pid] ||= {}).rotate = evalAnimFn(tr.rot, phase, lag);
+          if (tr.dx || tr.dy) (pose[pid] ||= {}).translate = [tr.dx ? evalAnimFn(tr.dx, phase, lag) : 0, tr.dy ? evalAnimFn(tr.dy, phase, lag) : 0];
+        }
+        return pose;
+      };
+    } else continue;
+    const n = Math.max(2, Math.round(length * fps));
+    const frames = [];
+    const r3 = v => Math.round(v * 1000) / 1000;
+    const roundPose = pose => { for (const v of Object.values(pose)) { if (v.rotate !== undefined) v.rotate = r3(v.rotate); if (v.translate) v.translate = v.translate.map(r3); } return pose; };
+    for (let i = 0; i < n; i++) frames.push(roundPose(sampler(loop ? i / n : i / (n - 1))));
+    out[name] = { fps, loop, frames };
+  }
+  return out;
+}
+
+const clipsOut = {};
+for (const [k, v] of Object.entries(expandClips(bp))) clipsOut[k] = { fps: v.fps, loop: v.loop, frames: v.frames };
+if (animsPath && fs.existsSync(animsPath)) {
+  const bakeFps = Math.max(2, Math.min(60, parseInt(arg('--fps') || '12', 10) || 12));
+  Object.assign(clipsOut, bakeAnims(JSON.parse(fs.readFileSync(animsPath, 'utf8')), bakeFps, new Set(parts.map(p => p.id))));
+}
+const baseClipNames = Object.keys(clipsOut).filter(n => !n.includes('@'));
+let animAngles = (arg('--anim-angles') || '').split(',').map(x => x.trim()).filter(a => a && angleMap[a]);
+if (!animAngles.length) animAngles = ['S', 'E'].filter(a => angleMap[a]);
+if (!animAngles.length) animAngles = [angles[0]];
+
+const clipFrames = {}; // clip -> angle -> [{comp,pivots}]
+for (const cn of baseClipNames) {
+  clipFrames[cn] = {};
+  for (const a of (emitSheets ? allAnglesOrdered : animAngles)) {
+    const c = pickClip(clipsOut, cn, angleMap[a].source) || clipsOut[cn];
+    clipFrames[cn][a] = c.frames.map(pm => renderAssemblyCell(a, pm));
+    if (animAngles.includes(a)) {
+      const bad = [];
+      clipFrames[cn][a].forEach((f, i) => {
+        const isl = floatingIslands(f.comp, canvasW, canvasH);
+        if (isl.length) bad.push([i + 1, isl[0].size]);
+      });
+      for (const it of motionLint(clipFrames[cn][a].map(f => f.comp), canvasW, canvasH, { clip: cn, anchorY: anchor[1], loop: c.loop, skip: ['FRAME_POP', 'LOOP_SEAM'] }).issues) {
+        addIssue('warn', it.code, null, a, `clip ${cn} góc ${a}${it.frames.length ? ' f' + it.frames.join(',') : ''}: ${it.msg}`, it.fix);
+      }
+      if (bad.length) {
+        addIssue('warn', 'CLIP_FLOATING', null, a,
+          `clip ${cn} góc ${a}: frame ${bad.slice(0, 8).map(b => b[0]).join(',')}${bad.length > 8 ? '…' : ''} có mảnh tách rời (tối đa ${Math.max(...bad.map(b => b[1]))}px) — khớp bị hở khi xoay`,
+          'Thêm đệm khớp tròn quanh pivot của mảnh con (ellipse), hoặc chồng mảnh lên nhau 2-3px');
+      }
+    }
+  }
+}
+
 const rigJson = {
   format: 'sprite-studio-rig',
-  version: '1.1',
+  version: '1.2',
   name: bp.name || 'rig_character',
   atlas: 'atlas.png',
   atlasSize: [atlasW, atlasH],
@@ -590,37 +744,18 @@ const rigJson = {
   angleMap,
   dedupeSaved,
   trimSavedBytes: Math.max(0, origTotalBytes - packedTotalBytes),
-  parts: partRegions
+  order: boneOrder(parts).filter(id => partRegions[id]),
+  parts: partRegions,
+  clips: clipsOut
 };
 const rigJsonPath = path.join(outDir, 'rig.json');
-fs.writeFileSync(rigJsonPath, JSON.stringify(rigJson, null, 2));
+fs.writeFileSync(rigJsonPath, JSON.stringify(rigJson));
 
-// Hàm render 1 cell assembly cho 1 góc & optional pose rotation
+// Render 1 khung cho 1 góc: ghép XƯƠNG cha→con thật (pose của cha kéo theo con, xoay quanh khớp; pose = số độ hoặc {rotate,translate,scale,...})
 function renderAssemblyCell(ang, poseMap = null) {
   const mapInfo = angleMap[ang] || { source: ang, flipX: false };
-  const comp = new Uint8Array(canvasW * canvasH * 4);
-  const sorted = [...parts].sort((a, b) => {
-    const za = a.zByAngle?.[ang] ?? a.zByAngle?.[mapInfo.source] ?? a.z ?? 0;
-    const zb = b.zByAngle?.[ang] ?? b.zByAngle?.[mapInfo.source] ?? b.z ?? 0;
-    return za - zb;
-  });
-  const pivots = [];
-  for (const part of sorted) {
-    const pl = entryMap.get(`${part.id}:${mapInfo.source}`);
-    if (!pl) continue;
-    const offX = part.offset?.[0] ?? 0;
-    const offY = part.offset?.[1] ?? 0;
-    const pivX = part.pivot?.[0] ?? Math.floor(pl.width / 2);
-    const pivY = part.pivot?.[1] ?? 0;
-    const drawX = mapInfo.flipX ? (canvasW - offX - pl.width) : offX;
-    const worldPivX = mapInfo.flipX ? (drawX + (pl.width - 1 - pivX)) : (drawX + pivX);
-    const worldPivY = offY + pivY;
-    let rotDeg = poseMap?.[part.id] ?? 0;
-    if (mapInfo.flipX) rotDeg = -rotDeg;
-    blitRotated(comp, canvasW, canvasH, pl.rgba, pl.width, pl.height, worldPivX, worldPivY, pivX, pivY, rotDeg, mapInfo.flipX);
-    pivots.push([worldPivX, worldPivY]);
-  }
-  return { comp, pivots };
+  const fr = composeFrame({ parts, assets: assetsMap, poseMap: poseMap || {}, angleName: ang, mapInfo, W: canvasW, H: canvasH, anchor, xfMat: getRenderer().__xfMat });
+  return { comp: fr.buf, pivots: fr.pivots };
 }
 
 function writeScaledCell(dst, pW, pH, comp, pivots, ox, oy) {
@@ -711,6 +846,71 @@ if (emitPosePreview) {
   });
   posePreviewPath = path.join(outDir, 'preview_poses.png');
   fs.writeFileSync(posePreviewPath, encodePNG(ppBuf, ppW, ppH));
+}
+
+// 4c. Preview clip / sheet (ghép xương thật)
+const clipPreviews = [], sheetFiles = [], sheetsMeta = {}, gifFiles = [];
+{
+  const darkFill = (buf, w, h, r, g, b) => { for (let i = 0; i < w * h; i++) { buf[i * 4] = r; buf[i * 4 + 1] = g; buf[i * 4 + 2] = b; buf[i * 4 + 3] = 255; } };
+  const drawScaled = (dst, dw, src, sw, sh, ox, oy, sc) => {
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      const si = (y * sw + x) * 4;
+      if (src[si + 3] === 0) continue;
+      for (let sy = 0; sy < sc; sy++) for (let sx = 0; sx < sc; sx++) {
+        const di = ((oy + y * sc + sy) * dw + (ox + x * sc + sx)) * 4;
+        dst[di] = src[si]; dst[di + 1] = src[si + 1]; dst[di + 2] = src[si + 2]; dst[di + 3] = 255;
+      }
+    }
+  };
+  for (const cn of baseClipNames) {
+    const c = clipsOut[cn], n = c.frames.length;
+    const sc = Math.max(1, Math.min(previewScale, Math.floor(1600 / (n * canvasW)) || 1));
+    const g = 4, cw = canvasW * sc, ch = canvasH * sc;
+    const pW = n * (cw + g) + g, pH = animAngles.length * (ch + g) + g;
+    const pb = new Uint8Array(pW * pH * 4);
+    darkFill(pb, pW, pH, 29, 38, 56);
+    animAngles.forEach((a, row) => (clipFrames[cn][a] || []).forEach((f, col) => {
+      const ox = g + col * (cw + g), oy = g + row * (ch + g);
+      drawScaled(pb, pW, f.comp, canvasW, canvasH, ox, oy, sc);
+      drawDigits(pb, pW, pH, String(col + 1), ox + 1, oy + 1, [120, 220, 220, 255]);
+    }));
+    const fp = path.join(outDir, `preview_${cn.replace(/[^\w-]/g, '_')}.png`);
+    fs.writeFileSync(fp, encodePNG(pb, pW, pH));
+    clipPreviews.push(fp);
+    if (emitGif) {
+      for (const a of animAngles) {
+        const fr = clipFrames[cn][a];
+        if (!fr || fr.length < 2) continue;
+        const sg = Math.max(1, previewScale), gw = canvasW * sg, gh = canvasH * sg;
+        const big = fr.map(f => {
+          const o = new Uint8Array(gw * gh * 4);
+          for (let y = 0; y < canvasH; y++) for (let x = 0; x < canvasW; x++) {
+            const si = (y * canvasW + x) * 4;
+            if (f.comp[si + 3] === 0) continue;
+            for (let dy = 0; dy < sg; dy++) for (let dx = 0; dx < sg; dx++) o.set(f.comp.subarray(si, si + 4), ((y * sg + dy) * gw + x * sg + dx) * 4);
+          }
+          return o;
+        });
+        const gp = path.join(outDir, `preview_${cn.replace(/[^\w-]/g, '_')}_${a}.gif`);
+        fs.writeFileSync(gp, encodeGif(big, gw, gh, big.map(() => Math.max(20, Math.round(1000 / (c.fps || 12))))));
+        gifFiles.push(gp);
+      }
+    }
+    if (emitSheets) {
+      const sW = n * canvasW, sH = allAnglesOrdered.length * canvasH, sb = new Uint8Array(sW * sH * 4);
+      allAnglesOrdered.forEach((a, row) => (clipFrames[cn][a] || []).forEach((f, col) => {
+        for (let y = 0; y < canvasH; y++) sb.set(f.comp.subarray(y * canvasW * 4, (y + 1) * canvasW * 4), ((row * canvasH + y) * sW + col * canvasW) * 4);
+      }));
+      const sp = path.join(outDir, `sheet_${cn.replace(/[^\w-]/g, '_')}.png`);
+      fs.writeFileSync(sp, encodePNG(sb, sW, sH));
+      sheetFiles.push(sp);
+      sheetsMeta[cn] = { file: path.basename(sp), cell: [canvasW, canvasH], frames: n, fps: c.fps, loop: c.loop, rows: allAnglesOrdered };
+    }
+  }
+  if (Object.keys(sheetsMeta).length) {
+    rigJson.sheets = sheetsMeta;
+    fs.writeFileSync(rigJsonPath, JSON.stringify(rigJson));
+  }
 }
 
 // 5. Tùy chọn --godot: xuất RigPartBillboard.gd v1.1 + RigAssembly.tscn chuẩn 8 hướng kiểu HD-2D / 3D
@@ -1044,34 +1244,32 @@ func _apply_angle(ang_name: String) -> void:
   fs.writeFileSync(tscnPath, lines.join('\n'), 'utf8');
 }
 
+let godotCharPath = null;
+if (emitGodot) {
+  godotCharPath = path.join(outDir, 'RigCharacter.gd');
+  fs.copyFileSync(path.join(here, 'lib', 'RigCharacter.gd'), godotCharPath);
+}
+
+const issueLine = i => `${i.severity === 'error' ? 'E' : 'W'} ${i.code}${i.part ? ' ' + i.part : ''}${i.angle ? ' ' + i.angle : ''}: ${i.message}${i.suggestion ? ' -> ' + i.suggestion : ''}`;
 const report = {
   ok: issues.every(i => i.severity !== 'error'),
-  version: '1.1',
   name: rigJson.name,
-  atlas: atlasPath,
-  atlasSize: [atlasW, atlasH],
+  out: outDir,
+  parts: parts.length,
+  angles: [...angles, ...Object.keys(mirrorAngles).map(m => `${m}(lật)`)],
+  atlas: [atlasW, atlasH],
   dedupeSaved,
-  trimSavedBytes: rigJson.trimSavedBytes,
-  rigJson: rigJsonPath,
-  preview: previewPath,
-  posePreview: posePreviewPath,
-  godotScript: godotPath,
-  godotScene: tscnPath,
-  partCount: parts.length,
-  packedEntries: uniqueToPack.length,
-  totalEntries: entries.length,
-  angles,
-  mirroredAngles: Object.keys(mirrorAngles),
+  clips: Object.fromEntries(Object.entries(clipsOut).filter(([k]) => !k.includes('@')).map(([k, v]) => [k, `${v.frames.length}f@${v.fps}`])),
+  files: fs.readdirSync(outDir).sort(),
   missingCount: missing.length,
-  missing,
+  ...(missing.length ? { missing: missing.slice(0, cap) } : {}),
   issueCount: issues.length,
-  issues,
-  warningCount: warnings.length,
-  warnings
+  issues: issues.slice(0, cap).map(issueLine),
+  ...(issues.length > cap ? { issuesMore: issues.length - cap } : {})
 };
 
 if (jsonMode) {
-  console.log(JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report));
 } else {
   console.log(`RIG  v1.1: ${uniqueToPack.length}/${entries.length} mảnh (${parts.length} bộ phận, dedupe -${dedupeSaved}) -> ${atlasPath} (${atlasW}×${atlasH})`);
   console.log(`META ${rigJsonPath}`);
@@ -1079,6 +1277,11 @@ if (jsonMode) {
   if (posePreviewPath) console.log(`POSE ${posePreviewPath}`);
   if (godotPath) console.log(`GODOT ${godotPath}`);
   if (tscnPath) console.log(`TSCN ${tscnPath}`);
+  if (godotCharPath) console.log(`GODOT ${godotCharPath} (khuyên dùng: dựng xương Node3D từ rig.json, hỗ trợ clip + lật gương đúng)`);
+  if (Object.keys(clipsOut).length) console.log(`CLIPS ${Object.entries(clipsOut).map(([k, v]) => `${k}(${v.frames.length}f@${v.fps})`).join(', ')}`);
+  for (const p of clipPreviews) console.log(`CLIP ${p}`);
+  for (const p of sheetFiles) console.log(`SHEET ${p}`);
+  for (const p of gifFiles) console.log(`GIF  ${p}`);
   if (missing.length) console.log(`THIẾU ${missing.length} file riêng: ${missing.join(', ')}`);
   for (const iss of issues) {
     console.log(`${iss.severity.toUpperCase().padEnd(4)} [${iss.code}] ${iss.message}${iss.suggestion ? ` -> ${iss.suggestion}` : ''}`);

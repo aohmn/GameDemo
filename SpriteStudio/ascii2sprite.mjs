@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 if (!args.length || args.includes('--help') || args.includes('-h')) {
   console.log([
     'Dùng: node ascii2sprite.mjs <input.ascii.json> [tùy chọn]',
-    '  --out <file.json>     Đường dẫn xuất JSON sprite-agent (mặc định: đổi đuôi .ascii.json -> .json)',
+    '  --out <file.json>     Đường dẫn xuất JSON (mặc định: <input>_sprite.json trong thư mục chạy lệnh)',
     '  --scale <N>           Ghi đè hệ số phóng nguyên (1–8, mặc định lấy theo file input hoặc 1)',
     '  --preview <file.png>  Xuất thêm PNG phóng 4× để AI/người soi nhanh bằng mắt',
     '  --raw                 Tắt autoOutline khi xuất (giữ nguyên pixel gốc)',
@@ -41,17 +41,20 @@ function getFlag(name) {
   return i >= 0 && i + 1 < args.length ? args[i + 1] : null;
 }
 
-const inputPath = args.find((a, i) => !a.startsWith('-') && (i === 0 || !['--out', '--scale', '--preview'].includes(args[i - 1])));
+const inputArg = args.find((a, i) => !a.startsWith('-') && (i === 0 || !['--out', '--scale', '--preview'].includes(args[i - 1])));
+const inputPath = inputArg ? path.resolve(inputArg) : null;
 if (!inputPath || !fs.existsSync(inputPath)) {
-  console.error('Lỗi: không tìm thấy file input:', inputPath || '(trống)');
+  console.error('Lỗi: không tìm thấy file input:', inputArg || '(trống)');
   process.exit(1);
 }
 
 const jsonMode = args.includes('--json');
 const rawMode = args.includes('--raw');
 const outFlag = getFlag('--out');
-const outPath = outFlag || inputPath.replace(/\.ascii\.json$/i, '.json').replace(/(\.[^.]+)?$/, (m) => (m === '.json' && !outFlag ? '_sprite.json' : m === '.json' ? m : '.json'));
-const previewPath = getFlag('--preview');
+const defaultOutName = path.basename(inputPath).replace(/\.ascii\.json$/i, '.json').replace(/(\.[^.]+)?$/, (m) => (m === '.json' ? '_sprite.json' : '.json'));
+const outPath = path.resolve(outFlag || defaultOutName);
+const previewArg = getFlag('--preview');
+const previewPath = previewArg ? path.resolve(previewArg) : null;
 
 const spec = JSON.parse(fs.readFileSync(inputPath, 'utf8'));
 const scale = Math.max(1, Math.min(8, Math.round(Number(getFlag('--scale') ?? spec.scale ?? 1))));
@@ -124,7 +127,7 @@ for (let fi = 0; fi < rawFrames.length; fi++) {
 }
 
 if (errors.length) {
-  if (jsonMode) console.log(JSON.stringify({ ok: false, errors: errors.slice(0, 30) }, null, 2));
+  if (jsonMode) console.log(JSON.stringify({ ok: false, errors: errors.slice(0, 30) }));
   else errors.slice(0, 30).forEach((e) => console.error('ERROR:', e));
   process.exit(1);
 }
@@ -318,7 +321,7 @@ const summary = {
   warnings,
 };
 
-if (jsonMode) console.log(JSON.stringify(summary, null, 2));
+if (jsonMode) console.log(JSON.stringify(summary));
 else {
   console.log(`OK  ${summary.input} (${gridW}×${gridH} → ${outW}×${outH}, ${scale}×, ${outFrames.length} frame, ${usedTokens.size} màu, ${totalCmds} lệnh RLE)`);
   console.log(`JSON: ${outPath}`);

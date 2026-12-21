@@ -317,7 +317,11 @@ export function __cliMkGodotTres(pack, sheetFile, opts = {}) {
   const offX = +(fw / 2 - anc.x).toFixed(2), offY = +(anc.y - fh / 2).toFixed(2);
   const resPath = opts.resPath || (pack.godot && pack.godot.sheetPath) || ('./' + sheetFile);
   const frs = pack.frames || [], clips = pack.clips || {}, animObj = pack.animations || {};
-  const names = Object.keys(clips).length ? Object.keys(clips) : Object.keys(animObj);
+  const animKeys = Object.keys(animObj);
+  const clipKeys = Object.keys(clips);
+  const names = animKeys.length
+    ? [...animKeys, ...clipKeys.filter(c => !animObj[c] && !animKeys.some(a => a === c || a.startsWith(c + '_')))]
+    : clipKeys;
   const regionToId = new Map(), uniqueTex = [], frameToTexId = new Map(), frameByIdx = new Map();
   for (const f of frs) {
     frameByIdx.set(f.index, f);
@@ -369,7 +373,9 @@ export function __cliMkGodotTres(pack, sheetFile, opts = {}) {
   } else {
     for (const nm of names) {
       let idxs = [], fps = pack.fps || 8, loop = true;
-      if (clips[nm]) {
+      if (animObj[nm]) {
+        idxs = animObj[nm].frames || []; fps = animObj[nm].fps || fps; loop = animObj[nm].loop !== false;
+      } else if (clips[nm]) {
         const c = clips[nm];
         if (Array.isArray(c)) idxs = c;
         else if (c && typeof c === 'object') {
@@ -378,8 +384,6 @@ export function __cliMkGodotTres(pack, sheetFile, opts = {}) {
           fps = c.fps || fps;
           if (typeof c.loop === 'boolean') loop = c.loop;
         }
-      } else if (animObj[nm]) {
-        idxs = animObj[nm].frames || []; fps = animObj[nm].fps || fps; loop = animObj[nm].loop !== false;
       }
       const fsStr = idxs.map(mkEntry).join(', ');
       aLines.push('{"frames": [' + fsStr + '], "loop": ' + (loop ? 'true' : 'false') + ', "name": &"' + nm + '", "speed": ' + Number(fps).toFixed(2) + '}');
@@ -396,7 +400,7 @@ export function __cliMkGodotTscn(pack, tresPath) {
   const anc = pack.anchor || { x: Math.round(fw / 2), y: fh };
   const offX = +(fw / 2 - anc.x).toFixed(2), offY = +(anc.y - fh / 2).toFixed(2);
   const clips = pack.clips || {}, animObj = pack.animations || {};
-  const firstAnim = Object.keys(clips)[0] || Object.keys(animObj)[0] || 'default';
+  const firstAnim = Object.keys(animObj)[0] || Object.keys(clips)[0] || 'default';
   const nodeName = __cliPascal(pack.name);
   return [
     '[gd_scene load_steps=2 format=3]',
