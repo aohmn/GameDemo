@@ -21,25 +21,134 @@ const run = (script, args) => {
   return r.stdout;
 };
 
+const toHex = (r, g, b, a) => '#' + [r, g, b, ...(a < 255 ? [a] : [])].map(v => v.toString(16).padStart(2, '0')).join('');
+
+function scanlineRects(w, h, colorAt) {
+  const cmds = [];
+  for (let y = 0; y < h; y++) {
+    let x = 0;
+    while (x < w) {
+      const c = colorAt(x, y);
+      if (!c) { x++; continue; }
+      let end = x + 1;
+      while (end < w && colorAt(end, y) === c) end++;
+      cmds.push({ type: 'rect', x, y, w: end - x, h: 1, color: c, fill: true });
+      x = end;
+    }
+  }
+  return cmds;
+}
+
+function makeSpriteAgentSpec({ name, width, height, fps, anchor, frames }) {
+  return {
+    format: 'sprite-agent',
+    version: 1,
+    style: 'pixel-art',
+    name,
+    width,
+    height,
+    fps,
+    anchor,
+    tileable: false,
+    autoOutline: false,
+    celShade: false,
+    innerOutline: false,
+    rimLight: false,
+    groundShadow: false,
+    pixelPerfect: true,
+    frames,
+  };
+}
+
+function convertPixelArtStudioInput(spec, inputPath, baseName) {
+  // 1) pixel-art-studio source.json: { canvas: [w, h], palette: {...}, frames: [{ name, duration_ms, rows }] }
+  if (Array.isArray(spec.canvas) && Array.isArray(spec.frames) && spec.frames.some(f => Array.isArray(f?.rows))) {
+    const [w, h] = spec.canvas.map(Number);
+    const pal = spec.palette || {};
+    const avgMs = spec.frames.reduce((s, f) => s + (Number(f.duration_ms) || 150), 0) / Math.max(1, spec.frames.length);
+    const fps = Math.max(1, Math.round(1000 / avgMs));
+    const pv = Array.isArray(spec.pivot) ? spec.pivot : [Math.floor(w / 2), h];
+    const frames = spec.frames.map((fr, idx) => {
+      const rows = fr.rows || [];
+      const cmds = scanlineRects(w, h, (x, y) => {
+        const ch = rows[y]?.[x];
+        return ch && ch !== '.' && ch !== ' ' && pal[ch] ? pal[ch] : null;
+      });
+      return {
+        clip: fr.clip || fr.name || `frame_${idx + 1}`,
+        duration: Math.max(1, Math.round((Number(fr.duration_ms) || avgMs) / (1000 / fps))),
+        layers: [{ name: 'Artwork', visible: true, opacity: 1, commands: cmds }],
+      };
+    });
+    return makeSpriteAgentSpec({
+      name: slug(spec.name || baseName),
+      width: w,
+      height: h,
+      fps,
+      anchor: { x: Number(pv[0]) || Math.floor(w / 2), y: Number(pv[1]) || h },
+      frames,
+    });
+  }
+
+  // 2) pixel-art-studio atlas.json / animation.json: { format: "pixel-art-studio-atlas-v1" | "pixel-art-studio-packed-v1", image, frames }
+  if (/^pixel-art-studio-(atlas|packed)-v1$/.test(String(spec.format || '')) && spec.image) {
+    const imgPath = path.resolve(path.dirname(inputPath), spec.image);
+    if (!fs.existsSync(imgPath)) throw new Error(`Không thấy ảnh atlas: ${imgPath}`);
+    const png = decodePNG(fs.readFileSync(imgPath));
+    const rawFrames = Array.isArray(spec.frames)
+      ? spec.frames
+      : Object.entries(spec.frames || {}).map(([name, info]) => ({ name, ...info }));
+    if (!rawFrames.length) throw new Error('Atlas không có frame nào.');
+    const fw = Array.isArray(spec.canvas) ? Number(spec.canvas[0]) : Number(rawFrames[0].rect[2]);
+    const fh = Array.isArray(spec.canvas) ? Number(spec.canvas[1]) : Number(rawFrames[0].rect[3]);
+    const avgMs = rawFrames.reduce((s, f) => s + (Number(f.duration_ms) || 150), 0) / rawFrames.length;
+    const fps = Math.max(1, Math.round(1000 / avgMs));
+    const pv = Array.isArray(rawFrames[0].pivot) ? rawFrames[0].pivot : [Math.floor(fw / 2), fh];
+    const frames = rawFrames.map((fr, idx) => {
+      const [rx, ry, rw, rh] = fr.rect;
+      const cmds = scanlineRects(rw, rh, (x, y) => {
+        const ax = rx + x, ay = ry + y;
+        if (ax < 0 || ay < 0 || ax >= png.width || ay >= png.height) return null;
+        const o = (ay * png.width + ax) * 4;
+        const a = png.data[o + 3];
+        return a === 0 ? null : toHex(png.data[o], png.data[o + 1], png.data[o + 2], a);
+      });
+      return {
+        clip: fr.clip || fr.name || `frame_${idx + 1}`,
+        duration: Math.max(1, Math.round((Number(fr.duration_ms) || avgMs) / (1000 / fps))),
+        layers: [{ name: 'Artwork', visible: true, opacity: 1, commands: cmds }],
+      };
+    });
+    return makeSpriteAgentSpec({
+      name: slug(spec.name || path.basename(path.dirname(inputPath)) || baseName),
+      width: fw,
+      height: fh,
+      fps,
+      anchor: { x: Number(pv[0]) || Math.floor(fw / 2), y: Number(pv[1]) || fh },
+      frames,
+    });
+  }
+
+  return null;
+}
+
 export async function runBuild(args, root) {
   const input=value(args,'--input',args.find(x=>!x.startsWith('--')));
   const outArg=value(args,'--out');
-  if (!input) throw new Error('Dùng: node sprite-ai.mjs build <asset.json|asset.ascii.json> [--out <Godot asset dir>] [--scale N]');
+  if (!input) throw new Error('Dùng: node sprite-ai.mjs build <source.json|atlas.json|asset.json> [--out <Godot asset dir>] [--scale N]');
   const inputPath=path.resolve(input), scale=value(args,'--scale','1');
   if (!fs.existsSync(inputPath)) throw new Error(`Không thấy input: ${inputPath}`);
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sprite-ai-build-'));
   try {
     const rawInput=fs.readFileSync(inputPath,'utf8').replace(/^\uFEFF/,'');
     const inputSpec=JSON.parse(rawInput);
-    const hasGrid=Array.isArray(inputSpec.grid)
-      ||(Array.isArray(inputSpec.layers)&&inputSpec.layers.some(l=>Array.isArray(l?.grid)))
-      ||(Array.isArray(inputSpec.frames)&&inputSpec.frames.some(f=>Array.isArray(f?.grid)||(Array.isArray(f?.layers)&&f.layers.some(l=>Array.isArray(l?.grid)))));
-    const isAscii=/\.ascii\.json$/i.test(inputPath)||(inputSpec.format!=='sprite-agent'&&hasGrid);
-    const baseName=slug(inputSpec.name||path.basename(inputPath).replace(/(?:\.ascii)?\.json$/i,''));
+    const baseName=slug(inputSpec.name||path.basename(inputPath).replace(/\.json$/i,''));
     let projectPath=inputPath;
-    if (isAscii) {
-      projectPath=path.join(tmp,`${baseName}.json`);
-      run(path.join(root,'ascii2sprite.mjs'),[inputPath,'--out',projectPath,'--json']);
+    if (inputSpec.format !== 'sprite-agent') {
+      const converted = convertPixelArtStudioInput(inputSpec, inputPath, baseName);
+      if (!converted) throw new Error('Input phải là sprite-agent JSON hoặc source.json / atlas.json từ pixel-art-studio.');
+      projectPath = path.join(tmp, `${baseName}.json`);
+      fs.writeFileSync(projectPath, JSON.stringify(converted), 'utf8');
     }
     const project=JSON.parse(fs.readFileSync(projectPath,'utf8').replace(/^\uFEFF/,''));
     const name=slug(project.name||baseName);

@@ -1,4 +1,4 @@
-// lib/selftest.mjs — `node sprite-ai.mjs selftest`: chạy thử cả chuỗi tool bằng dữ liệu tự sinh, in kết quả gọn.
+// lib/selftest.mjs — `node sprite-ai.mjs selftest`: chạy thử cả chuỗi xuất bằng dữ liệu tự sinh, in kết quả gọn.
 // Dùng sau mỗi lần sửa tool (1 lệnh thay cho chạy tay từng phần). Không ghi gì vào thư mục tool.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,7 +23,6 @@ function solidBundle(bp) {
     for (let y = 0; y < h; y++) {
       let row = '';
       for (let x = 0; x < w; x++) {
-        // chừa lề 1px quanh mảnh (tránh cảnh báo EDGE_CLIP), viền 'o' ở rìa vùng vẽ, bo góc 1px
         const inside = x >= 1 && y >= 1 && x <= w - 2 && y <= h - 2;
         const edge = x === 1 || y === 1 || x === w - 2 || y === h - 2;
         const corner = (x <= 1 || x >= w - 2) && (y <= 1 || y >= h - 2);
@@ -35,6 +34,27 @@ function solidBundle(bp) {
     parts[p.id] = rows;
   }
   return { palette: { o: '#1a1426', a: '#c98a5a', b: '#e8b890' }, parts };
+}
+
+function samplePixelArtSource() {
+  const mkFrame = (name, dy) => {
+    const rows = Array.from({ length: 16 }, () => '.'.repeat(16).split(''));
+    for (let y = 4 + dy; y <= 13; y++) {
+      for (let x = 5; x <= 10; x++) {
+        const edge = x === 5 || x === 10 || y === 4 + dy || y === 13;
+        rows[y][x] = edge ? 'o' : (y < 8 + dy ? 'h' : 'b');
+      }
+    }
+    return { name, clip: 'idle', duration_ms: 150, rows: rows.map(r => r.join('')) };
+  };
+  return {
+    version: 1,
+    name: 'hero_test',
+    canvas: [16, 16],
+    pivot: [8, 14],
+    palette: { o: '#1a1426', b: '#384e78', h: '#7ab8ff' },
+    frames: [mkFrame('idle_1', 0), mkFrame('idle_2', 1)],
+  };
 }
 
 export async function runSelfTest(root) {
@@ -64,23 +84,17 @@ export async function runSelfTest(root) {
       const r = run(root, 'rig-build.mjs', ['--blueprint', bpPath, '--parts', path.join(tmp, 'init_parts'), '--init']);
       check('rig --init', r.status === 0 && fs.existsSync(path.join(tmp, 'init_parts', 'bundle.parts.json')), r.stdout.split('\n')[0].slice(0, 80));
     }
-    // 3) ascii → check → pack Godot + GIF
+    // 3) pixel-art-studio source.json → pack Godot + GIF
     {
-      const src = path.join(root, 'presets', 'templates', 'ascii_hero_sample.json');
+      const src = path.join(tmp, 'hero_source.json');
+      fs.writeFileSync(src, JSON.stringify(samplePixelArtSource()));
       const out = path.join(tmp, 'hero');
       const r = run(root, 'sprite-ai.mjs', ['build', src, '--out', out]);
       const files = fs.existsSync(out) ? fs.readdirSync(out) : [];
-      check('pack Godot + GIF', r.json?.ok && files.some(f => f.endsWith('.tres')) && files.some(f => f.endsWith('.tscn')) && files.some(f => f.endsWith('.gif')),
+      check('pixel-art-studio → Godot + GIF', r.json?.ok && files.some(f => f.endsWith('.tres')) && files.some(f => f.endsWith('.tscn')) && files.some(f => f.endsWith('.gif')),
         `${files.length} file, ${r.json?.motionCount ?? '?'} lỗi chuyển động`);
-      const rv = run(root, 'sprite-ai.mjs', ['review', src, '--json']);
-      check('review ASCII', rv.json?.ok, `${rv.json?.issueCount ?? '?'} gợi ý`);
     }
-    // 4) sprite-check trên mẫu skeleton
-    {
-      const r = run(root, 'sprite-check.mjs', [path.join(root, 'presets', 'templates', 'char_alabaster_12bone.json'), '--json']);
-      check('sprite-check 12 xương', r.json?.ok, `${r.json?.errorCount ?? '?'} lỗi, ${r.json?.warningCount ?? '?'} cảnh báo`);
-    }
-    // 5) motion lint: phải bắt được khựng + chân nhấp nhô
+    // 4) motion lint: phải bắt được khựng + chân nhấp nhô
     {
       const mk = (footRow, color) => { const b = new Uint8Array(16 * 16 * 4); for (let y = 2; y <= footRow; y++) for (let x = 6; x < 10; x++) { const o = (y * 16 + x) * 4; b[o] = color; b[o + 3] = 255; } return b; };
       const frozen = motionLint([mk(12, 10), mk(12, 10), mk(12, 20)], 16, 16, { clip: 'idle' }).issues.map(i => i.code);
