@@ -1,0 +1,123 @@
+{
+  "name": "showcase_spritestudio",
+  "title": "Sprite Studio 3.0 — CLI Showcase",
+  "lang": "en",
+  "format": "16_9_360p_fast",
+  "style": "dark_cli_terminal",
+  "assets": {
+    "hero": "../../../SpriteStudio/presets/templates/ascii_hero_sample.json"
+  },
+  "overlays": [
+    { "type": "progress", "y": 356, "h": 4, "color": "#4fd1c5" }
+  ],
+  "shots": [
+    {
+      "id": "s01_intro",
+      "duration": 2.8,
+      "transitionOut": { "type": "wipe_px", "duration": 0.35 },
+      "layers": [
+        { "type": "text", "text": "SPRITE STUDIO 3.0", "x": 320, "y": 78, "scale": 3, "align": "center", "color": "#4fd1c5" },
+        { "type": "text", "text": "AI CLI: ASCII -> QA -> Godot 4", "x": 320, "y": 122, "scale": 2, "align": "center", "color": "#eef2f7", "maxWidth": 560 },
+        { "type": "sprite", "asset": "hero", "x": 320, "y": 230, "anchor": "center", "scale": 5, "checker": true, "shadow": true }
+      ],
+      "captions": [
+        {
+          "at": 0.1,
+          "dur": 2.6,
+          "en": "Zero dependencies · runs on mobile and PC",
+          "vi": "0 dependency · chạy được trên điện thoại và PC"
+        }
+      ],
+      "vo": {
+        "en": "Sprite Studio 3.0 runs directly in Node.js on both mobile and PC.",
+        "vi": "Sprite Studio 3.0 chạy trực tiếp bằng Node.js trên cả điện thoại lẫn PC."
+      }
+    },
+    {
+      "id": "s02_ascii",
+      "duration": 3.0,
+      "transitionOut": { "type": "crossfade", "duration": 0.35 },
+      "layers": [
+        {
+          "type": "terminal",
+          "title": "sprite-ai.mjs build",
+          "x": 28,
+          "y": 46,
+          "w": 310,
+          "h": 220,
+          "lines": [
+            { "type": "cmd", "text": "node sprite-ai.mjs review hero.json", "at": 0.1 },
+            { "type": "muted", "text": "frames: 2 · 1 hint", "at": 1.1 },
+            { "type": "cmd", "text": "node sprite-ai.mjs build hero.json", "at": 1.5 },
+            { "type": "ok", "text": "OK Godot pack + GIF ready", "at": 2.3 }
+          ]
+        },
+        { "type": "ascii_reveal", "asset": "hero", "x": 366, "y": 48, "cellSize": 10, "revealDur": 2.2 }
+      ],
+      "captions": [
+        {
+          "at": 0.2,
+          "dur": 2.6,
+          "en": "From ASCII grid straight to crisp pixels",
+          "vi": "Từ lưới ASCII thành sprite pixel sắc nét"
+        }
+      ],
+      "vo": {
+        "en": "Convert ASCII grids directly into crisp pixel sprites and Godot 4 packs.",
+        "vi": "Chuyển thẳng từ lưới ASCII sang sprite pixel sắc nét và gói Godot 4."
+      }
+    },
+    {
+      "id": "s03_qa",
+      "duration": 2.6,
+      "transitionOut": { "type": "slide", "duration": 0.35 },
+      "layers": [
+        { "type": "text", "text": "AUTO QA & LINT", "x": 32, "y": 30, "scale": 2, "color": "#4fd1c5" },
+        { "type": "lint_overlay", "asset": "hero", "x": 140, "y": 90, "scale": 7, "tags": ["MARGIN OK >=4px", "FOOT ALIGNED", "COLORS <=24"] }
+      ],
+      "captions": [
+        {
+          "at": 0.2,
+          "dur": 2.2,
+          "en": "Automated checks with numeric fix hints",
+          "vi": "Bắt lỗi kỹ thuật kèm cách sửa bằng số"
+        }
+      ],
+      "vo": {
+        "en": "Automatically catch margin, foot drift, and palette issues with exact fixes.",
+        "vi": "Tự động bắt lỗi căn lề, chân trượt và lệch màu kèm hướng dẫn sửa cụ thể."
+      }
+    },
+    {
+      "id": "s04_compare",
+      "duration": 2.6,
+      "layers": [
+        { "type": "text", "en": "BEFORE / AFTER", "vi": "TRƯỚC / SAU", "x": 320, "y": 24, "scale": 2, "align": "center", "color": "#f6ad55" },
+        {
+          "type": "diff_split",
+          "leftAsset": "hero",
+          "rightAsset": "hero",
+          "leftGray": true,
+          "leftLabel": "SILHOUETTE",
+          "rightLabel": "FINAL PIXEL",
+          "x": 110,
+          "y": 62,
+          "w": 420,
+          "h": 216
+        }
+      ],
+      "captions": [
+        {
+          "at": 0.2,
+          "dur": 2.2,
+          "en": "Visual before/after review before export",
+          "vi": "So sánh trực quan trước khi bàn giao"
+        }
+      ],
+      "vo": {
+        "en": "Inspect silhouette versus final color before exporting.",
+        "vi": "So sánh trực quan silhouette và bản màu hoàn chỉnh trước khi xuất file."
+      }
+    }
+  ]
+}

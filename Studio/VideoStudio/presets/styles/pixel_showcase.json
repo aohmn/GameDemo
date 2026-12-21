@@ -1,0 +1,13 @@
+{
+  "bg": "#191528",
+  "panelBg": "#241d38",
+  "panelBorder": "#433463",
+  "terminalBg": "#120e1e",
+  "terminalBar": "#2a2042",
+  "text": "#f7f3ff",
+  "muted": "#b2a4d4",
+  "accent": "#ffcb6b",
+  "accent2": "#82aaff",
+  "danger": "#ff6e7f",
+  "ok": "#98e6a0"
+}

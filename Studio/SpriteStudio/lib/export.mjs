@@ -11,16 +11,16 @@ export function __cliSlug(q) {
 
 export function __cliNormDir(d, clip) {
   const s = String(d || '').trim().toUpperCase();
-  if (['S', 'E', 'N', 'W'].includes(s)) return s;
+  if (['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'].includes(s)) return s;
   const m = { SOUTH: 'S', EAST: 'E', NORTH: 'N', WEST: 'W' };
   if (m[s]) return m[s];
-  const r = /_(south|east|north|west|s|e|n|w)$/i.exec(String(clip || '').trim());
+  const r = /_(south|east|north|west|se|ne|nw|sw|s|e|n|w)$/i.exec(String(clip || '').trim());
   if (!r) return '';
-  return ({ south: 'S', east: 'E', north: 'N', west: 'W', s: 'S', e: 'E', n: 'N', w: 'W' })[r[1].toLowerCase()] || '';
+  return ({ south: 'S', east: 'E', north: 'N', west: 'W', s: 'S', e: 'E', n: 'N', w: 'W', se: 'SE', ne: 'NE', nw: 'NW', sw: 'SW' })[r[1].toLowerCase()] || '';
 }
 
 export function __cliBaseAnim(clip) {
-  return String(clip || '').trim().replace(/_(south|east|north|west|s|e|n|w)$/i, '');
+  return String(clip || '').trim().replace(/_(south|east|north|west|se|ne|nw|sw|s|e|n|w)$/i, '');
 }
 
 export function __cliClipFps(J, clipName, defFps, fr) {
