@@ -1,0 +1,89 @@
+{
+  "name": "breeze",
+  "label": "gió nhẹ",
+  "fps": 8,
+  "loop": true,
+  "length": 1.5,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            1,
+            0,
+            -3
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            2,
+            -2,
+            -5
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            3,
+            0,
+            -8
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            -2,
+            0,
+            -6
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            3,
+            -2,
+            -9
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.75,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            -1,
+            0,
+            4
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            -2,
+            3,
+            7
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            -3,
+            2,
+            10
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            3,
+            2,
+            9
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            -3,
+            4,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

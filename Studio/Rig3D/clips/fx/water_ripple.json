@@ -1,0 +1,137 @@
+{
+  "name": "ripple",
+  "label": "sóng lan",
+  "fps": 10,
+  "loop": true,
+  "length": 0.8,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "waterBase": {
+          "translate": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rippleInner": {
+          "translate": [
+            0,
+            0.8,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            1.5,
+            -1.2,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            18
+          ]
+        },
+        "crest2": {
+          "translate": [
+            -1.5,
+            -1.2,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -18
+          ]
+        },
+        "drop1": {
+          "translate": [
+            0,
+            -2.8,
+            0
+          ]
+        },
+        "drop2": {
+          "translate": [
+            0,
+            -2.8,
+            0
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            -3.6,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.4,
+      "pose": {
+        "waterBase": {
+          "translate": [
+            0,
+            0.4,
+            0
+          ]
+        },
+        "rippleInner": {
+          "translate": [
+            0,
+            -0.3,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            -1.2,
+            -0.4,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -6
+          ]
+        },
+        "crest2": {
+          "translate": [
+            1.2,
+            -0.4,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            6
+          ]
+        },
+        "drop1": {
+          "translate": [
+            -0.8,
+            -1.2,
+            0.5
+          ]
+        },
+        "drop2": {
+          "translate": [
+            0.8,
+            -1.2,
+            -0.5
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            -2,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

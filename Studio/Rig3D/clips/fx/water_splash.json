@@ -1,0 +1,180 @@
+{
+  "name": "splash",
+  "label": "bắn tung tóe",
+  "fps": 12,
+  "loop": false,
+  "length": 0.75,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "rippleInner": {
+          "translate": [
+            0,
+            -0.5,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            1.8,
+            -1,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            22
+          ]
+        },
+        "crest2": {
+          "translate": [
+            -1.8,
+            -1,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -22
+          ]
+        },
+        "drop1": {
+          "translate": [
+            0,
+            -2.5,
+            0
+          ]
+        },
+        "drop2": {
+          "translate": [
+            0,
+            -2.5,
+            0
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            -3.2,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.25,
+      "pose": {
+        "rippleInner": {
+          "translate": [
+            0,
+            1.4,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            -1.2,
+            2.6,
+            0.6
+          ],
+          "rot": [
+            0,
+            0,
+            -12
+          ]
+        },
+        "crest2": {
+          "translate": [
+            1.2,
+            2.6,
+            -0.6
+          ],
+          "rot": [
+            0,
+            0,
+            12
+          ]
+        },
+        "drop1": {
+          "translate": [
+            -2.2,
+            5.2,
+            1.2
+          ]
+        },
+        "drop2": {
+          "translate": [
+            2.2,
+            5.4,
+            -1.2
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            6.8,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.55,
+      "pose": {
+        "rippleInner": {
+          "translate": [
+            0,
+            0.4,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            -2,
+            0.2,
+            1
+          ],
+          "rot": [
+            0,
+            0,
+            -24
+          ]
+        },
+        "crest2": {
+          "translate": [
+            2,
+            0.2,
+            -1
+          ],
+          "rot": [
+            0,
+            0,
+            24
+          ]
+        },
+        "drop1": {
+          "translate": [
+            -3.4,
+            -0.8,
+            1.8
+          ]
+        },
+        "drop2": {
+          "translate": [
+            3.4,
+            -0.8,
+            -1.8
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "sprite",
+  "name": "hero_sword",
+  "recipe": "sword",
+  "paletteRef": "alabaster_dawn",
+  "params": {
+    "material": "steel",
+    "guard": "gold",
+    "grip": "leather",
+    "gem": "gem_ruby"
+  },
+  "seed": 1337
+}

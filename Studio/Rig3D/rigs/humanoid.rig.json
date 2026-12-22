@@ -1,0 +1,309 @@
+{
+  "name": "humanoid_base",
+  "description": "Khung xương người Alabaster Dawn 21 khớp (áo choàng 2 đốt, tóc 2 đốt, tà xẻ 3 mảnh, chân/ủng tách khớp)",
+  "useSharedClips": true,
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.24
+  },
+  "outline": "#1A1423",
+  "materials": {
+    "skin": {
+      "shadow": "#BA7866",
+      "base": "#EDB49B",
+      "highlight": "#FFDFCA",
+      "outline": "#4A221D",
+      "maskColor": "#FFD1A9"
+    },
+    "hair": {
+      "shadow": "#1F1D36",
+      "base": "#363359",
+      "highlight": "#66629E",
+      "outline": "#121021",
+      "maskColor": "#6366F1"
+    },
+    "hairHighlight": {
+      "shadow": "#2E2B4F",
+      "base": "#4E4A80",
+      "highlight": "#8C88CC",
+      "outline": "#18152B",
+      "maskColor": "#818CF8"
+    },
+    "alabaster": {
+      "shadow": "#A89F96",
+      "base": "#EBE5DC",
+      "highlight": "#FFFDF9",
+      "outline": "#302826",
+      "maskColor": "#FFF8EB"
+    },
+    "crimson": {
+      "shadow": "#5E1824",
+      "base": "#9E2A3B",
+      "highlight": "#DB4B56",
+      "outline": "#290A11",
+      "maskColor": "#EF4444"
+    },
+    "teal": {
+      "shadow": "#144F59",
+      "base": "#258791",
+      "highlight": "#5AD4D6",
+      "outline": "#0B2930",
+      "maskColor": "#14B8A6"
+    },
+    "bronze": {
+      "shadow": "#5E3C22",
+      "base": "#9C6938",
+      "highlight": "#DBA863",
+      "outline": "#29180B",
+      "maskColor": "#D97706"
+    },
+    "charcoal": {
+      "shadow": "#191A24",
+      "base": "#2D3042",
+      "highlight": "#494E6B",
+      "outline": "#0D0E14",
+      "maskColor": "#475569"
+    },
+    "leather": {
+      "shadow": "#38211C",
+      "base": "#5C372E",
+      "highlight": "#875446",
+      "outline": "#1C0F0D",
+      "maskColor": "#92400E"
+    },
+    "blade": {
+      "shadow": "#5D6E8A",
+      "base": "#A9BDD9",
+      "highlight": "#F0F6FF",
+      "outline": "#1D263B",
+      "maskColor": "#E2E8F0"
+    },
+    "crystal": {
+      "shadow": "#1BA8A8",
+      "base": "#4DF0E8",
+      "highlight": "#C7FFFC",
+      "outline": "#0E4A4D",
+      "maskColor": "#22D3EE"
+    },
+    "eye": {
+      "base": "#E08B2B",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FBBF24"
+    },
+    "brow": {
+      "base": "#25223D",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#312E81"
+    },
+    "white": {
+      "base": "#FFFDF9",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FFFFFF"
+    }
+  },
+  "bones": [
+    {
+      "id": "hips",
+      "parent": null,
+      "pos": [
+        0,
+        18.2,
+        0
+      ]
+    },
+    {
+      "id": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        1.8,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        10.8,
+        0
+      ]
+    },
+    {
+      "id": "hairTail",
+      "parent": "head",
+      "pos": [
+        2.2,
+        4.2,
+        -3.5
+      ]
+    },
+    {
+      "id": "hairTip",
+      "parent": "hairTail",
+      "pos": [
+        0.8,
+        -5.2,
+        -1.6
+      ]
+    },
+    {
+      "id": "cloak",
+      "parent": "torso",
+      "pos": [
+        2.1,
+        8.8,
+        -1.8
+      ]
+    },
+    {
+      "id": "cloakTip",
+      "parent": "cloak",
+      "pos": [
+        1,
+        -6.2,
+        -1.2
+      ]
+    },
+    {
+      "id": "sash",
+      "parent": "hips",
+      "pos": [
+        -2.8,
+        0.8,
+        -1.9
+      ]
+    },
+    {
+      "id": "skirtL",
+      "parent": "hips",
+      "pos": [
+        3.2,
+        0.4,
+        0
+      ]
+    },
+    {
+      "id": "skirtR",
+      "parent": "hips",
+      "pos": [
+        -3.2,
+        0.4,
+        0
+      ]
+    },
+    {
+      "id": "skirtBack",
+      "parent": "hips",
+      "pos": [
+        0,
+        0.6,
+        -2.1
+      ]
+    },
+    {
+      "id": "armR",
+      "parent": "torso",
+      "pos": [
+        -4.6,
+        8.4,
+        0
+      ]
+    },
+    {
+      "id": "foreR",
+      "parent": "armR",
+      "pos": [
+        -0.6,
+        -5.4,
+        0
+      ]
+    },
+    {
+      "id": "armL",
+      "parent": "torso",
+      "pos": [
+        4.6,
+        8.4,
+        0
+      ]
+    },
+    {
+      "id": "foreL",
+      "parent": "armL",
+      "pos": [
+        0.6,
+        -5.4,
+        0
+      ]
+    },
+    {
+      "id": "thighR",
+      "parent": "hips",
+      "pos": [
+        -2.2,
+        -0.4,
+        0
+      ]
+    },
+    {
+      "id": "shinR",
+      "parent": "thighR",
+      "pos": [
+        0,
+        -7.6,
+        0
+      ]
+    },
+    {
+      "id": "footR",
+      "parent": "shinR",
+      "pos": [
+        0,
+        -7.2,
+        0
+      ],
+      "rot": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "thighL",
+      "parent": "hips",
+      "pos": [
+        2.2,
+        -0.4,
+        0
+      ]
+    },
+    {
+      "id": "shinL",
+      "parent": "thighL",
+      "pos": [
+        0,
+        -7.6,
+        0
+      ]
+    },
+    {
+      "id": "footL",
+      "parent": "shinL",
+      "pos": [
+        0,
+        -7.2,
+        0
+      ],
+      "rot": [
+        0,
+        -10,
+        0
+      ]
+    }
+  ]
+}

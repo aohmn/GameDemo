@@ -1,0 +1,123 @@
+{
+  "name": "idle",
+  "label": "gợn nhẹ",
+  "fps": 8,
+  "loop": true,
+  "length": 1,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "rippleInner": {
+          "translate": [
+            0,
+            0,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            0,
+            -1.6,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            20
+          ]
+        },
+        "crest2": {
+          "translate": [
+            0,
+            -1.6,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -20
+          ]
+        },
+        "drop1": {
+          "translate": [
+            0,
+            -3,
+            0
+          ]
+        },
+        "drop2": {
+          "translate": [
+            0,
+            -3.2,
+            0
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            -4,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.5,
+      "pose": {
+        "rippleInner": {
+          "translate": [
+            0,
+            0.6,
+            0
+          ]
+        },
+        "crest1": {
+          "translate": [
+            0,
+            -1.2,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            14
+          ]
+        },
+        "crest2": {
+          "translate": [
+            0,
+            -1.2,
+            0
+          ],
+          "rot": [
+            0,
+            0,
+            -14
+          ]
+        },
+        "drop1": {
+          "translate": [
+            0,
+            -2.6,
+            0
+          ]
+        },
+        "drop2": {
+          "translate": [
+            0,
+            -2.8,
+            0
+          ]
+        },
+        "drop3": {
+          "translate": [
+            0,
+            -3.4,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

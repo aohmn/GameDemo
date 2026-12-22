@@ -1,0 +1,830 @@
+{
+  "name": "fish_base",
+  "description": "Khung xương cá chuẩn 11 khớp (hàm dưới tách khớp, vây ngực, vây lưng, đuôi 3 đốt, lưỡi câu)",
+  "useSharedClips": false,
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.48
+  },
+  "outline": "#161224",
+  "materials": {
+    "scaleTeal": {
+      "shadow": "#134B5E",
+      "base": "#248EA6",
+      "highlight": "#6BE6ED",
+      "outline": "#0A2533",
+      "maskColor": "#14B8A6"
+    },
+    "scaleDeep": {
+      "shadow": "#191E3B",
+      "base": "#2D3966",
+      "highlight": "#5368AD",
+      "outline": "#0D1021",
+      "maskColor": "#3B82F6"
+    },
+    "belly": {
+      "shadow": "#A89E96",
+      "base": "#EBE3D8",
+      "highlight": "#FFFDF7",
+      "outline": "#2E2726",
+      "maskColor": "#FFF8EB"
+    },
+    "finCoral": {
+      "shadow": "#7A192A",
+      "base": "#C93246",
+      "highlight": "#FF7875",
+      "outline": "#330912",
+      "maskColor": "#EF4444"
+    },
+    "finGold": {
+      "shadow": "#6E431E",
+      "base": "#BA7B32",
+      "highlight": "#F2C166",
+      "outline": "#2E1A09",
+      "maskColor": "#F59E0B"
+    },
+    "crystal": {
+      "shadow": "#199E9E",
+      "base": "#52F5ED",
+      "highlight": "#D4FFFC",
+      "outline": "#0B474A",
+      "maskColor": "#22D3EE"
+    },
+    "eye": {
+      "base": "#F59E0B",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FBBF24"
+    },
+    "pupil": {
+      "base": "#171429",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#0F172A"
+    },
+    "white": {
+      "base": "#FFFDF9",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FFFFFF"
+    },
+    "mouthDark": {
+      "shadow": "#2B0D16",
+      "base": "#4A1826",
+      "highlight": "#6E283B",
+      "outline": "#1A070D",
+      "maskColor": "#881337"
+    },
+    "hookBronze": {
+      "shadow": "#593A1E",
+      "base": "#9E6D3B",
+      "highlight": "#E6B46E",
+      "outline": "#26170A",
+      "maskColor": "#D97706"
+    }
+  },
+  "bones": [
+    {
+      "id": "root",
+      "parent": null,
+      "pos": [
+        0,
+        14.5,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "root",
+      "pos": [
+        0,
+        0.2,
+        3
+      ]
+    },
+    {
+      "id": "jaw",
+      "parent": "head",
+      "pos": [
+        0,
+        -1.35,
+        1.2
+      ]
+    },
+    {
+      "id": "pectoralR",
+      "parent": "root",
+      "pos": [
+        -3.1,
+        -1.2,
+        2
+      ]
+    },
+    {
+      "id": "pectoralL",
+      "parent": "root",
+      "pos": [
+        3.1,
+        -1.2,
+        2
+      ]
+    },
+    {
+      "id": "dorsal",
+      "parent": "root",
+      "pos": [
+        0,
+        3.4,
+        -0.4
+      ]
+    },
+    {
+      "id": "midBody",
+      "parent": "root",
+      "pos": [
+        0,
+        0,
+        -2.6
+      ]
+    },
+    {
+      "id": "pelvicFin",
+      "parent": "midBody",
+      "pos": [
+        0,
+        -2.5,
+        -0.4
+      ]
+    },
+    {
+      "id": "tailBase",
+      "parent": "midBody",
+      "pos": [
+        0,
+        0.1,
+        -4.4
+      ]
+    },
+    {
+      "id": "tailFin",
+      "parent": "tailBase",
+      "pos": [
+        0,
+        0.1,
+        -2.4
+      ]
+    },
+    {
+      "id": "hook",
+      "parent": "root",
+      "pos": [
+        0,
+        5.5,
+        11.2
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0.4,
+        0.4
+      ],
+      "radius": [
+        3.35,
+        3.9,
+        4.6
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        2.35,
+        0.2
+      ],
+      "radius": [
+        2.45,
+        1.85,
+        4.1
+      ],
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -1.85,
+        0.5
+      ],
+      "radius": [
+        2.65,
+        1.95,
+        4.1
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "root",
+      "type": "sphere",
+      "pos": [
+        -3,
+        0.6,
+        0.6
+      ],
+      "radius": [
+        0.65,
+        0.9,
+        1.1
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "root",
+      "type": "sphere",
+      "pos": [
+        3,
+        0.6,
+        0.6
+      ],
+      "radius": [
+        0.65,
+        0.9,
+        1.1
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0.45,
+        1.4
+      ],
+      "radius": [
+        2.95,
+        3.15,
+        3.1
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        1.85,
+        1.4
+      ],
+      "radius": [
+        2.15,
+        1.5,
+        2.7
+      ],
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.05,
+        3.9
+      ],
+      "radius": [
+        1.9,
+        1.35,
+        1.85
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.95,
+        2.7
+      ],
+      "radius": [
+        1.45,
+        0.95,
+        1.6
+      ],
+      "material": "mouthDark"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -2.6,
+        1.1,
+        -0.3
+      ],
+      "to": [
+        -2.8,
+        -1.3,
+        0.5
+      ],
+      "r0": 0.62,
+      "r1": 0.45,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        2.6,
+        1.1,
+        -0.3
+      ],
+      "to": [
+        2.8,
+        -1.3,
+        0.5
+      ],
+      "r0": 0.62,
+      "r1": 0.45,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        0,
+        2.4,
+        2.4
+      ],
+      "to": [
+        0,
+        4.1,
+        0.4
+      ],
+      "r0": 0.6,
+      "r1": 0.35,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        0,
+        2.5,
+        2.5
+      ],
+      "radius": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.45,
+        1.05,
+        2.65
+      ],
+      "radius": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "material": "eye"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.88,
+        1.05,
+        2.75
+      ],
+      "radius": [
+        0.45,
+        0.52,
+        0.45
+      ],
+      "material": "pupil"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.95,
+        1.32,
+        2.9
+      ],
+      "radius": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "material": "white"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.45,
+        1.05,
+        2.65
+      ],
+      "radius": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "material": "eye"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.88,
+        1.05,
+        2.75
+      ],
+      "radius": [
+        0.45,
+        0.52,
+        0.45
+      ],
+      "material": "pupil"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.95,
+        1.32,
+        2.9
+      ],
+      "radius": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "material": "white"
+    },
+    {
+      "bone": "jaw",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.35,
+        1.9
+      ],
+      "radius": [
+        1.75,
+        1.05,
+        2.45
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "jaw",
+      "type": "box",
+      "pos": [
+        0,
+        0.1,
+        3.3
+      ],
+      "size": [
+        2.3,
+        0.7,
+        1.2
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        2.2
+      ],
+      "to": [
+        0,
+        3.8,
+        -0.6
+      ],
+      "r0": 0.75,
+      "r1": 0.35,
+      "material": "finCoral"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        0.4
+      ],
+      "to": [
+        0,
+        4.4,
+        -2.6
+      ],
+      "r0": 0.72,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.5,
+        -1.4
+      ],
+      "to": [
+        0,
+        2.8,
+        -3.6
+      ],
+      "r0": 0.6,
+      "r1": 0.28,
+      "material": "finGold"
+    },
+    {
+      "bone": "pectoralR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        -3.4,
+        -1,
+        -2.4
+      ],
+      "r0": 0.65,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "pectoralR",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        -0.3
+      ],
+      "to": [
+        -2.8,
+        -2.1,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.26,
+      "material": "finGold"
+    },
+    {
+      "bone": "pectoralL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        3.4,
+        -1,
+        -2.4
+      ],
+      "r0": 0.65,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "pectoralL",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        -0.3
+      ],
+      "to": [
+        2.8,
+        -2.1,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.26,
+      "material": "finGold"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0.8
+      ],
+      "to": [
+        0,
+        0.1,
+        -4.4
+      ],
+      "r0": 2.85,
+      "r1": 1.55,
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        -1.1,
+        0.6
+      ],
+      "to": [
+        0,
+        -0.5,
+        -4
+      ],
+      "r0": 2,
+      "r1": 1,
+      "material": "belly"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        1.5,
+        0.6
+      ],
+      "to": [
+        0,
+        0.9,
+        -4
+      ],
+      "r0": 1.85,
+      "r1": 0.9,
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "pelvicFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0.4
+      ],
+      "to": [
+        0,
+        -2.4,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.25,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailBase",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        0,
+        0.1,
+        -2.4
+      ],
+      "r0": 1.45,
+      "r1": 0.95,
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0
+      ],
+      "to": [
+        0,
+        4.1,
+        -4.6
+      ],
+      "r0": 0.78,
+      "r1": 0.34,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.2,
+        0
+      ],
+      "to": [
+        0,
+        -3.7,
+        -4.2
+      ],
+      "r0": 0.75,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0.2,
+        -3.1
+      ],
+      "r0": 0.85,
+      "r1": 0.4,
+      "material": "finGold"
+    },
+    {
+      "bone": "tailFin",
+      "type": "sphere",
+      "pos": [
+        0,
+        0,
+        -0.4
+      ],
+      "radius": [
+        0.85,
+        0.95,
+        0.85
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "hook",
+      "type": "capsule",
+      "from": [
+        0,
+        0.5,
+        0
+      ],
+      "to": [
+        0,
+        8.2,
+        0.2
+      ],
+      "r0": 0.22,
+      "r1": 0.2,
+      "material": "white"
+    },
+    {
+      "bone": "hook",
+      "type": "sphere",
+      "pos": [
+        0,
+        -0.1,
+        0
+      ],
+      "radius": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "hook",
+      "type": "capsule",
+      "from": [
+        0,
+        0.6,
+        0
+      ],
+      "to": [
+        0,
+        -0.7,
+        -0.6
+      ],
+      "r0": 0.34,
+      "r1": 0.28,
+      "material": "hookBronze"
+    }
+  ]
+}

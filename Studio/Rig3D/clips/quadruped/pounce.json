@@ -1,0 +1,263 @@
+{
+  "name": "pounce",
+  "label": "vồ mồi",
+  "fps": 12,
+  "loop": false,
+  "length": 0.9,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            -2,
+            -1.2
+          ],
+          "rot": [
+            10,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rot": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -42,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            72,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -42,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            72,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            -36,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            64,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            -36,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            64,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -24,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.35,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            3.6,
+            1.8
+          ],
+          "rot": [
+            -22,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            -8,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "jaw": {
+          "rot": [
+            34,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -56,
+            0,
+            -10
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            18,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -56,
+            0,
+            10
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            18,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            46,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            46,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.72,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            0.2,
+            0.6
+          ],
+          "rot": [
+            8,
+            0,
+            0
+          ]
+        },
+        "jaw": {
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -22,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -22,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -12,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

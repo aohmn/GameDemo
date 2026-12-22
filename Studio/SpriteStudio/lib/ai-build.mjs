@@ -135,7 +135,7 @@ function convertPixelArtStudioInput(spec, inputPath, baseName) {
 export async function runBuild(args, root) {
   const input=value(args,'--input',args.find(x=>!x.startsWith('--')));
   const outArg=value(args,'--out');
-  if (!input) throw new Error('Dùng: node sprite-ai.mjs build <source.json|atlas.json|asset.json> [--out <Godot asset dir>] [--scale N]');
+  if (!input) throw new Error('Dùng: node sprite-ai.mjs build <asset.json|source.json|atlas.json> [--out <Godot asset dir>] [--scale N]');
   const inputPath=path.resolve(input), scale=value(args,'--scale','1');
   if (!fs.existsSync(inputPath)) throw new Error(`Không thấy input: ${inputPath}`);
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'sprite-ai-build-'));
@@ -146,7 +146,7 @@ export async function runBuild(args, root) {
     let projectPath=inputPath;
     if (inputSpec.format !== 'sprite-agent') {
       const converted = convertPixelArtStudioInput(inputSpec, inputPath, baseName);
-      if (!converted) throw new Error('Input phải là sprite-agent JSON hoặc source.json / atlas.json từ pixel-art-studio.');
+      if (!converted) throw new Error('Input phải là JSON format "sprite-agent" hoặc source.json / atlas.json legacy pixel-art-studio.');
       projectPath = path.join(tmp, `${baseName}.json`);
       fs.writeFileSync(projectPath, JSON.stringify(converted), 'utf8');
     }

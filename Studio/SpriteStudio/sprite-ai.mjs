@@ -10,15 +10,16 @@ import { motionLint, fmtMotion } from './lib/motion.mjs';
 
 const args = process.argv.slice(2);
 const help = () => console.log(`Dùng:
-  node sprite-ai.mjs build <asset.json|asset.ascii.json> [--out <Godot asset dir>] [--scale N]
+  node sprite-ai.mjs build <asset.json> [--out <Godot asset dir>] [--scale N]
   node sprite-ai.mjs review <file.ascii.json> [--json] [--full]
   node sprite-ai.mjs selftest
 
 build: checker + Godot 4 runtime pack + GIF preview theo clip/góc.
   Mặc định xuất vào ./<tên-asset>/ trong thư mục chạy lệnh.
+  Input: JSON format "sprite-agent", hoặc source.json/atlas.json legacy pixel-art-studio (không nhận *.ascii.json).
 review: gợi ý silhouette/palette/pixel rời + KIỂM CHUYỂN ĐỘNG (frame khựng, giật, chỗ nối vòng, chân trượt) kèm cách sửa bằng số.
   Mặc định in JSON nén chỉ gồm issues[]; --full thêm số đo từng frame.
-selftest: chạy thử cả chuỗi (ascii→check→pack+GIF→rig 15/7 xương→motion) sau khi sửa tool; in 1 dòng kết quả.`);
+selftest: chạy thử cả chuỗi (source.json legacy → check → pack+GIF → motion) sau khi sửa tool; in 1 dòng kết quả.`);
 if (args[0] === 'build') {
   try { await (await import('./lib/ai-build.mjs')).runBuild(args.slice(1), path.dirname(fileURLToPath(import.meta.url))); }
   catch (e) { console.error(JSON.stringify({ok:false,error:e.message})); process.exit(1); }

@@ -1,0 +1,225 @@
+{
+  "name": "run",
+  "label": "phi nước đại",
+  "fps": 12,
+  "loop": true,
+  "length": 0.56,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            1.4,
+            0.4
+          ],
+          "rot": [
+            -14,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            -6,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "jaw": {
+          "rot": [
+            14,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -46,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            22,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -38,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            26,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            38,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            18,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            34,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            20,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            6,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            10,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.28,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            -0.4,
+            -0.2
+          ],
+          "rot": [
+            14,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            10,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rot": [
+            -16,
+            0,
+            0
+          ]
+        },
+        "jaw": {
+          "rot": [
+            4,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            34,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            28,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            30,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            -44,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            36,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            -40,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -18,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

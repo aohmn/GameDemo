@@ -1,0 +1,181 @@
+{
+  "name": "wind_gust",
+  "description": "Luồng gió xoáy phong cách Alabaster Dawn kèm lá bay",
+  "useSharedClips": false,
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.65
+  },
+  "outline": "#162A36",
+  "materials": {
+    "windWhite": {
+      "shadow": "#9ED9E6",
+      "base": "#DCF9FF",
+      "highlight": "#FFFFFF",
+      "outline": "#276C80",
+      "maskColor": "#E0F2FE"
+    },
+    "windTeal": {
+      "shadow": "#2B8FA3",
+      "base": "#6EE7EB",
+      "highlight": "#CCFFFC",
+      "outline": "#124957",
+      "maskColor": "#2DD4BF"
+    },
+    "leaf": {
+      "shadow": "#236B42",
+      "base": "#52C46B",
+      "highlight": "#B8FA8E",
+      "outline": "#113620",
+      "maskColor": "#4ADE80"
+    }
+  },
+  "bones": [
+    {
+      "id": "windRoot",
+      "parent": null,
+      "pos": [
+        0,
+        14,
+        0
+      ]
+    },
+    {
+      "id": "gust1",
+      "parent": "windRoot",
+      "pos": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "id": "gust2",
+      "parent": "windRoot",
+      "pos": [
+        0,
+        -1.5,
+        0
+      ]
+    },
+    {
+      "id": "leaf1",
+      "parent": "windRoot",
+      "pos": [
+        4.5,
+        3.5,
+        2.5
+      ]
+    },
+    {
+      "id": "leaf2",
+      "parent": "windRoot",
+      "pos": [
+        -4.5,
+        -1,
+        -2
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "gust1",
+      "type": "capsule",
+      "from": [
+        -6,
+        1,
+        2
+      ],
+      "to": [
+        0,
+        2.5,
+        4.5
+      ],
+      "r0": 0.35,
+      "r1": 0.95,
+      "material": "windWhite"
+    },
+    {
+      "bone": "gust1",
+      "type": "capsule",
+      "from": [
+        0,
+        2.5,
+        4.5
+      ],
+      "to": [
+        6.5,
+        1,
+        -1
+      ],
+      "r0": 0.95,
+      "r1": 0.35,
+      "material": "windTeal"
+    },
+    {
+      "bone": "gust2",
+      "type": "capsule",
+      "from": [
+        5.5,
+        -1,
+        -2.5
+      ],
+      "to": [
+        0,
+        -2,
+        -4.5
+      ],
+      "r0": 0.32,
+      "r1": 0.85,
+      "material": "windTeal"
+    },
+    {
+      "bone": "gust2",
+      "type": "capsule",
+      "from": [
+        0,
+        -2,
+        -4.5
+      ],
+      "to": [
+        -6,
+        -0.5,
+        1.5
+      ],
+      "r0": 0.85,
+      "r1": 0.32,
+      "material": "windWhite"
+    },
+    {
+      "bone": "leaf1",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": [
+        1.3,
+        0.45,
+        0.85
+      ],
+      "material": "leaf"
+    },
+    {
+      "bone": "leaf2",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": [
+        1.2,
+        0.45,
+        0.8
+      ],
+      "material": "leaf"
+    }
+  ]
+}

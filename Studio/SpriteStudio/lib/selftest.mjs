@@ -1,4 +1,4 @@
-// lib/selftest.mjs — `node sprite-ai.mjs selftest`: kiểm tra xuất Godot/GIF từ PixelArtStudio + motion lint.
+// lib/selftest.mjs — `node sprite-ai.mjs selftest`: kiểm tra xuất Godot/GIF từ JSON legacy pixel-art-studio + motion lint.
 // Không ghi gì vào thư mục tool.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -40,14 +40,14 @@ export async function runSelfTest(root) {
   const results = [];
   const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   try {
-    // 1) pixel-art-studio source.json → pack Godot + GIF
+    // 1) JSON legacy pixel-art-studio (source.json) → pack Godot + GIF
     {
       const src = path.join(tmp, 'hero_source.json');
       fs.writeFileSync(src, JSON.stringify(samplePixelArtSource()));
       const out = path.join(tmp, 'hero');
       const r = run(root, 'sprite-ai.mjs', ['build', src, '--out', out]);
       const files = fs.existsSync(out) ? fs.readdirSync(out) : [];
-      check('pixel-art-studio → Godot + GIF', r.json?.ok && files.some(f => f.endsWith('.tres')) && files.some(f => f.endsWith('.tscn')) && files.some(f => f.endsWith('.gif')),
+      check('legacy pixel-art-studio → Godot + GIF', r.json?.ok && files.some(f => f.endsWith('.tres')) && files.some(f => f.endsWith('.tscn')) && files.some(f => f.endsWith('.gif')),
         `${files.length} file, ${r.json?.motionCount ?? '?'} lỗi chuyển động`);
     }
     // 2) motion lint: phải bắt được khựng + chân nhấp nhô

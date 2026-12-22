@@ -1,0 +1,9 @@
+{
+  "kind": "sprite",
+  "name": "camp_fire",
+  "recipe": "campfire",
+  "params": {
+    "flame": "ember"
+  },
+  "seed": 1337
+}

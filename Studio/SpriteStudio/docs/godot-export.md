@@ -5,7 +5,7 @@
 ## Headless CLI (AI CLI, không cần giao diện)
 - **Xuất Godot runtime pack + sheet trong suốt + GIF preview**:
   `node sprite-ai.mjs build <file.json> [--out <thư-mục-assets>] [--scale N]`
-  (`<file.json>` = `source.json` / `atlas.json` của PixelArtStudio hoặc JSON `format: "sprite-agent"`; `*.ascii.json` không được `build` trực tiếp — chỉ dùng với `sprite-ai.mjs review` hoặc layer ASCII của VideoStudio.)
+  (`<file.json>` = JSON `format: "sprite-agent"`, hoặc `source.json` / `atlas.json` legacy `pixel-art-studio`; `*.ascii.json` không được `build` trực tiếp — chỉ dùng với `sprite-ai.mjs review` hoặc layer ASCII của VideoStudio. Output của `Pixel CLI KIT` đã tự xuất Godot `.tres`, không đi qua `build`.)
 
   Lệnh này là đường bàn giao mặc định: checker + Godot runtime pack + GIF animation preview. Các cờ nâng cao của `sprite-check.mjs` vẫn sẵn cho AI khi cần debug hoặc tùy biến export.
   Mặc định xuất vào `./<name>/` trong thư mục chạy lệnh, tạo `<name>_sheet.png`, `<name>.asset.json`, `<name>.tres`, `<name>.tscn`; GIF preview được ghi cạnh pack theo clip/góc. Đường dẫn `--out` tương đối cũng tính từ thư mục chạy lệnh.
@@ -49,25 +49,28 @@
   `node sprite-check.mjs <sprite.json> --preview-scene out.png [--theme studio|grass|desert|dungeon|water] [--map-dir <dir>] [--ref-sprite hero.png]`
   *(Alias cũ `--preview-map` vẫn hoạt động.)*
 - **Cảnh báo mảng đặc / bóng vuông**: tự động cảnh báo khi `kind: "tree" | "foliage" | "bush" | "plant" | "prop"` có độ đặc gần như khối chữ nhật hoặc cạnh thẳng cắt cụt quá dài.
-- **Khóa bảng màu chung (`presets/`)**:
-  - Liệt kê toàn bộ preset & template bằng `node sprite-check.mjs --list-presets`.
-  - Preset đa thể loại sẵn có: `fantasy_hd2d`, `retro_16`, `cyber_neon` (và giữ `map_tan_thu` tương thích ngược).
-  - Bật kiểm màu bằng `--palette fantasy_hd2d` (hoặc `"palette_preset": "fantasy_hd2d"` ngay trong JSON) — cảnh báo theo CIELAB ΔE kèm màu gần nhất.
-  - 3 mẫu dải viền lặp ngang 1 cạnh: `presets/templates/edge_grass_dirt.json`, `edge_grass_river.json`, `edge_grass_pond.json`.
+- **Kiểm bảng màu (`--palette` / `palette_preset`)**:
+  - Repo không còn thư mục `presets/` đi kèm; `--list-presets` vẫn chạy nhưng chỉ liệt kê những gì có trong `presets/` (hiện trống).
+  - Truyền file palette JSON trực tiếp: `--palette <file.palette.json>` hoặc `"palette_preset": "<file.json>"` trong JSON. File nhận object màu `{ "tên": "#hex" }` hoặc `{ "palette": {...}, "outline": "#...", "defaultDeltaE": 12 }`; đường dẫn tương đối tính từ thư mục chạy lệnh. Cảnh báo theo CIELAB ΔE kèm màu gần nhất; không tìm thấy file thì CLI chỉ in cảnh báo "không tìm thấy bảng màu preset".
 - **Cấu hình theo từng repo game (`sprite-studio.config.json`, tùy chọn)**:
-  Đặt ở thư mục gốc dự án của bạn (CLI tự dò ngược từ file JSON đầu vào) hoặc truyền `--config <file>`:
+  Đặt ở thư mục gốc dự án của bạn (CLI tự dò ngược từ thư mục file JSON đầu vào) hoặc truyền `--config <file>`:
   ```json
   {
-    "engine": "generic",
-    "defaultPalette": "fantasy_hd2d",
+    "engine": "godot",
+    "defaultPalette": "palettes/my.palette.json",
     "defaultPpu": 32,
     "defaultPad": 1,
+    "defaultScale": 2,
     "previewTheme": "grass",
     "mapDir": "assets/maps/world_1",
     "refSprite": "assets/hero.png",
-    "exportDir": "assets/sprites"
+    "exportDir": "assets/sprites",
+    "sourceDir": "src/sprites",
+    "maxColors": 32,
+    "alphaScissor": true
   }
   ```
+  - `"engine": "generic"` ép tắt xuất Godot (`--no-godot`); `exportDir` chỉ có tác dụng khi có cờ `--export-pack`; `defaultPalette` tính tương đối theo thư mục chạy lệnh.
 
 ## Lệnh bàn giao AI (Godot 4 + animation preview)
 
@@ -77,4 +80,4 @@ Dùng một lệnh cuối task, không cần người dùng mở giao diện ho�
 node "$TOOL/sprite-ai.mjs" build .sprite-work/hero_source.json --out assets/sprites/hero
 ```
 
-Input `source.json` / `atlas.json` từ PixelArtStudio hoặc JSON `sprite-agent` đi thẳng vào checker. Output gồm Godot runtime `.tres`, scene `.tscn`, texture sheet và metadata `.asset.json`, cùng một GIF cho mỗi clip/góc có từ hai frame trở lên. Frame preview dùng nearest-neighbor; GIF giới hạn palette 256 màu theo định dạng.
+Input `source.json` / `atlas.json` legacy `pixel-art-studio` hoặc JSON `format: "sprite-agent"` đi thẳng vào checker. Output gồm Godot runtime `.tres`, scene `.tscn`, texture sheet và metadata `.asset.json`, cùng một GIF cho mỗi clip/góc có từ hai frame trở lên. Frame preview dùng nearest-neighbor; GIF giới hạn palette 256 màu theo định dạng.

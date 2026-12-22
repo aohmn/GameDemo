@@ -1,0 +1,328 @@
+{
+  "name": "oak_breeze",
+  "description": "Cây cổ thụ nhiều tầng tán đung đưa theo gió theo độ trễ từng nhánh",
+  "useSharedClips": false,
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.18
+  },
+  "outline": "#14181F",
+  "materials": {
+    "bark": {
+      "shadow": "#3B231A",
+      "base": "#69412F",
+      "highlight": "#9C654B",
+      "outline": "#1C0F0B",
+      "maskColor": "#78350F"
+    },
+    "leafDark": {
+      "shadow": "#144234",
+      "base": "#236B4E",
+      "highlight": "#3EA372",
+      "outline": "#0A211A",
+      "maskColor": "#15803D"
+    },
+    "leafMid": {
+      "shadow": "#1D5E3C",
+      "base": "#359457",
+      "highlight": "#6EE084",
+      "outline": "#0D2E1D",
+      "maskColor": "#22C55E"
+    },
+    "leafTop": {
+      "shadow": "#2C7341",
+      "base": "#57B85E",
+      "highlight": "#B5FA8E",
+      "outline": "#133B1F",
+      "maskColor": "#86EFAC"
+    },
+    "blossom": {
+      "shadow": "#9E2A4A",
+      "base": "#F472B6",
+      "highlight": "#FBCFE8",
+      "outline": "#4A0D22",
+      "maskColor": "#EC4899"
+    }
+  },
+  "bones": [
+    {
+      "id": "trunkBase",
+      "parent": null,
+      "pos": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "trunkMid",
+      "parent": "trunkBase",
+      "pos": [
+        0,
+        8.5,
+        0
+      ]
+    },
+    {
+      "id": "canopyMain",
+      "parent": "trunkMid",
+      "pos": [
+        0,
+        7.5,
+        0
+      ]
+    },
+    {
+      "id": "canopyL",
+      "parent": "trunkMid",
+      "pos": [
+        5.5,
+        5.2,
+        1
+      ]
+    },
+    {
+      "id": "canopyR",
+      "parent": "trunkMid",
+      "pos": [
+        -5.5,
+        5,
+        -0.6
+      ]
+    },
+    {
+      "id": "canopyTop",
+      "parent": "canopyMain",
+      "pos": [
+        0.4,
+        5.4,
+        -0.4
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "trunkBase",
+      "type": "capsule",
+      "from": [
+        0,
+        -2,
+        0
+      ],
+      "to": [
+        0,
+        8.5,
+        0
+      ],
+      "r0": 3.6,
+      "r1": 2.3,
+      "material": "bark"
+    },
+    {
+      "bone": "trunkBase",
+      "type": "capsule",
+      "from": [
+        -1.5,
+        -1.6,
+        1.4
+      ],
+      "to": [
+        -4.2,
+        -2.5,
+        2.8
+      ],
+      "r0": 1.5,
+      "r1": 0.7,
+      "material": "bark"
+    },
+    {
+      "bone": "trunkBase",
+      "type": "capsule",
+      "from": [
+        1.6,
+        -1.6,
+        -1.2
+      ],
+      "to": [
+        4,
+        -2.5,
+        -2.4
+      ],
+      "r0": 1.4,
+      "r1": 0.7,
+      "material": "bark"
+    },
+    {
+      "bone": "trunkMid",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        7.5,
+        0
+      ],
+      "r0": 2.2,
+      "r1": 1.4,
+      "material": "bark"
+    },
+    {
+      "bone": "trunkMid",
+      "type": "capsule",
+      "from": [
+        0,
+        2.8,
+        0
+      ],
+      "to": [
+        5.5,
+        5.2,
+        1
+      ],
+      "r0": 1.2,
+      "r1": 0.75,
+      "material": "bark"
+    },
+    {
+      "bone": "trunkMid",
+      "type": "capsule",
+      "from": [
+        0,
+        3.2,
+        0
+      ],
+      "to": [
+        -5.5,
+        5,
+        -0.6
+      ],
+      "r0": 1.2,
+      "r1": 0.75,
+      "material": "bark"
+    },
+    {
+      "bone": "canopyMain",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "radius": [
+        7.6,
+        6.2,
+        7.2
+      ],
+      "material": "leafMid"
+    },
+    {
+      "bone": "canopyMain",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -1.8,
+        0.8
+      ],
+      "radius": [
+        6.8,
+        3.6,
+        6.6
+      ],
+      "material": "leafDark"
+    },
+    {
+      "bone": "canopyL",
+      "type": "ellipsoid",
+      "pos": [
+        1.4,
+        0.8,
+        0.6
+      ],
+      "radius": [
+        5.2,
+        4.4,
+        5
+      ],
+      "material": "leafMid"
+    },
+    {
+      "bone": "canopyL",
+      "type": "sphere",
+      "pos": [
+        3.2,
+        2.2,
+        2.4
+      ],
+      "radius": [
+        1,
+        1,
+        1
+      ],
+      "material": "blossom"
+    },
+    {
+      "bone": "canopyR",
+      "type": "ellipsoid",
+      "pos": [
+        -1.4,
+        0.8,
+        -0.4
+      ],
+      "radius": [
+        5.2,
+        4.4,
+        5
+      ],
+      "material": "leafDark"
+    },
+    {
+      "bone": "canopyR",
+      "type": "sphere",
+      "pos": [
+        -3.4,
+        1.8,
+        2.2
+      ],
+      "radius": [
+        1,
+        1,
+        1
+      ],
+      "material": "blossom"
+    },
+    {
+      "bone": "canopyTop",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        1.6,
+        0
+      ],
+      "radius": [
+        5.6,
+        4.4,
+        5.2
+      ],
+      "material": "leafTop"
+    },
+    {
+      "bone": "canopyTop",
+      "type": "sphere",
+      "pos": [
+        -1.2,
+        3.2,
+        2.2
+      ],
+      "radius": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "material": "blossom"
+    }
+  ]
+}

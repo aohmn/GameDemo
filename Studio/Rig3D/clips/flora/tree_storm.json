@@ -1,0 +1,89 @@
+{
+  "name": "storm",
+  "label": "gió bão",
+  "fps": 12,
+  "loop": true,
+  "length": 0.9,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            3,
+            -2,
+            -9
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            4,
+            -5,
+            -12
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            6,
+            -4,
+            -18
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            -4,
+            4,
+            -14
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            6,
+            -6,
+            -20
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.45,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            -2,
+            2,
+            10
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            -3,
+            6,
+            14
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            -4,
+            4,
+            18
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            5,
+            -4,
+            16
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            -4,
+            8,
+            22
+          ]
+        }
+      }
+    }
+  ]
+}

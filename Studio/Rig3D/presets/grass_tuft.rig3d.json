@@ -1,0 +1,428 @@
+{
+  "name": "grass_tuft",
+  "description": "Bụi cỏ xanh & hoa dại 6 nhánh uốn lượn theo sóng gió",
+  "useSharedClips": false,
+  "canvas": {
+    "size": 64,
+    "pitch": 22,
+    "scale": 1.75
+  },
+  "outline": "#111A14",
+  "materials": {
+    "soil": {
+      "shadow": "#2E1E16",
+      "base": "#523728",
+      "highlight": "#78533E",
+      "outline": "#170F0B",
+      "maskColor": "#78350F"
+    },
+    "grassDark": {
+      "shadow": "#14422B",
+      "base": "#247042",
+      "highlight": "#45AD62",
+      "outline": "#0A2416",
+      "maskColor": "#15803D"
+    },
+    "grassLite": {
+      "shadow": "#2B7338",
+      "base": "#58B852",
+      "highlight": "#B2F279",
+      "outline": "#143B1B",
+      "maskColor": "#4ADE80"
+    },
+    "petal": {
+      "shadow": "#B83254",
+      "base": "#FB7185",
+      "highlight": "#FFE4E6",
+      "outline": "#4C0519",
+      "maskColor": "#F43F5E"
+    },
+    "pollen": {
+      "base": "#FDE047",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FACC15"
+    }
+  },
+  "bones": [
+    {
+      "id": "base",
+      "parent": null,
+      "pos": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "id": "bladeC",
+      "parent": "base",
+      "pos": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "bladeL",
+      "parent": "base",
+      "pos": [
+        2.8,
+        0.3,
+        0.6
+      ]
+    },
+    {
+      "id": "bladeR",
+      "parent": "base",
+      "pos": [
+        -2.8,
+        0.3,
+        -0.4
+      ]
+    },
+    {
+      "id": "bladeF",
+      "parent": "base",
+      "pos": [
+        0.4,
+        0.3,
+        2.6
+      ]
+    },
+    {
+      "id": "bladeB",
+      "parent": "base",
+      "pos": [
+        -0.6,
+        0.3,
+        -2.6
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "base",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.4,
+        0
+      ],
+      "radius": [
+        5.4,
+        1.4,
+        5.2
+      ],
+      "material": "soil"
+    },
+    {
+      "bone": "bladeC",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0.4,
+        10.2,
+        0.2
+      ],
+      "r0": 1.1,
+      "r1": 0.25,
+      "material": "grassLite"
+    },
+    {
+      "bone": "bladeC",
+      "type": "sphere",
+      "pos": [
+        0.5,
+        10.8,
+        0.2
+      ],
+      "radius": [
+        1.3,
+        0.9,
+        1.3
+      ],
+      "material": "petal"
+    },
+    {
+      "bone": "bladeC",
+      "type": "sphere",
+      "pos": [
+        0.5,
+        11.2,
+        0.2
+      ],
+      "radius": [
+        0.65,
+        0.55,
+        0.65
+      ],
+      "material": "pollen"
+    },
+    {
+      "bone": "bladeL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        2.8,
+        8.2,
+        0.8
+      ],
+      "r0": 1,
+      "r1": 0.24,
+      "material": "grassLite"
+    },
+    {
+      "bone": "bladeR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        -2.8,
+        8.4,
+        -0.6
+      ],
+      "r0": 1,
+      "r1": 0.24,
+      "material": "grassDark"
+    },
+    {
+      "bone": "bladeF",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0.8,
+        7.6,
+        2.4
+      ],
+      "r0": 0.95,
+      "r1": 0.24,
+      "material": "grassLite"
+    },
+    {
+      "bone": "bladeF",
+      "type": "sphere",
+      "pos": [
+        0.9,
+        8,
+        2.5
+      ],
+      "radius": [
+        1,
+        0.75,
+        1
+      ],
+      "material": "petal"
+    },
+    {
+      "bone": "bladeB",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        -0.8,
+        8.8,
+        -2.4
+      ],
+      "r0": 1.05,
+      "r1": 0.25,
+      "material": "grassDark"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "label": "đung đưa",
+      "fps": 8,
+      "loop": true,
+      "length": 1.2,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "bladeC": {
+              "rot": [
+                0,
+                0,
+                -4
+              ]
+            },
+            "bladeL": {
+              "rot": [
+                0,
+                0,
+                -6
+              ]
+            },
+            "bladeR": {
+              "rot": [
+                0,
+                0,
+                -5
+              ]
+            },
+            "bladeF": {
+              "rot": [
+                3,
+                0,
+                -4
+              ]
+            },
+            "bladeB": {
+              "rot": [
+                -3,
+                0,
+                -5
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "pose": {
+            "bladeC": {
+              "rot": [
+                2,
+                0,
+                6
+              ]
+            },
+            "bladeL": {
+              "rot": [
+                2,
+                0,
+                8
+              ]
+            },
+            "bladeR": {
+              "rot": [
+                -2,
+                0,
+                7
+              ]
+            },
+            "bladeF": {
+              "rot": [
+                -2,
+                0,
+                6
+              ]
+            },
+            "bladeB": {
+              "rot": [
+                2,
+                0,
+                7
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "sway": {
+      "label": "sóng gió",
+      "fps": 12,
+      "loop": true,
+      "length": 0.9,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "bladeC": {
+              "rot": [
+                4,
+                0,
+                -14
+              ]
+            },
+            "bladeL": {
+              "rot": [
+                6,
+                0,
+                -18
+              ]
+            },
+            "bladeR": {
+              "rot": [
+                -4,
+                0,
+                -10
+              ]
+            },
+            "bladeF": {
+              "rot": [
+                8,
+                0,
+                -12
+              ]
+            },
+            "bladeB": {
+              "rot": [
+                -6,
+                0,
+                -16
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.45,
+          "pose": {
+            "bladeC": {
+              "rot": [
+                -4,
+                0,
+                16
+              ]
+            },
+            "bladeL": {
+              "rot": [
+                -4,
+                0,
+                18
+              ]
+            },
+            "bladeR": {
+              "rot": [
+                6,
+                0,
+                16
+              ]
+            },
+            "bladeF": {
+              "rot": [
+                -6,
+                0,
+                14
+              ]
+            },
+            "bladeB": {
+              "rot": [
+                6,
+                0,
+                18
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -3,9 +3,9 @@
 Khi làm video có sprite hoặc giới thiệu công cụ, **luôn dùng cả 2 tool theo đúng thứ tự**:
 
 ## 1. Tạo / kiểm asset bằng `SpriteStudio/`
-Đầu vào `sprite-ai.mjs build` là `source.json` / `atlas.json` của PixelArtStudio hoặc JSON `format: "sprite-agent"`.
+Đầu vào `sprite-ai.mjs build` là JSON `format: "sprite-agent"` hoặc `source.json` / `atlas.json` legacy `pixel-art-studio`. Output của `Studio/Pixel CLI KIT/` (`pixel2d.json` + `.tres`) không đi qua `build` — Pixel2D đã xuất Godot 4 `.tres` riêng; ảnh `atlas.png` / `preview.png` của Pixel2D có thể nhúng vào VideoStudio dưới dạng PNG tĩnh hoặc spritesheet (`frameW`/`frameH`).
 ```sh
-node SpriteStudio/sprite-ai.mjs build .sprite-work/hero_source.json --out .video-work/hero_pack --scale 2
+node SpriteStudio/sprite-ai.mjs build .sprite-work/hero.asset.json --out .video-work/hero_pack --scale 2
 ```
 Với ASCII JSON (`*.ascii.json`): chỉ `review` được (và VideoStudio vẫn nhận trực tiếp làm asset — xem mục 2), **không** truyền vào `build`:
 ```sh

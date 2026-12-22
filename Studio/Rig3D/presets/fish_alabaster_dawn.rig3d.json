@@ -1,0 +1,2338 @@
+{
+  "format": "studio-rig3d",
+  "version": "1.0",
+  "name": "fish_alabaster_dawn",
+  "description": "Cá linh ngọc phong cách Alabaster Dawn với vảy lam ngọc, vây san hô đỏ rực, hàm dưới tách khớp và lưỡi câu mồi pha lê — kèm animation bơi (swim), cắn câu (bite) và quẩy mạnh (thrash).",
+  "useSharedClips": false,
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.48
+  },
+  "outline": "#161224",
+  "materials": {
+    "scaleTeal": {
+      "shadow": "#134B5E",
+      "base": "#248EA6",
+      "highlight": "#6BE6ED",
+      "outline": "#0A2533",
+      "maskColor": "#14B8A6"
+    },
+    "scaleDeep": {
+      "shadow": "#191E3B",
+      "base": "#2D3966",
+      "highlight": "#5368AD",
+      "outline": "#0D1021",
+      "maskColor": "#3B82F6"
+    },
+    "belly": {
+      "shadow": "#A89E96",
+      "base": "#EBE3D8",
+      "highlight": "#FFFDF7",
+      "outline": "#2E2726",
+      "maskColor": "#FFF8EB"
+    },
+    "finCoral": {
+      "shadow": "#7A192A",
+      "base": "#C93246",
+      "highlight": "#FF7875",
+      "outline": "#330912",
+      "maskColor": "#EF4444"
+    },
+    "finGold": {
+      "shadow": "#6E431E",
+      "base": "#BA7B32",
+      "highlight": "#F2C166",
+      "outline": "#2E1A09",
+      "maskColor": "#F59E0B"
+    },
+    "crystal": {
+      "shadow": "#199E9E",
+      "base": "#52F5ED",
+      "highlight": "#D4FFFC",
+      "outline": "#0B474A",
+      "maskColor": "#22D3EE"
+    },
+    "eye": {
+      "base": "#F59E0B",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FBBF24"
+    },
+    "pupil": {
+      "base": "#171429",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#0F172A"
+    },
+    "white": {
+      "base": "#FFFDF9",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FFFFFF"
+    },
+    "mouthDark": {
+      "shadow": "#2B0D16",
+      "base": "#4A1826",
+      "highlight": "#6E283B",
+      "outline": "#1A070D",
+      "maskColor": "#881337"
+    },
+    "hookBronze": {
+      "shadow": "#593A1E",
+      "base": "#9E6D3B",
+      "highlight": "#E6B46E",
+      "outline": "#26170A",
+      "maskColor": "#D97706"
+    }
+  },
+  "bones": [
+    {
+      "id": "root",
+      "parent": null,
+      "pos": [
+        0,
+        14.5,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "root",
+      "pos": [
+        0,
+        0.2,
+        3
+      ]
+    },
+    {
+      "id": "jaw",
+      "parent": "head",
+      "pos": [
+        0,
+        -1.35,
+        1.2
+      ]
+    },
+    {
+      "id": "pectoralR",
+      "parent": "root",
+      "pos": [
+        -3.1,
+        -1.2,
+        2
+      ]
+    },
+    {
+      "id": "pectoralL",
+      "parent": "root",
+      "pos": [
+        3.1,
+        -1.2,
+        2
+      ]
+    },
+    {
+      "id": "dorsal",
+      "parent": "root",
+      "pos": [
+        0,
+        3.4,
+        -0.4
+      ]
+    },
+    {
+      "id": "midBody",
+      "parent": "root",
+      "pos": [
+        0,
+        0,
+        -2.6
+      ]
+    },
+    {
+      "id": "pelvicFin",
+      "parent": "midBody",
+      "pos": [
+        0,
+        -2.5,
+        -0.4
+      ]
+    },
+    {
+      "id": "tailBase",
+      "parent": "midBody",
+      "pos": [
+        0,
+        0.1,
+        -4.4
+      ]
+    },
+    {
+      "id": "tailFin",
+      "parent": "tailBase",
+      "pos": [
+        0,
+        0.1,
+        -2.4
+      ]
+    },
+    {
+      "id": "hook",
+      "parent": "root",
+      "pos": [
+        0,
+        5.5,
+        11.2
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0.4,
+        0.4
+      ],
+      "radius": [
+        3.35,
+        3.9,
+        4.6
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        2.35,
+        0.2
+      ],
+      "radius": [
+        2.45,
+        1.85,
+        4.1
+      ],
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "root",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -1.85,
+        0.5
+      ],
+      "radius": [
+        2.65,
+        1.95,
+        4.1
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "root",
+      "type": "sphere",
+      "pos": [
+        -3,
+        0.6,
+        0.6
+      ],
+      "radius": [
+        0.65,
+        0.9,
+        1.1
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "root",
+      "type": "sphere",
+      "pos": [
+        3,
+        0.6,
+        0.6
+      ],
+      "radius": [
+        0.65,
+        0.9,
+        1.1
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        0.45,
+        1.4
+      ],
+      "radius": [
+        2.95,
+        3.15,
+        3.1
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        1.85,
+        1.4
+      ],
+      "radius": [
+        2.15,
+        1.5,
+        2.7
+      ],
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.05,
+        3.9
+      ],
+      "radius": [
+        1.9,
+        1.35,
+        1.85
+      ],
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.95,
+        2.7
+      ],
+      "radius": [
+        1.45,
+        0.95,
+        1.6
+      ],
+      "material": "mouthDark"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -2.6,
+        1.1,
+        -0.3
+      ],
+      "to": [
+        -2.8,
+        -1.3,
+        0.5
+      ],
+      "r0": 0.62,
+      "r1": 0.45,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        2.6,
+        1.1,
+        -0.3
+      ],
+      "to": [
+        2.8,
+        -1.3,
+        0.5
+      ],
+      "r0": 0.62,
+      "r1": 0.45,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        0,
+        2.4,
+        2.4
+      ],
+      "to": [
+        0,
+        4.1,
+        0.4
+      ],
+      "r0": 0.6,
+      "r1": 0.35,
+      "material": "finGold"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        0,
+        2.5,
+        2.5
+      ],
+      "radius": [
+        0.65,
+        0.65,
+        0.65
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.45,
+        1.05,
+        2.65
+      ],
+      "radius": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "material": "eye"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.88,
+        1.05,
+        2.75
+      ],
+      "radius": [
+        0.45,
+        0.52,
+        0.45
+      ],
+      "material": "pupil"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        -2.95,
+        1.32,
+        2.9
+      ],
+      "radius": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "material": "white"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.45,
+        1.05,
+        2.65
+      ],
+      "radius": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "material": "eye"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.88,
+        1.05,
+        2.75
+      ],
+      "radius": [
+        0.45,
+        0.52,
+        0.45
+      ],
+      "material": "pupil"
+    },
+    {
+      "bone": "head",
+      "type": "sphere",
+      "pos": [
+        2.95,
+        1.32,
+        2.9
+      ],
+      "radius": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "material": "white"
+    },
+    {
+      "bone": "jaw",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.35,
+        1.9
+      ],
+      "radius": [
+        1.75,
+        1.05,
+        2.45
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "jaw",
+      "type": "box",
+      "pos": [
+        0,
+        0.1,
+        3.3
+      ],
+      "size": [
+        2.3,
+        0.7,
+        1.2
+      ],
+      "material": "belly"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        2.2
+      ],
+      "to": [
+        0,
+        3.8,
+        -0.6
+      ],
+      "r0": 0.75,
+      "r1": 0.35,
+      "material": "finCoral"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        0.4
+      ],
+      "to": [
+        0,
+        4.4,
+        -2.6
+      ],
+      "r0": 0.72,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "dorsal",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.5,
+        -1.4
+      ],
+      "to": [
+        0,
+        2.8,
+        -3.6
+      ],
+      "r0": 0.6,
+      "r1": 0.28,
+      "material": "finGold"
+    },
+    {
+      "bone": "pectoralR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        -3.4,
+        -1,
+        -2.4
+      ],
+      "r0": 0.65,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "pectoralR",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        -0.3
+      ],
+      "to": [
+        -2.8,
+        -2.1,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.26,
+      "material": "finGold"
+    },
+    {
+      "bone": "pectoralL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        3.4,
+        -1,
+        -2.4
+      ],
+      "r0": 0.65,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "pectoralL",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.4,
+        -0.3
+      ],
+      "to": [
+        2.8,
+        -2.1,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.26,
+      "material": "finGold"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0.8
+      ],
+      "to": [
+        0,
+        0.1,
+        -4.4
+      ],
+      "r0": 2.85,
+      "r1": 1.55,
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        -1.1,
+        0.6
+      ],
+      "to": [
+        0,
+        -0.5,
+        -4
+      ],
+      "r0": 2,
+      "r1": 1,
+      "material": "belly"
+    },
+    {
+      "bone": "midBody",
+      "type": "capsule",
+      "from": [
+        0,
+        1.5,
+        0.6
+      ],
+      "to": [
+        0,
+        0.9,
+        -4
+      ],
+      "r0": 1.85,
+      "r1": 0.9,
+      "material": "scaleDeep"
+    },
+    {
+      "bone": "pelvicFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0.4
+      ],
+      "to": [
+        0,
+        -2.4,
+        -2.2
+      ],
+      "r0": 0.55,
+      "r1": 0.25,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailBase",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0.4
+      ],
+      "to": [
+        0,
+        0.1,
+        -2.4
+      ],
+      "r0": 1.45,
+      "r1": 0.95,
+      "material": "scaleTeal"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0.2,
+        0
+      ],
+      "to": [
+        0,
+        4.1,
+        -4.6
+      ],
+      "r0": 0.78,
+      "r1": 0.34,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.2,
+        0
+      ],
+      "to": [
+        0,
+        -3.7,
+        -4.2
+      ],
+      "r0": 0.75,
+      "r1": 0.32,
+      "material": "finCoral"
+    },
+    {
+      "bone": "tailFin",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        0.2,
+        -3.1
+      ],
+      "r0": 0.85,
+      "r1": 0.4,
+      "material": "finGold"
+    },
+    {
+      "bone": "tailFin",
+      "type": "sphere",
+      "pos": [
+        0,
+        0,
+        -0.4
+      ],
+      "radius": [
+        0.85,
+        0.95,
+        0.85
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "hook",
+      "type": "capsule",
+      "from": [
+        0,
+        0.5,
+        0
+      ],
+      "to": [
+        0,
+        8.2,
+        0.2
+      ],
+      "r0": 0.22,
+      "r1": 0.2,
+      "material": "white"
+    },
+    {
+      "bone": "hook",
+      "type": "sphere",
+      "pos": [
+        0,
+        -0.1,
+        0
+      ],
+      "radius": [
+        0.78,
+        0.78,
+        0.78
+      ],
+      "material": "crystal"
+    },
+    {
+      "bone": "hook",
+      "type": "capsule",
+      "from": [
+        0,
+        0.6,
+        0
+      ],
+      "to": [
+        0,
+        -0.7,
+        -0.6
+      ],
+      "r0": 0.34,
+      "r1": 0.28,
+      "material": "hookBronze"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "label": "lơ lửng",
+      "fps": 8,
+      "loop": true,
+      "length": 1,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                -4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                2,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -10,
+                -8
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                10,
+                8
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -6
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -12,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                8
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -16,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -20,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                0,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                2
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.9,
+                0
+              ],
+              "rot": [
+                0,
+                -4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                7,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                14,
+                10
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -14,
+                -10
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                6
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                12,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -8
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                16,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                20,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                0.7,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                -2
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "swim": {
+      "label": "bơi",
+      "fps": 12,
+      "loop": true,
+      "length": 0.8,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.2,
+                0.4
+              ],
+              "rot": [
+                0,
+                10,
+                -3
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                3,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -24,
+                -14
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -16,
+                12
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -12
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -22,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                14
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -26,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -30,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                0.2,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                3
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.9,
+                -0.3
+              ],
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                6,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                12,
+                8
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -12,
+                -8
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                4
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                4
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                14,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                26,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                0.8,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.2,
+                0.4
+              ],
+              "rot": [
+                0,
+                -10,
+                3
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                8,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                3,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                16,
+                -12
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                24,
+                14
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                12
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                22,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -14
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                26,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                30,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                0.2,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                -3
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                -0.6,
+                -0.3
+              ],
+              "rot": [
+                2,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                -4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                6,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -12,
+                8
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                12,
+                -8
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -4
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                8,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -4
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -14,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -26,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -0.4,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "bite": {
+      "label": "cắn câu",
+      "fps": 12,
+      "loop": false,
+      "length": 1.2,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                -0.2,
+                -2.2
+              ],
+              "rot": [
+                4,
+                4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -6,
+                -4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -14,
+                -10
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                14,
+                10
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -6
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -12,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                6
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -16,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -1.2,
+                0.2
+              ],
+              "rot": [
+                -4,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.8,
+                0.4
+              ],
+              "rot": [
+                -14,
+                -6,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -8,
+                6,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                42,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                24,
+                -26
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -24,
+                26
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                10
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                20,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -10
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                26,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                30,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -2.4,
+                -2
+              ],
+              "rot": [
+                14,
+                0,
+                4
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.44,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                2.2,
+                3.6
+              ],
+              "rot": [
+                -18,
+                6,
+                4
+              ]
+            },
+            "head": {
+              "rot": [
+                -4,
+                -4,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                58,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -36,
+                -30
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                36,
+                30
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -16
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -26,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                16
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -32,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -38,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -4.4,
+                -3.5
+              ],
+              "rot": [
+                16,
+                0,
+                -4
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.62,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                3,
+                4
+              ],
+              "rot": [
+                -10,
+                -10,
+                -8
+              ]
+            },
+            "head": {
+              "rot": [
+                4,
+                -8,
+                0
+              ]
+            },
+            "jaw": {
+              "rot": [
+                -4,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -44,
+                -34
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                44,
+                34
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -18
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                28,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -16
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                34,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                40,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -5.8,
+                -3.3
+              ],
+              "rot": [
+                10,
+                8,
+                8
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.86,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                0.8,
+                1.2
+              ],
+              "rot": [
+                14,
+                16,
+                12
+              ]
+            },
+            "head": {
+              "rot": [
+                6,
+                10,
+                6
+              ]
+            },
+            "jaw": {
+              "rot": [
+                -4,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                30,
+                -24
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -30,
+                24
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                18
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -32,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                18
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -38,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -42,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -6.4,
+                -3.1
+              ],
+              "rot": [
+                -14,
+                -10,
+                -10
+              ]
+            }
+          }
+        },
+        {
+          "t": 1.08,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                1.6,
+                1.8
+              ],
+              "rot": [
+                -6,
+                -12,
+                -10
+              ]
+            },
+            "head": {
+              "rot": [
+                -2,
+                -8,
+                -4
+              ]
+            },
+            "jaw": {
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -30,
+                -24
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                30,
+                24
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -14
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                24,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -14
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                28,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                34,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -5.8,
+                -3.3
+              ],
+              "rot": [
+                6,
+                10,
+                8
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "thrash": {
+      "label": "quẩy mạnh",
+      "fps": 14,
+      "loop": true,
+      "length": 0.72,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                3,
+                0.8
+              ],
+              "rot": [
+                -22,
+                -20,
+                -22
+              ]
+            },
+            "head": {
+              "rot": [
+                -6,
+                -14,
+                -10
+              ]
+            },
+            "jaw": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -42,
+                -34
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                42,
+                34
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -24
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                34,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -20
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                40,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                44,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -4.8,
+                -3.4
+              ],
+              "rot": [
+                22,
+                16,
+                18
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.18,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                -0.5,
+                0.2
+              ],
+              "rot": [
+                18,
+                22,
+                24
+              ]
+            },
+            "head": {
+              "rot": [
+                6,
+                16,
+                10
+              ]
+            },
+            "jaw": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                38,
+                -28
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -38,
+                28
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                24
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -34,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                20
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -42,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -46,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -6.4,
+                -3.6
+              ],
+              "rot": [
+                -18,
+                -18,
+                -20
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                3.6,
+                -0.6
+              ],
+              "rot": [
+                -28,
+                16,
+                26
+              ]
+            },
+            "head": {
+              "rot": [
+                -8,
+                14,
+                12
+              ]
+            },
+            "jaw": {
+              "rot": [
+                20,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                -44,
+                -36
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                44,
+                36
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                26
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                -32,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                22
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                -38,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                -44,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -4.6,
+                -3.3
+              ],
+              "rot": [
+                26,
+                -14,
+                -22
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.54,
+          "pose": {
+            "root": {
+              "translate": [
+                0,
+                -0.8,
+                0.6
+              ],
+              "rot": [
+                16,
+                -24,
+                -24
+              ]
+            },
+            "head": {
+              "rot": [
+                8,
+                -16,
+                -12
+              ]
+            },
+            "jaw": {
+              "rot": [
+                2,
+                0,
+                0
+              ]
+            },
+            "pectoralR": {
+              "rot": [
+                0,
+                40,
+                -30
+              ]
+            },
+            "pectoralL": {
+              "rot": [
+                0,
+                -40,
+                30
+              ]
+            },
+            "dorsal": {
+              "rot": [
+                0,
+                0,
+                -24
+              ]
+            },
+            "midBody": {
+              "rot": [
+                0,
+                36,
+                0
+              ]
+            },
+            "pelvicFin": {
+              "rot": [
+                0,
+                0,
+                -22
+              ]
+            },
+            "tailBase": {
+              "rot": [
+                0,
+                42,
+                0
+              ]
+            },
+            "tailFin": {
+              "rot": [
+                0,
+                48,
+                0
+              ]
+            },
+            "hook": {
+              "translate": [
+                0,
+                -6.6,
+                -3.5
+              ],
+              "rot": [
+                -16,
+                20,
+                20
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

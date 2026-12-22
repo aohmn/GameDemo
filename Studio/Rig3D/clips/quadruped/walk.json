@@ -1,0 +1,365 @@
+{
+  "name": "walk",
+  "label": "đi",
+  "fps": 10,
+  "loop": true,
+  "length": 0.8,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            4,
+            -4,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -26,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            14,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            22,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            20,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            22,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            16,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -8,
+            -10,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            6,
+            -12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.2,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            2,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            6,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            4,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            36,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            4,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            6,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            10,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.4,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            0,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            4,
+            4,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            22,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            20,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -26,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            14,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            -24,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            12,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            22,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            16,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -8,
+            10,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            6,
+            12,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.6,
+      "pose": {
+        "root": {
+          "translate": [
+            0,
+            0.7,
+            0
+          ]
+        },
+        "chest": {
+          "rot": [
+            2,
+            0,
+            0
+          ]
+        },
+        "frontUpperR": {
+          "rot": [
+            4,
+            0,
+            0
+          ]
+        },
+        "frontLowerR": {
+          "rot": [
+            36,
+            0,
+            0
+          ]
+        },
+        "frontUpperL": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "frontLowerL": {
+          "rot": [
+            6,
+            0,
+            0
+          ]
+        },
+        "backUpperR": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "backLowerR": {
+          "rot": [
+            6,
+            0,
+            0
+          ]
+        },
+        "backUpperL": {
+          "rot": [
+            4,
+            0,
+            0
+          ]
+        },
+        "backLowerL": {
+          "rot": [
+            32,
+            0,
+            0
+          ]
+        },
+        "tail1": {
+          "rot": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "tail2": {
+          "rot": [
+            10,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

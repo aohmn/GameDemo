@@ -1,0 +1,89 @@
+{
+  "name": "idle",
+  "label": "đứng yên",
+  "fps": 6,
+  "loop": true,
+  "length": 1.6,
+  "keys": [
+    {
+      "t": 0,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            0,
+            0,
+            -1
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            0,
+            0,
+            -2
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            0,
+            0,
+            -3
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            0,
+            0,
+            -2
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            0,
+            0,
+            -3
+          ]
+        }
+      }
+    },
+    {
+      "t": 0.8,
+      "pose": {
+        "trunkMid": {
+          "rot": [
+            1,
+            0,
+            2
+          ]
+        },
+        "canopyMain": {
+          "rot": [
+            1,
+            1,
+            3
+          ]
+        },
+        "canopyL": {
+          "rot": [
+            2,
+            0,
+            4
+          ]
+        },
+        "canopyR": {
+          "rot": [
+            -1,
+            0,
+            3
+          ]
+        },
+        "canopyTop": {
+          "rot": [
+            2,
+            2,
+            5
+          ]
+        }
+      }
+    }
+  ]
+}

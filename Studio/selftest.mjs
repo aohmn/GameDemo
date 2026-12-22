@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * selftest.mjs — one-command health check for the whole Studio (0 npm dependencies).
- * Runs: PixelArtStudio + SpriteStudio + Rig3D + VideoStudio selftests, reviews every VideoStudio template,
+ * Runs: Pixel CLI KIT (Pixel2D) + SpriteStudio + Rig3D + VideoStudio selftests, reviews every VideoStudio template,
  * and smoke-tests bundle.mjs (Godot + YouTube) on a template. Prints "SELFTEST OK n/n" on success.
  *
  *   node selftest.mjs
@@ -24,12 +24,7 @@ const work = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-selftest-'));
 
 try {
   // 1. Per-tool selftests
-  const py = ['python3', 'python'].find(c => run(c, ['--version']).status === 0);
-  if (py) {
-    const r = run(py, [path.join(ROOT, 'PixelArtStudio/scripts/selftest.py')]);
-    check('PixelArtStudio selftest', r.status === 0, tail(r));
-  } else check('PixelArtStudio selftest', false, 'python3 not found (needs Python 3.10+ and Pillow)');
-  for (const tool of ['SpriteStudio/sprite-ai.mjs', 'Rig3D/rig3d.mjs', 'VideoStudio/video-ai.mjs']) {
+  for (const tool of ['Pixel CLI KIT/pixel2d.mjs', 'SpriteStudio/sprite-ai.mjs', 'Rig3D/rig3d.mjs', 'VideoStudio/video-ai.mjs']) {
     const r = run('node', [path.join(ROOT, tool), 'selftest'], { cwd: work });
     check(`${tool.split('/')[0]} selftest`, r.status === 0 && /SELFTEST OK/.test(r.stdout || ''), tail(r));
   }
