@@ -1,0 +1,2976 @@
+{
+  "format": "studio-rig3d",
+  "version": "1.0",
+  "name": "survivor_vn",
+  "description": "Nhân vật sinh tồn đời thường bối cảnh Việt Nam / Đông Á kiểu Project Zomboid. Tóc trắng có đuôi tóc 2 đốt, khuôn mặt pixel v2 (mắt dọc, lông mày, mũi, tai, tóc mái rẽ lệch), trang phục tách lớp (layer: body/hair/bottom/top/outerwear/gear/weapon), có animation vật lý thứ cấp (tóc, vạt áo khoác, ba lô) khi đi & chạy. Hệ trục chuẩn: +Z trước, -X phải (R), +X trái (L).",
+  "canvas": {
+    "size": 64,
+    "pitch": 20,
+    "scale": 1.38
+  },
+  "outline": "#1C1821",
+  "materials": {
+    "skin": {
+      "shadow": "#B57862",
+      "base": "#E0A88A",
+      "highlight": "#F5D0B5",
+      "outline": "#42241F",
+      "maskColor": "#FFD1A9"
+    },
+    "hair": {
+      "shadow": "#7D8496",
+      "base": "#CBD2DE",
+      "highlight": "#F4F7FC",
+      "outline": "#232633",
+      "maskColor": "#E6E6FA"
+    },
+    "jacket": {
+      "shadow": "#314231",
+      "base": "#4E6648",
+      "highlight": "#738E65",
+      "outline": "#1D261D",
+      "maskColor": "#556B2F"
+    },
+    "shirt": {
+      "shadow": "#9AA0A8",
+      "base": "#CFD4DC",
+      "highlight": "#EDEFF4",
+      "outline": "#262830",
+      "maskColor": "#E0E4EC"
+    },
+    "bandana": {
+      "shadow": "#7A2B26",
+      "base": "#B34436",
+      "highlight": "#DB6A52",
+      "outline": "#381514",
+      "maskColor": "#FF5733"
+    },
+    "pants": {
+      "shadow": "#212630",
+      "base": "#343B47",
+      "highlight": "#505A6B",
+      "outline": "#141820",
+      "maskColor": "#4682B4"
+    },
+    "pack": {
+      "shadow": "#5C4C35",
+      "base": "#8A7350",
+      "highlight": "#B89D72",
+      "outline": "#2E251A",
+      "maskColor": "#DAA520"
+    },
+    "tarp": {
+      "shadow": "#334552",
+      "base": "#4F6B7A",
+      "highlight": "#7898A8",
+      "outline": "#1C2730",
+      "maskColor": "#00CED1"
+    },
+    "boot": {
+      "shadow": "#2E231D",
+      "base": "#4B3A2E",
+      "highlight": "#705947",
+      "outline": "#191310",
+      "maskColor": "#8B4513"
+    },
+    "metal": {
+      "shadow": "#4B1F24",
+      "base": "#8A3338",
+      "highlight": "#C95552",
+      "outline": "#241115",
+      "maskColor": "#DC143C"
+    },
+    "steel": {
+      "shadow": "#5E6673",
+      "base": "#9BA3B0",
+      "highlight": "#D4DBE6",
+      "outline": "#21252B",
+      "maskColor": "#C0C0C0"
+    },
+    "eye": {
+      "base": "#1C2230",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#00FFFF"
+    },
+    "brow": {
+      "base": "#484F60",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#696969"
+    },
+    "mouth": {
+      "base": "#9C5F52",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#CD5C5C"
+    },
+    "white": {
+      "base": "#F2F4F8",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#FFFFFF"
+    }
+  },
+  "bones": [
+    {
+      "id": "hips",
+      "parent": null,
+      "pos": [
+        0,
+        16,
+        0
+      ]
+    },
+    {
+      "id": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        1.5,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        11.4,
+        0
+      ]
+    },
+    {
+      "id": "hairTail",
+      "parent": "head",
+      "pos": [
+        0,
+        4.6,
+        -4.4
+      ]
+    },
+    {
+      "id": "hairTip",
+      "parent": "hairTail",
+      "pos": [
+        0,
+        -4.4,
+        -1.8
+      ]
+    },
+    {
+      "id": "jacketFlap",
+      "parent": "torso",
+      "pos": [
+        0,
+        1.4,
+        -2.5
+      ]
+    },
+    {
+      "id": "bandanaTail",
+      "parent": "torso",
+      "pos": [
+        1,
+        9.2,
+        -2.5
+      ]
+    },
+    {
+      "id": "pack",
+      "parent": "torso",
+      "pos": [
+        0,
+        5.2,
+        -4
+      ]
+    },
+    {
+      "id": "armR",
+      "parent": "torso",
+      "pos": [
+        -5.1,
+        8.8,
+        0
+      ]
+    },
+    {
+      "id": "foreR",
+      "parent": "armR",
+      "pos": [
+        -0.5,
+        -5.4,
+        0
+      ]
+    },
+    {
+      "id": "armL",
+      "parent": "torso",
+      "pos": [
+        5.1,
+        8.8,
+        0
+      ]
+    },
+    {
+      "id": "foreL",
+      "parent": "armL",
+      "pos": [
+        0.5,
+        -5.4,
+        0
+      ]
+    },
+    {
+      "id": "thighR",
+      "parent": "hips",
+      "pos": [
+        -2.7,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "id": "shinR",
+      "parent": "thighR",
+      "pos": [
+        0,
+        -7.2,
+        0
+      ]
+    },
+    {
+      "id": "footR",
+      "parent": "shinR",
+      "pos": [
+        0,
+        -6.2,
+        0
+      ],
+      "rot": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "thighL",
+      "parent": "hips",
+      "pos": [
+        2.7,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "id": "shinL",
+      "parent": "thighL",
+      "pos": [
+        0,
+        -7.2,
+        0
+      ]
+    },
+    {
+      "id": "footL",
+      "parent": "shinL",
+      "pos": [
+        0,
+        -6.2,
+        0
+      ],
+      "rot": [
+        0,
+        -10,
+        0
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "layer": "bottom",
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        7.8,
+        3.2,
+        4.6
+      ],
+      "material": "pants"
+    },
+    {
+      "layer": "gear",
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "size": [
+        8.2,
+        1.4,
+        5
+      ],
+      "material": "boot"
+    },
+    {
+      "layer": "gear",
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        1,
+        2.6
+      ],
+      "size": [
+        1.8,
+        1.4,
+        0.7
+      ],
+      "material": "steel"
+    },
+    {
+      "layer": "gear",
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        4.3,
+        -0.2,
+        -0.2
+      ],
+      "size": [
+        2.4,
+        3.8,
+        3.2
+      ],
+      "material": "pack"
+    },
+    {
+      "layer": "gear",
+      "bone": "hips",
+      "type": "capsule",
+      "from": [
+        -4,
+        0.8,
+        0.6
+      ],
+      "to": [
+        -4,
+        -2,
+        0.6
+      ],
+      "r0": 1,
+      "r1": 1,
+      "material": "tarp"
+    },
+    {
+      "layer": "top",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        0,
+        5,
+        0
+      ],
+      "size": [
+        7.2,
+        9.2,
+        4
+      ],
+      "material": "shirt"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        -2.7,
+        5,
+        0.25
+      ],
+      "size": [
+        3,
+        9.6,
+        4.7
+      ],
+      "material": "jacket"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        2.7,
+        5,
+        0.25
+      ],
+      "size": [
+        3,
+        9.6,
+        4.7
+      ],
+      "material": "jacket"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        0,
+        5.2,
+        -1.6
+      ],
+      "size": [
+        8.2,
+        9.4,
+        1.8
+      ],
+      "material": "jacket"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "jacketFlap",
+      "type": "box",
+      "pos": [
+        0,
+        -1.8,
+        -0.4
+      ],
+      "size": [
+        8.4,
+        3.8,
+        1.2
+      ],
+      "material": "jacket"
+    },
+    {
+      "layer": "gear",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        -2.2,
+        9.5,
+        0.1
+      ],
+      "size": [
+        1.2,
+        0.8,
+        5.1
+      ],
+      "material": "pack"
+    },
+    {
+      "layer": "gear",
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        2.2,
+        9.5,
+        0.1
+      ],
+      "size": [
+        1.2,
+        0.8,
+        5.1
+      ],
+      "material": "pack"
+    },
+    {
+      "layer": "gear",
+      "bone": "torso",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        9.8,
+        0.2
+      ],
+      "radius": [
+        4.1,
+        1.5,
+        3
+      ],
+      "material": "bandana"
+    },
+    {
+      "layer": "gear",
+      "bone": "bandanaTail",
+      "type": "box",
+      "pos": [
+        0,
+        -1.8,
+        -0.6
+      ],
+      "size": [
+        2.2,
+        3.8,
+        0.9
+      ],
+      "material": "bandana"
+    },
+    {
+      "layer": "gear",
+      "bone": "pack",
+      "type": "box",
+      "pos": [
+        0,
+        0,
+        -1
+      ],
+      "size": [
+        6.6,
+        8,
+        3.4
+      ],
+      "material": "pack"
+    },
+    {
+      "layer": "gear",
+      "bone": "pack",
+      "type": "box",
+      "pos": [
+        0,
+        -1.6,
+        -2.7
+      ],
+      "size": [
+        4.8,
+        3.2,
+        1.2
+      ],
+      "material": "pack"
+    },
+    {
+      "layer": "gear",
+      "bone": "pack",
+      "type": "box",
+      "pos": [
+        0,
+        2.1,
+        -2.7
+      ],
+      "size": [
+        2.4,
+        1,
+        0.9
+      ],
+      "material": "bandana"
+    },
+    {
+      "layer": "gear",
+      "bone": "pack",
+      "type": "capsule",
+      "from": [
+        -3.6,
+        4.4,
+        -1
+      ],
+      "to": [
+        3.6,
+        4.4,
+        -1
+      ],
+      "r0": 1.4,
+      "r1": 1.4,
+      "material": "tarp"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        4.2,
+        0
+      ],
+      "radius": [
+        4,
+        4.35,
+        3.85
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        -3.68,
+        3.35,
+        -0.2
+      ],
+      "radius": [
+        0.55,
+        0.9,
+        0.7
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        3.68,
+        3.35,
+        -0.2
+      ],
+      "radius": [
+        0.55,
+        0.9,
+        0.7
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        2.74,
+        3.74
+      ],
+      "radius": [
+        0.42,
+        0.4,
+        0.42
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -0.58,
+        1.72,
+        3.55
+      ],
+      "to": [
+        0.58,
+        1.72,
+        3.55
+      ],
+      "r0": 0.16,
+      "r1": 0.16,
+      "material": "mouth"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "eye",
+      "style": "pixel",
+      "pos": [
+        -1.62,
+        3.55,
+        3.58
+      ],
+      "rx": 0.36,
+      "ry": 0.56,
+      "material": "eye",
+      "scleraMaterial": "white",
+      "specMaterial": "white"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "eye",
+      "style": "pixel",
+      "pos": [
+        1.62,
+        3.55,
+        3.58
+      ],
+      "rx": 0.36,
+      "ry": 0.56,
+      "material": "eye",
+      "scleraMaterial": "white",
+      "specMaterial": "white"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -2.35,
+        4.72,
+        3.22
+      ],
+      "to": [
+        -0.95,
+        4.52,
+        3.64
+      ],
+      "r0": 0.24,
+      "r1": 0.2,
+      "material": "brow"
+    },
+    {
+      "layer": "body",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        2.35,
+        4.72,
+        3.22
+      ],
+      "to": [
+        0.95,
+        4.52,
+        3.64
+      ],
+      "r0": 0.24,
+      "r1": 0.2,
+      "material": "brow"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        5.85,
+        -0.5
+      ],
+      "radius": [
+        4.62,
+        3.72,
+        4.42
+      ],
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        -3.35,
+        4.55,
+        -0.8
+      ],
+      "radius": [
+        1.35,
+        2.55,
+        2.65
+      ],
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        3.35,
+        4.55,
+        -0.8
+      ],
+      "radius": [
+        1.35,
+        2.55,
+        2.65
+      ],
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -0.75,
+        7.65,
+        2.05
+      ],
+      "to": [
+        2.55,
+        5.55,
+        3.15
+      ],
+      "r0": 1.38,
+      "r1": 0.82,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -1.05,
+        7.55,
+        2
+      ],
+      "to": [
+        -2.95,
+        5.45,
+        2.95
+      ],
+      "r0": 1.22,
+      "r1": 0.78,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -0.15,
+        7.45,
+        2.55
+      ],
+      "to": [
+        0.55,
+        5.95,
+        3.35
+      ],
+      "r0": 0.92,
+      "r1": 0.45,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -3.55,
+        5.1,
+        1.35
+      ],
+      "to": [
+        -3.55,
+        2.55,
+        1.85
+      ],
+      "r0": 0.92,
+      "r1": 0.42,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        3.55,
+        5.1,
+        1.35
+      ],
+      "to": [
+        3.55,
+        2.55,
+        1.85
+      ],
+      "r0": 0.92,
+      "r1": 0.42,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "hairTail",
+      "type": "sphere",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "material": "bandana"
+    },
+    {
+      "layer": "hair",
+      "bone": "hairTail",
+      "type": "capsule",
+      "from": [
+        0,
+        -0.2,
+        -0.2
+      ],
+      "to": [
+        0,
+        -4.4,
+        -1.8
+      ],
+      "r0": 1.65,
+      "r1": 1.95,
+      "material": "hair"
+    },
+    {
+      "layer": "hair",
+      "bone": "hairTip",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -4.2,
+        -1.2
+      ],
+      "r0": 1.85,
+      "r1": 0.65,
+      "material": "hair"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "armR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        -0.5,
+        -5.4,
+        0
+      ],
+      "r0": 1.9,
+      "r1": 1.62,
+      "material": "jacket"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "foreR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -2,
+        0.3
+      ],
+      "r0": 1.58,
+      "r1": 1.42,
+      "material": "jacket"
+    },
+    {
+      "layer": "body",
+      "bone": "foreR",
+      "type": "capsule",
+      "from": [
+        0,
+        -2,
+        0.3
+      ],
+      "to": [
+        0,
+        -4.8,
+        0.5
+      ],
+      "r0": 1.3,
+      "r1": 1.2,
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "foreR",
+      "type": "sphere",
+      "pos": [
+        0,
+        -5.2,
+        0.6
+      ],
+      "radius": [
+        1.32,
+        1.32,
+        1.32
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "weapon",
+      "bone": "foreR",
+      "type": "rod",
+      "from": [
+        -0.2,
+        -5.2,
+        -2.8
+      ],
+      "to": [
+        -0.2,
+        -3.2,
+        11.4
+      ],
+      "r0": 0.58,
+      "r1": 0.58,
+      "material": "metal"
+    },
+    {
+      "layer": "weapon",
+      "bone": "foreR",
+      "type": "rod",
+      "from": [
+        -0.2,
+        -3.2,
+        11.4
+      ],
+      "to": [
+        -0.2,
+        -0.6,
+        12.6
+      ],
+      "r0": 0.58,
+      "r1": 0.34,
+      "material": "steel"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "armL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0.5,
+        -5.4,
+        0
+      ],
+      "r0": 1.9,
+      "r1": 1.62,
+      "material": "jacket"
+    },
+    {
+      "layer": "outerwear",
+      "bone": "foreL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -2,
+        0.3
+      ],
+      "r0": 1.58,
+      "r1": 1.42,
+      "material": "jacket"
+    },
+    {
+      "layer": "body",
+      "bone": "foreL",
+      "type": "capsule",
+      "from": [
+        0,
+        -2,
+        0.3
+      ],
+      "to": [
+        0,
+        -4.8,
+        0.5
+      ],
+      "r0": 1.3,
+      "r1": 1.2,
+      "material": "skin"
+    },
+    {
+      "layer": "body",
+      "bone": "foreL",
+      "type": "sphere",
+      "pos": [
+        0,
+        -5.2,
+        0.6
+      ],
+      "radius": [
+        1.32,
+        1.32,
+        1.32
+      ],
+      "material": "skin"
+    },
+    {
+      "layer": "bottom",
+      "bone": "thighR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -7.2,
+        0
+      ],
+      "r0": 1.95,
+      "r1": 1.68,
+      "material": "pants"
+    },
+    {
+      "layer": "bottom",
+      "bone": "shinR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -4.4,
+        0
+      ],
+      "r0": 1.68,
+      "r1": 1.5,
+      "material": "pants"
+    },
+    {
+      "layer": "gear",
+      "bone": "shinR",
+      "type": "capsule",
+      "from": [
+        0,
+        -4.2,
+        0
+      ],
+      "to": [
+        0,
+        -6.2,
+        0
+      ],
+      "r0": 1.58,
+      "r1": 1.42,
+      "material": "boot"
+    },
+    {
+      "layer": "gear",
+      "bone": "footR",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.3,
+        0.2
+      ],
+      "radius": [
+        1.45,
+        1.15,
+        1.45
+      ],
+      "material": "boot"
+    },
+    {
+      "layer": "gear",
+      "bone": "footR",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.45,
+        1.55
+      ],
+      "radius": [
+        1.48,
+        1.02,
+        2.02
+      ],
+      "material": "boot"
+    },
+    {
+      "layer": "bottom",
+      "bone": "thighL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -7.2,
+        0
+      ],
+      "r0": 1.95,
+      "r1": 1.68,
+      "material": "pants"
+    },
+    {
+      "layer": "bottom",
+      "bone": "shinL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -4.4,
+        0
+      ],
+      "r0": 1.68,
+      "r1": 1.5,
+      "material": "pants"
+    },
+    {
+      "layer": "gear",
+      "bone": "shinL",
+      "type": "capsule",
+      "from": [
+        0,
+        -4.2,
+        0
+      ],
+      "to": [
+        0,
+        -6.2,
+        0
+      ],
+      "r0": 1.58,
+      "r1": 1.42,
+      "material": "boot"
+    },
+    {
+      "layer": "gear",
+      "bone": "footL",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.3,
+        0.2
+      ],
+      "radius": [
+        1.45,
+        1.15,
+        1.45
+      ],
+      "material": "boot"
+    },
+    {
+      "layer": "gear",
+      "bone": "footL",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.45,
+        1.55
+      ],
+      "radius": [
+        1.48,
+        1.02,
+        2.02
+      ],
+      "material": "boot"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "length": 1.6,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                3,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                -6,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                8,
+                0,
+                2
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                6,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -8,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -18,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -4,
+                0,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.8,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.6,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                6,
+                2,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                10,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                18,
+                -4,
+                -4
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                14,
+                -6,
+                -4
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                18,
+                4,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -12,
+                0,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -22,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -6,
+                0,
+                8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -16,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "walk": {
+      "fps": 10,
+      "loop": true,
+      "length": 0.8,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                6,
+                -6,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -4,
+                6,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                20,
+                6,
+                -6
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                18,
+                8,
+                -8
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                16,
+                4,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                22,
+                6,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                -0.25,
+                0
+              ],
+              "rot": [
+                3,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -10,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                18,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -22,
+                0,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -18,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                16,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -22,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0.85,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                30,
+                2,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                26,
+                2,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                30,
+                0,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                0.35,
+                0
+              ],
+              "rot": [
+                6,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                12,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                0,
+                0,
+                6
+              ]
+            },
+            "armR": {
+              "rot": [
+                -6,
+                0,
+                -6
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.3,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                6,
+                6,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -4,
+                -6,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                20,
+                -6,
+                6
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                18,
+                -8,
+                8
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                16,
+                -4,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                22,
+                -6,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                -0.25,
+                0
+              ],
+              "rot": [
+                3,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                18,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -10,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                20,
+                0,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -22,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0.85,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                30,
+                -2,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                26,
+                -2,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                30,
+                0,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                0.35,
+                0
+              ],
+              "rot": [
+                6,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                12,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                0,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                0,
+                0,
+                6
+              ]
+            },
+            "armR": {
+              "rot": [
+                -6,
+                0,
+                -6
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "run": {
+      "fps": 12,
+      "loop": true,
+      "length": 0.56,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.5,
+                0
+              ],
+              "rot": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                18,
+                -10,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -14,
+                14,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                44,
+                10,
+                -8
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                34,
+                12,
+                -10
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                36,
+                8,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                42,
+                10,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                -0.55,
+                0
+              ],
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -46,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                22,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -12,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                36,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                24,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -42,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -48,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                34,
+                0,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.14,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                1.4,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -10,
+                0,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                56,
+                2,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                46,
+                4,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                46,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                54,
+                0,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                0.5,
+                0
+              ],
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                2,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                52,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                18,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                0,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -8,
+                0,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.28,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.5,
+                0
+              ],
+              "rot": [
+                0,
+                8,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                18,
+                10,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -14,
+                -14,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                44,
+                -10,
+                8
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                34,
+                -12,
+                10
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                36,
+                -8,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                42,
+                -10,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                -0.55,
+                0
+              ],
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                36,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                24,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -46,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                22,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -12,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                34,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -42,
+                0,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -48,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.42,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                1.4,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -10,
+                0,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                56,
+                -2,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                46,
+                -4,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                46,
+                0,
+                0
+              ]
+            },
+            "bandanaTail": {
+              "rot": [
+                54,
+                0,
+                0
+              ]
+            },
+            "pack": {
+              "translate": [
+                0,
+                0.5,
+                0
+              ],
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                52,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                18,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                2,
+                10,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -8,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -42,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                0,
+                0,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -42,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "sneak": {
+      "fps": 8,
+      "loop": true,
+      "length": 1,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -1.6,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                22,
+                -4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -18,
+                6,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                12,
+                4,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                10,
+                4,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                60,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -22,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                46,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -24,
+                10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -28,
+                0,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -44,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -20,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -1.8,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                22,
+                4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -18,
+                -6,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                18,
+                -4,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                14,
+                -4,
+                0
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                16,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -6,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                46,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -24,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                60,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -22,
+                10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -34,
+                0,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -48,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -16,
+                0,
+                10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -32,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "swing": {
+      "fps": 12,
+      "loop": false,
+      "length": 0.72,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "torso": {
+              "rot": [
+                6,
+                -24,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -4,
+                18,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                18,
+                -14,
+                -6
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                16,
+                -14,
+                -6
+              ]
+            },
+            "armR": {
+              "rot": [
+                -118,
+                12,
+                -22
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -32,
+                0,
+                16
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.24,
+          "pose": {
+            "torso": {
+              "rot": [
+                18,
+                22,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -12,
+                -16,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                38,
+                18,
+                10
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                34,
+                22,
+                12
+              ]
+            },
+            "jacketFlap": {
+              "rot": [
+                30,
+                12,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -26,
+                -28,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -10,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                18,
+                0,
+                12
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -22,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.72,
+          "pose": {
+            "torso": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "hairTail": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "hairTip": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -8,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -18,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -4,
+                0,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

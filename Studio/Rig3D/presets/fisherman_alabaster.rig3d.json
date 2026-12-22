@@ -1,0 +1,2289 @@
+{
+  "format": "studio-rig3d",
+  "version": "1.0",
+  "name": "fisherman_alabaster",
+  "description": "Ngư dân phong cách Alabaster Dawn dựng bằng khung xương 3D (8/16 hướng tự động bằng Z-buffer + cel-shading 3 cấp + viền chọn lọc 1px vẽ sau khi ghép).",
+  "canvas": {
+    "size": 64,
+    "pitch": 18,
+    "scale": 1.45
+  },
+  "outline": "#211A29",
+  "materials": {
+    "skin": {
+      "shadow": "#B87266",
+      "base": "#E4A88E",
+      "highlight": "#FAD5BA",
+      "outline": "#4A2322",
+      "maskColor": "#FFD1A9"
+    },
+    "hair": {
+      "shadow": "#2D2C42",
+      "base": "#525170",
+      "highlight": "#9C9AC2",
+      "outline": "#1C1726",
+      "maskColor": "#7B68EE"
+    },
+    "scarf": {
+      "shadow": "#7A1F33",
+      "base": "#BA3242",
+      "highlight": "#EB5E55",
+      "outline": "#3B101C",
+      "maskColor": "#FF3B5C"
+    },
+    "coat": {
+      "shadow": "#203747",
+      "base": "#34596B",
+      "highlight": "#5B8E9C",
+      "outline": "#172430",
+      "maskColor": "#20B2AA"
+    },
+    "pants": {
+      "shadow": "#1F2A3A",
+      "base": "#314459",
+      "highlight": "#4D6985",
+      "outline": "#151D29",
+      "maskColor": "#4682B4"
+    },
+    "shirt": {
+      "shadow": "#9EA6BA",
+      "base": "#DCE1ED",
+      "highlight": "#F5F7FC",
+      "outline": "#211A29",
+      "maskColor": "#FFFFFF"
+    },
+    "straw": {
+      "shadow": "#7D542E",
+      "base": "#B8844A",
+      "highlight": "#E8C07D",
+      "outline": "#2E1C11",
+      "maskColor": "#F4D03F"
+    },
+    "boot": {
+      "shadow": "#4A2D1E",
+      "base": "#73462D",
+      "highlight": "#A36B46",
+      "outline": "#241612",
+      "maskColor": "#8B4513"
+    },
+    "rod": {
+      "shadow": "#5E4326",
+      "base": "#9E733B",
+      "highlight": "#D4A85E",
+      "outline": "#2B1B10",
+      "maskColor": "#D4AF37"
+    },
+    "eye": {
+      "base": "#1B2233",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#00FFFF"
+    },
+    "white": {
+      "base": "#F5F7FA",
+      "unlit": true,
+      "noOutline": true,
+      "maskColor": "#E0FFFF"
+    }
+  },
+  "bones": [
+    {
+      "id": "hips",
+      "parent": null,
+      "pos": [
+        0,
+        15,
+        0
+      ]
+    },
+    {
+      "id": "torso",
+      "parent": "hips",
+      "pos": [
+        0,
+        1.5,
+        0
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "torso",
+      "pos": [
+        0,
+        10.5,
+        0
+      ]
+    },
+    {
+      "id": "scarf",
+      "parent": "torso",
+      "pos": [
+        0.4,
+        9,
+        -1.6
+      ]
+    },
+    {
+      "id": "scarfTip",
+      "parent": "scarf",
+      "pos": [
+        0.2,
+        -3.8,
+        -0.4
+      ]
+    },
+    {
+      "id": "hat",
+      "parent": "torso",
+      "pos": [
+        -0.4,
+        4.8,
+        -6.4
+      ],
+      "rot": [
+        76,
+        0,
+        -10
+      ]
+    },
+    {
+      "id": "armR",
+      "parent": "torso",
+      "pos": [
+        -5.2,
+        8.2,
+        0
+      ]
+    },
+    {
+      "id": "foreR",
+      "parent": "armR",
+      "pos": [
+        -0.8,
+        -5.2,
+        0
+      ]
+    },
+    {
+      "id": "armL",
+      "parent": "torso",
+      "pos": [
+        5.2,
+        8.2,
+        0
+      ]
+    },
+    {
+      "id": "foreL",
+      "parent": "armL",
+      "pos": [
+        0.8,
+        -5.2,
+        0
+      ]
+    },
+    {
+      "id": "thighR",
+      "parent": "hips",
+      "pos": [
+        -2.8,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "id": "shinR",
+      "parent": "thighR",
+      "pos": [
+        0,
+        -6.5,
+        0
+      ]
+    },
+    {
+      "id": "footR",
+      "parent": "shinR",
+      "pos": [
+        0,
+        -5.6,
+        0
+      ],
+      "rot": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "id": "thighL",
+      "parent": "hips",
+      "pos": [
+        2.8,
+        -0.5,
+        0
+      ]
+    },
+    {
+      "id": "shinL",
+      "parent": "thighL",
+      "pos": [
+        0,
+        -6.5,
+        0
+      ]
+    },
+    {
+      "id": "footL",
+      "parent": "shinL",
+      "pos": [
+        0,
+        -5.6,
+        0
+      ],
+      "rot": [
+        0,
+        -10,
+        0
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        -0.2,
+        0
+      ],
+      "size": [
+        7.6,
+        3.2,
+        4.8
+      ],
+      "material": "pants"
+    },
+    {
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        1,
+        0
+      ],
+      "size": [
+        8.2,
+        1.6,
+        5.2
+      ],
+      "material": "boot"
+    },
+    {
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        0,
+        1,
+        2.7
+      ],
+      "size": [
+        2.2,
+        1.8,
+        0.8
+      ],
+      "material": "straw"
+    },
+    {
+      "bone": "hips",
+      "type": "box",
+      "pos": [
+        -4.4,
+        -0.5,
+        -0.2
+      ],
+      "size": [
+        2.8,
+        4.6,
+        3.8
+      ],
+      "material": "straw"
+    },
+    {
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        0,
+        4.6,
+        0
+      ],
+      "size": [
+        8.2,
+        8.8,
+        4.8
+      ],
+      "material": "coat"
+    },
+    {
+      "bone": "torso",
+      "type": "box",
+      "pos": [
+        0,
+        6.2,
+        2.25
+      ],
+      "size": [
+        2.2,
+        4.2,
+        0.85
+      ],
+      "material": "shirt"
+    },
+    {
+      "bone": "torso",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        9,
+        0.2
+      ],
+      "radius": [
+        4.6,
+        1.8,
+        3.4
+      ],
+      "material": "scarf"
+    },
+    {
+      "bone": "scarf",
+      "type": "box",
+      "pos": [
+        0,
+        -1.8,
+        -0.4
+      ],
+      "size": [
+        4.4,
+        4.4,
+        1
+      ],
+      "material": "scarf"
+    },
+    {
+      "bone": "scarfTip",
+      "type": "box",
+      "pos": [
+        0,
+        -2,
+        -0.3
+      ],
+      "size": [
+        3.6,
+        4,
+        0.9
+      ],
+      "material": "scarf"
+    },
+    {
+      "bone": "hat",
+      "type": "disc",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.2,
+      "thickness": 1,
+      "material": "straw"
+    },
+    {
+      "bone": "hat",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        1.4,
+        0
+      ],
+      "radius": [
+        3.8,
+        2.2,
+        3.8
+      ],
+      "material": "straw"
+    },
+    {
+      "bone": "hat",
+      "type": "disc",
+      "pos": [
+        0,
+        0.6,
+        0
+      ],
+      "radius": 4.2,
+      "thickness": 0.9,
+      "material": "scarf"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        4.5,
+        0
+      ],
+      "radius": [
+        4.5,
+        4.4,
+        4.2
+      ],
+      "material": "skin"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        6.2,
+        -0.4
+      ],
+      "radius": [
+        5.15,
+        4.2,
+        4.9
+      ],
+      "material": "hair"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        -3.6,
+        4.5,
+        -0.5
+      ],
+      "radius": [
+        1.8,
+        3,
+        3.2
+      ],
+      "material": "hair"
+    },
+    {
+      "bone": "head",
+      "type": "ellipsoid",
+      "pos": [
+        3.6,
+        4.5,
+        -0.5
+      ],
+      "radius": [
+        1.8,
+        3,
+        3.2
+      ],
+      "material": "hair"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        -2.2,
+        8.2,
+        -1.8
+      ],
+      "to": [
+        -4.5,
+        9.8,
+        -3.5
+      ],
+      "r0": 1.3,
+      "r1": 0.4,
+      "material": "hair"
+    },
+    {
+      "bone": "head",
+      "type": "capsule",
+      "from": [
+        1.8,
+        8.2,
+        -1.8
+      ],
+      "to": [
+        4,
+        9.5,
+        -3.8
+      ],
+      "r0": 1.3,
+      "r1": 0.4,
+      "material": "hair"
+    },
+    {
+      "bone": "head",
+      "type": "eye",
+      "pos": [
+        -1.8,
+        3.9,
+        4.2
+      ],
+      "radius": 0.92,
+      "material": "eye",
+      "specMaterial": "white"
+    },
+    {
+      "bone": "head",
+      "type": "eye",
+      "pos": [
+        1.8,
+        3.9,
+        4.2
+      ],
+      "radius": 0.92,
+      "material": "eye",
+      "specMaterial": "white"
+    },
+    {
+      "bone": "armR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        -0.8,
+        -5.2,
+        0
+      ],
+      "r0": 2,
+      "r1": 1.7,
+      "material": "coat"
+    },
+    {
+      "bone": "foreR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -4.4,
+        0.4
+      ],
+      "r0": 1.6,
+      "r1": 1.4,
+      "material": "shirt"
+    },
+    {
+      "bone": "foreR",
+      "type": "sphere",
+      "pos": [
+        0,
+        -5,
+        0.5
+      ],
+      "radius": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "material": "skin"
+    },
+    {
+      "bone": "armL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0.8,
+        -5.2,
+        0
+      ],
+      "r0": 2,
+      "r1": 1.7,
+      "material": "coat"
+    },
+    {
+      "bone": "foreL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -4.4,
+        0.8
+      ],
+      "r0": 1.6,
+      "r1": 1.4,
+      "material": "shirt"
+    },
+    {
+      "bone": "foreL",
+      "type": "sphere",
+      "pos": [
+        0,
+        -5,
+        1
+      ],
+      "radius": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "material": "skin"
+    },
+    {
+      "bone": "foreR",
+      "type": "rod",
+      "from": [
+        -0.2,
+        -5,
+        0.5
+      ],
+      "to": [
+        -1.4,
+        10.6,
+        13.5
+      ],
+      "r0": 0.78,
+      "r1": 0.38,
+      "material": "rod"
+    },
+    {
+      "bone": "foreR",
+      "type": "sphere",
+      "pos": [
+        -0.6,
+        -4,
+        2.2
+      ],
+      "radius": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "material": "shirt"
+    },
+    {
+      "bone": "thighR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -6.5,
+        0
+      ],
+      "r0": 2,
+      "r1": 1.72,
+      "material": "pants"
+    },
+    {
+      "bone": "shinR",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -5.4,
+        0
+      ],
+      "r0": 1.75,
+      "r1": 1.45,
+      "material": "boot"
+    },
+    {
+      "bone": "footR",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.3,
+        0.2
+      ],
+      "radius": [
+        1.5,
+        1.2,
+        1.5
+      ],
+      "material": "boot"
+    },
+    {
+      "bone": "footR",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.45,
+        1.55
+      ],
+      "radius": [
+        1.52,
+        1.08,
+        2.05
+      ],
+      "material": "boot"
+    },
+    {
+      "bone": "thighL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -6.5,
+        0
+      ],
+      "r0": 2,
+      "r1": 1.72,
+      "material": "pants"
+    },
+    {
+      "bone": "shinL",
+      "type": "capsule",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        0,
+        -5.4,
+        0
+      ],
+      "r0": 1.75,
+      "r1": 1.45,
+      "material": "boot"
+    },
+    {
+      "bone": "footL",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.3,
+        0.2
+      ],
+      "radius": [
+        1.5,
+        1.2,
+        1.5
+      ],
+      "material": "boot"
+    },
+    {
+      "bone": "footL",
+      "type": "ellipsoid",
+      "pos": [
+        0,
+        -0.45,
+        1.55
+      ],
+      "radius": [
+        1.52,
+        1.08,
+        2.05
+      ],
+      "material": "boot"
+    }
+  ],
+  "clips": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "length": 1,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -10,
+                0,
+                -10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -20,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.5,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.7,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                22,
+                4,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                18,
+                6,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -14,
+                0,
+                -12
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -26,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "walk": {
+      "fps": 10,
+      "loop": true,
+      "length": 0.8,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.2,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -10,
+                10,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                18,
+                -10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -20,
+                0,
+                -6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -24,
+                0,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                22,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                20,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.2,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0.85,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                0,
+                10,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                12,
+                -10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -10,
+                0,
+                -8
+              ]
+            },
+            "scarf": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.4,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.2,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                18,
+                10,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -10,
+                -10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -22,
+                0,
+                0
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                18,
+                0,
+                -8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -24,
+                0,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                22,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                20,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.6,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                0.85,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                12,
+                10,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -2,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                4,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                0,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -10,
+                0,
+                -8
+              ]
+            },
+            "scarf": {
+              "rot": [
+                28,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fishing_cast": {
+      "fps": 10,
+      "loop": false,
+      "length": 2.4,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.1,
+                0
+              ],
+              "rot": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                4,
+                -4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -2,
+                12,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -20,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -18,
+                -14,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -12,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -2,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -18,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.36,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.35,
+                -0.25
+              ],
+              "rot": [
+                0,
+                -14,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                -4,
+                -8,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                2,
+                20,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -58,
+                0,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -22,
+                -12,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -10,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -26,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                22,
+                -6,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                16,
+                -6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.64,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.2,
+                -0.5
+              ],
+              "rot": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                -12,
+                -14,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                4,
+                28,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -98,
+                4,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -40,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -14,
+                -8,
+                8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -32,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                16,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -28,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                34,
+                -12,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                26,
+                -10,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.78,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.2,
+                -0.5
+              ],
+              "rot": [
+                0,
+                -18,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                -12,
+                -14,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                4,
+                28,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -96,
+                4,
+                -10
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -14,
+                -8,
+                8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -32,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -8,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                16,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -28,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                26,
+                -8,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                20,
+                -6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.96,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.55,
+                0.55
+              ],
+              "rot": [
+                0,
+                6,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                12,
+                10,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -8,
+                -16,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -34,
+                -4,
+                -4
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                10,
+                -4,
+                8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -26,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -16,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                20,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -4,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                8,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                8,
+                18,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                28,
+                18,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 1.28,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.15,
+                0.1
+              ],
+              "rot": [
+                0,
+                -4,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                4,
+                -2,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                -2,
+                6,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -24,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -22,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -22,
+                -16,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -38,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -12,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -2,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -20,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                16,
+                4,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                16,
+                4,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 1.66,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.45,
+                -0.35
+              ],
+              "rot": [
+                0,
+                -10,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                -10,
+                -8,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                4,
+                18,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -54,
+                0,
+                -8
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -32,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -36,
+                -18,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -44,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -14,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                18,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -4,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                12,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -24,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                28,
+                -6,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                22,
+                -6,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 2.04,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.15,
+                0
+              ],
+              "rot": [
+                0,
+                -8,
+                0
+              ]
+            },
+            "torso": {
+              "rot": [
+                2,
+                -4,
+                0
+              ]
+            },
+            "head": {
+              "rot": [
+                0,
+                12,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -26,
+                0,
+                -6
+              ]
+            },
+            "foreR": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -20,
+                -14,
+                6
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            },
+            "thighL": {
+              "rot": [
+                -12,
+                0,
+                0
+              ]
+            },
+            "shinL": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            },
+            "footL": {
+              "rot": [
+                -2,
+                -10,
+                0
+              ]
+            },
+            "thighR": {
+              "rot": [
+                10,
+                0,
+                0
+              ]
+            },
+            "shinR": {
+              "rot": [
+                8,
+                0,
+                0
+              ]
+            },
+            "footR": {
+              "rot": [
+                -18,
+                10,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                16,
+                2,
+                0
+              ]
+            },
+            "scarfTip": {
+              "rot": [
+                14,
+                0,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "fishing_reel": {
+      "fps": 10,
+      "loop": true,
+      "length": 0.6,
+      "keys": [
+        {
+          "t": 0,
+          "pose": {
+            "torso": {
+              "rot": [
+                -10,
+                -8,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -52,
+                0,
+                -8
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -28,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -24,
+                -20,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                24,
+                0,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "t": 0.3,
+          "pose": {
+            "hips": {
+              "translate": [
+                0,
+                -0.6,
+                -0.3
+              ]
+            },
+            "torso": {
+              "rot": [
+                -16,
+                8,
+                0
+              ]
+            },
+            "armL": {
+              "rot": [
+                -68,
+                6,
+                -10
+              ]
+            },
+            "foreL": {
+              "rot": [
+                -36,
+                0,
+                0
+              ]
+            },
+            "armR": {
+              "rot": [
+                -34,
+                -25,
+                0
+              ]
+            },
+            "scarf": {
+              "rot": [
+                34,
+                8,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
